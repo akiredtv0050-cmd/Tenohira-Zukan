@@ -88,16 +88,24 @@ canvas{image-rendering:pixelated;display:block}
 .sheet{background:var(--paper);border:4px solid var(--ink);width:min(100%,820px);max-height:100%;display:flex;flex-direction:column}
 .head{display:flex;align-items:center;gap:12px;background:var(--leaf);color:#fff8e4;padding:6px 6px 6px 16px}.head h2{flex:1}
 .in{padding:12px 14px;overflow:auto;display:grid;gap:12px;touch-action:pan-y}
-#tabs{display:flex;gap:6px;padding:8px 14px 0}#tabs .btn{flex:1}
-#book .in{grid-template-columns:200px minmax(0,1fr);gap:16px}
-#list{display:grid;gap:6px;align-content:start}
-#list button{display:flex;align-items:center;gap:8px;border:2px solid transparent;background:var(--paper2);padding:2px 8px;min-height:48px;text-align:left}
-#list button[aria-current=true]{border-color:var(--ink);background:#fff}
-#list canvas{width:40px;height:40px;flex:none}
-#page{display:grid;gap:8px;align-content:start}
+/* 図鑑：専用の画面。一覧と説明の大きさは、中身が変わっても変わらない */
+#book{padding:0;background:var(--paper);place-items:stretch;grid-template:auto auto 178px minmax(0,1fr)/minmax(0,1fr)}
+#bBar{display:grid;grid-template-columns:160px minmax(0,1fr);gap:8px;padding:8px 10px;background:var(--leaf)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sel{position:relative;display:block}.sel::after{content:'▼';position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;pointer-events:none}
+#bBar select,#bBar input{-webkit-appearance:none;appearance:none;width:100%;height:46px;font:16px/1.2 DotGothic16,"Hiragino Sans",monospace;color:var(--ink);background:#fffaf0;border:3px solid var(--ink);border-radius:0;padding:0 10px;margin:0}#bBar select{padding-right:26px;cursor:pointer}#bBar input{padding-right:40px;user-select:text;-webkit-user-select:text}#bBar input::placeholder{color:#7a6a4c;opacity:1}#bBar input::-webkit-search-cancel-button{display:none}
+.find{position:relative}#bClear{position:absolute;right:0;top:0;width:44px;height:46px;border:0;background:none;font-size:22px}
+#listBox{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;background:var(--paper2);border-bottom:4px solid var(--ink);padding:8px 10px;position:relative}
+#list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#list button{height:76px;display:grid;justify-items:center;align-content:center;border:2px solid transparent;background:var(--paper);padding:0;font-size:12px;line-height:1.2;white-space:pre;overflow:hidden}
+#list button[aria-current=true]{border-color:var(--ink);background:#fff;box-shadow:inset 0 0 0 2px var(--sun)}
+#list canvas{width:44px;height:44px}#noHit{padding:14px 4px}#againRow{padding-top:10px}
+#page{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:14px 16px 24px;display:grid;gap:10px;align-content:start}#page>*{width:100%;max-width:760px;margin:0 auto}
+@media(min-width:700px) and (max-aspect-ratio:11/10){#book{grid-template-rows:auto auto 290px minmax(0,1fr)}#list{grid-template-columns:repeat(7,minmax(0,1fr))}#list button{height:92px;font-size:14px}#list canvas{width:56px;height:56px}#page{padding:22px 28px;font-size:18px}}
+@media(min-aspect-ratio:11/10){#book{grid-template:auto auto minmax(0,1fr)/clamp(280px,38vw,430px) minmax(0,1fr)}#book .head{grid-column:1/-1}#bBar{border-right:4px solid var(--ink)}#listBox{grid-column:1;border-bottom:0;border-right:4px solid var(--ink)}#page{grid-column:2;grid-row:2/4}#list{grid-template-columns:repeat(4,minmax(0,1fr))}}
 #pic{display:flex;gap:14px;align-items:center}
 #pic canvas{width:128px;height:128px;background:#a9cb7b;border:3px solid var(--ink);flex:none}
-#page dl{margin:0;display:grid;gap:6px}#page dt{color:var(--leaf);font-size:14px;line-height:1.3}#page dd{margin:0}
+#page dl{margin:0 auto;display:grid;gap:6px}#page dt{color:var(--leaf);font-size:14px;line-height:1.3}#page dd{margin:0}
 .lock{color:var(--mute);background:var(--paper2);padding:8px 12px}
 .acts{display:flex;flex-wrap:wrap;gap:6px}.acts .btn{padding:4px 10px}
 .stamp{border:3px solid var(--red);color:var(--red);border-radius:50%;width:72px;height:72px;display:grid;place-items:center;text-align:center;line-height:1.15;transform:rotate(-12deg);flex:none;font-size:15px}
@@ -117,12 +125,13 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px
 textarea{font:16px/1.4 monospace;width:100%;height:64px;border:3px solid var(--ink);background:#fff;color:var(--ink);padding:6px;user-select:text;-webkit-user-select:text}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .src{font-size:13px;color:var(--mute)}.src a{color:var(--leaf)}
-@media(max-width:620px){#book .in{grid-template-columns:minmax(0,1fr)}#list{grid-template-columns:repeat(5,minmax(0,1fr))}#list button{flex-direction:column;padding:2px 0;font-size:12px;line-height:1.25;gap:0;white-space:pre;text-align:center}#tabs .btn{padding:4px 2px;font-size:14px}}
 </style>
-<section class="modal" id="book" role="dialog" aria-modal="true" aria-labelledby="hBook" hidden><div class="sheet">
+<section class="modal" id="book" role="dialog" aria-modal="true" aria-labelledby="hBook" hidden>
   <div class="head"><h2 id="hBook">図鑑</h2><button class="btn" data-close>とじる</button></div>
-  <div id="tabs"></div><div class="row" style="padding:8px 14px 0" id="againRow"><span id="famNum"></span><button class="btn main" id="bAgain" hidden>図鑑完成のお祝い</button><button class="btn main" id="bAgain2" hidden>家族のお祝い</button></div><div class="in"><div id="list"></div><article id="page"></article></div>
-</div></section>
+  <div id="bBar"><label class="sel"><span class="vh">エリア</span><select id="bArea"></select></label><div class="find"><input id="bFind" type="search" placeholder="さがす" aria-label="図鑑を検索" autocomplete="off" spellcheck="false" enterkeyhint="search"><button id="bClear" aria-label="検索を消す" hidden>×</button></div></div>
+  <div id="listBox"><div id="list"></div><p id="noHit" role="status" hidden></p><div class="row" id="againRow"><span id="famNum"></span><button class="btn main" id="bAgain" hidden>図鑑完成のお祝い</button><button class="btn main" id="bAgain2" hidden>家族のお祝い</button></div></div>
+  <article id="page"></article>
+</section>
 <section class="modal full" id="map" role="dialog" aria-modal="true" aria-labelledby="hMap" hidden>
   <div class="head"><h2 id="hMap">世界地図</h2><button class="btn" data-close>とじる</button></div>
   <div id="mapBox"><div id="mapFit"><canvas id="wmap" width="250" height="200" role="img" aria-label="森、草原、水辺、雪原、ひろばのある世界地図"></canvas><div id="pins"></div></div></div>
@@ -235,8 +244,9 @@ textarea{font:16px/1.4 monospace;width:100%;height:64px;border:3px solid var(--i
 <script>
 // ===== データ：動物・道具・条件・数値（種類を足すときはここに書く） =====
 const DATA = {
-  version: '1.1.0',
+  version: '1.2.0',
   updates: [
+    ['1.2.0', '2026-12-22', ['図鑑を専用の画面に変更', '図鑑のエリアをリストから選べるようにし、検索を追加', 'メインメニュー専用の曲を追加し、4つのエリアとひろばの曲を、それぞれの場所に合う楽器で作り直し', '初めてのエリアでは、紹介の画面が出たときに曲が変わる']],
     ['1.1.0', '2026-12-22', ['メインメニューを専用の画面に変更し、プレイ時間を表示', '実績を24個追加', '動物をたたくと、上の画面にようすとなつき度を表示', '真ん中の区切りを「なつきゲージ」に変更。いっぱいになると次のエリアへ行ける', '初めてのエリアに、紹介の画面を追加', '地図を世界地図に変更', '遊び方を、絵を見ながらめくれる形に変更', 'エサや物は、置きたい場所までドラッグして置く形に統一']],
     ['1.0.0', '2026-12-22', ['エリアごとのBGMを追加（昼と夜で変わる）', '赤ちゃんが、子ども、大人へと成長する。姿は図鑑でいつでも選べる', '動物どうしの特別なしぐさを12種類追加', '春夏秋冬の景色と、天気を追加', 'メインメニューを追加', '音量をBGMと効果音で別々に、0〜100で変えられる', 'セーブデータをファイルに保存できる']],
     ['0.5.0', '2026-12-22', ['オスとメス、赤ちゃんの誕生を追加', '好きな動物を招ける「ひろば」を追加']],
@@ -1422,71 +1432,107 @@ const Sprites = (() => {
 </script>
 <script>
 // ===== BGM：楽譜を文字で書き、その場で音を合成する =====
-// mel は1小節ごと。音名はその高さで鳴らし、- はのばす、. は休み。1文字が八分音符
+// mel は1小節ごと。音名はその高さで鳴らし、- はのばす、. は休み。1文字が1歩（len 歩で1小節、beat 歩で1拍）
+// lead 昼の旋律の楽器、night 夜の楽器、acc 伴奏の楽器、run 伴奏の並び（0〜2 は和音の下からの音、3 は1オクターブ上の根音）
+// bass 低音の並び（r 根音、f 5度）、drum 打楽器の並び
 const Music = (() => {
   const SONGS = {
-    title: { bpm: 100, lead: 'triangle', arp: 'sine', drum: 1, ch: 'C Am F G C Em F C', mel: [
+    title: { bpm: 100, len: 8, beat: 2, lead: 'bell', night: 'bell', acc: 'pluck', run: '01210121', bass: 'r---f---', drum: { kick: 'x.......', tick: '..x...x.' }, ch: 'C Am F G C Em F C', mel: [
       'g4 - c5 - e5 - d5 c5', 'a4 - c5 - e5 - - -', 'f5 - e5 - d5 c5 a4 -', 'b4 - d5 - g4 - - .',
       'g4 - c5 - e5 - g5 -', 'g5 - e5 - b4 - - -', 'a4 c5 f5 - e5 - d5 -', 'c5 - - - - - . .'] },
-    forest: { bpm: 96, lead: 'triangle', arp: 'sine', drum: 1, ch: 'F C Dm Bb F C Bb F Bb F Gm C Dm Bb C F', mel: [
-      'c5 - a4 c5 f5 - - -', 'e5 - d5 c5 g4 - - -', 'a4 - d5 - f5 - e5 d5', 'd5 - - - . . f4 g4',
-      'a4 - c5 - f5 - a5 -', 'g5 - e5 - c5 - - -', 'bb4 - d5 - f5 - d5 bb4', 'a4 - - - . . . .',
-      'd5 - f5 - bb5 - a5 f5', 'a5 - - - c5 - - -', 'bb4 - d5 - g5 - f5 d5', 'e5 - - - c5 - - .',
-      'f5 - e5 d5 a4 - - -', 'bb4 - c5 d5 f5 - - -', 'g5 - e5 - c5 - e5 -', 'f5 - - - - - . .'] },
-    savanna: { bpm: 112, lead: 'square', arp: 'triangle', drum: 2, ch: 'D D G D Bm G A A D D G D Bm G A D', mel: [
-      'd5 . f#5 d5 . a4 . b4', 'd5 . . d5 e5 - f#5 -', 'g5 . e5 d5 . b4 . d5', 'a4 - - . . . a4 b4',
-      'd5 . b4 d5 . f#5 . e5', 'd5 . b4 g4 . b4 d5 .', 'e5 - - . c#5 - e5 .', 'a4 - - . . . . .',
-      'f#5 . a5 f#5 . d5 . e5', 'f#5 . . e5 d5 - a4 -', 'b4 . d5 e5 . g5 . e5', 'd5 - - . . . a4 b4',
-      'd5 . f#5 b5 . a5 . f#5', 'g5 . e5 d5 . b4 g4 .', 'a4 . c#5 e5 . a5 . e5', 'd5 - - . . . . .'] },
-    waterside: { bpm: 92, lead: 'sine', arp: 'triangle', drum: 0, len: 6, ch: 'G Em C D G Em C G C G Am D Em C D G', mel: [
-      'd5 - - b4 - d5', 'g5 - - e5 - -', 'c5 - e5 g5 - e5', 'd5 - - - - .',
-      'b4 - d5 g5 - f#5', 'e5 - - b4 - -', 'c5 - d5 e5 - c5', 'b4 - - - - .',
-      'e5 - g5 c6 - g5', 'b5 - - g5 - d5', 'c5 - e5 a5 - g5', 'f#5 - - d5 - .',
-      'g5 - - e5 - b4', 'c5 - e5 g5 - -', 'f#5 - e5 d5 - a4', 'g4 - - - - .'] },
-    snowfield: { bpm: 80, lead: 'sine', arp: 'sine', bell: 1, drum: 0, ch: 'Em C G D Em C D Em C G Am Em C D B Em', mel: [
-      'b4 - e5 - g5 - f#5 -', 'e5 - - - g4 - - -', 'b4 - d5 - g5 - d5 -', 'a4 - - - . . f#4 g4',
-      'b4 - e5 - b5 - a5 g5', 'e5 - - - c5 - - -', 'd5 - f#5 - a5 - f#5 -', 'e5 - - - . . . .',
-      'g5 - e5 - c5 - e5 -', 'd5 - - - b4 - - -', 'c5 - e5 - a5 - g5 e5', 'b4 - - - . . . .',
-      'e5 - g5 - c6 - b5 g5', 'a5 - f#5 - d5 - - -', 'd#5 - f#5 - b5 - a5 f#5', 'e5 - - - - - . .'] },
-    plaza: { bpm: 122, lead: 'square', arp: 'triangle', drum: 2, ch: 'C G Am F C G F C F C Dm G Em Am F C', mel: [
-      'e5 . g5 . e5 c5 . e5', 'd5 . b4 . g4 - - .', 'c5 . e5 . a5 g5 . e5', 'f5 - e5 - c5 - - .',
-      'g5 . e5 . c5 d5 . e5', 'd5 . g5 . b4 - - .', 'a4 . c5 . f5 e5 . d5', 'c5 - - . . . . .',
-      'a5 . f5 . c5 f5 . a5', 'g5 . e5 . c5 - - .', 'f5 . d5 . a4 d5 . f5', 'e5 - d5 - b4 - - .',
-      'g5 . b5 . g5 e5 . b4', 'c5 . e5 . a5 - - .', 'f5 . a5 . g5 f5 . d5', 'c5 - - . . . . .'] }
+    // メインメニュー：図鑑を開いてくつろぐ、ゆったりしたボサノバ風
+    menu: { bpm: 88, len: 8, beat: 2, lead: 'epiano', night: 'epiano', acc: 'pluck', run: '.12.21.3', bass: 'r--f--f-', drum: { rim: 'x..x..x.', shake: 'x.x.x.x.' }, ch: 'C Am Dm G C Am Dm G F Em Dm C F Em Dm G', mel: [
+      'g4 . e5 - d5 . c5 -', 'e5 - - . c5 . a4 -', 'f4 . a4 - d5 . c5 -', 'b4 - - - . . g4 .',
+      'g4 . e5 - d5 . g5 -', 'e5 - - . a5 . g5 -', 'f5 . d5 - a4 . c5 -', 'd5 - - - . . . .',
+      'a5 . g5 - f5 . e5 -', 'g5 - - . e5 . b4 -', 'f5 . e5 - d5 . c5 -', 'e5 - - - . . . .',
+      'a4 . c5 - f5 . e5 -', 'e5 . d5 - b4 . g4 -', 'a4 . d5 - f5 . e5 -', 'd5 - - - b4 . . .'] },
+    // 森：木もれ日の中の笛
+    forest: { bpm: 90, len: 8, beat: 2, lead: 'flute', night: 'flute', acc: 'pluck', run: '0.2131.2', bass: 'r---f---', drum: { tick: '....x...' }, ch: 'G D Em C G D C D Em Bm C G C G Am D', mel: [
+      'd5 - b4 - g4 - a4 b4', 'a4 - - - f#4 - a4 -', 'b4 - e5 - d5 - b4 -', 'c5 - - - e5 - d5 c5',
+      'b4 - d5 - g5 - f#5 e5', 'd5 - - - a4 - - -', 'c5 - e5 - g5 - e5 c5', 'd5 - - - - - . .',
+      'e5 - g5 - b5 - a5 g5', 'f#5 - d5 - b4 - - -', 'c5 - e5 - g5 - a5 -', 'g5 - d5 - b4 - - -',
+      'e5 - d5 c5 g4 - c5 -', 'b4 - d5 - g5 - d5 -', 'c5 - b4 a4 e5 - c5 -', 'a4 - - - d5 - - .'] },
+    // 草原：木琴と太鼓。1拍を3つに分けた、はずむリズム
+    savanna: { bpm: 104, len: 12, beat: 3, lead: 'marimba', night: 'kalimba', acc: 'kalimba', run: '0..2..1..3.2', bass: 'r--r--f--r--', drum: { conga: 'x..x.xx..x.x', low: 'x.....x.....', shake: '..x..x..x..x' }, ch: 'Am G F G Am G F Am C G Am F C G Am Am', mel: [
+      'a4 . c5 . e5 . d5 . c5 . a4 .', 'b4 . . d5 . . g4 . a4 b4 . .', 'c5 . a4 . f4 . a4 . c5 . d5 .', 'd5 - - . . . b4 . d5 . . .',
+      'e5 . . e5 . d5 c5 . a4 . c5 .', 'd5 . . d5 . c5 b4 . g4 . b4 .', 'a4 . c5 . f5 . e5 . d5 . c5 .', 'a4 - - . . . . . e5 . g5 .',
+      'g5 . . e5 . . c5 . d5 . e5 .', 'd5 . . b4 . . g4 . a4 . b4 .', 'c5 . . a4 . . e5 . d5 . c5 .', 'a4 . c5 . f5 - - . . . . .',
+      'e5 . g5 . e5 . c5 . e5 . g5 .', 'g5 . . d5 . . b4 . d5 . . .', 'a5 . . g5 . e5 d5 . c5 . e5 .', 'a4 - - . . . . . . . . .'] },
+    // 水辺：流れるハープ。3拍子
+    waterside: { bpm: 84, len: 6, beat: 2, lead: 'harp', night: 'harp', acc: 'harp', run: '012321', bass: 'r-----', pad: 1, drum: {}, ch: 'D G D A Bm G Em A D G Bm F#m G D Em A', mel: [
+      'f#5 - a5 f#5 - d5', 'g5 - f#5 d5 - b4', 'a4 - d5 f#5 - -', 'e5 - - c#5 - a4',
+      'b4 - d5 f#5 - e5', 'd5 - b4 g4 - -', 'g4 - b4 e5 - d5', 'c#5 - - - - .',
+      'd5 - f#5 a5 - b5', 'b5 - g5 d5 - -', 'f#5 - d5 b4 - d5', 'c#5 - - a4 - -',
+      'b4 - d5 g5 - f#5', 'a5 - f#5 d5 - -', 'e5 - g5 f#5 - e5', 'e5 - c#5 a4 - .'] },
+    // 雪原：静かなオルゴールと鈴
+    snowfield: { bpm: 72, len: 8, beat: 2, lead: 'box', night: 'box', acc: 'box', run: '0.2.1.2.', bass: 'r-------', pad: 1, drum: { sleigh: 'x...x...' }, ch: 'Am F C G Am F Dm E F G C Am F G E Am', mel: [
+      'e5 - a5 - c6 - b5 a5', 'a5 - - - f5 - - -', 'e5 - g5 - c6 - g5 -', 'b5 - - - d5 - - -',
+      'c6 - b5 - a5 - e5 -', 'f5 - a5 - c6 - - -', 'd5 - f5 - a5 - f5 -', 'e5 - - - g#5 - - -',
+      'a5 - c6 - f5 - - -', 'g5 - b5 - d5 - - -', 'e5 - g5 - c6 - b5 -', 'a5 - - - e5 - - -',
+      'f5 - e5 - c5 - f5 -', 'd5 - g5 - b5 - - -', 'g#5 - b5 - e5 - d5 -', 'c5 - - - a4 - - .'] },
+    // ひろば：みんなで歩く、アコーディオンの行進曲
+    plaza: { bpm: 120, len: 8, beat: 2, lead: 'accord', night: 'flute', acc: 'pluck', run: '.1.2.1.2', bass: 'r---f---', drum: { kick: 'x...x...', snare: '..x...x.', tick: '.x.x.x.x' }, ch: 'F F C C Bb F C F Dm Bb F C Bb F C F', mel: [
+      'c5 . f5 . a5 . f5 .', 'c5 d5 c5 a4 c5 - . .', 'e5 . g5 . c6 . g5 .', 'e5 f5 e5 c5 g4 - . .',
+      'd5 . f5 . bb5 . a5 g5', 'a5 . f5 . c5 - . .', 'g5 . e5 . c5 d5 e5 g5', 'f5 - - . c5 . . .',
+      'f5 . d5 . a4 . d5 .', 'bb4 . d5 . f5 - . .', 'a4 . c5 . f5 . a5 .', 'g5 - e5 - c5 - . .',
+      'd5 . bb4 . d5 f5 bb5 .', 'a5 . f5 . c5 . a4 .', 'g4 . c5 . e5 . g5 .', 'f5 - - - . . . .'] }
   };
   const N = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };
   const midi = n => { const m = /^([a-g])(#|b)?(\d)$/.exec(n); return N[m[1]] + (m[2] === '#' ? 1 : m[2] ? -1 : 0) + (+m[3] + 1) * 12; };
   const hz = m => 440 * 2 ** ((m - 69) / 12);
   const chord = c => { const m = /^([A-G])(#|b)?(m)?$/.exec(c), r = (N[m[1].toLowerCase()] + (m[2] === '#' ? 1 : m[2] ? -1 : 0) + 12) % 12; return [r, r + (m[3] ? 3 : 4), r + 7]; };
-  // 1歩（八分音符）で鳴らす音を返す：[種類, 周波数, 長さ（歩数）, 大きさ]
+  // 楽器：波の形と倍音 [倍率, 大きさ, 長さの上限（秒。0 はのばした長さのまま）]
+  const INST = {
+    bell: { v: .1, w: [['sine', 1, 1, 0], ['sine', 3, .22, .4], ['triangle', 2, .1, .5]], decay: 1 },
+    epiano: { v: .11, w: [['sine', 1, 1, 0], ['sine', 2, .22, .7], ['sine', 7, .05, .12]], decay: 1 },
+    flute: { v: .09, w: [['triangle', 1, .8, 0], ['sine', 2, .18, 0]], in: .06, vib: 5 },
+    marimba: { v: .17, w: [['sine', 1, 1, .42], ['sine', 4, .3, .09], ['sine', 10, .08, .03]], decay: 1 },
+    kalimba: { v: .12, w: [['sine', 1, 1, .7], ['triangle', 3, .16, .16], ['sine', 6.2, .07, .06]], decay: 1 },
+    harp: { v: .1, w: [['triangle', 1, 1, 1.3], ['sine', 2, .25, .5]], decay: 1 },
+    box: { v: .12, w: [['sine', 1, 1, 1.5], ['sine', 3, .24, .5], ['sine', 5.4, .1, .18]], decay: 1 },
+    accord: { v: .035, w: [['square', 1, .8, 0], ['sawtooth', 1.004, .5, 0], ['square', 2, .2, 0]], in: .03 },
+    pluck: { v: .1, w: [['triangle', 1, 1, .32]], decay: 1 },
+    pad: { v: .035, w: [['triangle', 1, 1, 0], ['triangle', 1.004, .8, 0]], in: .5 },
+    bass: { v: .15, w: [['triangle', 1, 1, 0], ['sine', 2, .15, .2]], in: .012 }
+  };
+  // 1歩で鳴らす音を返す：[役, 楽器, 周波数, 長さ（歩数）, 大きさの倍率]
   function notes(name, step, night) {
-    const s = SONGS[name], len = s.len || 8, bars = s.mel.length, bar = Math.floor(step / len) % bars, i = step % len, out = [];
-    const row = s.mel[bar].split(' '), c = chord(s.ch.split(' ')[bar]), t = row[i];
-    if (t !== '-' && t !== '.') { let l = 1; while (row[i + l] === '-') l++; out.push(['lead', hz(midi(t)), l, s.lead === 'square' && !night ? .05 : s.bell ? .17 : .1]); }
-    const lo = c[0] >= 7 ? 36 : 48;
-    if (i === 0) out.push(['bass', hz(lo + c[0]), night ? len : len / 2, .13]);
-    else if (i === len / 2 && !night) out.push(['bass', hz(lo + c[2] - (c[2] >= 12 ? 12 : 0)), len / 2, .1]);
-    if (night ? i % 2 === 0 : s.drum === 2 ? i % 2 === 1 : 1) out.push(['arp', hz(60 + c[[0, 1, 2, 1][(night ? i / 2 : i) % 4 | 0]] - (c[0] >= 7 ? 12 : 0)), 1.4, night ? .028 : .038]);
-    if (!night && s.drum) { if (i === 0 || s.drum === 2 && i === 5) out.push(['kick', 95, 1, .16]); if (i % 4 === 2) out.push(['tick', 0, 1, s.drum === 2 ? .035 : .022]); if (s.drum === 2 && i % 2) out.push(['tick', 0, 1, .014]); }
+    const s = SONGS[name], len = s.len, bars = s.mel.length, bar = Math.floor(step / len) % bars, i = step % len, out = [];
+    const row = s.mel[bar].split(' '), c = chord(s.ch.split(' ')[bar]), t = row[i], up = c[0] >= 7 ? 48 : 60;
+    if (t !== '-' && t !== '.') { let l = 1; while (row[i + l] === '-') l++; out.push(['lead', night ? s.night : s.lead, hz(midi(t)), l, 1]); }
+    const b = s.bass[i]; if ((b === 'r' || b === 'f') && !(night && i)) { let l = 1; while (s.bass[i + l] === '-') l++; out.push(['bass', 'bass', hz((c[0] >= 7 ? 36 : 48) + (b === 'f' ? c[2] - 12 * (c[2] >= 12) : c[0])), night ? len : l, night ? .8 : 1]); }
+    const r = s.run[i]; if (r !== '.' && !(night && i % s.beat)) out.push(['acc', s.acc, hz(up + (r === '3' ? c[0] + 12 : c[+r])), 2, night ? .3 : .42]);
+    if (s.pad && i === 0) c.forEach(n => out.push(['pad', 'pad', hz(up + n), len, 1]));
+    for (const [k, p] of Object.entries(s.drum)) if (p[i] === 'x' && (!night || k === 'sleigh' || k === 'low')) out.push(['drum', k, 1, 1, night ? .5 : 1]);
     return out;
   }
-  const stepSec = (name, night) => 30 / (SONGS[name].bpm * (night ? .82 : 1));
+  const stepSec = (name, night) => 60 / SONGS[name].beat / (SONGS[name].bpm * (night ? .82 : 1));
   let noise = null;
   function hush(ac) { if (noise && noise.sampleRate === ac.sampleRate) return noise; const b = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate), d = b.getChannelData(0); let z = 7; for (let i = 0; i < d.length; i++) { z = (z * 16807) % 2147483647; d[i] = z / 1073741823.5 - 1; } return noise = b; }
+  const gain = (ac, out) => { const g = ac.createGain(); g.gain.value = 0; g.connect(out); return g; };
+  // 打楽器：[雑音か, 周波数, 終わりの周波数, 長さ, 大きさ]
+  const DRUM = { kick: [0, 95, 42, .16, .16], low: [0, 105, 70, .3, .16], conga: [0, 235, 180, .13, .09], tick: [1, 6500, 0, .045, .02], shake: [1, 5200, 0, .07, .022], rim: [1, 1900, 0, .03, .06], snare: [1, 2400, 0, .09, .035], sleigh: [1, 8200, 0, .16, .02] };
+  function drum(ac, out, k, at, vol, step) {
+    const [n, f, f2, len, v] = DRUM[k], g = gain(ac, out); g.gain.setValueAtTime(v * vol, at); g.gain.exponentialRampToValueAtTime(.0001, at + len); let o;
+    if (n) { o = ac.createBufferSource(); o.buffer = hush(ac); const q = ac.createBiquadFilter(); q.type = k === 'rim' || k === 'snare' ? 'bandpass' : 'highpass'; q.frequency.value = f; o.connect(q); q.connect(g); o.start(at, (step % 13) * .1); }
+    else { o = ac.createOscillator(); o.frequency.setValueAtTime(f, at); o.frequency.exponentialRampToValueAtTime(f2, at + len * .8); o.connect(g); o.start(at); }
+    o.stop(at + len + .02);
+  }
   function play(ac, out, name, step, at, night) {
-    const s = SONGS[name], one = stepSec(name, night);
-    for (const [k, f, l, v] of notes(name, step, night)) {
-      const g = ac.createGain(); g.gain.value = 0; let o; const end = at + l * one * (k === 'lead' ? .96 : 1) + (k === 'arp' ? .15 : .06);
-      if (k === 'tick') { o = ac.createBufferSource(); o.buffer = hush(ac); const q = ac.createBiquadFilter(); q.type = 'highpass'; q.frequency.value = 6500; o.connect(q); q.connect(g); g.gain.setValueAtTime(v, at); g.gain.exponentialRampToValueAtTime(.0001, at + .05); o.start(at, (step % 13) * .1); o.stop(at + .06); g.connect(out); continue; }
-      o = ac.createOscillator(); o.type = k === 'lead' ? (night ? 'sine' : s.lead) : k === 'arp' ? s.arp : k === 'kick' ? 'sine' : 'triangle'; o.frequency.setValueAtTime(f, at);
-      if (k === 'kick') { o.frequency.exponentialRampToValueAtTime(42, at + .12); g.gain.setValueAtTime(v, at); g.gain.exponentialRampToValueAtTime(.0001, at + .16); o.connect(g); g.connect(out); o.start(at); o.stop(at + .18); continue; }
-      g.gain.setValueAtTime(.0001, at); g.gain.linearRampToValueAtTime(v, at + .018);
-      if (k === 'arp' || s.bell) g.gain.exponentialRampToValueAtTime(.0006, end); else { g.gain.exponentialRampToValueAtTime(v * .55, Math.max(at + .03, end - .07)); g.gain.linearRampToValueAtTime(.0001, end); }
-      o.connect(g); g.connect(out); o.start(at); o.stop(end + .02);
-      if (s.bell && k === 'lead') { const p = ac.createOscillator(), e = ac.createGain(); e.gain.value = 0; p.frequency.value = f * 3; e.gain.setValueAtTime(v * .28, at); e.gain.exponentialRampToValueAtTime(.0001, at + .5); p.connect(e); e.connect(out); p.start(at); p.stop(at + .55); }
+    const one = stepSec(name, night);
+    for (const [role, k, f, l, vol] of notes(name, step, night)) {
+      if (role === 'drum') { drum(ac, out, k, at, vol, step); continue; }
+      const I = INST[k], hold = l * one;
+      for (const [type, mul, part, max] of I.w) {
+        const g = gain(ac, out), o = ac.createOscillator(), v = I.v * part * vol, ring = I.decay ? Math.max(hold * 1.1, max || .5) : hold, len = max ? Math.min(ring, max) : ring, rise = Math.min(I.in || .006, len * .4), end = at + len;
+        o.type = type; o.frequency.setValueAtTime(f * mul, at); g.gain.setValueAtTime(.0001, at); g.gain.linearRampToValueAtTime(v, at + rise);
+        if (I.decay) g.gain.exponentialRampToValueAtTime(.0001, end + .02); else { g.gain.setValueAtTime(v, Math.max(at + rise, end - .08)); g.gain.linearRampToValueAtTime(.0001, end + .02); }
+        if (I.vib && hold > .5) { const w = ac.createOscillator(), d = ac.createGain(); w.frequency.value = I.vib; d.gain.setValueAtTime(0, at); d.gain.linearRampToValueAtTime(f * mul * .006, at + .5); w.connect(d); d.connect(o.frequency); w.start(at); w.stop(end + .04); }
+        o.connect(g); o.start(at); o.stop(end + .04);
+      }
     }
   }
-  return { SONGS, notes, play, stepSec, hush, steps: n => SONGS[n].mel.length * (SONGS[n].len || 8) };
+  return { SONGS, INST, DRUM, chord, notes, play, stepSec, hush, steps: n => SONGS[n].mel.length * SONGS[n].len };
 })();
 </script>
 <script>
@@ -1544,10 +1590,11 @@ const Music = (() => {
   const bg = { name: '', step: 0, at: 0, night: false, g: null };
   function bgm() {
     if (!ac || ac.state !== 'running' || document.hidden) return;
-    const titled = !$('title').hidden || !$('party').hidden || !$('menu').hidden && fromTitle, want = S.vol.bgm ? (titled ? 'title' : S.area) : '', dark = !titled && night() > .5, now = ac.currentTime;
+    // 今の画面に合う曲。初めてのエリアでは、紹介の画面が出たときに切りかわる
+    const name = !$('title').hidden || !$('party').hidden ? 'title' : !$('menu').hidden ? 'menu' : !$('intro').hidden ? introAr : S.area, titled = name === 'title' || name === 'menu', want = S.vol.bgm ? name : '', dark = !titled && night() > .5, now = ac.currentTime;
     if (want !== bg.name) {
-      if (bg.g) { const old = bg.g; old.gain.setTargetAtTime(0, now, .25); setTimeout(() => old.disconnect(), 2500); }
-      Object.assign(bg, { name: want, step: 0, at: now + (bg.g ? .7 : .1), night: dark, g: null });
+      if (bg.g) { const old = bg.g; old.gain.setTargetAtTime(0, now, .12); setTimeout(() => old.disconnect(), 2500); }
+      Object.assign(bg, { name: want, step: 0, at: now + (bg.g ? .3 : .1), night: dark, g: null });
       if (want) { bg.g = ac.createGain(); bg.g.connect(bgBus); }
     }
     if (bg.name) {
@@ -1555,7 +1602,7 @@ const Music = (() => {
       while (bg.at < now + .5) { if (bg.step % (Music.SONGS[bg.name].len || 8) === 0) bg.night = dark; Music.play(ac, bg.g, bg.name, bg.step, bg.at, bg.night); bg.at += Music.stepSec(bg.name, bg.night); bg.step = (bg.step + 1) % Music.steps(bg.name); }
     }
     // 雨の音
-    const wet = !titled && sky().w === 'rain' ? sky().k : 0;
+    const wet = !titled && $('intro').hidden && sky().w === 'rain' ? sky().k : 0;
     if (wet && !rainG) { const o = ac.createBufferSource(), q = ac.createBiquadFilter(); rainG = ac.createGain(); rainG.gain.value = 0; q.type = 'bandpass'; q.frequency.value = 2600; q.Q.value = .4; o.buffer = Music.hush(ac); o.loop = true; o.connect(q); q.connect(rainG); rainG.connect(seBus); o.start(); }
     if (rainG) rainG.gain.setTargetAtTime(wet * .05, now, .4);
   }
@@ -2232,15 +2279,29 @@ const Music = (() => {
     if (!$('invList').children.length) $('invList').textContent = 'まだ招ける動物がいません。なつき度が40になって、なついた動物を招けます。';
     $('invite').querySelector('.in').scrollTop = top;
   }
-  let bookArea = 'forest', bookV = 'm', cur = 'squirrel', showAct = 'walk';
+  let bookArea = 'all', bookV = 'm', cur = 'squirrel', showAct = 'walk';
+  // 検索：ひらがな・カタカナ、全角・半角のちがいは気にしない。まだ読めない説明の言葉では、見つからない
+  const plain = t => t.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96)).replace(/\s+/g, '');
+  function hit(id, q) {
+    const A = D.animals[id], a = S.animals[id], s = L.stage(a); if (!s) return false;
+    return plain([A.name, D.areas[A.area].name, ...(s > 1 ? [D.foods[A.fav].name, A.size, A.life, A.cry, A.sexes, a.baby.found ? A.baby : ''] : []), s > 2 ? A.trivia : ''].join('|')).includes(q);
+  }
+  function pickBook(id) { cur = id; showAct = 'walk'; bookV = 'm'; $('page').scrollTop = 0; book(); }
+  function filterBook() {
+    const q = plain($('bFind').value), ids = bookIds(q); $('bClear').hidden = !$('bFind').value; $('listBox').scrollTop = 0;
+    if (ids.length && !ids.includes(cur)) pickBook(ids[0]); else book();
+  }
+  const bookIds = (q, ar = bookArea) => (ar === 'all' ? L.ids : L.idsIn(ar)).filter(id => !q || hit(id, q));
   function book() {
-    $('tabs').replaceChildren(...L.areas.map(ar => { const b = document.createElement('button'), n = L.idsIn(ar).length; b.className = 'btn' + (ar === bookArea ? ' main' : ''); b.textContent = `${D.areas[ar].name} ${L.found(S, ar)}/${n}`; b.setAttribute('aria-pressed', ar === bookArea); b.onclick = () => { bookArea = ar; cur = L.idsIn(ar)[0]; showAct = 'walk'; bookV = 'm'; book(); }; return b; }));
+    const q = plain($('bFind').value), ids = bookIds(q);
+    $('bArea').replaceChildren(...['all', ...L.areas].map(ar => { const o = document.createElement('option'), all = ar === 'all', on = L.areas.reduce((n, a) => n + (all || a === ar ? L.found(S, a) : 0), 0); o.value = ar; o.textContent = `${all ? 'すべて' : D.areas[ar].name}　${on}/${all ? L.ids.length : L.idsIn(ar).length}`; return o; })); $('bArea').value = bookArea;
     $('famNum').textContent = `赤ちゃんが生まれた動物　${L.babies(S)}/${L.ids.length}`;
-    $('list').replaceChildren(...L.idsIn(bookArea).map(id => {
+    const more = q && !ids.length && bookArea !== 'all' ? bookIds(q, 'all').length : 0; $('noHit').hidden = !!ids.length; $('noHit').textContent = more ? `${D.areas[bookArea].name}では見つかりません。エリアを「すべて」にすると、${more}件あります。` : '見つかりませんでした。まだ出会っていない動物や、まだ読めない説明は、検索に出ません。';
+    $('list').replaceChildren(...ids.map(id => {
       const b = document.createElement('button'), s = L.stage(S.animals[id]);
-      b.append(copyOf(s ? Sprites.get(id, 'walk', 0, 0) : Sprites.silhouette(id)), s ? D.animals[id].short || D.animals[id].name : '？');
+      b.append(copyOf(s ? Sprites.get(id, 'walk', 0, 0) : Sprites.silhouette(id)), s ? D.animals[id].short || D.animals[id].name : '？'); b.dataset.id = id;
       b.setAttribute('aria-current', id === cur); if (!s) b.setAttribute('aria-label', '未発見の動物');
-      b.onclick = () => { cur = id; showAct = 'walk'; bookV = 'm'; book(); }; return b;
+      b.onclick = () => { audio(); SND.pick(); pickBook(id); }; return b;
     }));
     const A = D.animals[cur], a = S.animals[cur], s = L.stage(a), row = (t, d) => `<dt>${t}</dt><dd>${d}</dd>`;
     let t = `<div id="pic"><canvas width="32" height="32" role="img" aria-label="${s ? A.name : '影の絵'}"></canvas><div style="flex:1"><h2>${s ? A.name : '？？？'}</h2>`;
@@ -2268,7 +2329,10 @@ const Music = (() => {
     const s = L.stage(S.animals[cur]), f = calm ? 0 : (t / 170 | 0) % 4;
     put(c, s ? Sprites.get(skin(cur + (bookV === 'm' ? '' : ':' + bookV)), showAct, showAct === 'walk' || showAct === 'run' || showAct === 'cry' ? 1 : 0, f) : Sprites.silhouette(cur));
   }
-  $('bBook').onclick = () => { open('book'); $('bAgain').hidden = !S.done.all; $('bAgain2').hidden = !S.done.babies; cur = sel && $('menu').hidden ? L.sp(sel) : L.idsIn(S.area)[0] || 'squirrel'; bookArea = D.animals[cur].area; bookV = sel && L.rec(S, sel).found ? L.kind(sel) : 'm'; showAct = 'walk'; book(); $('book').querySelector('.in').scrollTop = 0; };
+  $('bArea').onchange = () => { bookArea = $('bArea').value; filterBook(); };
+  $('bFind').oninput = filterBook; $('bFind').onkeydown = e => { if (e.key === 'Enter') $('bFind').blur(); };
+  $('bClear').onclick = () => { $('bFind').value = ''; filterBook(); $('bFind').focus(); };
+  $('bBook').onclick = () => { open('book'); $('bFind').value = ''; $('bClear').hidden = true; $('bAgain').hidden = !S.done.all; $('bAgain2').hidden = !S.done.babies; cur = sel && $('menu').hidden ? L.sp(sel) : L.idsIn(S.area)[0] || 'squirrel'; bookArea = 'all'; bookV = sel && L.rec(S, sel).found ? L.kind(sel) : 'm'; showAct = 'walk'; book(); $('page').scrollTop = 0; const b = $('list').querySelector('[aria-current=true]'); $('listBox').scrollTop = b ? Math.max(0, b.offsetTop - $('listBox').clientHeight / 2 + 30) : 0; };
   // エリアの移動。初めての場所では、先に紹介の画面を出す
   function goArea(ar) { if (S.seen[ar]) enterArea(ar); else openIntro(ar); }
   function enterArea(ar) {
@@ -2281,10 +2345,10 @@ const Music = (() => {
   const DECOR = { forest: [['oldtree', 40, 168], ['appletree', 205, 150], ['bush', 160, 190], ['flower', 95, 192], ['lantern', 118, 158], ['stump', 222, 192]], savanna: [['acacia', 50, 162], ['tallgrass', 196, 188], ['water', 150, 176], ['bananatree', 214, 152], ['rock', 24, 194], ['mound', 105, 190]], waterside: [['willow', 32, 150], ['reeds', 60, 190], ['pebbles', 28, 196]], snowfield: [['firtree', 40, 164], ['igloo', 196, 158], ['snowman', 82, 188], ['bonfire', 158, 190], ['moss', 222, 192]], plaza: [['bush', 30, 176], ['ball', 120, 186], ['snowman', 214, 150]] };
   function openIntro(ar) {
     introAr = ar; closeAll(); $('iName').textContent = areaName(ar); const A = ar === 'plaza' ? D.plaza : D.areas[ar]; $('iLead').textContent = A.lead; $('iDesc').textContent = A.desc;
-    const first = ar === S.area; $('bBack').hidden = first; $('bGo').textContent = areaName(ar) + 'へ出発'; $('intro').hidden = false; SND.up(); $('bGo').focus({ preventScroll: true });
+    const first = ar === S.area; $('bBack').hidden = first; $('bGo').textContent = areaName(ar) + 'へ出発'; $('intro').hidden = false; SND.up(); bgm(); $('bGo').focus({ preventScroll: true });
   }
   $('bGo').onclick = () => { audio(); const first = !Object.keys(S.seen).length; enterArea(introAr); if (first) openHelp(0); };
-  $('bBack').onclick = () => { $('intro').hidden = true; };
+  $('bBack').onclick = () => { $('intro').hidden = true; bgm(); };
   function drawIntro(t) {
     const [vx, vy] = VIEW[introAr], f = calm ? 0 : t / 150 | 0, se = introAr === 'savanna' || introAr === 'snowfield' ? 1 : season();
     ix.drawImage(world(introAr), -vx, -vy); const wt = (x, y) => inWater(x + vx, y + vy, 4, introAr);
