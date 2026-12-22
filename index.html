@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>てのひらどうぶつ図鑑</title>
 <meta name="theme-color" content="#2f5f33">
-<meta name="description" content="手のカーソルで動物とふれあい、20種類の図鑑を集める、ドット絵の動物育成ゲーム。">
+<meta name="description" content="手のカーソルで動物とふれあい、50種類の図鑑を集める、ドット絵の動物育成ゲーム。">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -53,7 +53,7 @@ canvas{image-rendering:pixelated;display:block}
 #stage{position:relative;overflow:hidden;background:#86b356}
 #scene{position:absolute;left:0;top:0;touch-action:none}
 .bar{display:flex;gap:6px;padding:6px;justify-content:center;align-items:center;background:var(--leaf);min-height:58px;color:#fff8e4}
-.bar .btn{flex:0 1 auto}
+.bar .btn{flex:0 1 auto}@media(max-width:350px){.tools{gap:3px}.tools .btn{padding:4px 0;font-size:14px}}@media(max-width:470px){.bar{gap:4px;padding:6px 4px}#bar .btn{padding:4px 0;flex:1 1 auto;font-size:15px}}
 #dropz{background:var(--sun);color:var(--ink);border-top:3px dashed var(--ink)}
 #tray{position:absolute;left:50%;transform:translateX(-50%);bottom:62px;width:max-content;max-width:calc(100% - 12px);background:var(--paper);border:3px solid var(--ink);padding:4px;display:flex;flex-wrap:wrap;gap:2px;justify-content:center}
 #tray .tool{width:86px;min-height:62px;border:0;background:none;padding:2px;display:grid;justify-items:center;align-content:end;font-size:13px;line-height:1.2;touch-action:none}
@@ -77,7 +77,7 @@ canvas{image-rendering:pixelated;display:block}
   <button id="hinge"><span id="gTxt"></span></button>
   <section id="low" aria-label="下の画面">
     <div id="stage"><canvas id="scene" role="application" aria-label="遊ぶ場所。動物をこするとなでる、長押しでつまみ上げる"></canvas><div id="card" hidden></div><div id="toast" role="status" hidden></div><div id="achv" role="status" hidden>実績達成！<b id="achvT"></b></div></div>
-    <nav class="bar" id="bar" aria-label="道具"><button class="btn" data-tab="food" aria-expanded="false">エサ</button><button class="btn" data-tab="plant" aria-expanded="false">植物・物</button><button class="btn" data-tab="toy" aria-expanded="false">おもちゃ</button><button class="btn" id="bRecall">回収</button></nav>
+    <nav class="bar" id="bar" aria-label="道具"><button class="btn" data-tab="food" aria-expanded="false">エサ</button><button class="btn" data-tab="plant" aria-expanded="false">植物・物</button><button class="btn" data-tab="home" aria-expanded="false">すみか</button><button class="btn" data-tab="toy" aria-expanded="false">おもちゃ</button><button class="btn" id="bRecall">回収</button></nav>
     <div class="bar" id="recall" hidden><span>回収する物をたたいてね</span><button class="btn" id="bRecallEnd">終わる</button></div>
     <div class="bar" id="dropz" hidden>ここで離すと回収</div>
     <div id="tray" hidden></div>
@@ -134,7 +134,7 @@ textarea{font:16px/1.4 monospace;width:100%;height:64px;border:3px solid var(--i
 </section>
 <section class="modal full" id="map" role="dialog" aria-modal="true" aria-labelledby="hMap" hidden>
   <div class="head"><h2 id="hMap">世界地図</h2><button class="btn" data-close>とじる</button></div>
-  <div id="mapBox"><div id="mapFit"><canvas id="wmap" width="250" height="200" role="img" aria-label="森、草原、水辺、雪原、ひろばのある世界地図"></canvas><div id="pins"></div></div></div>
+  <div id="mapBox"><div id="mapFit"><canvas id="wmap" width="250" height="200" role="img" aria-label="森、草原、水辺、雪原、里山、ひろばのある世界地図"></canvas><div id="pins"></div></div></div>
   <div id="mapInfo"><div class="dr"><h2 id="mName"></h2><span id="mLead"></span></div><p id="mInfo"></p><button class="btn main" id="mGoBtn"></button></div>
 </section>
 <section class="modal" id="pair" role="dialog" aria-modal="true" aria-labelledby="hPair" hidden><div class="sheet" style="max-width:480px">
@@ -244,8 +244,9 @@ textarea{font:16px/1.4 monospace;width:100%;height:64px;border:3px solid var(--i
 <script>
 // ===== データ：動物・道具・条件・数値（種類を足すときはここに書く） =====
 const DATA = {
-  version: '1.2.0',
+  version: '2.0.0',
   updates: [
+    ['2.0.0', '2026-12-23', ['30種類の動物を追加し、全部で50種類に', '新しいエリア「里山」を追加', '「すみか」を追加。動物は、眠る場所があると来るようになり、眠くなるとすみかへ帰る', '水辺の動物のほかは、水の中で眠らないように変更', 'メスは、なついてから数分後にやって来るように変更', '置ける物の数を、エリアごとに24個へ変更', '実績を7個追加']],
     ['1.2.0', '2026-12-22', ['図鑑を専用の画面に変更', '図鑑のエリアをリストから選べるようにし、検索を追加', 'メインメニュー専用の曲を追加し、4つのエリアとひろばの曲を、それぞれの場所に合う楽器で作り直し', '初めてのエリアでは、紹介の画面が出たときに曲が変わる']],
     ['1.1.0', '2026-12-22', ['メインメニューを専用の画面に変更し、プレイ時間を表示', '実績を24個追加', '動物をたたくと、上の画面にようすとなつき度を表示', '真ん中の区切りを「なつきゲージ」に変更。いっぱいになると次のエリアへ行ける', '初めてのエリアに、紹介の画面を追加', '地図を世界地図に変更', '遊び方を、絵を見ながらめくれる形に変更', 'エサや物は、置きたい場所までドラッグして置く形に統一']],
     ['1.0.0', '2026-12-22', ['エリアごとのBGMを追加（昼と夜で変わる）', '赤ちゃんが、子ども、大人へと成長する。姿は図鑑でいつでも選べる', '動物どうしの特別なしぐさを12種類追加', '春夏秋冬の景色と、天気を追加', 'メインメニューを追加', '音量をBGMと効果音で別々に、0〜100で変えられる', 'セーブデータをファイルに保存できる']],
@@ -258,15 +259,15 @@ const DATA = {
   seasons: [{ id: 'spring', name: '春' }, { id: 'summer', name: '夏' }, { id: 'autumn', name: '秋' }, { id: 'winter', name: '冬' }],
   weathers: { sunny: '晴れ', cloudy: 'くもり', rain: '雨', snow: '雪', rainbow: 'にじ' },
   // 雨の日に外で遊ぶ動物
-  rainFans: ['capybara', 'otter', 'hippo', 'crocodile', 'elephant', 'penguin', 'seal', 'flamingo'],
+  rainFans: ['capybara', 'otter', 'hippo', 'crocodile', 'elephant', 'penguin', 'seal', 'flamingo', 'beaver', 'shoebill', 'swan', 'pelican', 'walrus'],
   // 実績。m は Logic.metrics の名前、n は目標
   achievements: [
-    ['met5', 'はじめの仲間たち', '5種類の動物と出会う', 'found', 5], ['met10', '図鑑の半分', '10種類の動物と出会う', 'found', 10], ['met20', '動物博士', '20種類の動物と出会う', 'found', 20],
-    ['tame5', 'なつかれ上手', '5種類の動物がなつく', 'tamed', 5], ['friend1', '初めての仲良し', 'なつき度を100にする', 'friends', 1], ['friend20', 'みんな仲良し', '20種類すべてと仲良しになる', 'friends', 20],
-    ['baby1', 'ようこそ、赤ちゃん', '赤ちゃんを迎える', 'babies', 1], ['baby10', '大家族', '10種類の赤ちゃんを迎える', 'babies', 10], ['baby20', '家族 大集合', '20種類の赤ちゃんを迎える', 'babies', 20], ['grown', '大きくなったね', '赤ちゃんの成長度を100にする', 'grown', 1],
+    ['met5', 'はじめの仲間たち', '5種類の動物と出会う', 'found', 5], ['met10', 'にぎやかな図鑑', '10種類の動物と出会う', 'found', 10], ['met20', '動物博士', '20種類の動物と出会う', 'found', 20], ['met35', '動物大博士', '35種類の動物と出会う', 'found', 35], ['met50', '図鑑マスター', '50種類の動物と出会う', 'found', 50],
+    ['tame5', 'なつかれ上手', '5種類の動物がなつく', 'tamed', 5], ['friend1', '初めての仲良し', 'なつき度を100にする', 'friends', 1], ['friend20', '仲良しの輪', '20種類の動物と仲良しになる', 'friends', 20], ['friend50', 'みんな仲良し', '50種類すべてと仲良しになる', 'friends', 50],
+    ['baby1', 'ようこそ、赤ちゃん', '赤ちゃんを迎える', 'babies', 1], ['baby10', '大家族', '10種類の赤ちゃんを迎える', 'babies', 10], ['baby20', '家族 大集合', '20種類の赤ちゃんを迎える', 'babies', 20], ['baby50', '生命のゆりかご', '50種類すべての赤ちゃんを迎える', 'babies', 50], ['grown', '大きくなったね', '赤ちゃんの成長度を100にする', 'grown', 1],
     ['sc1', 'ふしぎなしぐさ', '特別なしぐさを見つける', 'scenes', 1], ['sc6', 'しぐさ観察員', '特別なしぐさを6種類見つける', 'scenes', 6], ['sc12', 'しぐさマスター', '特別なしぐさを12種類見つける', 'scenes', 12],
-    ['area2', '旅の始まり', '2つ目のエリアへ行く', 'areas', 2], ['area4', '世界一周', '4つのエリアすべてへ行く', 'areas', 4], ['plaza5', 'にぎやかなひろば', 'ひろばに5匹招く', 'guests', 5],
-    ['pet100', 'なでなで名人', '動物を100回なでる', 'pet', 100], ['feed50', 'ごはん係', 'エサを50回あげる', 'feed', 50], ['fav20', '好物を知る人', '好物を20回あげる', 'fav', 20], ['toy20', '遊び相手', 'おもちゃで20回遊ぶ', 'toy', 20], ['place30', '庭づくり', '植物や物を30個置く', 'place', 30],
+    ['area2', '旅の始まり', '2つ目のエリアへ行く', 'areas', 2], ['area4', '旅なれた人', '4つのエリアへ行く', 'areas', 4], ['area5', '世界一周', '5つのエリアすべてへ行く', 'areas', 5], ['plaza5', 'にぎやかなひろば', 'ひろばに5匹招く', 'guests', 5],
+    ['pet100', 'なでなで名人', '動物を100回なでる', 'pet', 100], ['feed50', 'ごはん係', 'エサを50回あげる', 'feed', 50], ['fav20', '好物を知る人', '好物を20回あげる', 'fav', 20], ['toy20', '遊び相手', 'おもちゃで20回遊ぶ', 'toy', 20], ['place30', '庭づくり', '植物や物を30個置く', 'place', 30], ['home5', '大家さん', 'すみかを5種類用意する', 'homes', 5], ['home12', '町づくり名人', 'すみかを12種類用意する', 'homes', 12],
     ['rainbow', 'にじの下で', 'にじを見る', 'rainbow', 1], ['year', '季節をひとめぐり', '12日間すごす', 'days', 12], ['hour', 'のんびり一時間', '1時間遊ぶ', 'hours', 1]
   ].map(([id, name, text, m, n]) => ({ id, name, text, m, n })),
   // 動物どうしの特別なしぐさ（ゲームの中だけの場面）。a と b の動物が同じ場所にいると起きる
@@ -287,34 +288,39 @@ const DATA = {
   rules: {
     dayLen: 600, dayPart: 360,          // 1日10分。昼6分・夜4分
     growSec: 120,                        // 植物が育つ秒数
-    maxItems: 12, maxFood: 5, foodSec: 90,
+    maxItems: 24, maxFood: 5, foodSec: 90,
     pet: 2, food: 3, toy: 4, favorite: 8, dailyCap: 40,
     tame: 40, friend: 100,
     moodDrop: 100 / 1200,                // 20分で機嫌が0になる
     lonely: 35, hungry: 60, happy: 85, liftFree: 3, liftMood: 12,
     hint2Days: 2,
+    mateSec: 180,                        // なついてから、メスが来るまでの秒数（遊んでいる時間で数える）
+    crowd: 8,                            // これより多いエリアでは、機嫌の下がり方をゆるやかにする
     childAt: 50,                         // 赤ちゃんの成長度。50で子ども、100で大人
     seasonDays: 3, weatherSec: 120       // 3日で季節が変わる。天気は2分ごと
   },
   areas: {
     forest: { name: '森',
-      lead: '四季がめぐる、木の多い場所', desc: '春は花、夏は深い緑、秋は紅葉、冬は雪。木の実や草が豊かで、大きな木や茂みは、動物たちのかくれ家になります。', foods: ['walnut', 'apple', 'berry', 'grass', 'meat'],
+      lead: '四季がめぐる、木の多い場所', desc: '春は花、夏は深い緑、秋は紅葉、冬は雪。木の実や草が豊かで、大きな木や茂みは、動物たちのかくれ家になります。', foods: ['walnut', 'apple', 'berry', 'grass', 'meat', 'insect', 'shrimp'], homes: ['treehole', 'burrow', 'grassbed', 'cave'],
       items: ['clover', 'bush', 'appletree', 'oldtree', 'flower', 'mushroom', 'stump', 'lantern'] },
     savanna: { name: '草原', need: { area: 'forest', points: 160 },
-      lead: '草の海に、木がぽつぽつ', desc: '草原（サバンナ）は、一面の草の中に木がまばらに生える、暖かい土地です。雨の多い季節と、かわいた季節があり、大きな動物たちが広い土地を歩いてくらします。', foods: ['carrot', 'grass', 'acaleaf', 'banana', 'meat'],
+      lead: '草の海に、木がぽつぽつ', desc: '草原（サバンナ）は、一面の草の中に木がまばらに生える、暖かい土地です。雨の多い季節と、かわいた季節があり、大きな動物たちが広い土地を歩いてくらします。', foods: ['carrot', 'grass', 'acaleaf', 'banana', 'meat', 'insect'], homes: ['baobab', 'grassbed', 'burrow'],
       items: ['water', 'tallgrass', 'acacia', 'mud', 'bananatree', 'rock', 'mound', 'aloe'] },
     waterside: { name: '水辺', need: { area: 'savanna', points: 160 },
-      lead: '湖と川のまわり', desc: '水草や魚が豊かな水辺です。水を飲んだり、泳いだり、涼んだりするために、いろいろな動物が集まってきます。水の中に置ける物もあります。', foods: ['melon', 'grass', 'fish', 'shrimp', 'meat'],
+      lead: '湖と川のまわり', desc: '水草や魚が豊かな水辺です。水を飲んだり、泳いだり、涼んだりするために、いろいろな動物が集まってきます。水の中に置ける物もあります。', foods: ['melon', 'grass', 'fish', 'shrimp', 'meat'], homes: ['mudbed', 'bank', 'reednest', 'lodge'],
       items: ['shallows', 'waterplant', 'sand', 'reeds', 'lotus', 'willow', 'driftwood', 'pebbles'] },
     snowfield: { name: '雪原', need: { area: 'waterside', points: 160 },
-      lead: '雪と氷の、寒い土地', desc: '一年の多くを雪と氷におおわれる場所です。ここの動物は、厚い毛や脂肪で寒さから身を守ります。夜は空にオーロラが出ることもあります。', foods: ['fish', 'shrimp', 'lichen', 'grass', 'meat'],
-      items: ['icehole', 'moss', 'den', 'floe', 'firtree', 'igloo', 'snowman', 'bonfire'] }
+      lead: '雪と氷の、寒い土地', desc: '一年の多くを雪と氷におおわれる場所です。ここの動物は、厚い毛や脂肪で寒さから身を守ります。夜は空にオーロラが出ることもあります。', foods: ['fish', 'shrimp', 'lichen', 'grass', 'meat', 'shell', 'carrot'], homes: ['icebed', 'snowbed', 'den'],
+      items: ['icehole', 'moss', 'floe', 'firtree', 'igloo', 'snowman', 'bonfire'] },
+    satoyama: { name: '里山', need: { area: 'forest', points: 320 },
+      lead: '田んぼと雑木林の、なつかしい風景', desc: '里山は、人の住む村と山の間にある、田んぼや林、草地が集まった場所です。人が木を切り、草をかって手入れをしてきた土地に、日本の動物たちがくらしています。', foods: ['kaki', 'acorn', 'insect', 'grass', 'fish', 'meat'], homes: ['burrow', 'treehole', 'grassbed', 'cedar', 'nesttower'],
+      items: ['kakinoki', 'donguri', 'oldtree', 'bamboo', 'paddy', 'tallgrass', 'flower', 'mud', 'scarecrow'] }
   },
   // ひろば：好きな動物を、エリアに関係なく一緒に置ける場所
-  plaza: { name: 'ひろば', lead: 'みんなが集まる場所', desc: 'なついた動物と赤ちゃんを、エリアに関係なく10匹まで招けます。草地、かわいた草原、雪の広場、池があり、ここでしか見られないしぐさもあります。', maxItems: 20, maxGuests: 10 },
+  plaza: { name: 'ひろば', lead: 'みんなが集まる場所', desc: 'なついた動物と赤ちゃんを、エリアに関係なく10匹まで招けます。草地、かわいた草原、雪の広場、池があり、ここでしか見られないしぐさもあります。', maxItems: 24, maxGuests: 10 },
   toys: ['ball', 'leaves', 'log'],
   foods: {
-    lichen: { name: 'ハナゴケ' }, melon: { name: 'スイカ' }, fish: { name: '魚' }, shrimp: { name: '小エビ' }, carrot: { name: 'ニンジン' }, acaleaf: { name: 'アカシアの葉' }, banana: { name: 'バナナ' },
+    insect: { name: '虫' }, kaki: { name: '柿' }, acorn: { name: 'ドングリ' }, shell: { name: '貝' }, lichen: { name: 'ハナゴケ' }, melon: { name: 'スイカ' }, fish: { name: '魚' }, shrimp: { name: '小エビ' }, carrot: { name: 'ニンジン' }, acaleaf: { name: 'アカシアの葉' }, banana: { name: 'バナナ' },
     walnut: { name: 'クルミ' }, apple: { name: 'リンゴ' }, berry: { name: 'ベリー' },
     grass: { name: '若草' }, meat: { name: 'お肉' }
   },
@@ -330,7 +336,26 @@ const DATA = {
     // wet: 水の中にも置ける
     icehole: { name: '氷の穴' },
     moss: { name: 'コケ', grows: true },
-    den: { name: '雪の巣穴' },
+    den: { name: '雪の巣穴', home: true },
+    // home: 動物のすみか（眠る場所）。どの動物が使うかは animals の home に書く
+    treehole: { name: '木のうろ', home: true },
+    burrow: { name: '土の巣穴', home: true },
+    grassbed: { name: '草のねどこ', home: true },
+    cave: { name: '岩のほら穴', home: true },
+    baobab: { name: 'バオバブ', home: true },
+    mudbed: { name: '泥のねどこ', home: true },
+    bank: { name: '岸の巣穴', home: true },
+    reednest: { name: 'アシの巣', home: true, wet: true },
+    lodge: { name: '枝の家', home: true, wet: true },
+    icebed: { name: '氷のねどこ', home: true, wet: true },
+    snowbed: { name: '雪のくぼみ', home: true },
+    cedar: { name: 'スギの木', home: true },
+    nesttower: { name: '巣の塔', home: true },
+    kakinoki: { name: '柿の木', grows: true },
+    donguri: { name: 'どんぐりの木', grows: true },
+    bamboo: { name: '竹やぶ', grows: true },
+    paddy: { name: '田んぼ' },
+    scarecrow: { name: 'かかし' },
     floe: { name: '流氷', wet: true },
     firtree: { name: 'モミの木', grows: true },
     igloo: { name: 'かまくら' },
@@ -356,17 +381,18 @@ const DATA = {
     ball: { name: 'ボール', toy: true, wet: true },
     leaves: { name: '落ち葉の山', toy: true }
   },
-  // when: 条件の部品。items=置いた物の数, tame=なついた, friend=仲良し, night/day, none=置いていない物
+  // home: すみか。来る条件にもなり、眠るときはここへ帰る。swim: 水の中で眠ってもよい動物
+  // when: 条件の部品。season=季節（0春〜3冬）、items=置いた物の数, tame=なついた, friend=仲良し, night/day, none=置いていない物
   animals: {
     squirrel: {
-      name: 'リス', sexes: '', baby: '', area: 'forest', start: true, active: 'day', fav: 'walnut', eats: ['walnut', 'berry', 'apple'],
+      home: 'treehole', name: 'リス', sexes: '', baby: '', area: 'forest', start: true, active: 'day', fav: 'walnut', eats: ['walnut', 'berry', 'apple'],
       size: '体長 16〜22cm。しっぽも体と同じくらい長い',
       life: '木の上で暮らし、木の実や種を食べる。冬眠はせず、冬にそなえて食べ物をかくしておく。',
       cry: 'キュッ、キュッ',
       trivia: 'かくした木の実のありかを忘れることも多い。残った種が芽を出すので、知らないうちに森を育てている。'
     },
     deer: {
-      name: 'シカ', sexes: '角があるのはオスだけ。メスには角がない。', baby: 'ふつう1回に1頭、5〜7月ごろに生まれる。子の毛にも白い斑点がある。', area: 'forest', active: 'day', fav: 'grass', eats: ['grass', 'walnut', 'apple'],
+      home: 'grassbed', name: 'シカ', sexes: '角があるのはオスだけ。メスには角がない。', baby: 'ふつう1回に1頭、5〜7月ごろに生まれる。子の毛にも白い斑点がある。', area: 'forest', active: 'day', fav: 'grass', eats: ['grass', 'walnut', 'apple'],
       when: { items: { clover: 2 } },
       hint: 'やわらかな緑が、もう少しほしいな', hint2: 'クローバーは、1か所だけだと足りないみたい',
       size: '体長 90〜190cm（オス）。北にすむものほど大きい',
@@ -375,7 +401,7 @@ const DATA = {
       trivia: '角があるのはオスだけ。毎年春先に落ちて、新しく生えかわる。'
     },
     fox: {
-      name: 'キツネ', sexes: '', baby: '1回に3〜6頭ほど生まれる（北海道のキツネ）。', area: 'forest', active: 'night', fav: 'meat', eats: ['meat', 'berry', 'apple'], chases: 'squirrel',
+      home: 'burrow', name: 'キツネ', sexes: '', baby: '1回に3〜6頭ほど生まれる（北海道のキツネ）。', area: 'forest', active: 'night', fav: 'meat', eats: ['meat', 'berry', 'apple'], chases: 'squirrel',
       when: { items: { bush: 1 }, tame: ['squirrel'] },
       hint: '赤い実と、しっぽの大きな子が気になる', hint2: 'ベリーの茂みを育てて、リスをなつかせてみよう',
       size: '体長 52〜76cm。しっぽは 26〜42cm',
@@ -384,7 +410,7 @@ const DATA = {
       trivia: '長いしっぽは、ジャンプするときに体のバランスをとるのに役立つ。'
     },
     bear: {
-      name: 'クマ', sexes: 'ヒグマの体長は、オスが約2m、メスが約1.5m。', baby: '1月下旬〜2月上旬、冬眠している穴の中で生まれる。', area: 'forest', active: 'day', fav: 'apple', eats: ['apple', 'walnut', 'berry', 'meat', 'grass'],
+      home: 'cave', name: 'クマ', sexes: 'ヒグマの体長は、オスが約2m、メスが約1.5m。', baby: '1月下旬〜2月上旬、冬眠している穴の中で生まれる。', area: 'forest', active: 'day', fav: 'apple', eats: ['apple', 'walnut', 'berry', 'meat', 'grass'],
       when: { items: { appletree: 2 }, friend: ['squirrel'] },
       hint: '甘い実と、木登り上手の友だちが好き', hint2: 'リンゴの木は2本。リスとは、いちばんの仲良しに',
       size: 'ヒグマのオスで体長 約2m、体重 150〜400kg',
@@ -393,7 +419,7 @@ const DATA = {
       trivia: 'ヒグマは日本でいちばん大きな陸の動物。冬眠している穴の中で、赤ちゃんを産む。'
     },
     owl: {
-      egg: true, name: 'フクロウ', sexes: 'フクロウのなかまの多くは、メスのほうが大きい。', baby: 'ふわふわの羽でおおわれている。エゾフクロウは、かえって1か月ほどで巣を出る。', area: 'forest', active: 'night', fav: 'meat', eats: ['meat'],
+      home: 'treehole', egg: true, name: 'フクロウ', sexes: 'フクロウのなかまの多くは、メスのほうが大きい。', baby: 'ふわふわの羽でおおわれている。エゾフクロウは、かえって1か月ほどで巣を出る。', area: 'forest', active: 'night', fav: 'meat', eats: ['meat'],
       when: { items: { oldtree: 1 }, none: ['lantern'], night: true },
       hint: 'まぶしいのは苦手。古い木で休みたい', hint2: '大木を育てて、夜にランタンを片づけてみよう',
       size: '全長 約50cm',
@@ -402,14 +428,14 @@ const DATA = {
       trivia: '首は左右にそれぞれ約270度も回る。左右の耳の高さがちがうので、音のする場所が正確にわかる。'
     },
     rabbit: {
-      name: 'ウサギ', sexes: '', baby: 'ノウサギは、毛が生えそろって生まれる。目もすぐに見え、1時間後には走れるようになる。', area: 'savanna', start: true, active: 'night', fav: 'carrot', eats: ['carrot', 'grass'],
+      home: 'grassbed', name: 'ウサギ', sexes: '', baby: 'ノウサギは、毛が生えそろって生まれる。目もすぐに見え、1時間後には走れるようになる。', area: 'savanna', start: true, active: 'night', fav: 'carrot', eats: ['carrot', 'grass'],
       size: 'ニホンノウサギで体長 45〜55cm、体重 約2.5kg',
       life: '草や木の葉のほか、かたい枝や木の皮も食べる。ノウサギは巣穴を作らず、昼は草むらなどにかくれている。',
       cry: 'ふだんは静か。危険を感じると「キーッ」',
       trivia: '長い耳は、音を集めるだけではない。血を外の空気で冷やして、体温を下げる働きもある。'
     },
     zebra: {
-      name: 'シマウマ', sexes: 'オスは、ふつうメスより1割ほど大きい。', baby: '生まれたときは、茶色と白のしま模様。大きくなるとこい色に変わる。', area: 'savanna', active: 'day', fav: 'grass', eats: ['grass', 'carrot'],
+      home: 'baobab', name: 'シマウマ', sexes: 'オスは、ふつうメスより1割ほど大きい。', baby: '生まれたときは、茶色と白のしま模様。大きくなるとこい色に変わる。', area: 'savanna', active: 'day', fav: 'grass', eats: ['grass', 'carrot'],
       when: { items: { water: 1, tallgrass: 2 } },
       hint: 'のどがかわいた。おなかもすいた', hint2: '水飲み場のほかに、草むらが2か所ほしいみたい',
       size: 'サバンナシマウマで体長 200〜240cm、体重 230〜270kg',
@@ -418,7 +444,7 @@ const DATA = {
       trivia: '白と黒のしま模様は、1頭ずつちがう。しまには、血を吸うアブがうまくとまれない。'
     },
     giraffe: {
-      name: 'キリン', sexes: '背の高さは、オスが約5m、メスが約4m。角はどちらにもある。', baby: '生まれたときから背の高さは約180cm。1時間ほどで立ち上がった記録がある。', area: 'savanna', active: 'day', fav: 'acaleaf', eats: ['acaleaf', 'grass'],
+      home: 'baobab', name: 'キリン', sexes: '背の高さは、オスが約5m、メスが約4m。角はどちらにもある。', baby: '生まれたときから背の高さは約180cm。1時間ほどで立ち上がった記録がある。', area: 'savanna', active: 'day', fav: 'acaleaf', eats: ['acaleaf', 'grass'],
       when: { items: { acacia: 2 }, tame: ['zebra'] },
       hint: '高い所のごちそうと、しま模様の友だち', hint2: 'アカシアを2本育てて、シマウマをなつかせてみよう',
       size: '背の高さは、高いもので 5.7m。陸の動物でいちばん高い',
@@ -427,7 +453,7 @@ const DATA = {
       trivia: '首の骨の数は、人間と同じ7個。1個1個が、とても長い。'
     },
     elephant: {
-      name: 'ゾウ', sexes: 'アフリカゾウは、オスにもメスにも牙がある。', baby: 'お母さんのおなかの中に、約22か月もいる。', area: 'savanna', active: 'day', fav: 'banana', eats: ['banana', 'grass', 'acaleaf', 'carrot'],
+      home: 'baobab', name: 'ゾウ', sexes: 'アフリカゾウは、オスにもメスにも牙がある。', baby: 'お母さんのおなかの中に、約22か月もいる。', area: 'savanna', active: 'day', fav: 'banana', eats: ['banana', 'grass', 'acaleaf', 'carrot'],
       when: { items: { mud: 1, bananatree: 1 } },
       hint: 'どろんこになってから、おやつにしたい', hint2: '泥あび場を作って、バナナの木を育ててみよう',
       size: 'アフリカゾウで体の高さ 約3〜4m、体重 約6〜7.5トン',
@@ -436,7 +462,7 @@ const DATA = {
       trivia: '長い鼻に骨はなく、すべて筋肉でできている。アフリカゾウは、オスにもメスにも牙がある。'
     },
     lion: {
-      name: 'ライオン', sexes: 'たてがみがあるのは、ふつうオスだけ。', baby: 'メスと子ども、数頭のオスでつくる群れの中で育つ。', area: 'savanna', active: 'night', fav: 'meat', eats: ['meat'], chases: 'zebra',
+      home: 'baobab', name: 'ライオン', sexes: 'たてがみがあるのは、ふつうオスだけ。', baby: 'メスと子ども、数頭のオスでつくる群れの中で育つ。', area: 'savanna', active: 'night', fav: 'meat', eats: ['meat'], chases: 'zebra',
       when: { items: { rock: 1 }, friend: ['zebra'], night: true },
       hint: '暗くなったら、高い所から見わたしたい', hint2: '大きな岩を置いて、シマウマと仲良しになった夜に',
       size: 'オスで体長 170〜250cm、体重 150〜225kg',
@@ -445,14 +471,14 @@ const DATA = {
       trivia: 'ほえる声は、8km先まで届く。獲物が多いときは、1日に約20時間も休んでいる。'
     },
     capybara: {
-      name: 'カピバラ', sexes: 'オスは、鼻の上の「モリージョ」という、においを出す部分が大きくなる。', baby: '1週間ほどで草を食べ始める。群れのほかのメスからも乳をもらう。', area: 'waterside', start: true, active: 'day', fav: 'melon', eats: ['melon', 'grass'],
+      home: 'mudbed', swim: true, name: 'カピバラ', sexes: 'オスは、鼻の上の「モリージョ」という、においを出す部分が大きくなる。', baby: '1週間ほどで草を食べ始める。群れのほかのメスからも乳をもらう。', area: 'waterside', start: true, active: 'day', fav: 'melon', eats: ['melon', 'grass'],
       size: '体の高さ 約50cm、体重 35〜65kg。世界最大のげっ歯類',
       life: '川や池のそばで、10頭ほどの群れでくらす。草や水草を、長くするどい前歯でかみ切って食べる。',
       cry: '（ゲーム内の音）キュルル',
       trivia: '目・耳・鼻が頭の上のほうにある。だから、体をほとんど水にしずめたまま、息をしてまわりを見られる。'
     },
     otter: {
-      name: 'カワウソ', sexes: '', baby: '1回に1〜6頭生まれる。コツメカワウソは、9週間ほどで泳げるようになる。', area: 'waterside', active: 'day', fav: 'fish', eats: ['fish'],
+      home: 'bank', swim: true, name: 'カワウソ', sexes: '', baby: '1回に1〜6頭生まれる。コツメカワウソは、9週間ほどで泳げるようになる。', area: 'waterside', active: 'day', fav: 'fish', eats: ['fish'],
       when: { food: 'fish', tame: ['capybara'] },
       hint: 'のんびり屋さんのとなりで、魚を食べたい', hint2: 'カピバラがなついたら、魚のエサを地面に置いてみよう',
       size: 'コツメカワウソは、カワウソの中でいちばん小さい',
@@ -461,7 +487,7 @@ const DATA = {
       trivia: '6〜8分ほども水にもぐれる。水の中では、耳と鼻の穴を閉じることができる。'
     },
     flamingo: {
-      egg: true, name: 'フラミンゴ', sexes: 'お父さんもお母さんも、のどの奥から「フラミンゴミルク」を出してヒナを育てる。', baby: 'ヒナは灰色で、くちばしはまっすぐ。2〜3年かけてピンク色になる。', area: 'waterside', active: 'day', fav: 'shrimp', eats: ['shrimp'],
+      home: 'reednest', swim: true, egg: true, name: 'フラミンゴ', sexes: 'お父さんもお母さんも、のどの奥から「フラミンゴミルク」を出してヒナを育てる。', baby: 'ヒナは灰色で、くちばしはまっすぐ。2〜3年かけてピンク色になる。', area: 'waterside', active: 'day', fav: 'shrimp', eats: ['shrimp'],
       when: { items: { shallows: 1 }, food: 'shrimp', day: true },
       hint: '明るい浅瀬で、小さな赤いごちそうを', hint2: '昼のうちに浅瀬を作って、小エビを置いてみよう',
       size: 'ヨーロッパフラミンゴで全長 約110cm',
@@ -470,7 +496,7 @@ const DATA = {
       trivia: '体の色は、食べ物にふくまれる色素のおかげ。片足で立つのは、足が冷えるのを防ぐためと考えられている。'
     },
     hippo: {
-      name: 'カバ', sexes: 'オスのほうがメスより大きい。', baby: '水の中で生まれる。生まれたときの体重は 27〜45kgほど。', area: 'waterside', active: 'night', fav: 'grass', eats: ['grass', 'melon'],
+      home: 'mudbed', swim: true, name: 'カバ', sexes: 'オスのほうがメスより大きい。', baby: '水の中で生まれる。生まれたときの体重は 27〜45kgほど。', area: 'waterside', active: 'night', fav: 'grass', eats: ['grass', 'melon'],
       when: { items: { waterplant: 2 }, night: true },
       hint: '日がしずんだら、草を食べに行こう', hint2: '水草を2か所で育てて、夜を待ってみよう',
       size: '体長 3.5〜4m、体重 2〜3.5t',
@@ -479,7 +505,7 @@ const DATA = {
       trivia: '泳ぐよりも、水の底をけって歩くように進むのが得意。皮ふから出る赤い液は、日ざしから体を守る。'
     },
     crocodile: {
-      egg: true, name: 'ワニ', sexes: '', baby: 'たまごから生まれる。オスになるかメスになるかは、巣の温度で決まる。', area: 'waterside', active: 'day', fav: 'meat', eats: ['meat', 'fish'], chases: 'flamingo',
+      home: 'mudbed', swim: true, egg: true, name: 'ワニ', sexes: '', baby: 'たまごから生まれる。オスになるかメスになるかは、巣の温度で決まる。', area: 'waterside', active: 'day', fav: 'meat', eats: ['meat', 'fish'], chases: 'flamingo',
       when: { items: { sand: 1 }, tame: ['flamingo'], day: true },
       hint: 'ぽかぽかの砂と、桃色の鳥が気になる', hint2: '砂地を作って、フラミンゴをなつかせた昼に',
       size: 'ナイルワニの大きいもので全長 6m、体重 1,000kg',
@@ -488,14 +514,14 @@ const DATA = {
       trivia: '多くの種の母親は、子の声を聞くと巣をほり、口にくわえて水辺まで運ぶ。歯は、1か所で最大50回ほど生えかわる。'
     },
     penguin: {
-      egg: true, name: 'ペンギン', sexes: 'コウテイペンギンは、お父さんだけがたまごを温める。100日以上も何も食べずに守る。', baby: 'ヒナは、灰色のふわふわした綿毛におおわれている。', area: 'snowfield', start: true, active: 'day', fav: 'shrimp', eats: ['shrimp', 'fish'],
+      home: 'icebed', swim: true, egg: true, name: 'ペンギン', sexes: 'コウテイペンギンは、お父さんだけがたまごを温める。100日以上も何も食べずに守る。', baby: 'ヒナは、灰色のふわふわした綿毛におおわれている。', area: 'snowfield', start: true, active: 'day', fav: 'shrimp', eats: ['shrimp', 'fish'],
       size: 'コウテイペンギンで体長 約112cm、体重 20〜40kg。世界最大のペンギン',
       life: '南極でくらす。たまごを足の上に乗せて温め、氷の上で子育てをする。',
       cry: '（ゲーム内の音）ガア、ガア',
       trivia: 'コウテイペンギンのいちばん深い潜水の記録は564m。いちばん長い潜水は32.2分。'
     },
     seal: {
-      name: 'アザラシ', sexes: '', baby: 'ゴマフアザラシの赤ちゃんは真っ白な毛。2〜3週間で、親と同じまだら模様になる。', area: 'snowfield', active: 'day', fav: 'fish', eats: ['fish', 'shrimp'],
+      home: 'icebed', swim: true, name: 'アザラシ', sexes: '', baby: 'ゴマフアザラシの赤ちゃんは真っ白な毛。2〜3週間で、親と同じまだら模様になる。', area: 'snowfield', active: 'day', fav: 'fish', eats: ['fish', 'shrimp'],
       when: { items: { icehole: 1 }, food: 'fish' },
       hint: '氷の下から、いいにおいがする', hint2: '氷の穴を作って、魚のエサを地面に置いてみよう',
       size: 'ゴマフアザラシで体長 1.2〜2m、体重 50〜70kg',
@@ -504,7 +530,7 @@ const DATA = {
       trivia: 'ひげは、水のふるえを感じ取るセンサー。光が届かない深い海でも、獲物の動きがわかる。'
     },
     reindeer: {
-      name: 'トナカイ', sexes: '角はどちらにもある。オスは秋〜冬、メスは春〜夏に角が落ちる。', baby: '', area: 'snowfield', active: 'day', fav: 'lichen', eats: ['lichen', 'grass'],
+      home: 'snowbed', name: 'トナカイ', sexes: '角はどちらにもある。オスは秋〜冬、メスは春〜夏に角が落ちる。', baby: '', area: 'snowfield', active: 'day', fav: 'lichen', eats: ['lichen', 'grass'],
       when: { items: { moss: 2 }, friend: ['deer'] },
       hint: '森にいる、角のある親せきは元気かな', hint2: 'コケを2か所で育てて、森のシカと仲良しになろう',
       size: '体長 170〜220cm、肩の高さ 120〜140cm',
@@ -513,8 +539,8 @@ const DATA = {
       trivia: 'シカのなかまでは珍しく、メスにも角が生える。大きくて平たいひづめのおかげで、雪の上も平気で歩ける。'
     },
     arcticfox: {
-      name: 'ホッキョクギツネ', sexes: 'オスのほうがメスより少し大きい。', baby: '', short: 'ホッキョク\nギツネ', area: 'snowfield', active: 'night', fav: 'meat', eats: ['meat', 'fish'],
-      when: { items: { den: 1 }, friend: ['fox'] },
+      home: 'den', name: 'ホッキョクギツネ', sexes: 'オスのほうがメスより少し大きい。', baby: '', short: 'ホッキョク\nギツネ', area: 'snowfield', active: 'night', fav: 'meat', eats: ['meat', 'fish'],
+      when: { friend: ['fox'] },
       hint: '森にいる、赤い毛の親せきを知ってる？', hint2: '雪の巣穴を作って、森のキツネと仲良しになろう',
       size: 'オスで体長 46〜68cm、しっぽ 25〜35cm',
       life: '北極のまわりでくらす。ネズミのなかまや鳥のほか、ホッキョクグマの食べ残しも食べる。',
@@ -522,13 +548,282 @@ const DATA = {
       trivia: 'マイナス70度ほどの寒さにも耐えられる。多くは夏に茶色や灰色、冬に真っ白と、毛の色が変わる。'
     },
     polarbear: {
-      name: 'ホッキョクグマ', sexes: '体重は、オスが 400〜600kg、メスが 200〜350kg。', baby: '生まれたときは 600〜700gほど。お母さんと比べて、とても小さい。', short: 'ホッキョク\nグマ', area: 'snowfield', active: 'night', fav: 'meat', eats: ['meat', 'fish'], chases: 'seal',
+      home: 'den', name: 'ホッキョクグマ', sexes: '体重は、オスが 400〜600kg、メスが 200〜350kg。', baby: '生まれたときは 600〜700gほど。お母さんと比べて、とても小さい。', short: 'ホッキョク\nグマ', area: 'snowfield', active: 'night', fav: 'meat', eats: ['meat', 'fish'], chases: 'seal',
       when: { items: { floe: 1 }, friend: ['seal'], tame: ['bear'], night: true },
       hint: '広い氷と、森の大きな親せきの話が聞きたい', hint2: '流氷を置く。アザラシと仲良し、森のクマがなついた夜に',
       size: 'オスで体長 2〜2.5m、体重 400〜600kg',
       life: '北極圏でくらし、アザラシをおもに食べる。前足をオールのように使って泳ぐ、クマの中でいちばんの泳ぎ上手。',
       cry: '（ゲーム内の音）ガオオ',
       trivia: '白く見える毛は、実は透明で、中がストローのように空洞になっている。毛の下の皮ふは黒い。'
+    },
+    // ===== Ver. 2.0.0 で追加した30種類 =====
+    wolf: {
+      home: 'burrow', name: 'オオカミ', sexes: '', baby: '両親を中心とした家族の群れの中で育つ。', area: 'forest', active: 'night', fav: 'meat', eats: ['meat', 'berry'], chases: 'deer',
+      when: { friend: ['fox'], night: true },
+      hint: '赤い毛の子と仲がいいなら、遠ぼえを聞かせてあげる', hint2: 'キツネと仲良しになって、夜を待ってみよう',
+      size: '体長 100〜160cm、体重 25〜50kgほど。野生のイヌのなかまで最大',
+      life: '家族で群れを作り、シカなどを協力してとらえる。森、草原、ツンドラなど、いろいろな場所でくらす。',
+      cry: 'ワオーン（遠ぼえ）',
+      trivia: '遠ぼえには、仲間と連絡を取る、なわばりを知らせるなどの役目がある。日本にいた2つの亜種は絶滅した。'
+    },
+    raccoon: {
+      home: 'treehole', name: 'アライグマ', sexes: '', baby: '', area: 'forest', active: 'night', fav: 'shrimp', eats: ['shrimp', 'insect', 'berry', 'apple', 'walnut', 'meat'],
+      when: { items: { stump: 1, mushroom: 1 }, night: true },
+      hint: '暗くなったら、切り株のまわりで食べ物をさがそう', hint2: '切り株を置き、キノコを育てて、夜を待とう',
+      size: '体長 50〜65cm、体重 4〜9kg',
+      life: '木の実や果物、虫、カエル、ザリガニなど、何でも食べる。木登りが得意で、水辺から木の上まで広く動き回る。',
+      cry: '（ゲーム内の音）クルルル',
+      trivia: 'もともとの生まれは北アメリカと中央アメリカ。しっぽに5〜7本の黒いしまがあるので、タヌキと見分けられる。'
+    },
+    moose: {
+      home: 'grassbed', name: 'ヘラジカ', sexes: '大きくて平たい角があるのは、オスだけ。', baby: '1頭か2頭の子が、お母さんと一緒に行動する。', area: 'forest', active: 'day', fav: 'grass', eats: ['grass', 'apple'],
+      when: { items: { oldtree: 2 }, friend: ['deer'] },
+      hint: '角のある親せきは、もっと小さいのかい？', hint2: 'シカと仲良しになって、大木を2本育てよう',
+      size: 'アラスカのオスで体長 2.4〜3.1m、体重 380〜700kg。シカの中で最大',
+      life: '木の若い芽や葉、水草などを食べる。背が高いので、地面の草より高い所の葉のほうが食べやすい。',
+      cry: '（ゲーム内の音）ムオー',
+      trivia: '広いひづめが、雪やぬかるみで体が沈むのを防ぐ。オスの大きな角は、毎年冬に抜け落ちて生えかわる。'
+    },
+    hedgehog: {
+      home: 'grassbed', name: 'ハリネズミ', sexes: '', baby: 'とげは、生まれて数時間で立ち上がる。', area: 'forest', active: 'night', fav: 'insect', eats: ['insect', 'berry'],
+      when: { items: { flower: 1, mushroom: 2 }, night: true },
+      hint: 'とげとげだけど、花とキノコが好きなんだ', hint2: '花畑1か所とキノコ2か所を育てて、夜を待とう',
+      size: '体長 13〜30cm（ナミハリネズミ）',
+      life: '夜に起きて、虫やミミズなどを食べる。ふだんは1匹でくらし、冬は冬眠する。',
+      cry: '（ゲーム内の音）フシュ、フシュ',
+      trivia: '背中のとげは5,000本ほど。危ないときは、頭と足をしまって、とげの玉になる。名前と違って、モグラに近いなかま。'
+    },
+    lynx: {
+      home: 'cave', name: 'オオヤマネコ', short: 'オオ\nヤマネコ', sexes: 'オスのほうが大きい。体重はオスが20〜45kg、メスが18〜25kgほど。', baby: '', area: 'forest', active: 'day', fav: 'meat', eats: ['meat'],
+      when: { items: { oldtree: 2 }, tame: ['wolf'] },
+      hint: '耳の先の毛がじまん。大きな木の上から見ているよ', hint2: '大木を2本育てて、オオカミをなつかせてみよう',
+      size: 'ヨーロッパオオヤマネコで体長 94〜109cm、尾は 11〜24cm',
+      life: 'ヨーロッパやアジアの森にすむ。群れを作らず、1頭で狩りをする。',
+      cry: '（ゲーム内の音）ミャーオウ',
+      trivia: '耳の先の長い毛は「リンクスティップ」。音や風の流れを感じ取るアンテナの役目があるとされる。'
+    },
+    cheetah: {
+      home: 'grassbed', name: 'チーター', sexes: 'オスの兄弟は、小さなグループを作って一生一緒にくらすことが多い。', baby: 'お母さんだけで育て、1歳半ほどで親と別れる。', area: 'savanna', active: 'day', fav: 'meat', eats: ['meat'],
+      when: { items: { tallgrass: 3 }, day: true },
+      hint: '見通しのいい昼の草原で、思いきり走りたい', hint2: '草むらを3か所育てて、昼に待ってみよう',
+      size: '体長 110〜150cm、体重 35〜72kg',
+      life: '昼に狩りをする。そっと近づき、短い距離を全力で追いかけて、ガゼルなどをとらえる。',
+      cry: '小鳥のような高い声で「キャウ」',
+      trivia: '陸の動物でいちばん足が速い。3秒かからずに時速96kmほどに達する。つめが完全には引っこまず、スパイクの役目をする。'
+    },
+    rhino: {
+      home: 'baobab', name: 'クロサイ', sexes: '', baby: 'お母さんは、角を使って子どもを危険から守る。', area: 'savanna', active: 'night', fav: 'acaleaf', eats: ['acaleaf', 'grass'],
+      when: { items: { mud: 1, acacia: 1 }, tame: ['elephant'] },
+      hint: '大きな友だちと、泥あびがしたい', hint2: '泥あび場とアカシアを用意して、ゾウをなつかせよう',
+      size: '',
+      life: 'アフリカの草原や低い木の林で、1頭でくらす。木の葉や枝を食べる。',
+      cry: '（ゲーム内の音）ブフォッ',
+      trivia: 'シロサイとの違いは、体の色ではなく口の形。角は骨ではなく、毛のような成分でできていて、一生のび続ける。'
+    },
+    meerkat: {
+      home: 'burrow', name: 'ミーアキャット', short: 'ミーア\nキャット', sexes: '', baby: '群れの仲間が子守をし、エサの取り方も教える。', area: 'savanna', active: 'day', fav: 'insect', eats: ['insect', 'meat', 'banana'],
+      when: { items: { mound: 2 }, day: true },
+      hint: '高い所に立って、見はりをしなくちゃ', hint2: 'アリ塚を2つ置いて、昼に待ってみよう',
+      size: '体長 25〜35cm、体重 0.6〜1kg',
+      life: 'アフリカ南部の、かわいた土地でくらすマングースのなかま。群れで地下に巣を作り、虫やサソリなどを食べる。',
+      cry: '仲間と声をかけ合う。返事がほしい声と、知らせるだけの声がある',
+      trivia: '後ろ足で立つのは、まわりを見はるときや、おなかを日光で温めるとき。目のまわりの黒い毛が、まぶしさを防ぐ。'
+    },
+    ostrich: {
+      home: 'grassbed', egg: true, name: 'ダチョウ', sexes: 'オスは黒い羽、メスは灰色がかった茶色の羽。', baby: '卵は、オスと中心になるメスが温める。', area: 'savanna', active: 'day', fav: 'grass', eats: ['grass', 'insect', 'banana'],
+      when: { items: { tallgrass: 2 }, tame: ['zebra'] },
+      hint: 'しま模様の友だちと、かけっこしたいな', hint2: '草むらを2か所育てて、シマウマをなつかせよう',
+      size: 'オスで背の高さ 2.1〜2.8m。世界最大の鳥',
+      life: '草や葉、果実のほか、虫も食べる。歯がないので、飲みこんだ石を使って、おなかの中で食べ物をすりつぶす。',
+      cry: 'オスは、のどをふくらませて「ボーッ」と低い声を出す',
+      trivia: '飛べないが、時速70kmほどで走れる。卵は約1.5kgで、ニワトリの卵の20〜30個分。'
+    },
+    wilddog: {
+      home: 'burrow', name: 'リカオン', sexes: '', baby: '', area: 'savanna', active: 'day', fav: 'meat', eats: ['meat'],
+      when: { items: { rock: 1, tallgrass: 2 } },
+      hint: '仲間とならんで走るのが好き', hint2: '大きな岩を置いて、草むらを2か所育てよう',
+      size: '',
+      life: 'アフリカのサバンナにすむイヌのなかま。群れで力を合わせて狩りをする。',
+      cry: '（ゲーム内の音）ホッ、ホッ',
+      trivia: '黒、茶、白のまだら模様は、1頭ずつ違う。'
+    },
+    beaver: {
+      home: 'lodge', swim: true, name: 'ビーバー', sexes: '', baby: '春に生まれる。体重は約450g。お父さんもお母さんも子育てをする。', area: 'waterside', active: 'night', fav: 'grass', eats: ['grass'],
+      when: { items: { driftwood: 3 } },
+      hint: '木を集めて、大きな家を作るんだ', hint2: '流木を3本置いてみよう',
+      size: 'アメリカビーバーで体長 74〜90cm、体重 11〜32kg',
+      life: '木の皮や葉、水草を食べる。枝や泥で川をせき止めてダムを作り、できた池に家を建てて家族でくらす。',
+      cry: '（ゲーム内の音）ムー、ムー',
+      trivia: '15分ほど水にもぐれる。前歯は一生のび続け、鉄分をふくむのでオレンジ色をしている。'
+    },
+    shoebill: {
+      home: 'reednest', swim: true, egg: true, name: 'ハシビロコウ', sexes: '', baby: '', area: 'waterside', active: 'day', fav: 'fish', eats: ['fish'],
+      when: { items: { reeds: 2 }, tame: ['otter'] },
+      hint: 'じっと待つのは得意。しげみのかげから見ているよ', hint2: 'アシを2か所育てて、カワウソをなつかせよう',
+      size: '全長 約1.2m、つばさを広げると約2m',
+      life: 'アフリカの湿地で、1羽でくらす。ハイギョなどの魚が水面に上がってくるのを、じっと待ってとらえる。',
+      cry: 'くちばしを打ち鳴らして「カタカタカタ」',
+      trivia: '「動かない鳥」として有名。狩りのとき、数時間も動かないことがある。おじぎのようなしぐさで気持ちを伝える。'
+    },
+    swan: {
+      home: 'reednest', swim: true, egg: true, name: 'ハクチョウ', sexes: '', baby: '若い鳥は、全身が灰色。', area: 'waterside', active: 'day', fav: 'grass', eats: ['grass'],
+      when: { items: { lotus: 2 }, season: 3 },
+      hint: '寒くなったら、静かな水面に下りたいな', hint2: 'ハスを2か所育てて、冬を待とう',
+      size: 'オオハクチョウで全長 約140cm',
+      life: '冬に、北の国から日本へ渡ってくる。湖や川ですごし、春になると北へ帰る。',
+      cry: 'オオハクチョウは「コォー、コォー」とかん高い声',
+      trivia: 'よく似たコハクチョウとは、くちばしの黄色い部分の大きさで見分ける。大きいほうがオオハクチョウ。'
+    },
+    pelican: {
+      home: 'reednest', swim: true, egg: true, name: 'ペリカン', sexes: 'モモイロペリカンの体重は、オスが約10kg、メスが約7kg。', baby: '生まれたヒナは、親鳥の足もとで温められる。', area: 'waterside', active: 'day', fav: 'fish', eats: ['fish', 'shrimp'],
+      when: { items: { shallows: 1 }, friend: ['flamingo'] },
+      hint: '桃色の友だちのとなりで、大きな口をあけたい', hint2: '浅瀬を作って、フラミンゴと仲良しになろう',
+      size: 'モモイロペリカンで体長 約160cm、つばさを広げると約3m',
+      life: '水辺でくらし、魚を食べる。仲間とならんで泳ぎ、魚を浅い所へ追いこんで、すくい取ることが多い。',
+      cry: '（ゲーム内の音）グエッ',
+      trivia: 'のどの袋は、魚をすくう網の役目をする。モモイロペリカンの袋には、水が15リットルも入るという。'
+    },
+    kingfisher: {
+      home: 'bank', egg: true, name: 'カワセミ', sexes: 'メスは、下のくちばしが赤い。', baby: '', area: 'waterside', active: 'day', fav: 'fish', eats: ['fish', 'shrimp'],
+      when: { items: { willow: 2 }, day: true },
+      hint: '水の上にのびた枝があると、うれしいな', hint2: 'ヤナギを2本育てて、昼に待ってみよう',
+      size: '全長 約17cm',
+      life: '川や池のそばで、一年中くらす。水面の上をまっすぐ飛び、小さな魚をとらえる。',
+      cry: '（ゲーム内の音）チーッ',
+      trivia: '青緑色にかがやく姿から、宝石にたとえられる。'
+    },
+    walrus: {
+      home: 'icebed', swim: true, name: 'セイウチ', sexes: '牙はどちらにもある。オスのほうが長く、1mになることもある。', baby: '1頭だけ生まれる。2年ほど、お母さんと一緒にすごす。', area: 'snowfield', active: 'day', fav: 'shell', eats: ['shell', 'shrimp', 'fish'],
+      when: { items: { floe: 2 }, tame: ['seal'] },
+      hint: '長いきばで、氷の上によいしょと上がるんだ', hint2: '流氷を2つ置いて、アザラシをなつかせよう',
+      size: '体長 270〜360cm、体重 500〜1,200kg',
+      life: '北極の海でくらす。海の底にいる貝などを、口で吸い出して食べる。大きな群れで体を休める。',
+      cry: '（ゲーム内の音）ボオオッ',
+      trivia: '牙は、上あごの犬歯がのびたもの。口のまわりのかたいひげで、海の底の貝をさがし当てる。'
+    },
+    snowyowl: {
+      home: 'snowbed', egg: true, name: 'シロフクロウ', short: 'シロ\nフクロウ', sexes: 'オスはほとんど真っ白。メスには黒っぽい模様があり、体もオスより大きい。', baby: '地面に作った巣で生まれる。', area: 'snowfield', active: 'day', fav: 'meat', eats: ['meat'],
+      when: { items: { firtree: 1 }, friend: ['owl'] },
+      hint: '森の親せきは、夜だけ起きているらしいね', hint2: 'モミの木を育てて、森のフクロウと仲良しになろう',
+      size: '全長 53〜66cm、つばさを広げると 142〜166cm',
+      life: '北極圏のツンドラでくらし、レミングというネズミのなかまをおもに食べる。',
+      cry: '（ゲーム内の音）ホウッ、ホウッ',
+      trivia: 'フクロウのなかまでは珍しく、昼も活動する。冬には、北海道などに飛んでくることがある。'
+    },
+    arctichare: {
+      home: 'snowbed', name: 'ホッキョクウサギ', short: 'ホッキョク\nウサギ', sexes: '', baby: '', area: 'snowfield', active: 'day', fav: 'carrot', eats: ['carrot', 'grass', 'lichen'],
+      when: { items: { moss: 2 }, friend: ['rabbit'] },
+      hint: '草原の親せきに、白い服を見せたいな', hint2: 'コケを2か所育てて、草原のウサギと仲良しになろう',
+      size: '',
+      life: '北極に近い平原でくらすノウサギのなかま。草やコケ、木の枝などを食べる。',
+      cry: 'ふだんは静か',
+      trivia: '冬の毛は、雪にまぎれる白い色。耳の先だけが黒い。'
+    },
+    muskox: {
+      home: 'snowbed', name: 'ジャコウウシ', sexes: '角は、オスにもメスにもある。', baby: '危ないときは、大人たちが作る輪の中で守られる。', area: 'snowfield', active: 'day', fav: 'lichen', eats: ['lichen', 'grass'],
+      when: { items: { moss: 3 }, tame: ['reindeer'] },
+      hint: '長い毛があれば、ふぶきもへっちゃら', hint2: 'コケを3か所育てて、トナカイをなつかせよう',
+      size: '肩の高さ 約1.2〜1.5m、体重 230〜360kgほど',
+      life: '北極のツンドラで群れを作る。草やヤナギのなかま、コケや地衣類などを食べる。',
+      cry: '（ゲーム内の音）ブモー',
+      trivia: '名前はウシだが、ヤギやヒツジに近い。長い毛の下の「キヴィアック」は、羊毛の8倍も暖かいといわれる。'
+    },
+    wolverine: {
+      home: 'den', name: 'クズリ', sexes: '', baby: '', area: 'snowfield', active: 'night', fav: 'meat', eats: ['meat', 'fish'],
+      when: { tame: ['arcticfox'], night: true },
+      hint: '小さいけれど、力じまん。夜の雪原で会おう', hint2: 'ホッキョクギツネをなつかせて、夜を待とう',
+      size: '',
+      life: '北の森や平原でくらす、イタチのなかま。夜によく活動し、動物の肉や木の実などを食べる。',
+      cry: '（ゲーム内の音）グルルッ',
+      trivia: 'イタチのなかまでは大きく、がっしりした体つきで、小さなクマのように見える。'
+    },
+    tanuki: {
+      home: 'burrow', name: 'タヌキ', sexes: '', baby: '', area: 'satoyama', start: true, active: 'night', fav: 'kaki', eats: ['kaki', 'insect', 'meat', 'acorn'],
+      size: '体長 50〜80cm、尾は約18cm',
+      life: '里山の森から町の中まで、広くくらす。昼は岩穴や木の穴などで休み、夜にミミズや虫、果実などを食べる。',
+      cry: '（ゲーム内の音）キューン',
+      trivia: 'アライグマに似ているが、イヌのなかま。決まった場所にふんをする「ためふん」の習性がある。'
+    },
+    macaque: {
+      home: 'cedar', name: 'ニホンザル', sexes: 'オスのほうが少し大きい。', baby: '春に、ふつう1頭生まれる。3〜4か月すると、親をまねて食べ物を覚える。', area: 'satoyama', active: 'day', fav: 'kaki', eats: ['kaki', 'acorn', 'insect'],
+      when: { items: { kakinoki: 2 }, day: true },
+      hint: '赤く実ったあの木に、みんなで登りたい', hint2: '柿の木を2本育てて、昼に待ってみよう',
+      size: '体長 47〜60cm、体重 6〜18kg',
+      life: '数十頭から数百頭の群れでくらし、果実や葉、虫などを食べる。昼に活動し、夜は眠る。',
+      cry: '（ゲーム内の音）ウキャッ',
+      trivia: '人間を除くと、世界でいちばん北にすむサルのなかま。長野県には、寒い冬に温泉に入る群れがいる。'
+    },
+    boar: {
+      home: 'grassbed', name: 'イノシシ', sexes: '', baby: '春に4〜5頭ほど生まれる。しま模様があり「うり坊」と呼ばれる。', area: 'satoyama', active: 'night', fav: 'acorn', eats: ['acorn', 'kaki', 'insect', 'grass'],
+      when: { items: { donguri: 1, mud: 1 } },
+      hint: 'どろんこと、木の実があればごきげん', hint2: 'どんぐりの木を育てて、泥あび場を作ろう',
+      size: '',
+      life: '森や田畑のそばでくらす。イモやタケノコ、木の実、虫など、何でも食べる。',
+      cry: '（ゲーム内の音）ブヒッ、ブヒッ',
+      trivia: '1m以上も跳び上がれる。体は大きいが、警戒心が強く、おくびょう。'
+    },
+    badger: {
+      home: 'burrow', name: 'ニホンアナグマ', short: 'ニホン\nアナグマ', sexes: '', baby: '', area: 'satoyama', active: 'night', fav: 'insect', eats: ['insect', 'kaki', 'meat'],
+      when: { tame: ['tanuki'] },
+      hint: '同じ穴を、だれかと使ってもいいかな', hint2: 'タヌキをなつかせてみよう',
+      size: '体長 50〜60cmほど',
+      life: '日本だけにすむ。長いつめで巣穴をほり、夜にミミズや虫、果実などを食べる。寒い時期は冬眠することが多い。',
+      cry: '（ゲーム内の音）ギュルル',
+      trivia: '「同じ穴のムジナ」のムジナは、アナグマのこと。アナグマがほった穴を、タヌキが使うことがある。'
+    },
+    musasabi: {
+      home: 'treehole', name: 'ムササビ', sexes: '', baby: '', area: 'satoyama', active: 'night', fav: 'acorn', eats: ['acorn', 'kaki', 'grass'],
+      when: { items: { oldtree: 2 }, night: true },
+      hint: '大きな木から木へ、ふわりと飛びたい', hint2: '大木を2本育てて、夜を待とう',
+      size: '体長 27〜48cm、尾は 28〜41cm、体重 700〜1,300g',
+      life: '大きな木のある森や神社の林にすむ。昼は木の穴で休み、夜に木の芽や葉、種などを食べる。',
+      cry: '（ゲーム内の音）グルルル',
+      trivia: '前足と後ろ足の間の膜を広げて、木から木へ飛ぶ。160mも飛んだ記録がある。'
+    },
+    marten: {
+      home: 'treehole', name: 'ホンドテン', sexes: '', baby: '', area: 'satoyama', active: 'night', fav: 'kaki', eats: ['kaki', 'insect', 'meat'],
+      when: { items: { kakinoki: 1 }, tame: ['musasabi'] },
+      hint: 'あまい実は、木の上で食べるのがいちばん', hint2: '柿の木を育てて、ムササビをなつかせよう',
+      size: '',
+      life: '日本の森にすむ、イタチのなかま。木登りが得意で、ネズミや虫、果実などを食べる。',
+      cry: '（ゲーム内の音）キャッ、キャッ',
+      trivia: '冬の毛は、あざやかな黄色になるものが多い。夏は、暗い茶色に変わる。'
+    },
+    leopardcat: {
+      home: 'grassbed', name: 'ツシマヤマネコ', short: 'ツシマ\nヤマネコ', sexes: '', baby: '1回に1〜3頭生まれ、半年ほどで親と別れる。', area: 'satoyama', active: 'night', fav: 'meat', eats: ['meat', 'insect'],
+      when: { items: { bamboo: 1, tallgrass: 2 }, night: true },
+      hint: '小さな島の、ひみつの森から来たよ', hint2: '竹やぶ1か所と草むら2か所を育てて、夜を待とう',
+      size: '体長 50〜60cm、体重 3〜5kg',
+      life: '長崎県の対馬だけにすむ。ネズミやモグラをおもに食べ、田んぼに水がある時期はカエルも食べる。',
+      cry: '（ゲーム内の音）ニャオウ',
+      trivia: '生息数は100頭ほどとされ、絶滅が心配されている。耳の裏の白い点と、額のしま模様が目じるし。'
+    },
+    stork: {
+      home: 'nesttower', egg: true, name: 'コウノトリ', sexes: 'オスのほうが少し大きいが、見ただけではわからない。', baby: '', area: 'satoyama', active: 'day', fav: 'fish', eats: ['fish', 'insect'],
+      when: { items: { paddy: 2 }, day: true },
+      hint: '水をはった田んぼに、ごちそうがいっぱい', hint2: '田んぼを2つ作って、昼に待ってみよう',
+      size: '',
+      life: '田んぼや川の浅い所で、小魚やカエル、バッタなどを食べる。近くの大きな木に巣を作る。',
+      cry: 'くちばしを打ち鳴らして「カタカタカタ」',
+      trivia: '日本の野生からは一度いなくなった。人が育てた鳥を自然に帰す活動で、また空を飛ぶようになった。'
+    },
+    dormouse: {
+      home: 'treehole', name: 'ヤマネ', sexes: '', baby: '', area: 'satoyama', active: 'night', fav: 'insect', eats: ['insect', 'kaki', 'acorn'],
+      when: { items: { flower: 1, oldtree: 1 }, night: true },
+      hint: '小さな手で、枝をさかさに走れるんだ', hint2: '花畑と大木を育てて、夜を待とう',
+      size: '体長 6.5〜8cm、尾は約5cm',
+      life: '森の木の上で、果物や花の蜜、虫などを食べる。寒くなると、春の初めまで冬眠する。',
+      cry: '（ゲーム内の音）チチッ',
+      trivia: '背中に1本、黒い線がある。小さな曲がったつめのおかげで、枝に逆さまにつかまったまま速く走れる。'
+    },
+    pheasant: {
+      home: 'grassbed', egg: true, name: 'キジ', sexes: 'オスは緑や青のはでな羽と赤い顔。メスは地味な茶色で、体も小さい。', baby: 'メスだけで育てる。', area: 'satoyama', active: 'day', fav: 'grass', eats: ['grass', 'insect', 'acorn'],
+      when: { items: { tallgrass: 2 }, day: true },
+      hint: '朝いちばんに、ケーンと鳴くよ', hint2: '草むらを2か所育てて、昼に待ってみよう',
+      size: '全長 オス約80cm、メス約60cm',
+      life: '林のへりや田畑、河原など、森の外側でくらす。',
+      cry: 'オスは「ケーン」と高い声',
+      trivia: '日本の国鳥。昔話「桃太郎」のお供としても知られる。'
     }
   }
 };
@@ -542,7 +837,8 @@ const Logic = (D => {
   // 1匹ごとの記録。key は 'lion'（オス）、'lion:f'（メス）、'lion:b'（赤ちゃん）
   const one = () => ({ found: false, f: 0, mood: 100, day: -1, gain: 0, lifts: 0 });
   // form：0 赤ちゃん、1 子ども、2 大人（今の見た目）。f は成長度。sex は生まれたときに決まる
-  const fresh = () => ({ ...one(), mate: one(), baby: { ...one(), form: 0, sex: 'm' } });
+  // mateAt：メスが来る時刻（プレイ時間の秒）。-1 はまだ決まっていない
+  const fresh = () => ({ ...one(), mateAt: -1, mate: one(), baby: { ...one(), form: 0, sex: 'm' } });
   const sp = key => key.split(':')[0], kind = key => key.split(':')[1] || 'm';
   const rec = (s, key) => { const a = s.animals[sp(key)], v = kind(key); return v === 'f' ? a.mate : v === 'b' ? a.baby : a; };
   const family = id => [id, id + ':f', id + ':b'];
@@ -566,7 +862,7 @@ const Logic = (D => {
   // 季節と天気は、時刻だけで決まる（保存しなくても、いつも同じになる）
   const season = s => Math.floor(dayOf(s) / R.seasonDays) % 4;
   const dice = (a, b) => { let n = Math.imul(a + 11, 374761393) + Math.imul(b + 7, 668265263); n = Math.imul(n ^ n >>> 13, 1274126177); return ((n ^ n >>> 16) >>> 0) / 4294967296; };
-  const WET = { forest: [.26, .22, .2, .26], savanna: [.12, .26, .08, .05], waterside: [.26, .3, .24, .24], snowfield: [.3, .2, .34, .45], plaza: [.22, .2, .2, .26] };
+  const WET = { forest: [.26, .22, .2, .26], savanna: [.12, .26, .08, .05], waterside: [.26, .3, .24, .24], snowfield: [.3, .2, .34, .45], satoyama: [.24, .28, .2, .26], plaza: [.22, .2, .2, .26] };
   function weatherAt(t, area) {
     const seg = Math.floor(t / R.weatherSec); if (seg < 2) return 'sunny';
     const se = Math.floor(t / R.dayLen / R.seasonDays) % 4, wetAt = n => n >= 2 && dice(n, areas.indexOf(area) + 2) < WET[area][se];
@@ -578,7 +874,8 @@ const Logic = (D => {
   function advance(s, sec) {
     if (weather(s) === 'rain') here(s).forEach(i => { if (growth(s, i) < 1) i.born -= sec; });   // 雨の日は、植物が2倍の速さで育つ
     s.t += sec;
-    present(s).forEach(k => { const a = rec(s, k); a.mood = clamp(a.mood - sec * R.moodDrop, 0, 100); });
+    const all = present(s), slow = Math.max(1, all.length / R.crowd);
+    all.forEach(k => { const a = rec(s, k); a.mood = clamp(a.mood - sec * R.moodDrop / slow, 0, 100); });
   }
   // 次の朝か夜まで進める（休んでいる間、機嫌は下げない）
   function rest(s) {
@@ -594,7 +891,11 @@ const Logic = (D => {
   const tamed = (s, area) => idsIn(area).filter(id => stage(s.animals[id]) >= 2).length;
   // なつきゲージ：そのエリアの動物（オスとメス）のなつき度の合計
   const points = (s, area) => idsIn(area).reduce((n, id) => n + s.animals[id].f + s.animals[id].mate.f, 0);
-  const nextArea = area => areas.find(a => D.areas[a].need && D.areas[a].need.area === area);
+  const nextAreas = area => areas.filter(a => D.areas[a].need && D.areas[a].need.area === area);
+  // ゲージの目標：まだ行っていないエリアのうち、いちばん近いもの。すべて行ったら最後のもの
+  const nextArea = (s, area) => { const n = nextAreas(area); return n.find(a => s.openDay[a] === undefined) || n[n.length - 1]; };
+  // すみか（眠る場所）が、そのエリアにあるか
+  const hasHome = (s, id, area = D.animals[id].area) => count(s, D.animals[id].home, area) > 0;
   const unlocked = (s, area) => { if (area === 'plaza' || s.openDay[area] !== undefined) return true; const n = D.areas[area].need; return !n || points(s, n.area) >= n.points; };
   // エリアを移る。初めて行くと、最初の動物に出会える
   function visit(s, area) {
@@ -610,6 +911,8 @@ const Logic = (D => {
   function meets(s, id, foods = []) {
     const w = D.animals[id].when, area = D.animals[id].area;
     if (!w) return true;
+    if (!hasHome(s, id)) return false;
+    if (w.season !== undefined && season(s) !== w.season) return false;
     if (w.food && !foods.includes(w.food)) return false;
     if (w.night && !isNight(s)) return false;
     if (w.day && isNight(s)) return false;
@@ -619,9 +922,14 @@ const Logic = (D => {
     if (w.friend && w.friend.some(k => stage(s.animals[k]) < 3)) return false;
     return true;
   }
-  // 新しい種類のほか、なついた動物には相手（メス）がやって来る
+  // なついた動物には、しばらくすると相手（メス）がやって来る。すみかも必要
+  function mateReady(s, id) {
+    const a = s.animals[id]; if (stage(a) < 2 || a.mate.found) return false;
+    if (a.mateAt < 0) a.mateAt = s.play + R.mateSec;
+    return s.play >= a.mateAt && hasHome(s, id);
+  }
   const arrivals = (s, foods) => [...idsIn(s.area).filter(id => !s.animals[id].found && meets(s, id, foods)),
-    ...idsIn(s.area).filter(id => stage(s.animals[id]) >= 2 && !s.animals[id].mate.found).map(id => id + ':f')];
+    ...idsIn(s.area).filter(id => mateReady(s, id)).map(id => id + ':f')];
   // 赤ちゃん：オスもメスもなつき度が最大のとき、1度だけ
   const canBaby = (s, id) => stage(s.animals[id]) === 3 && stage(s.animals[id].mate) === 3 && !s.animals[id].baby.found;
   function birth(s, id, r = Math.random()) { if (!canBaby(s, id)) return false; s.animals[id].baby = { ...one(), found: true, form: 0, sex: r < .5 ? 'm' : 'f' }; if (s.plaza.includes(id) && s.plaza.includes(id + ':f')) s.plaza.push(id + ':b'); return true; }
@@ -659,6 +967,7 @@ const Logic = (D => {
     const add = Math.max(0, Math.min(points, R.dailyCap - a.gain, R.friend - a.f));
     a.f += add; a.gain += add;
     const after = stage(a);
+    if (after >= 2 && kind(id) === 'm' && a.mateAt < 0) a.mateAt = s.play + R.mateSec;
     return { add, capped: a.gain >= R.dailyCap && a.f < R.friend, up: after > before ? after : 0 };
   }
   const pet = (s, id) => { s.stat.pet++; rec(s, id).mood = clamp(rec(s, id).mood + 40, 0, 100); return bond(s, id, R.pet); };
@@ -689,7 +998,7 @@ const Logic = (D => {
   const friends = (s, area) => idsIn(area).filter(id => stage(s.animals[id]) === 3).length;
 
   // 実績：今の数を数えて、新しく達成したものを返す
-  const metrics = s => ({ ...s.stat, found: ids.filter(i => s.animals[i].found).length, tamed: ids.filter(i => stage(s.animals[i]) >= 2).length, friends: ids.filter(i => stage(s.animals[i]) === 3).length, babies: babies(s), grown: ids.filter(i => s.animals[i].baby.found && s.animals[i].baby.f >= R.friend).length, scenes: sceneNum(s), areas: areas.filter(a => s.openDay[a] !== undefined).length, guests: s.plaza.length, days: dayOf(s), hours: s.play / 3600 });
+  const metrics = s => ({ ...s.stat, found: ids.filter(i => s.animals[i].found).length, tamed: ids.filter(i => stage(s.animals[i]) >= 2).length, friends: ids.filter(i => stage(s.animals[i]) === 3).length, babies: babies(s), grown: ids.filter(i => s.animals[i].baby.found && s.animals[i].baby.f >= R.friend).length, scenes: sceneNum(s), areas: areas.filter(a => s.openDay[a] !== undefined).length, homes: new Set(s.items.filter(i => D.items[i.kind].home).map(i => i.kind)).size, guests: s.plaza.length, days: dayOf(s), hours: s.play / 3600 });
   function newAch(s) { const m = metrics(s), got = D.achievements.filter(a => !s.ach[a.id] && m[a.m] >= a.n); got.forEach(a => { s.ach[a.id] = true; }); return got; }
 
   // 保存。壊れた値は安全な範囲に直し、直せなければ null
@@ -705,7 +1014,7 @@ const Logic = (D => {
     ids.forEach(id => {
       const a = o.animals[id]; if (!a || typeof a !== 'object') return;
       const fix = (q, on) => { q = q && typeof q === 'object' ? q : {}; return { found: !!q.found || !!on, f: num(q.f, 0, R.friend, 0), mood: num(q.mood, 0, 100, 100), day: num(q.day, -1, 1e9, -1), gain: num(q.gain, 0, R.dailyCap, 0), lifts: num(q.lifts, 0, 999, 0) }; };
-      s.animals[id] = { ...fix(a, id === 'squirrel'), mate: fix(a.mate), baby: fix(a.baby) };
+      s.animals[id] = { ...fix(a, id === 'squirrel'), mateAt: num(a.mateAt, -1, 1e9, -1), mate: fix(a.mate), baby: fix(a.baby) };
       const b = s.animals[id].baby, q = a.baby || {}; b.form = Math.min(Math.round(num(q.form, 0, 2, 0)), maxForm(b)); b.sex = q.sex === 'f' || q.sex !== 'm' && ids.indexOf(id) % 2 ? 'f' : 'm'; if (!b.found) b.sex = 'm';
     });
     s.items = (Array.isArray(o.items) ? o.items : []).filter(i => i && Object.hasOwn(D.items, i.kind))
@@ -713,6 +1022,8 @@ const Logic = (D => {
       .filter((i, n, all) => all.slice(0, n).filter(j => j.area === i.area).length < (i.area === 'plaza' ? D.plaza.maxItems : R.maxItems));
     s.plaza = [...new Set(Array.isArray(o.plaza) ? o.plaza : [])].filter(k => typeof k === 'string' && Object.hasOwn(D.animals, sp(k)) && canInvite(s, k)).slice(0, D.plaza.maxGuests * 1.5);   // ひろばで生まれた赤ちゃんの分だけ、上限をこえてよい
     s.play = num(o.play, 0, 1e9, 0); Object.keys(s.stat).forEach(k => { s.stat[k] = Math.floor(num(o.stat && o.stat[k], 0, 1e9, 0)); });
+    // 動物が増えたら、達成の記録はもう一度集め直す
+    areas.forEach(a => { if (friends(s, a) < idsIn(a).length) delete s.done[a]; }); if (!complete(s)) delete s.done.all; if (babies(s) < ids.length) delete s.done.babies;
     D.achievements.forEach(a => { if (o.ach && typeof o.ach === 'object' && o.ach[a.id] === true) s.ach[a.id] = true; });
     s.nextId = Math.max(0, ...s.items.map(i => i.id)) + 1;
     if ((o.area === 'plaza' || Object.hasOwn(D.areas, o.area)) && unlocked(s, o.area)) visit(s, o.area);
@@ -728,7 +1039,7 @@ const Logic = (D => {
     try { return normalize(JSON.parse(atob(m[2]))); } catch { return null; }
   }
   const complete = s => ids.every(id => stage(s.animals[id]) === 3);
-  return { points, nextArea, metrics, newAch, season, weather, weatherAt, maxForm, setForm, findScene, sceneNum, sp, kind, rec, family, home, present, canBaby, birth, babies, canInvite, invite, complete, ids, areas, W, idsIn, here, tamed, unlocked, visit, feeling, newState, dayOf, isNight, clock, advance, rest, growth, count, stage, lonely, meets, arrivals, hints, pet, play, feed, lift, place, remove, found, friends, normalize, toCode, fromCode };
+  return { points, nextArea, nextAreas, hasHome, metrics, newAch, season, weather, weatherAt, maxForm, setForm, findScene, sceneNum, sp, kind, rec, family, home, present, canBaby, birth, babies, canInvite, invite, complete, ids, areas, W, idsIn, here, tamed, unlocked, visit, feeling, newState, dayOf, isNight, clock, advance, rest, growth, count, stage, lonely, meets, arrivals, hints, pet, play, feed, lift, place, remove, found, friends, normalize, toCode, fromCode };
 })(typeof DATA !== 'undefined' ? DATA : require('./data.js'));
 </script>
 <script>
@@ -1039,6 +1350,287 @@ const Sprites = (() => {
     }
   };
 
+  // ===== Ver. 2.0.0 で追加した動物 =====
+  const bushy = (tip, k = 1) => (g, x, y, sw) => part(g, t => { oval(t, x + 2, y + 2, 2.6 * k, 2.2 * k, 'b'); oval(t, x + 4 * k, y + 5 - sw, 2.8 * k, 3.2 * k, 'b'); if (tip) oval(t, x + 5 * k, y + 8 - sw, 1.8 * k, 1.8 * k, tip); });
+  const bushyF = tip => (g, dy, sw, back) => part(g, t => { const x = back ? 15.5 + sw : 22; oval(t, x, 21 + dy, 2.4, 4.2, 'b'); if (tip) oval(t, x + (back ? sw : 0), (back ? 26 : 17.5) + dy, 1.8, 1.8, tip); });
+  const thin = (n, tip) => (g, x, y, sw) => part(g, t => { rect(t, x, y + 1, 2, 3, 'b'); line(t, x + 1, y + 3, x + 2 + (sw > 0 ? 1 : 0), y + 3 + n, 2, 'b'); if (tip) rect(t, x + 2 + (sw > 0 ? 1 : 0), y + 2 + n, 2, 3, tip); });
+  const thinF = (n, tip) => (g, dy, sw, back) => { if (back) part(g, t => { rect(t, 15 + sw, 19 + dy, 2, n, 'b'); if (tip) rect(t, 15 + sw, 17 + n + dy, 2, 2, tip); }); };
+  const spots = (L1, c, w = 1) => (t, x, y) => L1.forEach(([i, j]) => { if (at(t, x + i, y + j)) rect(t, x + i, y + j, w, w, c); });
+  Object.assign(S, {
+    wolf: {
+      type: 'quad', puff: true, belly: 'w', chest: 'w', foot: 'l',
+      pal: { o: '#22262d', b: '#8b939c', l: '#adb4bb', s: '#5d646e', w: '#ecebe4', k: '#171a1f', e: '#fff', p: '#c99a92', r: '#c23b3b' },
+      side: { body: [10, 15, 15, 8], near: [11, 21], far: [13, 23], w: 3, head: [0, 7], eye: [5, 4], mouth: [2, 8, 3], neck: [1, 1, 8, 3, 6],
+        face: ['.....s...s..', '....sb..sb..', '....bpb.bpb.', '...ssssssss.', '..bbbbbbbbbb', '.bbbbbbbbbbb', 'kwbbbbbbbbbb', 'wwwwbbbbbbb.', '.wwwwwbbbb..', '...wwwbb....'],
+        mark: (t, x, y) => { rect(t, x + 1, y, 13, 2, 's'); rect(t, x + 4, y + 2, 7, 1, 's'); }, tail: bushy('s') },
+      front: { headY: 5, cy: 21, rx: 5.4, ry: 5.2, leg: [1, 3], eye: [3, 5], mouthY: 11, tail: bushyF('s'),
+        face: ['s......', 'bs.....', 'bpb....', 'bppssss', 'bbbbsss', 'bbbbbbb', 'bbbbbbb', 'wwbbbbb', 'wwwwbbw', '.wwwwwk', '...wwwk', '....www'] }
+    },
+    raccoon: {
+      type: 'quad', puff: true, small: true, belly: 'l', chest: 'l', foot: 'k',
+      pal: { o: '#22201e', b: '#8d8b85', l: '#b1aea6', s: '#63605b', w: '#f3efe6', k: '#2b2826', e: '#fff', p: '#c79d93', r: '#c23b3b' },
+      side: { body: [11, 16, 13, 9], near: [12, 20], far: [14, 21], w: 2, head: [2, 10], eye: [4, 4], big: true, mouth: [2, 7, 2],
+        face: ['.....ww..ww.', '.....bbb.bbb', '....bbbbbbbb', '..wwwwwbbbbb', '.wkkkkkwbbbb', 'bbkkkkkwbbbb', 'kwwwkkwwbbb.', '.wwwwwwbbb..', '...wwwbb....'],
+        tail: (g, x, y, sw) => part(g, t => { for (let i = 0; i < 5; i++) oval(t, x + 1 + i * 1.3, y + 2 + i * 1.5 - (i > 2 ? sw : 0), 2.2, 1.5, i % 2 ? 'k' : 'l'); }) },
+      front: { headY: 9, cy: 23, rx: 5.2, ry: 4.8, leg: [1, 2], eye: [3, 5], big: true, mouthY: 9,
+        face: ['ww.....', 'wbw....', '.bbbbbb', 'bbbbbbk', 'wwwwwbk', 'wkkkkww', 'kkkkkww', 'wkkkwww', '.wwwwwk', '..wwwww', '....www'],
+        tail: (g, dy, sw, back) => part(g, t => { const x = back ? 15.5 + sw : 22; for (let i = 0; i < 5; i++) oval(t, x, (back ? 19 : 24) + dy + (back ? i * 1.9 : -i * 1.8), 2.1, 1.3, i % 2 ? 'k' : 'l'); }) }
+    },
+    moose: {
+      type: 'quad', belly: 's', chest: 'b', foot: 'w', eatx: 1, sleepx: 2,
+      pal: { o: '#1f140d', b: '#644733', l: '#80604a', s: '#432e20', w: '#a58c74', k: '#160d08', e: '#fff', p: '#b98573', h: '#d2b58a', r: '#c23b3b' },
+      horn: ['h.h.h.h..', 'hhhhhhhh.', '.hhhhhhhh', '..hhhhhh.', '....hhh..', '.....h...'], fhorn: ['h.h.h....', 'hhhhhh...', '.hhhhhh..', '..hhhhhh.', '....hhhh.', '......hh.'],
+      side: { body: [9, 11, 17, 9], near: [10, 22], far: [12, 24], w: 3, head: [0, 7], eye: [5, 2], mouth: [1, 5, 3], horn: [2, -6], neck: [1, 1, 7, 2, 6], hump: (x, y) => [x + 4, y, 4, 2.2],
+        face: ['.......bbs..', '...bbbbbbs..', '.bbbbbbbbb..', 'bbbbbbbbb...', 'kwbbbbbb....', 'wwwbbb......', '....ss......', '....ss......'], tail: (g, x, y) => part(g, t => rect(t, x, y + 1, 1, 3, 's')) },
+      front: { headY: 6, cy: 20, rx: 6, ry: 5.4, leg: [2, 3], eye: [4, 4], mouthY: 11, hornY: -5,
+        face: ['ss...bbb', 'sbss.bbb', '.sbbbbbb', '...bbbbb', '...bbbbb', '...bbbbb', '....bbbb', '....bbbb', '...bwwww', '...wwwkw', '...wwwww', '....wwww', '......ss'], tail: thinF(3) }
+    },
+    hedgehog: {
+      type: 'quad', small: true, belly: 'b', chest: 'l', foot: 'b', ball: ['s', 'l'],
+      pal: { o: '#2e2016', b: '#d9b88e', l: '#c9a87c', s: '#6d5239', w: '#f3e3c8', k: '#1c120b', e: '#fff', p: '#d99a86', r: '#c23b3b' },
+      side: { body: [11, 17, 13, 10], near: [12, 19], far: [14, 21], w: 2, head: [5, 19], eye: [3, 2], big: true, mouth: [2, 5, 2],
+        face: ['....bb..', '..bbbbs.', '.bbbbbbs', 'kbbbbbbs', 'bbbbbbb.', '.bbbbb..', '..bbb...'],
+        mark: (t, x, y) => { for (let j = 0; j < 8; j++) for (let i = -1; i < 14; i++) if (at(t, x + i, y + j)) put(t, x + i, y + j, (i * 2 + j * 3) % 5 === 0 ? 'l' : 's'); for (let i = 1; i < 12; i += 2) put(t, x + i, y - 1, 's'); } },
+      front: { headY: 13, cy: 23, rx: 6.2, ry: 5, leg: [1, 2], eye: [2, 5], big: true, mouthY: 9, back: 's',
+        face: ['...s.s', '.sssss', 'slslsl', 'ssssss', 'sssbbb', 'ssbbbb', 'sbbbbb', '.bbbbb', '..bbbk', '...bbb'],
+        rump: (t, y) => { oval(t, 15.5, y, 6, 4.6, 's'); [[11, -2], [14, 0], [17, -3], [19, 1], [12, 2], [16, 3]].forEach(([i, j]) => put(t, i, y + j, 'l')); } }
+    },
+    lynx: {
+      type: 'quad', belly: 'w', chest: 'w', foot: 'l',
+      pal: { o: '#2f2016', b: '#c19a6c', l: '#dbbd94', s: '#86633f', w: '#f8efdf', k: '#1d130c', e: '#fff', p: '#d5968a', r: '#c23b3b' },
+      side: { body: [10, 14, 15, 9], near: [11, 21], far: [13, 23], w: 3, head: [1, 7], eye: [4, 5], big: true, mouth: [2, 9, 3], neck: [1, 1, 7, 4, 5],
+        face: ['....k....k..', '....kk..kk..', '....bb..bb..', '...bpbbbpbb.', '..bbbsbbbbbb', '..bbbbbbbbbb', '.bbbbbbbbbbb', 'pwwbbbbbbsbb', 'wwwwbbbbwww.', '.wwwwbbwww..', '...wwww.w...'],
+        mark: spots([[3, 2], [6, 1], [9, 3], [12, 2], [5, 4], [8, 5], [11, 5], [2, 5]], 's'), tail: (g, x, y, sw) => part(g, t => { rect(t, x, y + 1, 2, 3, 'b'); rect(t, x + 1, y + 1 - Math.max(sw, 0), 2, 2, 'k'); }) },
+      front: { headY: 6, cy: 21, rx: 5.4, ry: 5, leg: [1, 3], eye: [2, 6], big: true, mouthY: 10,
+        face: ['k......', 'kk.....', 'bbb....', 'bpbbbbb', 'bpbbsbs', 'bbbbbbb', 'bbbbbbb', 'bbbbbbb', 'wbbbbww', 'wwbbwwp', 'wwwwwww', 'w.wwwww'], tail: thinF(2, 'k') }
+    },
+    cheetah: {
+      type: 'quad', belly: 'w', chest: 'w', foot: 'b', sleepx: 1,
+      pal: { o: '#35210e', b: '#e0b05c', l: '#f2cf8a', s: '#b28337', w: '#fdf2da', k: '#231509', e: '#fff', p: '#d5968a', r: '#c23b3b' },
+      side: { body: [11, 14, 14, 6], near: [12, 22], far: [14, 23], w: 2, head: [3, 7], eye: [3, 2], big: true, mouth: [1, 6, 3], neck: [1, 1, 6, 3, 4],
+        face: ['......bb..', '...bbbbkb.', '..bbbbbbbb', '..bbbbbbbb', 'kbkbbbbbbb', 'wwkbbbbbb.', 'wwkwbbbb..', '..wwbb....'],
+        mark: (t, x, y, hx, hy) => { spots([[2, 1], [4, 3], [6, 1], [8, 3], [10, 1], [12, 3], [1, 4], [13, 1], [6, 4], [10, 4]], 'k')(t, x, y); put(t, x - 1, y - 1, 'k'); }, tail: (g, x, y, sw) => part(g, t => { line(t, x, y + 1, x + 4, y + 6 - sw, 2, 'b'); put(t, x + 2, y + 4, 'k'); rect(t, x + 4, y + 6 - sw, 2, 3, 'b'); rect(t, x + 5, y + 7 - sw, 2, 2, 'k'); }) },
+      front: { headY: 7, cy: 21, rx: 4.6, ry: 4.8, leg: [1, 2], eye: [2, 4], big: true, mouthY: 9, tail: thinF(7, 'k'), bodyMark: (t, y) => [[11, -1], [20, 0], [12, 2], [19, -3]].forEach(([i, j]) => put(t, i, y + j, 'k')), rump: (t, y) => [[12, -1], [15, -3], [19, 0], [13, 2], [17, 1], [18, -2]].forEach(([i, j]) => put(t, i, y + j, 'k')),
+        face: ['.bb...', 'bkbb..', '.bbbbb', '.bbbbb', 'bbbbbb', 'bbbbbb', '.bbbkb', '.bbwkw', '..wwkk', '..wwww', '...www'] }
+    },
+    rhino: {
+      type: 'quad', belly: 's', chest: 'l', foot: 's',
+      pal: { o: '#252423', b: '#8b8985', l: '#aaa8a3', s: '#65625f', w: '#ded8c9', k: '#181716', e: '#fff', p: '#b39c96', h: '#e2dac5', r: '#a9474d' },
+      side: { body: [9, 11, 20, 12], near: [10, 22], far: [13, 24], w: 4, head: [0, 9], eye: [6, 6], mouth: [1, 11, 4], hump: (x, y) => [x + 5, y + 1, 5, 2.4],
+        face: ['.h......bb..', '.h......bpb.', '.hh..h..bpb.', '.hh.hh.bbbbb', '.hhhhhbbbbbb', '..hhbbbbbbbb', '.bbbbbbbbbbb', 'bbbbbbbbbbbb', 'bbbbbbbbbbbb', 'kbbbbbbbbbb.', 'bbbbbbbbb...', '.bbbbb......'],
+        mark: (t, x, y) => { rect(t, x + 6, y + 2, 1, 8, 's'); rect(t, x + 14, y + 2, 1, 7, 's'); }, tail: (g, x, y) => part(g, t => rect(t, x, y + 3, 1, 5, 's')) },
+      front: { headY: 3, cy: 20, rx: 8.4, ry: 7, leg: [3, 4], eye: [3, 6], mouthY: 13, tail: thinF(5, 'k'),
+        face: ['.bb.....', 'bppb....', 'bppb....', '.bbbbbbb', '.bbbbbbh', '.bbbbbhh', '.bbbbbbb', '.bbbbbbh', '..bbbbhh', '..bbbbhh', '..bbbhhh', '..bbbbbb', '..bbkbbb', '...bbbbb', '....bbbb'] }
+    },
+    meerkat: {
+      type: 'quad', small: true, belly: 'w', chest: 'w', foot: 'b', stand: true,
+      pal: { o: '#33210f', b: '#cfab76', l: '#e5cb9d', s: '#94734b', w: '#f5e8cd', k: '#2a1b10', e: '#fff', p: '#c98a7a', r: '#c23b3b' },
+      side: { body: [11, 18, 13, 6], near: [12, 20], far: [14, 21], w: 2, head: [3, 12], eye: [3, 2], big: true, mouth: [1, 6, 2],
+        face: ['.....bb..', '...bbbbk.', '..kkkbbkb', '..kkkbbbb', 'kbbkbbbbb', '.wwwbbbb.', '..wwbbb..'], mark: (t, x, y) => [4, 7, 10].forEach(i => rect(t, x + i, y, 1, 3, 's')), tail: thin(4, 'k') },
+      front: { headY: 11, cy: 23, rx: 4.2, ry: 4.8, leg: [1, 2], eye: [2, 3], big: true, mouthY: 8, tail: thinF(6, 'k'),
+        face: ['..bbbb', '.bbbbb', 'kkbbbb', 'kkkkbb', '.kkkbb', '.bkkbb', '.bbbww', '..wwwk', '...www'] }
+    },
+    wilddog: {
+      type: 'quad', belly: 'b', chest: 'w', foot: 'w',
+      pal: { o: '#1d140d', b: '#c98d3d', l: '#dcaa60', s: '#94631f', w: '#f2e9d8', k: '#2b2019', e: '#fff', p: '#8a6257', r: '#c23b3b' },
+      side: { body: [10, 15, 15, 7], near: [11, 22], far: [13, 23], w: 2, head: [1, 6], eye: [5, 5], big: true, mouth: [2, 9, 3], neck: [1, 1, 7, 4, 5],
+        face: ['....kk...kk.', '...kppk.kppk', '...kppk.kppk', '...kkkbbkkk.', '..bbbbbbbbbb', '..bbbbbbbbbb', '.kkbbbbbbbbb', 'kkkkbbbbbbb.', 'kkkkkbbbbb..', '.kkkkbbb....'],
+        mark: (t, x, y) => { [[1, 1, 4, 3, 'k'], [6, 0, 3, 3, 'w'], [9, 2, 4, 4, 'k'], [4, 4, 3, 2, 'w'], [12, 0, 2, 3, 'w'], [2, 4, 2, 2, 'k']].forEach(([i, j, a, b, c]) => { for (let m = 0; m < b; m++) for (let n = 0; n < a; n++) if (at(t, x + i + n, y + j + m)) put(t, x + i + n, y + j + m, c); }); }, tail: bushy('w', .8) },
+      front: { headY: 5, cy: 21, rx: 4.8, ry: 5, leg: [1, 2], eye: [3, 6], big: true, mouthY: 11, tail: bushyF('w'), bodyMark: (t, y) => { rect(t, 11, y - 2, 2, 4, 'k'); rect(t, 18, y, 3, 2, 'k'); }, rump: (t, y) => { rect(t, 11, y - 2, 4, 4, 'k'); rect(t, 17, y, 3, 3, 'w'); },
+        face: ['.kk....', 'kppk...', 'kppk...', 'kppkkbb', '.kkbbbk', '..bbbbk', '..bbbbk', '..bbbbb', '..bbbkk', '...bkkk', '...kkkk', '....kkk'] }
+    },
+    beaver: {
+      type: 'quad', small: true, belly: 'l', chest: 'l', foot: 'k',
+      pal: { o: '#25160c', b: '#8d5b35', l: '#b07d4f', s: '#5e3a20', w: '#d2a878', k: '#1d1009', e: '#fff', p: '#a9705a', r: '#b5432f', y: '#f09a3a', d: '#4b3b34' },
+      side: { body: [11, 16, 14, 10], near: [12, 21], far: [14, 22], w: 2, head: [3, 10], eye: [4, 3], big: true, mouth: [2, 8, 1],
+        face: ['.......bb.', '...bbbbpb.', '..bbbbbbbb', '.bbbbbbbbb', 'kbbbbbbbbb', 'kwwbbbbbbb', 'wwwwbbbbbb', '.wwwwbbbb.', '..yybbbb..', '..yy......'],
+        tail: (g, x, y, sw) => part(g, t => { line(t, x, y + 7, x + 2, y + 8, 2, 'd'); oval(t, x + 5, y + 8 - sw, 3, 2.2, 'd'); [[3, 7], [5, 8], [7, 7]].forEach(([i, j]) => put(t, x + i, y + j - sw, 'k')); }) },
+      front: { headY: 10, cy: 23, rx: 6, ry: 5.2, leg: [1, 3], eye: [2, 4], big: true, mouthY: 11,
+        face: ['.bb...', 'bpbbbb', '.bbbbb', 'bbbbbb', 'bbbbbb', 'bbbbbb', 'bbbbbb', 'bbbwkk', 'bbwwww', '.wwwww', '..wwyy', '....yy'],
+        tail: (g, dy, sw, back) => { if (back) part(g, t => { oval(t, 15.5 + sw, 25 + dy, 3, 3.6, 'd'); [[14, 24], [17, 25], [15, 27]].forEach(([i, j]) => put(t, i + sw, j + dy, 'k')); }); } }
+    },
+    muskox: {
+      type: 'quad', belly: 'b', chest: 'b', foot: 'w', sleepx: 1,
+      pal: { o: '#1c120b', b: '#57402e', l: '#7b5f46', s: '#392819', w: '#c9b695', k: '#120b06', e: '#fff', p: '#9c7566', h: '#e2d3b0', r: '#b5434a' },
+      side: { body: [8, 11, 20, 12], near: [10, 22], far: [13, 24], w: 3, head: [0, 11], eye: [4, 4], big: true, mouth: [1, 9, 3], hump: (x, y) => [x + 5, y, 6, 2.4],
+        face: ['....hhhhhh..', '...hhhhhhhb.', '..bhhbhhbbbb', '.bbbhbbhhbbb', '.bbbbbbbhbbb', '.bbbbbbhhbbb', '.bbbbbhhbbbb', 'kwwbbbbbbbb.', 'wwwwbbbbbb..', '.wwwbbb.....'],
+        mark: (t, x, y) => { rect(t, x + 9, y + 1, 6, 3, 'w'); for (let i = 0; i < 20; i++) { rect(t, x + i, y + 10, 1, 3 + (i * 7) % 3, i % 3 ? 'b' : 's'); if (i % 4 === 1) rect(t, x + i, y + 5, 1, 4, 's'); } }, tail: (g, x, y) => part(g, t => rect(t, x, y + 3, 1, 4, 's')) },
+      front: { headY: 5, cy: 20, rx: 8, ry: 7.4, leg: [3, 3], eye: [4, 4], big: true, mouthY: 11, bodyMark: (t, y) => [10, 13, 17, 20].forEach(i => rect(t, i, y + 2, 1, 5, 's')), rump: (t, y) => [10, 13, 17, 20].forEach(i => rect(t, i, y, 1, 6, 's')),
+        face: ['...hhhhh', '..hhhhhh', '.hhhbbbb', '.hhbbbbb', 'hhbbbbbb', 'hhbbbbbb', 'hhbbbbbb', '.hbbbbbb', '..bbbbww', '..bbbwwk', '...bbwww', '....bwww'] }
+    },
+    wolverine: {
+      type: 'quad', puff: true, belly: 's', chest: 'b', foot: 'k',
+      pal: { o: '#140c07', b: '#54392a', l: '#6e4d3a', s: '#33221a', w: '#d0a673', k: '#120a06', e: '#fff', p: '#a37060', r: '#c23b3b' },
+      side: { body: [9, 15, 18, 9], near: [10, 22], far: [12, 24], w: 3, head: [0, 11], eye: [4, 4], big: true, mouth: [1, 8, 3],
+        face: ['.......bb..', '......bwwb.', '...bbbbwbbb', '..wwwwwbbbb', '.bbbbbbbbbb', '.bbbbbbbbbb', 'kbbbbbbbbbb', 'kbbbbbbbbb.', '.bbbbbbbb..', '..bbbbb....'],
+        mark: (t, x, y) => { for (let i = 2; i < 17; i++) rect(t, x + i, y + (i < 5 || i > 13 ? 3 : 4), 1, 2, 'w'); }, tail: bushy('', 1.1) },
+      front: { headY: 7, cy: 21, rx: 6.6, ry: 5.8, leg: [2, 3], eye: [3, 4], big: true, mouthY: 9, tail: bushyF(''), rump: (t, y) => { line(t, 10, y - 1, 14, y + 3, 1, 'w'); line(t, 21, y - 1, 17, y + 3, 1, 'w'); },
+        face: ['.bb.....', 'bwwb....', 'bwbbbbbb', '.bwwwwbb', '.bbbbbbb', '.bbbbbbb', '.bbbbbbb', '.bbbbbbk', '..bbbbkk', '..bbbbbk', '...bbbbb'] }
+    },
+    tanuki: {
+      type: 'quad', puff: true, sock: true, small: true, belly: 's', chest: 's',
+      pal: { o: '#25180f', b: '#977552', l: '#bb9a70', s: '#664b34', w: '#ead7b4', k: '#2b1d14', e: '#fff', p: '#c08a78', r: '#c23b3b' },
+      side: { body: [10, 15, 15, 10], near: [12, 21], far: [14, 22], w: 2, head: [2, 10], eye: [4, 4], big: true, mouth: [2, 8, 2],
+        face: ['.....kk..kk.', '....kbbk.bbk', '...bbbbbbbbb', '..wwwbbbbbbb', '.wkkkkkbbbbb', 'wbkkkkkkbbbl', 'kwwkkkkbbbll', 'wwwwwbbbbll.', '.wwwwbbbll..', '...wwbbl....'],
+        mark: (t, x, y) => { rect(t, x + 3, y, 9, 2, 's'); rect(t, x + 2, y + 2, 2, 5, 'k'); }, tail: bushy('k') },
+      front: { headY: 8, cy: 22, rx: 6.4, ry: 5.6, leg: [1, 2], eye: [3, 5], big: true, mouthY: 10, tail: bushyF('k'),
+        face: ['.kk....', 'kbbk...', 'kbbbbbb', 'bbbbbbb', 'bwwwwbb', 'wkkkkbw', 'kkkkkbw', 'kkkkwww', 'lwwwwwk', '.lwwwww', '..lwwww', '....www'] }
+    },
+    macaque: {
+      type: 'quad', belly: 'w', chest: 'w', foot: 's', sleepx: 1,
+      pal: { o: '#33271a', b: '#a08a6a', l: '#bda685', s: '#74624a', w: '#e0d3b8', k: '#1f150d', e: '#fff', p: '#dd7a68', r: '#a8322c' },
+      side: { body: [11, 14, 13, 8], near: [12, 20], far: [14, 21], w: 3, head: [3, 6], eye: [2, 4], big: true, mouth: [1, 9, 3], neck: [1, 2, 6, 5, 5],
+        face: ['....bbbb..', '..bbbbbbb.', '.bbbbbbbbb', '.ppppbbbbb', 'ppppppbpbb', 'ppppppbpbb', 'ppppppbbbb', 'kppppbbbbb', 'pppppbbbb.', '.pppwwbb..', '..wwww....'], tail: (g, x, y) => part(g, t => { rect(t, x, y + 1, 2, 3, 'b'); rect(t, x - 1, y + 4, 2, 3, 'p'); }) },
+      front: { headY: 5, cy: 21, rx: 5.4, ry: 5.4, leg: [2, 3], eye: [3, 5], big: true, mouthY: 10, rump: (t, y) => { oval(t, 13.5, y + 2, 1.8, 2, 'p'); oval(t, 17.5, y + 2, 1.8, 2, 'p'); },
+        face: ['...bbbb', '..bbbbb', '.bbbbbb', '.bbbbbb', '.bbpppp', 'pbppppp', 'pbppppp', '.bppppp', '.bppppk', '.bbpppp', '..wpppp', '...wwww'], tail: (g, dy, sw, back) => { if (back) part(g, t => rect(t, 15, 17 + dy, 2, 3, 'b')); } }
+    },
+    boar: {
+      type: 'quad', belly: 's', chest: 'b', foot: 'k',
+      pal: { o: '#1b100a', b: '#76533f', l: '#957059', s: '#4a3124', w: '#f3e8d2', k: '#150c08', e: '#fff', p: '#d29a88', r: '#c23b3b' },
+      side: { body: [9, 13, 18, 11], near: [10, 22], far: [12, 24], w: 3, head: [0, 11], eye: [6, 4], big: true, mouth: [2, 9, 3], hump: (x, y) => [x + 5, y, 5, 2],
+        face: ['........bb..', '.......bbpb.', '.....bbbpbbb', '....bbbbbbbb', '..bbbbbbbbbb', 'pbbbbbbbbbbb', 'pbbbbbbbbbbb', 'pbbwbbbbbbb.', 'pbwwbbbbbb..', '..bbbbbb....'],
+        mark: (t, x, y) => { rect(t, x + 1, y, 12, 1, 's'); [2, 5, 8, 11].forEach(i => rect(t, x + i, y - 1, 1, 2, 's')); }, kidMark: (t, x, y) => [1, 3, 5].forEach(j => rect(t, x, y + j, 12, 1, 'w')), tail: (g, x, y, sw) => part(g, t => { rect(t, x, y + 3, 1, 4, 's'); put(t, x + (sw > 0 ? 1 : 0), y + 7, 'k'); }) },
+      front: { headY: 7, cy: 21, rx: 7, ry: 6, leg: [2, 3], eye: [2, 4], big: true, mouthY: 12, tail: thinF(4, 'k'),
+        face: ['bb......', 'bpbb....', '.bpbbsss', '.bbbbbbb', '.bbbbbbb', '.bbbbbbb', '.bbbbbbb', '..bbbbbb', '..bbbbbb', '..bbpppp', '..wbppkp', '..wbpppp', '...bbppp'].map(q => q.slice(0, 8)) }
+    },
+    badger: {
+      type: 'quad', sock: true, small: true, belly: 's', chest: 's',
+      pal: { o: '#241b12', b: '#a59175', l: '#c3b196', s: '#6d5b45', w: '#f3ead6', k: '#2f251c', e: '#fff', p: '#b98a7a', r: '#c23b3b' },
+      side: { body: [10, 17, 16, 8], near: [12, 22], far: [14, 23], w: 2, head: [0, 14], eye: [5, 3], big: true, mouth: [2, 7, 2],
+        face: ['........bb..', '....wwwbbb..', '..wwwwwwwbbb', '.wwwkkkkkwbb', 'wwwkkkkkkwbb', 'kwwwwkkwwbb.', 'wwwwwwwwwb..', '..wwwwwb....'], tail: (g, x, y, sw) => part(g, t => { oval(t, x + 1.5, y + 3 - Math.max(sw, 0), 2, 1.6, 'l'); }) },
+      front: { headY: 12, cy: 23, rx: 6.4, ry: 4.8, leg: [2, 2], eye: [2, 4], big: true, mouthY: 9,
+        face: ['.bb...', '.bbwww', 'bbwwww', 'bkkwww', 'kkkkww', 'kkkkww', '.kkwww', '.wwwww', '..wwwk', '..wwwk', '...www'], tail: (g, dy, sw, back) => { if (back) part(g, t => oval(t, 15.5 + sw, 22 + dy, 1.8, 2.4, 'l')); } }
+    },
+    musasabi: {
+      type: 'quad', puff: true, small: true, belly: 'w', chest: 'w', foot: 's', glide: true,
+      pal: { o: '#2a1c13', b: '#8b6d52', l: '#ae8e6e', s: '#5e4634', w: '#f3e8d5', k: '#1a100a', e: '#fff', p: '#c99383', r: '#c23b3b' },
+      side: { body: [11, 18, 12, 8], near: [12, 20], far: [14, 21], w: 2, head: [4, 12], eye: [3, 3], big: true, mouth: [2, 7, 2],
+        face: ['......bb..', '....bbpb..', '..bbbbbbb.', '.bbbbbbbbb', '.bbbbbbbbb', 'kbbbwbbbbb', 'wwwwwbbbb.', '.wwwbbbb..'], mark: (t, x, y) => rect(t, x + 1, y + 6, 10, 1, 'w'), tail: (g, x, y, sw) => part(g, t => { oval(t, x + 1, y + 4, 2.4, 2, 'b'); oval(t, x + 4, y - 1 + sw * .4, 2.6, 5.6, 'b'); oval(t, x + 4, y - 5 + sw, 2.4, 2, 'l'); }) },
+      front: { headY: 9, cy: 23, rx: 5.6, ry: 4.8, leg: [1, 2], eye: [2, 4], big: true, mouthY: 9, tail: (g, dy, sw, back) => part(g, t => { const x = back ? 15.5 + sw : 22; oval(t, x, 18 + dy, 2.6, 6.4, 'b'); oval(t, x, 14 + dy, 1.6, 2, 'l'); }),
+        face: ['.bb...', 'bpb...', 'bpbbbb', 'bbbbbb', 'bbbbbb', 'bbbbbb', 'wbbbbb', 'wwbbbk', 'bwwwww', '.wwwww', '..wwww'] }
+    },
+    marten: {
+      type: 'quad', puff: true, small: true, sock: true, belly: 'l', chest: 'y',
+      pal: { o: '#3a230b', b: '#dda033', l: '#f3c264', s: '#a9731d', w: '#fcf3df', k: '#2d1e12', e: '#fff', p: '#d59a83', r: '#c23b3b', y: '#f0b23e' },
+      side: { body: [11, 18, 14, 6], near: [12, 21], far: [14, 22], w: 2, head: [3, 11], eye: [3, 3], big: true, mouth: [2, 6, 2], neck: [1, 1, 5, 4, 4],
+        face: ['.....bb.bb', '....bwbbwb', '..wwwwwwbb', '.wwwwwwwbb', '.wwwwwwbbb', 'kwwwwwwbbb', 'wwwwwbbbb.', '.wwwbbb...'], tail: bushy('w') },
+      front: { headY: 11, cy: 23, rx: 4.6, ry: 4.6, leg: [1, 2], eye: [2, 4], big: true, mouthY: 8, tail: bushyF('w'),
+        face: ['.bb...', 'bwwb..', 'bwwbbb', '.bwwww', 'wwwwww', 'wwwwww', 'wwwwww', '.wwwwk', '.wwwww', '..wwww'] }
+    },
+    leopardcat: {
+      type: 'quad', small: true, belly: 'w', chest: 'w', foot: 'l',
+      pal: { o: '#2b1d10', b: '#b39464', l: '#d0b485', s: '#6b4f2d', w: '#f8eed8', k: '#1c120a', e: '#fff', p: '#cf8d7e', r: '#c23b3b' },
+      side: { body: [11, 17, 13, 7], near: [12, 20], far: [14, 21], w: 2, head: [3, 10], eye: [3, 4], big: true, mouth: [2, 8, 2],
+        face: ['....bb..bb', '....bpb.pb', '...bbbbbbb', '..bbsbsbbb', '..bbbbbbbb', '.bbbbbbbbb', 'pwwbbbssb.', 'wwwwbbbbb.', '.wwwbbbb..'], mark: spots([[2, 1], [4, 3], [6, 1], [8, 3], [10, 1], [11, 4], [3, 5], [7, 5]], 's'),
+        tail: (g, x, y, sw) => part(g, t => { line(t, x, y + 1, x + 4, y + 4 - sw, 3, 'b'); oval(t, x + 6, y + 3 - sw * 2, 1.8, 2.4, 'b'); put(t, x + 3, y + 3 - sw, 's'); put(t, x + 6, y + 3 - sw * 2, 's'); }) },
+      front: { headY: 9, cy: 23, rx: 4.8, ry: 4.6, leg: [1, 2], eye: [2, 5], big: true, mouthY: 9, tail: (g, dy, sw, back) => part(g, t => { const x = back ? 15.5 + sw : 22; oval(t, x, 21 + dy, 1.8, 4.4, 'b'); put(t, x, 19 + dy, 's'); put(t, x, 22 + dy, 's'); }),
+        face: ['bb....', 'bpb...', 'bpbbbb', 'bbbwsw', 'bbbwsw', 'bbbbbb', 'bbbbbb', 'sbbbbb', 'bbbwwp', '.wwwww', '..wwww'] }
+    },
+    dormouse: {
+      type: 'quad', puff: true, small: true, belly: 'w', chest: 'w', foot: 'p', ball: ['b', 'l'],
+      pal: { o: '#33200f', b: '#bb9263', l: '#d8b688', s: '#8a6740', w: '#f8ecd6', k: '#2a190d', e: '#fff', p: '#dd9f8d', r: '#c23b3b' },
+      side: { body: [12, 21, 10, 6], near: [13, 18], far: [14, 19], w: 2, head: [6, 16], eye: [2, 2], big: true, mouth: [1, 6, 2],
+        face: ['....bb..', '..bbbpb.', '.bbbbbbb', '.bbbbbbb', 'pbbbbbbb', 'wwwbbbb.', '.wwbbb..'], mark: (t, x, y) => rect(t, x, y, 10, 1, 'k'), tail: (g, x, y, sw) => part(g, t => { oval(t, x + 2, y + 1, 2.4, 2, 'b'); oval(t, x + 4, y - 2 + sw, 2.2, 3, 'b'); }) },
+      front: { headY: 14, cy: 24.6, rx: 4.4, ry: 3.6, leg: [1, 2], eye: [1, 3], big: true, mouthY: 7, tail: (g, dy, sw, back) => part(g, t => oval(t, back ? 15.5 + sw : 21, 21 + dy, 2.2, 3.8, 'b')), rump: (t, y) => rect(t, 15, y - 3, 2, 6, 'k'),
+        face: ['.bb..', 'bpbbb', 'bbbbk', 'bbbbk', 'bbbbb', 'wbbbb', 'wwwwp', '.wwww', '..www'] }
+    }
+  });
+  // 今ある型から色と一部を変えて作る動物
+  S.arctichare = { ...S.rabbit, pal: { o: '#4b5668', b: '#f3f6f8', l: '#ffffff', s: '#c9d4de', w: '#ffffff', k: '#20262f', e: '#fff', p: '#e9b9b4', r: '#c23b3b' }, side: { ...S.rabbit.side, face: S.rabbit.side.face.map((q, i) => i ? q : q.replace(/b/g, 'k')) }, front: { ...S.rabbit.front, face: S.rabbit.front.face.map((q, i) => i ? q : q.replace(/b/g, 'k')) } };
+  S.snowyowl = { type: 'bird', pal: { o: '#4b5563', b: '#f6f8f9', l: '#ffffff', s: '#d3dbe1', w: '#ffffff', k: '#15191f', e: '#ffd23f', p: '#3a4048', r: '#c23b3b', y: '#e8ddc4' } };
+  S.walrus = { fn: (v, P) => walrus(v, P), pal: { o: '#3a1f17', b: '#a86f58', l: '#c99178', s: '#7c4b3a', w: '#e5bfa6', k: '#190d09', e: '#fff', p: '#d8a7a0', r: '#c2505a', i: '#fffbe9' } };
+  const BIRDS = {
+    // by 体の高さ、leg 足の太さ、nw 首の太さ、neck 首の通り道（横向き）、hd 頭 [x, y, 半径]、bill くちばし [長さ, 太さ]
+    ostrich: { by: 15, rx: 7, ry: 4.8, leg: 2, nw: 2, neck: [[13, 13], [11, 8], [11, 4]], hd: [10, 3, 2.2], bill: [3, 1], runs: true, tail: t => oval(t, 26, 14, 2.6, 2.4, 'w'), wing: 'w', pal: { o: '#1d1512', b: '#332c2b', l: '#4b4341', s: '#1f1a1a', w: '#faf6ec', k: '#120d0b', e: '#fff', p: '#d9a28e', r: '#c23b3b', n: '#e2b09c', h: '#e2b09c', y: '#d98f6c', f: '#332c2b' } },
+    shoebill: { by: 16, rx: 6.4, ry: 5, leg: 1, nw: 3, neck: [[13, 14], [12, 10]], hd: [11, 8, 3.6], bill: [6, 4], tail: t => oval(t, 25, 18, 2.4, 1.6, 's'), wing: 's', crest: true, pal: { o: '#26303b', b: '#8795a5', l: '#a9b5c2', s: '#647282', w: '#d5dce2', k: '#141a21', e: '#ffe39a', p: '#59636e', r: '#b5434a', n: '#8795a5', h: '#93a1b0', y: '#d9b98c', f: '#4d5a68' } },
+    swan: { by: 22, rx: 8, ry: 4.8, leg: 2, nw: 2, neck: [[12, 21], [9, 17], [11, 11]], hd: [10, 9, 2.6], bill: [4, 2], swim: true, tail: t => { rect(t, 25, 19, 3, 2, 'b'); }, wing: 's', pal: { o: '#4b5668', b: '#fbfcfc', l: '#ffffff', s: '#d5dee6', w: '#ffffff', k: '#1c212b', e: '#fff', p: '#3b3f48', r: '#c23b3b', n: '#fbfcfc', h: '#fbfcfc', y: '#f6c12f', f: '#fbfcfc' } },
+    pelican: { by: 21, rx: 7.6, ry: 5.2, leg: 2, nw: 3, neck: [[12, 20], [10, 15], [12, 10]], hd: [11, 8, 2.9], bill: [8, 2], pouch: true, swim: true, tail: t => rect(t, 24, 21, 3, 2, 's'), wing: 'l', pal: { o: '#6a3d42', b: '#fbe0da', l: '#fff2ee', s: '#e8b9b2', w: '#fff', k: '#2a1a1c', e: '#fff', p: '#f0a35e', r: '#c23b3b', n: '#fbe0da', h: '#fbe0da', y: '#f4b740', f: '#4a4146' } },
+    kingfisher: { by: 23, rx: 4.6, ry: 4, leg: 1, nw: 5, neck: [[14, 21], [13, 19]], hd: [12, 17, 3.8], bill: [6, 1], belly: 'c', tail: t => rect(t, 21, 23, 4, 2, 's'), wing: 's', cheek: true, dots: true, pal: { o: '#0f2f3f', b: '#2aa6b8', l: '#6fdbe4', s: '#177f9c', w: '#fdf8ea', k: '#101820', e: '#fff', p: '#e2654a', r: '#c23b3b', n: '#2aa6b8', h: '#2aa6b8', y: '#23282e', f: '#1c6f8c', c: '#ee8f3c' } },
+    stork: { by: 15, rx: 6.6, ry: 4.4, leg: 1, nw: 2, neck: [[13, 14], [10, 10], [11, 7]], hd: [10, 5, 2.5], bill: [6, 2], tail: t => oval(t, 24, 16, 3, 2.2, 'k'), wing: 'k', pal: { o: '#39404b', b: '#fbfbf7', l: '#ffffff', s: '#d9dedf', w: '#ffffff', k: '#23272e', e: '#fff', p: '#d9483b', r: '#d9483b', n: '#fbfbf7', h: '#fbfbf7', y: '#2f343b', f: '#23272e' } },
+    pheasant: { by: 21, rx: 6.6, ry: 4.4, leg: 1, nw: 3, neck: [[12, 20], [11, 16]], hd: [10, 14, 2.6], bill: [2, 1], face: 'r', tail: t => { line(t, 24, 20, 31, 15, 2, 't'); [[26, 19], [28, 17], [30, 16]].forEach(([x, y]) => put(t, x, y, 'k')); }, wing: 'w', pal: { o: '#10241c', b: '#1f7a55', l: '#3fae7e', s: '#14563d', w: '#b9a06a', k: '#1c1712', e: '#ffd23f', p: '#8f7a62', r: '#e0332c', n: '#27489c', h: '#1d5f7a', y: '#e2d6b2', f: '#8d7a4e', t: '#c0a368' } }
+  };
+  Object.entries(BIRDS).forEach(([id, o]) => { S[id] = { fn: (v, P) => bird(v, P, o), pal: o.pal, bird: o }; });
+  // ===== 鳥の共通の型：首・足・くちばしの長さを変えて、いろいろな鳥にする =====
+  function bird(v, P, o) {
+    const g = grid(), f = P.f, act = P.act, run = act === 'run', fly = run && !o.runs, joy = act === 'joy', hang = act === 'held', lie = act === 'sleep', shut = lie || act === 'sad', go = act === 'walk' || act === 'sad' || run && o.runs;
+    const st = go ? [0, 2, 0, -2][f] * (run ? 2 : 1) * (o.by > 20 ? .5 : 1) : 0, br = lie && (f === 1 || f === 2) ? 1 : 0, y = lie ? G - o.ry - 1 : fly ? Math.min(o.by, 18) : o.by - (go ? f % 2 : 0), dy = y - o.by, up = f % 2;
+    const low = act === 'sad' ? 3 : act === 'cry' ? -(f % 2) : 0, lw = o.leg, C = o.belly;
+    if (v === 'side') {
+      const H = o.hd, r = H[2];
+      if (fly) part(g, t => line(t, 21, y + 2, 28, y + 4, lw, 'p'));
+      else if (!lie) { [[19, st, 's'], [16, -st, 'p']].forEach(([x, d, c]) => part(g, t => { const q = lw > 1 ? 'p' : c === 's' ? 'p' : c, lift = go && d > 0 ? 1 : 0; line(t, x, y + o.ry - 1, x + d, 28 - lift, lw, q); rect(t, x + d - 2, 28 - lift, 3 + (lw > 1 ? 1 : 0), 1, q); })); }
+      const T = grid(); part(T, t => o.tail(t)); T.forEach((c, i) => { if (c) put(g, i % F, (i / F | 0) + dy, c); });
+      part(g, t => { oval(t, 18, y, o.rx, o.ry, 'b'); if (C) oval(t, 15.4, y + 1.6, o.rx - 1, o.ry - 1.6, C); });
+      let hx = H[0], hy = H[1] + dy + low, pts = o.neck.map(([a, b], i) => [a, b + dy + (i === o.neck.length - 1 ? low : 0)]);
+      if (act === 'eat') { hx = Math.max(6 + (o.bill[0] > 5 ? 1 : 0), 11 - (o.by > 20 ? 3 : 2)); hy = 25 - f % 2 - (o.bill[1] > 3 ? 1 : 0); pts = [[12, y], [hx + 1, Math.round((y + hy) / 2)], [hx, hy - 1]]; }
+      else if (lie) { hx = 14; hy = y - o.ry - r + 1 + br; pts = [[12, y - 1], [12, hy + 1]]; }
+      else if (fly) { hx = 6 + (o.bill[0] > 5 ? 2 : 0); hy = y - 3; pts = [[13, y - 1], [hx + 2, hy]]; }
+      else if (run) { hx -= 2; hy += 1; pts[pts.length - 1][0] -= 2; }
+      part(g, t => { for (let i = 1; i < pts.length; i++) line(t, ...pts[i - 1], ...pts[i], o.nw, 'n'); });
+      if (o.nw > 1) { const [a, b] = pts[0]; oval(g, a + 1, b + 1, o.nw * .6, o.nw * .6, 'b'); }
+      if (o.crest) part(g, t => line(t, hx + r, hy - 2, hx + r + 2, hy - 3 + (joy ? -1 : 0), 1, 's'));
+      const [bl, bw] = o.bill, open = act === 'cry' && f ? 1 : 0, down = act === 'eat' || lie, x0 = Math.round(hx - r), yb = Math.round(hy);
+      part(g, t => {
+        if (lie) { rect(t, x0 - 1, yb + 1, Math.min(bl, 3), bw, 'y'); return; }
+        rect(t, x0 - bl + 1, yb - (bw > 2 ? 1 : 0) - open, bl, bw, 'y'); if (open || o.pouch) rect(t, x0 - bl + 2, yb + bw - (bw > 2 ? 1 : 0) + (open && !o.pouch ? 0 : 0), bl - 1, o.pouch ? 2 : 1, o.pouch ? 'p' : 'y');
+      });
+      if (open) rect(g, x0 - bl + 3, yb + bw - (bw > 2 ? 1 : 0) - 1, Math.max(1, bl - 3), 1, 'r');
+      if (bw > 3 && !lie) { put(g, x0 - bl + 1, yb + 2 - open, 'k'); rect(g, x0 - bl + 2, yb + 1 - open, bl - 2, 1, 's'); }
+      part(g, t => { oval(t, hx, hy, r, r - .3, 'h'); if (o.cheek) { rect(t, hx + 1, hy + 1, 2, 2, 'w'); rect(t, hx - 1, hy + 1, 2, 2, 'c'); } if (o.face) rect(t, hx - 2, hy - 1, 3, 3, o.face); });
+      if (shut) rect(g, hx - 1, hy, 2, 1, 'k'); else if (r > 3) { rect(g, hx - 1, hy - 1, 2, 2, 'k'); put(g, hx - 1, hy - 1, 'e'); } else rect(g, hx - 1, hy - 1, 1, 2, 'k');
+      if (fly) part(g, t => { for (let i = 0; i < 9; i++) rect(t, 15 + (i >> 1), Math.round(y - 1 + (up ? -i * 1.2 : i)), 7 - (i >> 1), 2, i > 5 ? 'f' : o.wing === 'k' ? 'w' : 'l'); });
+      else { part(g, t => oval(t, C ? 20.4 : 19.6, y - (C ? 1 : .4), o.rx - 2.4, o.ry - 2, o.wing)); if (o.wing === 'k') oval(g, 18, y - 1.4, o.rx - 3.4, o.ry - 3, 'b'); if (o.dots) [[18, -1], [20, 0], [22, -1]].forEach(([a, b]) => put(g, a, Math.round(y + b), 'l')); if (o.face) [[17, 0], [20, 1], [22, -1]].forEach(([a, b]) => rect(g, a, Math.round(y + b), 1, 1, 'k')); }
+      return g;
+    }
+    const back = v === 'up', hy = Math.round(o.hd[1] + dy + low + (o.by > 20 ? 0 : 0)), r = o.hd[2] + .4, h1 = hang ? 2 : 0, ny = Math.round(hy + r - 1);
+    part(g, t => { rect(t, 13, y + o.ry - 1, lw, 29 - y - o.ry + (st > 0 ? -1 : 0) + h1, 'p'); rect(t, 18, y + o.ry - 1, lw, 29 - y - o.ry + (st < 0 ? -1 : 0) + h1, 'p'); });
+    const top = () => {
+      part(g, t => { if (y - ny > 0) rect(t, 16 - (o.nw >> 1), ny, Math.max(2, o.nw), Math.round(y - ny), 'n'); });
+      if (o.crest) part(g, t => rect(t, 15, hy - r - 1, 2, 2, 's'));
+      part(g, t => { oval(t, 15.5, hy, r + .4, r, 'h'); if (!back && o.cheek) { rect(t, 11, hy + 1, 2, 2, 'w'); rect(t, 19, hy + 1, 2, 2, 'w'); } if (!back && o.face) { rect(t, 13, hy - 1, 2, 3, o.face); rect(t, 17, hy - 1, 2, 3, o.face); } });
+      if (back) return;
+      const [bl, bw] = o.bill, w2 = bw > 3 ? 6 : 2, n = Math.max(2, Math.min(6, bl - (bw > 3 ? 1 : 0)));
+      part(g, t => { rect(t, 16 - w2 / 2, hy + 1, w2, n, 'y'); if (o.pouch) rect(t, 15, hy + 2, 2, n + 1, 'p'); if (bw > 3) rect(t, 15, hy + n, 2, 1, 'k'); }); if (act === 'cry' && f) rect(g, 15, hy + 1 + n, 2, 1, 'r');
+      const e = r > 3 ? 3 : 2, a = 15 - e, b = 15 + e; if (joy) { eye(g, a, hy - 1, 'happy'); eye(g, b + 1, hy - 1, 'happy'); } else if (shut) { rect(g, a, hy, 2, 1, 'k'); rect(g, b, hy, 2, 1, 'k'); } else { rect(g, a, hy - 1, r > 3 ? 2 : 1, 2, 'k'); rect(g, b + (r > 3 ? 0 : 1), hy - 1, r > 3 ? 2 : 1, 2, 'k'); if (r > 3) { put(g, a, hy - 1, 'e'); put(g, b, hy - 1, 'e'); } }
+    };
+    if (back) top();
+    if (fly || joy) [-1, 1].forEach(sd => part(g, t => { for (let i = 0; i < 9; i++) rect(t, sd > 0 ? 20 + i : 11 - i, Math.round(y - 1 + (up ? -i * .8 : i * .5)), 1, 6 - (i >> 1), i > 5 ? 'f' : o.wing === 'k' ? 'w' : 'l'); }));
+    part(g, t => { oval(t, 15.5, y, Math.min(o.rx, 6.4), o.ry, 'b'); if (!back) oval(t, 15.5, y + 1, Math.min(o.rx, 6) - 2, o.ry - 1.4, C || (o.wing === 'w' && !o.face ? 'b' : 'l')); });
+    if (!fly && !joy) [-1, 1].forEach(sd => part(g, t => oval(t, 15.5 + sd * Math.min(o.rx, 6), y, 1.6, o.ry - 1.6, o.wing)));
+    if (back) { part(g, t => oval(t, 15.5, y + o.ry - 1.6, 2, 1.8, id2tail(o))); return g; }
+    top(); return g;
+  }
+  const id2tail = o => o.wing === 'w' && !o.face ? 'w' : o.face ? 't' : o.wing === 'k' ? 'k' : 's';
+  // セイウチ：アザラシの型に、牙とひげを足す
+  function walrus(v, P) {
+    const g = seal(v, P), f = P.f, act = P.act, go = act === 'walk' || act === 'run' || act === 'sad', q = go ? SIN[f] : 0, low = act === 'sad' ? 2 : act === 'cry' ? -2 * (f % 2) : 0;
+    if (v === 'up') return g;
+    if (v === 'side') { const hy = act === 'sleep' ? 23 + (f === 1 || f === 2 ? 1 : 0) : act === 'eat' ? 23 + f % 2 : 16 + low + (q > 0 ? 1 : 0), hx = act === 'sleep' || act === 'eat' ? 7 : 8; part(g, t => rect(t, hx - 4, hy + 3, 2, Math.min(5, 29 - hy - 3), 'i')); [0, 2].forEach(i => put(g, hx - 5 + i, hy + 1, 's')); return g; }
+    const hy = 14 + low; part(g, t => { rect(t, 12, hy + 4, 2, 5, 'i'); rect(t, 18, hy + 4, 2, 5, 'i'); }); rect(g, 12, hy + 3, 8, 2, 'w'); [12, 14, 17, 19].forEach(i => put(g, i, hy + 3, 's')); return g;
+  }
+  // 特別な姿：立って見はる、まるまって眠る、膜を広げて飛ぶ
+  function standUp(s, P, dir) {
+    const g = grid(), f = P.f, rows = mirror(s.front.face), hy = 5 - (f === 1 || f === 2 ? 1 : 0);
+    part(g, t => { line(t, 19, 26, 25, 28, 1, 'b'); rect(t, 25, 28, 2, 1, 'k'); }); part(g, t => { rect(t, 11, 27, 4, 2, 'b'); rect(t, 17, 27, 4, 2, 'b'); });
+    part(g, t => { oval(t, 15.5, 20.5, 4.4, 7.6, 'b'); oval(t, 15.5, 21, 2.6, 6, 'w'); }); part(g, t => { line(t, 11, 17, 13, 21, 2, 'l'); line(t, 19, 17, 17, 21, 2, 'l'); });
+    part(g, t => stamp(t, 10, hy, rows)); const [ex, ey] = s.front.eye; eye(g, 10 + ex, hy + ey, P.eye, true); eye(g, 20 - ex, hy + ey, P.eye, true); if (f) rect(g, 15, hy + s.front.mouthY, 2, 1, 'r'); return g;
+  }
+  function curl(s, P, k = 1) {
+    const g = grid(), [a, b] = s.ball, r = 6.4 * k + (P.f === 1 || P.f === 2 ? .5 : 0), cy = 28 - r;
+    part(g, t => { oval(t, 16, cy, r + 1, r, a); if (a === 's') for (let i = 0; i < 30; i++) { const q = i * 2.4, d = (i % 6) / 6 * r, x = Math.round(16 + Math.cos(q) * d), y = Math.round(cy + Math.sin(q) * d); if (at(t, x, y)) put(t, x, y, b); } else { oval(t, 15, cy + 1, r - 2, r - 3, b); line(t, 12, cy - r + 1, 20, cy - r + 1, 1, 'k'); } });
+    if (a === 's') for (let i = 0; i < 9; i++) { const q = Math.PI + i / 8 * Math.PI; put(g, 16 + Math.cos(q) * (r + 2), cy + Math.sin(q) * (r + 1), 's'); }
+    else part(g, t => { for (let i = 0; i < 9; i++) rect(t, 11 + i, Math.round(cy + 1 + Math.sin(i / 3) * 1.5), 2, 3, 's'); });
+    const fx = Math.round(16 - r + 1); part(g, t => oval(t, fx + 2, cy + 2, 2.4, 1.8, a === 's' ? 'b' : 'l')); rect(g, fx + 1, Math.round(cy + 2), 2, 1, 'k'); put(g, fx - 1, Math.round(cy + 3), a === 's' ? 'k' : 'p'); return g;
+  }
+  function glide(s, P, dir) {
+    const g = grid(), f = P.f, w = f % 2, side = dir === 1 || dir === 2, X = side ? (a, b) => [b, a] : (a, b) => [a, b];   // 縦に描いて、横向きは軸を入れかえる
+    const P2 = (t, a, b, c) => { const [x, y] = X(a, b); put(t, x, y, c); }, hd = dir === 0 ? -1 : 1, cy = 15, Y = j => cy + j * hd;
+    part(g, t => { for (let j = 9; j < 17; j++) for (let i = -2; i <= 2; i++) P2(t, 15.5 + i + (j > 12 ? SIN[f] : 0), Y(j), j > 14 ? 'l' : 'b'); });
+    part(g, t => { for (let j = -6; j <= 8; j++) { const k = 10 + w - Math.abs(j - 1) * .15 - (j > -4 && j < 6 ? 1.6 : 0); for (let i = -k; i <= k; i++) P2(t, 15.5 + i, Y(j), Math.abs(i) > k - 2 ? 'w' : Math.abs(i) < 4 ? 'b' : 'l'); } });
+    part(g, t => { for (let j = -12; j < -5; j++) for (let i = -4; i <= 4; i++) if ((i / 4.4) ** 2 + ((j + 8.6) / 3.6) ** 2 <= 1) P2(t, 15.5 + i, Y(j), 'b'); });
+    if (dir !== 3) [-2, 2].forEach(i => { P2(g, 15.5 + i, Y(-9), 'k'); P2(g, 15.5 + i, Y(-10), 'k'); }); P2(g, 15.5, Y(-12), 'k'); return g;
+  }
+
   // ===== 鳥の型（フクロウ） =====
   function owl(view, P) {
     const g = grid(), dy = (P.dy || 0), fly = P.fly, y = 18 + dy;
@@ -1207,21 +1799,26 @@ const Sprites = (() => {
       front: { ...s.front, headY: 8, eye: [2, 4], mouthY: 8, headFn: null, face: ['.bb....', 'bppb...', 'bpbbbbb', '.bbbbbb', '.bbbbbb', '.bbbbbb', '.bbbbbk', '.bbbwwk', '..bwwww', '...wwww'] } }),
     deer: s => ({ ...s, horn: null }),
     reindeer: s => ({ ...s, horn: ['.........', '.........', '....h..h.', '....hh.h.', '.....hhh.', '....h....'], fhorn: ['........', '........', '..h..h..', '..hh.h..', '...hhh..', '.....h..'] }),
-    capybara: s => ({ ...s, side: { ...s.side, over: null } })
+    capybara: s => ({ ...s, side: { ...s.side, over: null } }),
+    moose: s => ({ ...s, horn: null }),
+    ostrich: s => ({ ...s, pal: { ...s.pal, b: '#9a8a78', l: '#b5a591', s: '#75675a', w: '#d6cab6', o: '#33291f', n: '#c9b7a4', h: '#c9b7a4', f: '#8a7a69' } }),
+    snowyowl: s => ({ ...s, pal: { ...s.pal, s: '#7d7466', l: '#a9a091' } }),
+    kingfisher: s => ({ ...s, pal: { ...s.pal, y: '#d8503c' } }),
+    pheasant: s => ({ ...s, pal: { ...s.pal, o: '#3a2a1a', b: '#c3a273', l: '#dcc199', s: '#8f7147', w: '#a98a5c', n: '#c3a273', h: '#c3a273', r: '#cfb083', t: '#b8976a', f: '#8f7147' } })
   };
   const shrink = (rows, k, right) => { const H = Math.round(rows.length * k), W = Math.round(rows[0].length * k); return Array.from({ length: H }, (_, j) => { const r = rows[Math.min(rows.length - 1, Math.floor((j + .5) / k))]; return Array.from({ length: W }, (_, i) => right ? r[r.length - 1 - Math.min(r.length - 1, Math.floor((W - 1 - i + .3) / k))] : r[Math.min(r.length - 1, Math.floor((i + .3) / k))]).join(''); }); };
-  const masked = fn => fn && ((t, ...a) => { const u = grid(); fn(u, ...a); u.forEach((c, i) => { if (c && t[i]) t[i] = c; }); });
+  const masked = fn => fn && ((t, ...a) => { const u = grid(); t.forEach((c, i) => { u[i] = c; }); fn(u, ...a); u.forEach((c, i) => { if (c && t[i]) t[i] = c; }); });
   // 四つ足の赤ちゃん：親の型をもとに、頭を大きめ、体と足を小さくする
   // 比率：w,h 体、leg 足、lw 足の太さ、K 頭、F 正面の体、x 体の左端
   const BABY = { w: .6, h: .62, leg: .6, lw: .7, K: .8, F: .68, fl: .65, x: 15, n: .7 }, CHILD = { w: .8, h: .82, leg: .8, lw: .85, K: .9, F: .84, fl: .84, x: 12, n: .86 };
   function babyQuad(id, s, R = BABY) {
     const K = R.K, d = s.side, r = s.front, [bx, by, bw, bh] = d.body, w = Math.round(bw * R.w), h = Math.max(5, Math.round(bh * R.h)), legs = Math.max(3, Math.round((G - by - bh) * R.leg)), x = R.x, y = G - legs - h, lw = Math.max(2, Math.round(d.w * R.lw));
-    const puff = ['squirrel', 'fox', 'arcticfox'].includes(id), face = shrink(d.face, K), ff = shrink(r.face, K, true), cy = Math.round(G - (G - r.cy) * R.F), ry = r.ry * R.F, rx = r.rx * R.F;
+    const puff = s.puff || ['squirrel', 'fox', 'arcticfox'].includes(id), face = shrink(d.face, K), ff = shrink(r.face, K, true), cy = Math.round(G - (G - r.cy) * R.F), ry = r.ry * R.F, rx = r.rx * R.F;
     const headY = Math.min(cy - Math.round(ry) - ff.length + 3, Math.round(cy - (r.cy - r.headY) * (id === 'giraffe' ? R.n : R === BABY ? .82 : .9)));
     return { ...s, horn: null, small: true,
       side: { ...d, body: [x, y, w, h], near: [x + 1, x + w - lw - 1], far: [x + 2, x + w - lw], w: lw, face, headFn: null, hump: null,
         head: [x + Math.round((d.head[0] - bx) * K), Math.min(y + Math.round((d.head[1] - by) * (R === BABY ? .74 : .87)), G - face.length)], eye: [Math.max(1, Math.round(d.eye[0] * K) - 1), Math.max(1, Math.round(d.eye[1] * K))], big: true, mouth: [Math.round(d.mouth[0] * K), face.length - 2, 2],
-        neck: d.neck && [1, 1, Math.round(d.neck[2] * K), Math.round(d.neck[3] * K), Math.max(3, d.neck[4] - 1)], mark: masked(d.mark),
+        neck: d.neck && [1, 1, Math.round(d.neck[2] * K), Math.round(d.neck[3] * K), Math.max(3, d.neck[4] - 1)], mark: R === BABY && d.kidMark ? masked(d.kidMark) : masked(d.mark), kid: R.K,
         over: id === 'elephant' ? (g, a, b) => part(g, t => { oval(t, a + 8, b + 4, 2.4, 3.6, 's'); oval(t, a + 8, b + 4, 1.2, 2, 'p'); }) : null,
         tail: (g, a, b, sw) => part(g, t => puff ? (oval(t, a + 1.5, b + 1, 2.2, 2.8, 'b'), id === 'fox' && oval(t, a + 2.4, b + 3, 1.2, 1.2, 'w')) : id === 'rabbit' ? oval(t, a + .5, b + 2, 1.3, 1.3, 'w') : line(t, a, b + 1, a + 1 + (sw > 0 ? 1 : 0), b + 3, 1, 'b')) },
       front: { ...r, headY, cy, rx, ry, leg: [1, Math.max(2, Math.round(r.leg[1] * R.fl))], face: ff, headFn: null, eye: [Math.max(1, Math.round(r.eye[0] * K)), Math.round(r.eye[1] * K)], big: true, mouthY: ff.length - 2, nose: id === 'lion' ? ff.length - 3 : 0, neck: r.neck && 3, neckMark: masked(r.neckMark), bodyMark: masked(r.bodyMark), rump: masked(r.rump),
@@ -1271,14 +1868,20 @@ const Sprites = (() => {
     const a = grid(), out = (x, y) => !at(g, x, y); g.forEach((c, i) => { const x = i % F, y = i / F | 0; a[i] = c === 'o' && (out(x - 1, y) || out(x + 1, y) || out(x, y - 1) || out(x, y + 1)) ? '' : c; });
     const r = grid(); part(r, t => { for (let y = 0; y < F; y++) for (let x = 0; x < F; x++) { const c = at(a, Math.round((x - 16) / k + 16), Math.round(G - 1 - (G - 1 - y) / k)); if (c) put(t, x, y, c); } }); return r;
   }
+  const OWN = ['ostrich', 'snowyowl', 'kingfisher', 'pheasant'];   // メスの色を自分で決めている動物
   function spec(key) {
     if (S[key]) return S[key];
     const [id, v] = key.split(':'), s = S[id], kid = v === 'c', fem = FEMALE[id] ? FEMALE[id](s) : s;
-    if (v === 'f') return S[key] = { ...fem, pal: tint(s.pal, ['lion', 'deer'].includes(id) ? .1 : ['polarbear', 'arcticfox'].includes(id) ? .22 : id === 'zebra' ? .3 : .2, { polarbear: [236, 205, 160], arcticfox: [198, 205, 226], zebra: [228, 190, 150], penguin: [150, 170, 215], seal: [255, 240, 225] }[id]) };
+    if (v === 'f' && OWN.includes(id)) return S[key] = { ...fem, fn: s.fn };
+    if (v === 'f') return S[key] = { ...fem, pal: tint(s.pal, ['lion', 'deer', 'moose'].includes(id) ? .1 : ['arctichare', 'swan', 'stork'].includes(id) ? .2 : ['polarbear', 'arcticfox'].includes(id) ? .22 : id === 'zebra' ? .3 : .2, { polarbear: [236, 205, 160], arcticfox: [198, 205, 226], zebra: [228, 190, 150], penguin: [150, 170, 215], seal: [255, 240, 225], arctichare: [206, 212, 230], swan: [214, 214, 236], stork: [240, 214, 190] }[id]) };
     if (kid) {   // 子ども：親に近い姿で、ひとまわり小さい
-      const pal = { flamingo: { ...s.pal, b: '#efc3c6', s: '#d79aa3', w: '#fbe6e4', p: '#c98f98' }, penguin: { ...s.pal, b: '#7d8896', s: '#66707e', y: '#cfc7a0' }, polarbear: s.pal, arcticfox: s.pal, zebra: { ...s.pal, k: '#4a3630' } }[id] || tint(s.pal, .1);
-      return S[key] = s.fn || s.type === 'bird' ? { fn: (q, P) => { const g = mini(frame(id, P.act, { down: 0, side: 1, up: 3 }[q], P.f), .8); if (id === 'flamingo' && q !== 'side' && ['walk', 'sad', 'cry', 'eat', 'held'].includes(P.act)) [14, 17].forEach(x => { rect(g, x, 22, 1, G - 22, 'p'); }); return g; }, pal } : { ...babyQuad(id, fem, CHILD), pal };
+      const pal = { flamingo: { ...s.pal, b: '#efc3c6', s: '#d79aa3', w: '#fbe6e4', p: '#c98f98' }, penguin: { ...s.pal, b: '#7d8896', s: '#66707e', y: '#cfc7a0' }, polarbear: s.pal, arcticfox: s.pal, zebra: { ...s.pal, k: '#4a3630' }, swan: { ...s.pal, b: '#c3c4c8', l: '#d6d7da', s: '#a3a5ab', w: '#cfd0d4', n: '#c3c4c8', h: '#c3c4c8', f: '#a3a5ab' }, ostrich: { ...FEMALE.ostrich(s).pal }, pheasant: { ...FEMALE.pheasant(s).pal }, snowyowl: { ...s.pal, s: '#8d8578', l: '#b5ad9f' } }[id] || tint(s.pal, .1);
+      return S[key] = s.fn || s.type === 'bird' ? { kid: .8, fn: (q, P) => { const g = mini(frame(id, P.act, { down: 0, side: 1, up: 3 }[q], P.f), .8); if (id === 'flamingo' && q !== 'side' && ['walk', 'sad', 'cry', 'eat', 'held'].includes(P.act)) [14, 17].forEach(x => { rect(g, x, 22, 1, G - 22, 'p'); }); if (['shoebill', 'stork'].includes(id) && q !== 'side' && !['sleep', 'run', 'joy'].includes(P.act)) [14, 17].forEach(x => { rect(g, x, 23, 1, G - 23, 'p'); }); return g; }, pal } : { ...babyQuad(id, fem, CHILD), pal };
     }
+    const chickPal = (b, s1, w, p, y, cap) => ({ ...s.pal, o: '#4a3d33', b, l: w, s: s1, w, p, y, k: cap || '#1b130d' });
+    const CH = { ostrich: chickPal('#c9a878', '#8f6f48', '#f0e2c6', '#c59a80', '#b98a68'), shoebill: chickPal('#b9c1c9', '#929ca7', '#e6eaee', '#6b747e', '#c9ad88'), swan: chickPal('#cfd0d3', '#aeb0b6', '#eceded', '#5a5f68', '#4a4f58'), pelican: chickPal('#8f8580', '#6d6461', '#b9b0aa', '#c08a62', '#d0a45c'), kingfisher: chickPal('#4f9fae', '#2f7488', '#f0a85e', '#c9705a', '#2b3036'), stork: chickPal('#f3f2ec', '#cfd0cb', '#ffffff', '#b9655a', '#3a3f46'), pheasant: chickPal('#c7a064', '#7d5c34', '#f2e2bd', '#c49a72', '#a58862'), snowyowl: chickPal('#b9bcc0', '#93979d', '#e9eaec', '#8d8f94', '#4a4f58') };
+    if (CH[id]) return S[key] = { fn: (q, P) => chick(q, P, { leg: { ostrich: 6, shoebill: 4, stork: 4, kingfisher: 1 }[id] || 2, face: id === 'snowyowl' }), pal: CH[id] };
+    if (id === 'walrus') return S[key] = { fn: pup, pal: { ...s.pal, b: '#96614c', s: '#6d4233' } };
     const pal = { zebra: { ...s.pal, k: '#6b4632', o: '#3a2a22' }, owl: { ...s.pal, b: '#d9d0c4', l: '#ece5da', s: '#b3a797', w: '#fbf7ef', p: '#d9a36a', y: '#e9a93f' }, penguin: { ...s.pal, b: '#b4bcc6', s: '#8d97a5', w: '#ffffff', p: '#5a626e', y: '#4a525e' }, flamingo: { ...s.pal, o: '#463c44', b: '#cfc9cd', s: '#aaa2a8', w: '#f1eef0', p: '#b98e98', y: '#55494f' }, seal: { ...s.pal, b: '#fbfbf8', s: '#cfd6dc', o: '#56616e' }, crocodile: tint(s.pal, .22, [235, 235, 120]) }[id] || tint(s.pal, .16);
     const fn = { owl: (q, P) => chick(q, P, { leg: 2, face: true }), penguin: (q, P) => chick(q, P, { leg: 2, cap: true }), flamingo: (q, P) => chick(q, P, { leg: 6 }), seal: pup, crocodile: (q, P) => mini(croc(q, P), .62) }[id];
     return S[key] = fn ? { fn, pal } : { ...babyQuad(id, fem), pal };
@@ -1297,6 +1900,8 @@ const Sprites = (() => {
   };
   function frame(key, act, dir, f) {
     const s = spec(key), id = key.split(':')[0], P = POSE[act](f, s.small ? 2 : 3);
+    const alt = s.type === 'quad' && (s.glide && act === 'run' ? 'glide' : s.ball && act === 'sleep' ? 'curl' : s.stand && act === 'cry' ? 'up' : '');
+    if (alt) { P.f = f; const k = s.side.kid ? s.side.kid === .8 ? .66 : .82 : 1, g = alt === 'glide' ? glide(s, P, dir) : alt === 'curl' ? curl(s, P, k) : standUp(S[id], P, dir), q = k < 1 && alt !== 'curl' ? mini(g, k) : g; return dir === 2 ? flip(q) : q; }
     if (s.fn) { P.f = f; P.act = act; const g = s.fn(act === 'joy' || act === 'held' ? 'down' : ['down', 'side', 'side', 'up'][dir], P); return dir === 2 && act !== 'joy' && act !== 'held' ? flip(g) : g; }
     if (s.type === 'bird') {
       if (act === 'run') { P.fly = f % 2; P.dy = [-5, -6, -5, -4][f]; }
@@ -1310,8 +1915,8 @@ const Sprites = (() => {
       return dir === 2 ? flip(g) : g;
     }
     if (act === 'joy' || act === 'held') return quadFront(s, P);
-    if (act === 'eat') { const D = s.side, h = D.face.length; P.hdy = G - 1 - h - D.head[1] - P.bob * 2; if (id === 'deer' || id === 'zebra' || id === 'reindeer') P.hdx = 1; if (id === 'giraffe') P.hdx = 3; }
-    if (act === 'sleep') { const D = s.side, drop = G - D.body[1] - D.body[3]; P.hdy = G - D.face.length - D.head[1] - drop - P.bob; P.hdx = { deer: 2, bear: 1, zebra: 2, giraffe: 3, reindeer: 2, polarbear: 1 }[id] || 0; }
+    if (act === 'eat') { const D = s.side, h = D.face.length; P.hdy = G - 1 - h - D.head[1] - P.bob * 2; if (id === 'deer' || id === 'zebra' || id === 'reindeer') P.hdx = 1; if (id === 'giraffe') P.hdx = 3; if (s.eatx) P.hdx = s.eatx; }
+    if (act === 'sleep') { const D = s.side, drop = G - D.body[1] - D.body[3]; P.hdy = G - D.face.length - D.head[1] - drop - P.bob; P.hdx = { deer: 2, bear: 1, zebra: 2, giraffe: 3, reindeer: 2, polarbear: 1 }[id] || s.sleepx || 0; }
     if (dir === 1 || dir === 2) { const g = quadSide(s, P); return dir === 2 ? flip(g) : g; }
     return quadFront(s, P, dir === 3);
   }
@@ -1333,6 +1938,30 @@ const Sprites = (() => {
   const IP = { o: '#2c2214', g: '#4f8a3a', G: '#76b24c', d: '#2f5f33', D: '#204528', t: '#7a5230', T: '#a2743f', q: '#553619', r: '#d13b3b', R: '#f28a7a', w: '#fffdf6', e: '#e8f2f8', E: '#bdd6e6', K: '#4b6682', a: '#8fd0e6', A: '#5aa9cf', z: '#8b5e3c', Z: '#6d4529', u: '#b7b2a6', U: '#8f897c', i: '#d9b65a', y: '#f6c945', Y: '#ffe9a0', b: '#4d74c4', c: '#d8772c', k: '#23170f', m: '#b9502d', n: '#e39a4a', v: '#c9bda5' };
   const tree = (w, h, trunk, blobs, extra) => { const g = grid(w, h); part(g, t => trunk(t)); part(g, t => blobs.forEach(b => oval(t, ...b))); if (extra) extra(g); return g; };
   const ITEM = {
+    // ===== すみか =====
+    treehole: () => { const g = grid(44, 50); part(g, t => { rect(t, 12, 12, 20, 36, 't'); rect(t, 26, 12, 6, 36, 'q'); rect(t, 14, 16, 2, 28, 'T'); line(t, 12, 44, 6, 47, 3, 't'); line(t, 30, 44, 36, 47, 3, 'q'); [[12, 9], [16, 11], [20, 8], [25, 10], [29, 9]].forEach(([x, y]) => rect(t, x, y, 3, 5, 't')); }); part(g, t => { line(t, 31, 20, 38, 14, 3, 't'); }); part(g, t => { oval(t, 39, 12, 4, 3, 'g'); oval(t, 38, 11, 2, 1, 'G'); }); part(g, t => oval(t, 21, 30, 6, 8, 'n')); oval(g, 21, 31, 4.6, 6.6, 'k'); oval(g, 21, 36, 3.6, 1.6, 'i'); rect(g, 17, 45, 9, 2, 'g'); return g; },
+    burrow: () => { const g = grid(50, 28); part(g, t => { oval(t, 24.5, 19, 23, 14, 'z'); rect(t, 0, 27, 50, 1, ''); }); oval(g, 17, 10, 9, 3, 'T'); [[8, 18], [14, 14], [38, 12], [42, 20], [6, 23], [33, 9]].forEach(([x, y]) => rect(g, x, y, 3, 1, 'Z')); [[10, 9], [20, 5], [30, 5], [40, 11], [4, 16]].forEach(([x, y]) => { rect(g, x, y - 2, 1, 3, 'g'); rect(g, x + 2, y - 3, 1, 4, 'G'); rect(g, x + 4, y - 1, 1, 2, 'g'); }); part(g, t => { oval(t, 25, 21, 10, 8, 'Z'); rect(t, 0, 27, 50, 1, ''); }); oval(g, 25, 22, 8, 6, 'k'); rect(g, 17, 26, 17, 1, 'Z'); return g; },
+    grassbed: () => { const g = grid(54, 24); part(g, t => oval(t, 26.5, 13, 25, 9.4, 'g')); oval(g, 26.5, 13, 20, 6.4, 'i'); oval(g, 25, 12, 16, 4.4, 'Y'); for (let i = 0; i < 22; i++) { const q = i / 22 * Math.PI * 2, x = 26.5 + Math.cos(q) * 23, y = 13 + Math.sin(q) * 8; line(g, x, y + 1, x + (i % 3 - 1) * 2, y - 4 - i % 2, 1, i % 2 ? 'G' : 'd'); } for (let i = 0; i < 16; i++) rect(g, 12 + (i * 11) % 30, 9 + (i * 5) % 8, 3, 1, i % 2 ? 'i' : 'n'); return g; },
+    cave: () => { const g = grid(62, 44); part(g, t => { oval(t, 18, 28, 17, 16, 'u'); oval(t, 42, 26, 18, 18, 'u'); oval(t, 30, 16, 18, 14, 'u'); rect(t, 1, 34, 60, 8, 'u'); oval(t, 48, 32, 12, 9, 'U'); oval(t, 28, 9, 11, 4, 'w'); }); [[10, 22], [16, 16], [44, 14], [50, 24], [8, 34]].forEach(([x, y]) => rect(g, x, y, 5, 1, 'U')); part(g, t => { oval(t, 29, 33, 13, 13, 'U'); rect(t, 0, 42, 62, 6, ''); }); oval(g, 29, 34, 10.6, 10.6, 'k'); rect(g, 18, 41, 23, 1, 'U'); rect(g, 20, 39, 18, 2, 'i'); [[4, 40], [54, 40], [46, 8]].forEach(([x, y]) => { rect(g, x, y - 3, 1, 4, 'g'); rect(g, x + 2, y - 2, 1, 3, 'G'); }); for (let y = 42; y < 44; y++) for (let x = 0; x < 62; x++) if (at(g, x, y) === 'k') put(g, x, y, ''); return g; },
+    baobab: () => { const g = grid(84, 82); part(g, t => { for (let y = 26; y < 78; y++) { const k = 11 + Math.sin((y - 26) / 52 * Math.PI) * 4 + (y > 70 ? (y - 70) * .9 : 0); rect(t, 42 - k, y, k * 2, 1, 'v'); rect(t, 42 + k * .35, y, k * .65, 1, 'U'); } [[34, 28, 14, 14], [40, 28, 30, 8], [44, 28, 56, 10], [48, 30, 70, 16], [32, 32, 8, 22]].forEach(([a, b, c, d]) => line(t, a, b, c, d, 4, 'v')); }); [[34, 40, 18], [42, 34, 30], [48, 50, 16]].forEach(([x, y, n]) => rect(g, x, y, 1, n, 'U')); part(g, t => [[13, 13, 12, 6], [30, 8, 13, 6], [56, 9, 14, 6], [71, 16, 11, 6], [8, 22, 8, 4]].forEach(b => oval(t, ...b, 'g'))); [[12, 11, 7, 2], [30, 6, 8, 2], [56, 7, 9, 2], [71, 14, 6, 2]].forEach(b => oval(g, ...b, 'G')); [[24, 77], [54, 78], [38, 78]].forEach(([x, y]) => rect(g, x, y, 5, 1, 'i')); return g; },
+    mudbed: () => { const g = grid(58, 24); part(g, t => { oval(t, 28.5, 12, 27, 9.6, 'z'); }); oval(g, 28.5, 12.6, 22, 6.6, 'Z'); oval(g, 26, 11, 14, 3, 'z'); [[16, 10], [34, 15], [24, 16], [40, 10]].forEach(([x, y]) => rect(g, x, y, 5, 1, 'n')); [[5, 9], [50, 8], [46, 19], [10, 19]].forEach(([x, y]) => { rect(g, x, y - 4, 1, 5, 'd'); rect(g, x + 2, y - 6, 1, 7, 'g'); rect(g, x + 4, y - 3, 1, 4, 'G'); }); return g; },
+    bank: () => { const g = grid(54, 32); part(g, t => { oval(t, 26.5, 22, 25, 18, 'i'); rect(t, 0, 30, 54, 3, ''); }); part(g, t => { oval(t, 26.5, 12, 22, 7, 'G'); rect(t, 6, 13, 42, 3, 'g'); }); for (let i = 0; i < 11; i++) rect(g, 6 + i * 4, 15 + i % 3, 2, 3, 'g'); [[10, 24], [40, 22], [44, 27], [32, 20]].forEach(([x, y]) => rect(g, x, y, 4, 1, 'T')); part(g, t => { oval(t, 23, 25, 7, 6, 'T'); rect(t, 0, 30, 54, 3, ''); }); oval(g, 23, 26, 5, 4, 'k'); part(g, t => oval(t, 41, 21, 3, 2.6, 'T')); oval(g, 41, 21, 2, 1.6, 'k'); return g; },
+    reednest: () => { const g = grid(54, 28); [[4, 4], [8, 0], [46, 2], [50, 7]].forEach(([x, y], i) => { line(g, x, 20, x + (i > 1 ? -1 : 1), y, 1, i % 2 ? 'g' : 'd'); part(g, t => rect(t, x - 1, y, 2, 5, 'm')); }); part(g, t => oval(t, 26.5, 17, 25, 8.6, 'T')); oval(g, 26.5, 16.4, 20, 5.6, 'q'); oval(g, 26.5, 16.4, 18, 4.6, 'i'); for (let i = 0; i < 26; i++) { const q = i / 26 * Math.PI * 2; rect(g, 26.5 + Math.cos(q) * 22 - 2, 17 + Math.sin(q) * 7, 5, 1, ['n', 't', 'i'][i % 3]); } [[16, 15], [28, 18], [34, 14], [22, 18]].forEach(([x, y]) => rect(g, x, y, 5, 1, 'Y')); return g; },
+    lodge: () => { const g = grid(64, 38); part(g, t => { oval(t, 31.5, 32, 30, 28, 't'); rect(t, 0, 36, 64, 3, ''); }); for (let i = 0; i < 46; i++) { const x = 6 + (i * 17) % 50, y = 8 + (i * 13) % 28; if (at(g, x, y) === 't' && at(g, x + 8, y) === 't') line(g, x, y + (i % 2 ? 3 : 0), x + 8, y + (i % 2 ? 0 : 3), 1, ['T', 'q', 'v', 'q'][i % 4]); } [[14, 12, 24, 3], [40, 5, 50, 13], [28, 1, 33, 8]].forEach(([a, b, c, d]) => part(g, t => line(t, a, b, c, d, 2, 'v'))); part(g, t => { oval(t, 31, 34, 9, 9, 'q'); rect(t, 0, 36, 64, 3, ''); }); oval(g, 31, 34, 7, 7, 'k'); rect(g, 22, 36, 20, 2, ''); return g; },
+    icebed: () => { const g = grid(62, 26); part(g, t => { oval(t, 30.5, 14, 29, 9.6, 'E'); }); oval(g, 30.5, 13, 27, 8, 'e'); oval(g, 29, 12.4, 20, 5, 'w'); [[14, 17], [36, 19], [44, 11], [22, 8]].forEach(([x, y]) => rect(g, x, y, 7, 1, 'a')); [[4, 12], [53, 10], [48, 18]].forEach(([x, y], i) => part(g, t => { line(t, x, y, x + 2, y - 7 - i, 3, 'e'); rect(t, x, y, 5, 2, 'E'); })); return g; },
+    snowbed: () => { const g = grid(56, 24); part(g, t => oval(t, 27.5, 12.6, 26, 9.4, 'e')); oval(g, 27.5, 13, 20, 6, 'E'); oval(g, 27.5, 14, 17, 4.4, 'v'); [[16, 13], [26, 16], [34, 12], [24, 12], [38, 15]].forEach(([x, y]) => rect(g, x, y, 4, 1, 'i')); oval(g, 14, 6.4, 7, 2, 'w'); oval(g, 40, 6.6, 8, 2, 'w'); return g; },
+    cedar: () => { const g = grid(50, 88); part(g, t => { rect(t, 21, 58, 8, 28, 't'); rect(t, 26, 58, 3, 28, 'q'); line(t, 20, 84, 16, 86, 2, 't'); line(t, 29, 84, 33, 86, 2, 'q'); }); rect(g, 23, 62, 1, 20, 'T'); [[72, 20], [58, 21], [44, 18], [30, 14], [17, 9]].forEach(([y, w]) => { part(g, t => { for (let j = 0; j < 17; j++) { const k = Math.round(w * Math.sqrt(j / 16)); rect(t, 24.5 - k, y - 16 + j, k * 2 + 1, 1, 'd'); } }); for (let i = -w + 3; i < w - 2; i += 4) rect(g, 25 + i, y - 4 - Math.abs(i) % 3, 2, 4, 'g'); for (let j = 3; j < 9; j++) { const k = Math.round(w * Math.sqrt(j / 16)); rect(g, 24.5 - k + 2, y - 16 + j, k * .7, 1, 'g'); } }); return g; },
+    nesttower: () => { const g = grid(48, 90); part(g, t => { rect(t, 21, 20, 5, 68, 'v'); rect(t, 24, 20, 2, 68, 'U'); }); [36, 52, 68].forEach(y => { rect(g, 19, y, 9, 1, 'U'); }); part(g, t => rect(t, 8, 18, 31, 3, 't')); part(g, t => { oval(t, 23.5, 13, 20, 6, 'q'); rect(t, 2, 6, 43, 2, ''); }); oval(g, 23.5, 9, 17, 2.4, 'i'); for (let i = 0; i < 22; i++) line(g, 4 + (i * 9) % 38, 10 + (i * 5) % 8, 9 + (i * 9) % 38, 12 + (i * 3) % 6, 1, ['T', 'n', 't'][i % 3]); part(g, t => { rect(t, 15, 85, 17, 3, 'g'); }); return g; },
+    // ===== 里山の植物と物 =====
+    kakinoki: () => tree(48, 58, t => { line(t, 23, 54, 23, 30, 5, 't'); line(t, 24, 36, 12, 24, 2, 't'); line(t, 25, 34, 36, 22, 2, 't'); rect(t, 26, 34, 2, 20, 'q'); rect(t, 19, 54, 13, 2, 't'); }, [[12, 22, 11, 9, 'g'], [35, 22, 11, 9, 'g'], [24, 13, 14, 11, 'g'], [24, 27, 13, 7, 'g'], [19, 8, 7, 4, 'G'], [34, 18, 6, 3, 'G'], [10, 18, 5, 3, 'G']], g => [[8, 25], [16, 17], [27, 10], [38, 25], [23, 27], [31, 21], [14, 29], [34, 14]].forEach(([x, y]) => { part(g, t => oval(t, x, y, 2.2, 1.8, 'c')); put(g, x - 1, y - 1, 'n'); rect(g, x - 1, y - 2, 3, 1, 'd'); })),
+    donguri: () => tree(56, 64, t => { rect(t, 24, 38, 8, 23, 't'); rect(t, 29, 38, 3, 23, 'q'); rect(t, 20, 60, 16, 2, 't'); }, [[14, 27, 13, 12, 'g'], [41, 27, 13, 12, 'g'], [27, 15, 18, 14, 'g'], [28, 33, 17, 9, 'g'], [22, 9, 9, 4, 'G'], [42, 22, 7, 3, 'G'], [11, 22, 6, 3, 'G'], [30, 39, 11, 2.4, 'd']], g => { [[10, 32], [20, 22], [33, 16], [44, 31], [28, 33], [37, 26]].forEach(([x, y]) => { rect(g, x, y, 2, 3, 'n'); rect(g, x - 1, y - 1, 4, 1, 'q'); }); [[16, 61], [40, 62], [36, 60]].forEach(([x, y]) => rect(g, x, y, 2, 1, 'n')); }),
+    bamboo: () => { const g = grid(46, 66); [[8, 8, 0], [15, 2, 1], [22, 6, 0], [29, 0, 1], [36, 9, 0]].forEach(([x, y, k]) => { part(g, t => rect(t, x, y, 3, 63 - y, k ? 'G' : 'g')); for (let j = y + 7; j < 62; j += 9) rect(g, x, j, 3, 1, 'd'); }); [[8, 14, -1], [15, 9, 1], [22, 18, -1], [29, 12, 1], [36, 17, 1], [15, 27, -1], [29, 32, 1], [22, 38, 1], [8, 34, -1], [36, 36, 1]].forEach(([x, y, d]) => { [0, 1, 2].forEach(i => part(g, t => line(t, x + 1 + d * 2, y + i * 2, x + 1 + d * (7 + i), y - 2 + i * 4, 1, i % 2 ? 'g' : 'G'))); }); rect(g, 6, 63, 36, 1, 'd'); return g; },
+    paddy: () => { const g = grid(62, 28); part(g, t => { rect(t, 5, 3, 52, 21, 'z'); rect(t, 2, 7, 58, 14, 'z'); }); rect(g, 7, 5, 48, 17, 'A'); rect(g, 4, 9, 54, 10, 'A'); rect(g, 9, 6, 40, 5, 'a'); [[14, 8, 7], [36, 7, 9], [26, 17, 6]].forEach(([x, y, n]) => rect(g, x, y, n, 1, 'w')); for (let j = 0; j < 4; j++) for (let i = 0; i < 9; i++) { const x = 9 + i * 5.4 + j % 2 * 2, y = 9 + j * 4; rect(g, x, y - 3, 1, 4, 'g'); put(g, x - 1, y - 3, 'G'); put(g, x + 1, y - 4, 'G'); } return g; },
+    scarecrow: () => { const g = grid(34, 44); part(g, t => { rect(t, 16, 14, 2, 29, 't'); rect(t, 3, 19, 28, 2, 't'); }); part(g, t => { rect(t, 10, 17, 14, 14, 'b'); rect(t, 5, 17, 24, 5, 'b'); rect(t, 10, 26, 14, 2, 'r'); }); [[11, 31], [15, 32], [19, 31], [22, 32]].forEach(([x, y]) => rect(g, x, y, 2, 3, 'i')); part(g, t => oval(t, 16.5, 11, 5, 4.6, 'v')); part(g, t => { rect(t, 7, 7, 20, 2, 'i'); rect(t, 11, 4, 12, 3, 'i'); rect(t, 14, 2, 6, 2, 'i'); }); [[14, 11], [19, 11]].forEach(([x, y]) => rect(g, x, y, 1, 2, 'k')); rect(g, 15, 14, 4, 1, 'k'); return g; },
+    insect: () => { const g = grid(13, 11); part(g, t => { oval(t, 6, 6, 4, 3, 'g'); rect(t, 1, 5, 2, 2, 'd'); }); rect(g, 5, 4, 5, 1, 'G'); rect(g, 6, 3, 1, 6, 'd'); [[4, 9], [7, 9], [9, 9]].forEach(([x, y]) => put(g, x, y, 'k')); put(g, 0, 3, 'k'); put(g, 1, 4, 'k'); put(g, 2, 5, 'w'); return g; },
+    kaki: () => { const g = grid(13, 12); part(g, t => oval(t, 6, 6.6, 4.8, 4, 'c')); rect(g, 3, 5, 2, 2, 'n'); rect(g, 4, 2, 5, 1, 'g'); rect(g, 5, 3, 3, 1, 'd'); rect(g, 6, 1, 1, 1, 'q'); return g; },
+    acorn: () => { const g = grid(11, 13); part(g, t => { oval(t, 5, 7.6, 3, 3.6, 'n'); }); part(g, t => { rect(t, 1, 3, 9, 3, 't'); rect(t, 5, 1, 1, 2, 'q'); }); rect(g, 2, 4, 2, 1, 'T'); rect(g, 5, 4, 2, 1, 'T'); rect(g, 3, 7, 1, 2, 'Y'); return g; },
+    shell: () => { const g = grid(14, 11); part(g, t => { oval(t, 6.5, 6, 5.4, 3.8, 'v'); rect(t, 5, 9, 4, 1, 'v'); }); [[3, 4, 5, 8], [6, 3, 6, 8], [10, 4, 8, 8]].forEach(([a, b, c, d]) => line(g, a, b, c, d, 1, 'U')); rect(g, 4, 3, 3, 1, 'w'); return g; },
     clover: () => { const g = grid(26, 13); [[5, 8], [13, 5], [20, 8], [9, 10], [17, 10]].forEach(([x, y]) => { rect(g, x, y, 1, 3, 'd'); oval(g, x - 1.6, y - 1, 1.6, 1.5, 'g'); oval(g, x + 1.6, y - 1, 1.6, 1.5, 'G'); oval(g, x, y - 3, 1.6, 1.5, 'G'); }); return g; },
     bush: () => { const g = grid(30, 22); part(g, t => { oval(t, 9, 13, 7, 7, 'g'); oval(t, 20, 13, 7.5, 7, 'g'); oval(t, 15, 9, 8, 7, 'g'); oval(t, 12, 7, 5, 3, 'G'); oval(t, 21, 10, 3, 2, 'G'); rect(t, 4, 18, 22, 2, 'd'); }); [[7, 12], [12, 14], [17, 9], [22, 14], [14, 5], [19, 17], [24, 10], [9, 8]].forEach(([x, y]) => { rect(g, x, y, 2, 2, 'r'); put(g, x, y, 'R'); }); return g; },
     appletree: () => tree(46, 56, t => { rect(t, 20, 34, 6, 20, 't'); rect(t, 24, 34, 2, 20, 'q'); rect(t, 17, 52, 12, 2, 't'); }, [[12, 24, 11, 10, 'g'], [33, 24, 11, 10, 'g'], [23, 14, 15, 13, 'g'], [23, 29, 14, 9, 'g'], [18, 9, 8, 5, 'G'], [32, 19, 6, 3, 'G'], [10, 20, 5, 3, 'G'], [28, 34, 8, 2.5, 'd']], g => [[9, 26], [18, 18], [29, 12], [35, 26], [23, 30], [14, 12]].forEach(([x, y]) => { oval(g, x, y, 2, 2, 'r'); put(g, x - 1, y - 1, 'R'); put(g, x, y - 3, 'q'); })),
@@ -1422,12 +2051,21 @@ const Sprites = (() => {
     oldtree: [{ g: '#f3b3c6', G: '#fbd7e0', d: '#dd8aa5', D: '#b9627f' }, null, { g: '#e39a3c', G: '#f2bd5c', d: '#c4602c', D: '#8f3f22' }, { g: '#f4f8fa', G: '#ffffff', d: '#c9d8e0', D: '#93a9b4' }],
     appletree: [{ G: '#f7cfda' }, null, { g: '#c98a35', G: '#e5b04c', d: '#94592a', D: '#6b3f20' }, { g: '#dbe6ea', G: '#ffffff', d: '#a9bfc9', D: '#7d949f' }],
     bush: [null, null, { g: '#b98a3a', G: '#d9ae55', d: '#7d5a28' }, { g: '#cfdde2', G: '#ffffff', d: '#8fa6b0' }],
+    kakinoki: [{ G: '#a5cf72' }, null, { g: '#c9672f', G: '#e39a4a', d: '#8f3f22' }, { g: '#dbe6ea', G: '#ffffff', d: '#a9bfc9' }],
+    donguri: [{ g: '#74ad4a', G: '#a5cf72' }, null, { g: '#c98a35', G: '#e5b04c', d: '#94592a' }, { g: '#dbe6ea', G: '#ffffff', d: '#a9bfc9' }],
+    bamboo: [null, null, null, { G: '#dfe9e6' }], cedar: [null, null, null, { g: '#eaf2f4' }], treehole: [{ G: '#f7cfda', g: '#f0a9bf' }, null, { g: '#d4762f', G: '#eda945' }, { g: '#e6eff2', G: '#ffffff' }],
+    burrow: [null, null, { g: '#b98a3a', G: '#d9ae55' }, { g: '#e6eff2', G: '#ffffff', T: '#eef4f6' }], grassbed: [null, null, { g: '#a3933f', G: '#cbb45c', d: '#7d6a28' }, { g: '#cfdde2', G: '#ffffff', d: '#8fa6b0' }],
+    paddy: [null, null, { g: '#d9ae55', G: '#f0cf72' }, { g: '#a08a5c', G: '#c9b98a', A: '#a9c8d6', a: '#cfe2ea' }],
     willow: [{ G: '#a5cf72' }, null, { g: '#c9a640', G: '#e3c65f', d: '#937529' }, { g: '#cddbe0', G: '#f7fbfc', d: '#93aab3' }]
   };
   const item = (k, se = 1) => { const c = LEAF[k] && LEAF[k][se], n = 'i' + k + (c ? se : ''); return cache[n] || (cache[n] = canvas(ITEM[k](), c ? { ...IP, ...c } : IP)); };
   const icon = k => cache['e' + k] || (cache['e' + k] = canvas(ICON[k](), EP));
   const hand = k => cache['h' + k] || (cache['h' + k] = (() => { const g = grid(13, 11); stamp(g, 0, 0, HAND[k]); return canvas(g, HP); })());
-  return { F, get, silhouette, item, hand, icon, ICONS: Object.keys(ICON), POSES: Object.keys(POSE), ITEMS: Object.keys(ITEM) };
+  // 走るときに空を飛ぶ動物
+  const flies = id => id === 'flamingo' || S[id].type === 'bird' || !!S[id].glide || !!(S[id].bird && !S[id].bird.runs);
+  // 足の裏から頭のてっぺんまでの高さと、体の幅（横向き・立ち姿）
+  const dims = {}; function dim(id, act = 'walk') { const k = id + act; if (dims[k]) return dims[k]; const g = frame(id, act, 1, 0); let top = 32, a = 32, b = 0; g.forEach((c, i) => { if (c) { top = Math.min(top, i / 32 | 0); a = Math.min(a, i % 32); b = Math.max(b, i % 32); } }); return dims[k] = { h: 30 - top, w: b - a + 1 }; }
+  return { F, flies, dim, get, silhouette, item, hand, icon, ICONS: Object.keys(ICON), POSES: Object.keys(POSE), ITEMS: Object.keys(ITEM) };
 })();
 </script>
 <script>
@@ -1470,6 +2108,12 @@ const Music = (() => {
       'c6 - b5 - a5 - e5 -', 'f5 - a5 - c6 - - -', 'd5 - f5 - a5 - f5 -', 'e5 - - - g#5 - - -',
       'a5 - c6 - f5 - - -', 'g5 - b5 - d5 - - -', 'e5 - g5 - c6 - b5 -', 'a5 - - - e5 - - -',
       'f5 - e5 - c5 - f5 -', 'd5 - g5 - b5 - - -', 'g#5 - b5 - e5 - d5 -', 'c5 - - - a4 - - .'] },
+    // 里山：琴と尺八。日本の昔の歌のような、五つの音の音階
+    satoyama: { bpm: 80, len: 8, beat: 2, lead: 'koto', night: 'shaku', acc: 'koto', run: '0.2.1.2.', bass: 'r---f---', drum: { low: 'x.......', rim: '....x...' }, ch: 'G Em G D Em C D G C G Am Em G D D G', mel: [
+      'd5 - e5 - g5 - e5 d5', 'b4 - - a4 g4 - - .', 'd5 - g5 - b5 - a5 g5', 'a5 - - - a4 - . .',
+      'g5 - e5 - b4 - d5 e5', 'g5 - - e5 c5 - - .', 'd5 - e5 - a4 - b4 a4', 'g4 - - - - - . .',
+      'e5 - g5 - c6 - b5 g5', 'b5 - - a5 g5 - - .', 'a5 - g5 - e5 - d5 e5', 'b4 - - - e5 - - .',
+      'd5 - e5 - g5 - a5 b5', 'a5 - - g5 d5 - - .', 'd5 - e5 - a4 - b4 a4', 'g4 - - - - - . .'] },
     // ひろば：みんなで歩く、アコーディオンの行進曲
     plaza: { bpm: 120, len: 8, beat: 2, lead: 'accord', night: 'flute', acc: 'pluck', run: '.1.2.1.2', bass: 'r---f---', drum: { kick: 'x...x...', snare: '..x...x.', tick: '.x.x.x.x' }, ch: 'F F C C Bb F C F Dm Bb F C Bb F C F', mel: [
       'c5 . f5 . a5 . f5 .', 'c5 d5 c5 a4 c5 - . .', 'e5 . g5 . c6 . g5 .', 'e5 f5 e5 c5 g4 - . .',
@@ -1491,6 +2135,8 @@ const Music = (() => {
     harp: { v: .1, w: [['triangle', 1, 1, 1.3], ['sine', 2, .25, .5]], decay: 1 },
     box: { v: .12, w: [['sine', 1, 1, 1.5], ['sine', 3, .24, .5], ['sine', 5.4, .1, .18]], decay: 1 },
     accord: { v: .035, w: [['square', 1, .8, 0], ['sawtooth', 1.004, .5, 0], ['square', 2, .2, 0]], in: .03 },
+    koto: { v: .12, w: [['triangle', 1, 1, 1], ['sawtooth', 2, .1, .14], ['sine', 3, .16, .3]], decay: 1 },
+    shaku: { v: .1, w: [['sine', 1, 1, 0], ['triangle', 2, .14, 0], ['sine', 3, .05, 0]], in: .11, vib: 4.4 },
     pluck: { v: .1, w: [['triangle', 1, 1, .32]], decay: 1 },
     pad: { v: .035, w: [['triangle', 1, 1, 0], ['triangle', 1.004, .8, 0]], in: .5 },
     bass: { v: .15, w: [['triangle', 1, 1, 0], ['sine', 2, .15, .2]], in: .012 }
@@ -1630,6 +2276,36 @@ const Music = (() => {
     reindeer: () => { tone(0, 170, 120, .55, .15, 'sawtooth'); tone(0, 260, 180, .4, .05, 'triangle'); },
     arcticfox: () => [0, .2].forEach(t => { tone(t, 1050, 640, .12, .08, 'sawtooth'); tone(t, 1500, 900, .1, .04, 'triangle'); }),
     polarbear: () => { tone(0, 130, 78, .9, .2, 'sawtooth'); tone(.04, 92, 58, .9, .14, 'square'); },
+    wolf: () => { tone(0, 330, 560, .5, .1, 'triangle'); tone(.45, 560, 520, .8, .11, 'triangle'); tone(1.2, 520, 300, .6, .08, 'triangle'); },
+    raccoon: () => [0, .09, .18, .27, .36].forEach(t => tone(t, 760, 620, .07, .07, 'triangle')),
+    moose: () => { tone(0, 150, 210, .4, .14, 'sawtooth'); tone(.36, 210, 120, .7, .15, 'sawtooth'); },
+    hedgehog: () => [0, .18, .36].forEach(t => tone(t, 1300, 700, .08, .05, 'sawtooth')),
+    lynx: () => { tone(0, 420, 760, .25, .08, 'sawtooth'); tone(.22, 760, 300, .5, .09, 'sawtooth'); },
+    cheetah: () => [0, .3].forEach(t => tone(t, 1500, 2300, .14, .07, 'triangle')),
+    rhino: () => { tone(0, 100, 60, .4, .2, 'sawtooth'); tone(.45, 130, 64, .4, .16, 'square'); },
+    meerkat: () => [0, .16, .32, .48].forEach(t => tone(t, 1150, 900, .09, .07, 'square')),
+    ostrich: () => { tone(0, 110, 96, .4, .2); tone(.5, 110, 96, .4, .2); tone(1, 122, 80, .9, .22); },
+    wilddog: () => [0, .22, .44].forEach(t => tone(t, 620, 900, .16, .08, 'triangle')),
+    beaver: () => [0, .3].forEach(t => tone(t, 340, 280, .24, .08, 'triangle')),
+    shoebill: () => { for (let i = 0; i < 12; i++) tone(i * .07, 900, 420, .035, .12, 'square'); },
+    swan: () => [0, .36].forEach((t, i) => { tone(t, 620 + i * 90, 700 + i * 90, .28, .08, 'sawtooth'); tone(t, 1240, 1400, .2, .03, 'triangle'); }),
+    pelican: () => tone(0, 180, 110, .5, .13, 'sawtooth'),
+    kingfisher: () => [0, .14, .28].forEach(t => tone(t, 3900, 4300, .09, .05)),
+    walrus: () => { tone(0, 130, 96, .7, .18, 'sawtooth'); tone(.05, 190, 120, .5, .06, 'square'); },
+    snowyowl: () => [0, .5].forEach(t => tone(t, 300, 250, .34, .17)),
+    arctichare: () => { tone(0, 140, 96, .1, .16); tone(.18, 140, 96, .1, .16); },
+    muskox: () => { tone(0, 105, 82, .9, .2, 'sawtooth'); tone(.1, 158, 120, .6, .06, 'square'); },
+    wolverine: () => { tone(0, 170, 110, .5, .14, 'sawtooth'); tone(.4, 220, 90, .4, .13, 'sawtooth'); },
+    tanuki: () => { tone(0, 720, 980, .2, .08, 'triangle'); tone(.24, 980, 560, .4, .08, 'triangle'); },
+    macaque: () => [0, .17, .3].forEach((t, i) => tone(t, 900 + i * 200, 1500, .11, .08, 'square')),
+    boar: () => [0, .24].forEach(t => { tone(t, 210, 130, .16, .15, 'sawtooth'); tone(t, 420, 240, .1, .05, 'square'); }),
+    badger: () => { tone(0, 360, 240, .3, .09, 'sawtooth'); tone(.3, 300, 420, .16, .07, 'sawtooth'); },
+    musasabi: () => { for (let i = 0; i < 9; i++) tone(i * .075, 560, 430, .05, .09, 'sawtooth'); },
+    marten: () => [0, .2].forEach(t => tone(t, 1250, 780, .13, .08, 'sawtooth')),
+    leopardcat: () => { tone(0, 640, 900, .18, .08, 'sawtooth'); tone(.16, 900, 460, .4, .08, 'sawtooth'); },
+    stork: () => { for (let i = 0; i < 16; i++) tone(i * .055, 1300, 700, .028, .1, 'square'); },
+    dormouse: () => [0, .1, .2, .3].forEach(t => tone(t, 3300, 2700, .05, .04, 'triangle')),
+    pheasant: () => { tone(0, 900, 760, .12, .11, 'sawtooth'); tone(.16, 980, 620, .34, .12, 'sawtooth'); },
     owl: () => [[0, .2], [.28, .28], [1, .12], [1.16, .12], [1.32, .14], [1.62, .2], [1.9, .36]].forEach(([t, l]) => tone(t, 370, 330, l, .16))
   };
 
@@ -1671,7 +2347,7 @@ const Music = (() => {
     { '5d9a5c': 'c2912f', '6fae68': 'd9ad47', '84c07a': 'ecca6c', '8fbdb4': 'c3b08a', '7bab8f': 'b89a62', 'a9cf7f': 'cfcb7b', '9ec274': 'c2bd6d', 'a4c97a': 'c9c474', '95b96b': 'b8b262', 'b7da90': 'dcd68c', '5f9146': '94843a' },
     { '5d9a5c': 'c2d3d8', '6fae68': 'dfe9ec', '84c07a': 'f8fcfd', '8fbdb4': 'c4d5da', '7bab8f': 'a9c0c4', 'a9cf7f': 'eef4f6', '9ec274': 'dde8ec', 'a4c97a': 'e7eff2', '95b96b': 'd6e2e7', 'b7da90': 'f8fbfc', '5f9146': '9db0a4', 'e3cf97': 'ddd6c2', 'cdb478': 'c5bca3', 'f6c945': 'c5d8e4' }];
   const SEASON = {
-    forest: WOODS, waterside: SHORE, plaza: WOODS.map((m, i) => m && { ...SHORE[i], ...m }),
+    forest: WOODS, waterside: SHORE, plaza: WOODS.map((m, i) => m && { ...SHORE[i], ...m }), satoyama: WOODS.map((m, i) => m && { ...SHORE[i], ...m }),
     savanna: [{ 'dcb455': 'd2bd5c', 'cfa344': 'c0ab4a', 'e8c76f': 'dfce78', 'e0ba5e': 'd8c266', 'd8ae4d': 'c8b553', '7d8a3c': '6f933f', '97a34c': '8bb052' }, { 'dcb455': 'b5bd5c', 'cfa344': 'a3ac4c', 'e8c76f': 'c8cd74', 'e0ba5e': 'bdc566', 'd8ae4d': 'abb454', 'a5842a': '6f8a34', 'b98f35': '87a244', '7d8a3c': '5f8f3e', '97a34c': '7cac50', 'b9a56c': '9aac74', 'c9a552': 'a3b05c' }, null, { 'dcb455': 'dcc384', 'cfa344': 'cdb273', 'e8c76f': 'ebd79f', 'e0ba5e': 'e2cb8e', 'd8ae4d': 'd4ba79', '7d8a3c': '8f8650', '97a34c': 'a89f64' }],
     snowfield: [{ 'a9c0cf': '86b572', 'c5d8e4': 'f2a3b8' }, { 'a9c0cf': '6a9c52', 'c5d8e4': 'f6c945', 'e4eef5': 'd5e6cb', 'f7fbfd': 'e2eed8' }, { 'a9c0cf': 'c08a4c', 'c5d8e4': 'd8a867' }, null]
   };
@@ -1688,8 +2364,8 @@ const Music = (() => {
   function sky() { const w = L.weather(S), p = S.t % R.weatherSec, same = d => { const t = S.t + d; return t >= 0 && L.weatherAt(t, S.area) === w; }; return { w, k: Math.min(same(-p - 1) ? 1 : p / 7, same(R.weatherSec - p + 1) ? 1 : (R.weatherSec - p) / 7, 1) }; }
   function ground(area) {
     if (worlds[area]) return worlds[area];
-    const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), hz = 92, sav = area === 'savanna', wat = area === 'waterside', snow = area === 'snowfield';
-    const G = sav ? { p1: '#e0ba5e', p2: '#d8ae4d', base: '#dcb455', lo: '#cfa344', hi: '#e8c76f', tuft: '#a5842a', path: '#c08a4c', edge: '#a9743a', dot: '#fff2c4' } : wat ? { p1: '#a9cf7f', p2: '#9ec274', base: '#a4c97a', lo: '#95b96b', hi: '#b7da90', tuft: '#5f9146', path: '#e3cf97', edge: '#cdb478', dot: '#ffffff' } : snow ? { p1: '#f7fbfd', p2: '#e4eef5', base: '#edf4f8', lo: '#dce8f0', hi: '#ffffff', tuft: '#a9c0cf', path: '#dbe7ef', edge: '#bfd2de', dot: '#c5d8e4' } : { p1: '#8bb85b', p2: '#81ae51', base: '#86b356', lo: '#79a74c', hi: '#95c264', tuft: '#4f8a3a', path: '#d9bd80', edge: '#c7a767', dot: '#fff6e2' };
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), hz = 92, sav = area === 'savanna', wat = area === 'waterside', snow = area === 'snowfield', sato = area === 'satoyama';
+    const G = sato ? { p1: '#a9cf7f', p2: '#9ec274', base: '#a4c97a', lo: '#95b96b', hi: '#b7da90', tuft: '#5f9146', path: '#cfa872', edge: '#b08a56', dot: '#ffffff' } : sav ? { p1: '#e0ba5e', p2: '#d8ae4d', base: '#dcb455', lo: '#cfa344', hi: '#e8c76f', tuft: '#a5842a', path: '#c08a4c', edge: '#a9743a', dot: '#fff2c4' } : wat ? { p1: '#a9cf7f', p2: '#9ec274', base: '#a4c97a', lo: '#95b96b', hi: '#b7da90', tuft: '#5f9146', path: '#e3cf97', edge: '#cdb478', dot: '#ffffff' } : snow ? { p1: '#f7fbfd', p2: '#e4eef5', base: '#edf4f8', lo: '#dce8f0', hi: '#ffffff', tuft: '#a9c0cf', path: '#dbe7ef', edge: '#bfd2de', dot: '#c5d8e4' } : { p1: '#8bb85b', p2: '#81ae51', base: '#86b356', lo: '#79a74c', hi: '#95c264', tuft: '#4f8a3a', path: '#d9bd80', edge: '#c7a767', dot: '#fff6e2' };
     x.fillStyle = '#a7dbe8'; x.fillRect(0, 0, W, H); x.fillStyle = '#c4e8e6'; x.fillRect(0, 28, W, 80);
     for (let i = 0; i < 7; i++) { const px = i * 112 + rnd(i, 50) * 50 | 0, py = 5 + rnd(i, 51) * 14 | 0; x.fillStyle = '#f7fcf6'; x.fillRect(px, py + 3, 28, 4); x.fillRect(px + 6, py, 14, 4); }
     if (sav) {
@@ -1702,6 +2378,13 @@ const Music = (() => {
     } else if (wat) {
       for (let i = 0; i < W; i++) { const a = 38 + Math.sin(i / 71) * 13 + Math.sin(i / 23) * 3, b = 20 + Math.sin(i / 47 + 1) * 8; x.fillStyle = '#8fbdb4'; x.fillRect(i, hz - a | 0, 1, 70); x.fillStyle = '#7bab8f'; x.fillRect(i, hz - b | 0, 1, 60); }
       for (let i = 0; i < 24; i++) { const px = i * 31 + rnd(i, 60) * 18 | 0, r = 9 + rnd(i, 61) * 6 | 0, ty = hz - 14 - rnd(i, 62) * 6 | 0; x.fillStyle = '#6a5a35'; x.fillRect(px, ty, 3, hz - ty + 5); blob(x, px + 1, ty - 3, r, '#5d9a5c'); for (let j = -r + 1; j < r; j += 2) { x.fillStyle = j % 4 ? '#6fae68' : '#5d9a5c'; x.fillRect(px + 1 + j, ty - 3, 1, 8 + rnd(i, j + 80) * 7); } blob(x, px - 2, ty - 6, r - 5, '#84c07a'); }
+    } else if (sato) {   // 重なる山、棚田、かやぶき屋根の家、雑木林
+      for (let i = 0; i < W; i++) { const a = 46 + Math.sin(i / 83) * 15 + Math.sin(i / 31) * 4, b = 33 + Math.sin(i / 59 + 2) * 10 + Math.sin(i / 19) * 2; x.fillStyle = '#9fc3bb'; x.fillRect(i, hz - a | 0, 1, 80); x.fillStyle = '#6f9f78'; x.fillRect(i, hz - b | 0, 1, 70); }
+      for (let i = 0; i < 90; i++) { const px = rnd(i, 60) * W | 0, py = hz - 22 - rnd(i, 61) * 15 | 0; if (py > hz - 33 - Math.sin(px / 59 + 2) * 10 + 3) blob(x, px, py, 4, i % 3 ? '#79ab80' : '#4a854a', .7); }
+      for (let j = 0; j < 5; j++) for (let i = 0; i < W; i++) { const y = hz - 18 + j * 5 + Math.sin(i / 47 + j * .6) * 2.4 | 0; x.fillStyle = (i / 34 + j * 1.7 | 0) % 3 ? '#a9cf7f' : '#8fd0e6'; x.fillRect(i, y, 1, 5); x.fillStyle = '#84c07a'; x.fillRect(i, y, 1, 1); if ((i + j * 13) % 34 < 1) x.fillRect(i, y, 1, 5); }
+      [[96, 1], [330, .8], [560, 1.1]].forEach(([px, k]) => { const h0 = 12 * k | 0, w0 = 32 * k | 0, y0 = hz - h0 + 2; x.fillStyle = '#efe3c6'; x.fillRect(px - w0 / 2 + 3 | 0, y0, w0 - 6, h0); x.fillStyle = '#5b4326'; x.fillRect(px - 4, y0 + 3, 7, h0 - 3); x.fillRect(px - w0 / 2 + 6 | 0, y0 + 3, 5, 4); x.fillRect(px + w0 / 2 - 11 | 0, y0 + 3, 5, 4); for (let j = 0; j < 13 * k; j++) { const q = w0 * .28 + j * (w0 * .36 / (13 * k)) | 0; x.fillStyle = j % 3 ? '#9a7743' : '#836336'; x.fillRect(px - q, y0 - (13 * k | 0) + j, q * 2, 1); } x.fillStyle = '#5b4326'; x.fillRect(px - w0 * .28 | 0, y0 - (13 * k | 0) - 1, w0 * .56 | 0, 2); });
+      for (let i = 0; i < 17; i++) { const px = i * 44 + rnd(i, 62) * 24 | 0; if ([96, 330, 560].some(q => Math.abs(q - px) < 30)) continue; const n = 10 + rnd(i, 63) * 6 | 0, ty = hz - 18 - rnd(i, 64) * 8 | 0; x.fillStyle = '#5b4326'; x.fillRect(px - 1, ty, 3, hz - ty + 5); blob(x, px - 5, ty + 2, n - 4, '#33663b'); blob(x, px, ty - 3, n, '#3c7544', .9); blob(x, px - 2, ty - 6, n - 6, '#549054'); }
+      for (let i = 0; i < W / 9 + 1; i++) if (rnd(i, 66) > .35) blob(x, i * 9, hz + 3, 4 + rnd(i, 9) * 3 | 0, i % 3 ? '#3c7544' : '#4a854a');
     } else {
       for (let i = 0; i < W / 11 + 2; i++) { const r = 9 + rnd(i, 1) * 9 | 0, px = i * 11, ty = hz - 34 - rnd(i, 2) * 12 | 0; x.fillStyle = '#6f9f78'; x.fillRect(px - 1, ty, 3, 60); blob(x, px, ty, r, i % 2 ? '#79ab80' : '#6f9f78'); }
       x.fillStyle = '#6f9f78'; x.fillRect(0, hz - 24, W, 60);
@@ -1752,17 +2435,35 @@ const Music = (() => {
   const toWorld = (px, py) => ({ x: clamp(px / Z + cam.x, 8, W - 8), y: clamp((py / Z + cam.y - TOP) / (BOT - TOP), 0, 1) });
 
   // ===== 動物の行動 =====
-  const SPEED = { squirrel: 22, deer: 18, fox: 20, bear: 14, owl: 12, rabbit: 21, zebra: 19, giraffe: 15, elephant: 11, lion: 16, capybara: 14, otter: 22, flamingo: 15, hippo: 11, crocodile: 12, penguin: 12, seal: 11, reindeer: 18, arcticfox: 21, polarbear: 13 };
+  const SPEED = { squirrel: 22, deer: 18, fox: 20, bear: 14, owl: 12, rabbit: 21, zebra: 19, giraffe: 15, elephant: 11, lion: 16, capybara: 14, otter: 22, flamingo: 15, hippo: 11, crocodile: 12, penguin: 12, seal: 11, reindeer: 18, arcticfox: 21, polarbear: 13,
+    wolf: 20, raccoon: 16, moose: 14, hedgehog: 10, lynx: 18, cheetah: 24, rhino: 12, meerkat: 19, ostrich: 22, wilddog: 21, beaver: 11, shoebill: 9, swan: 12, pelican: 11, kingfisher: 17, walrus: 9, snowyowl: 12, arctichare: 22, muskox: 12, wolverine: 16, tanuki: 15, macaque: 18, boar: 17, badger: 13, musasabi: 16, marten: 21, leopardcat: 19, stork: 13, dormouse: 15, pheasant: 16 };
   function actor(key, x, y) { return { key, id: L.sp(key), v: L.kind(key), x, y, dir: 1, act: 'walk', st: 'idle', f: 0, ft: 0, t: rand(.5, 2), tx: x, ty: y, after: null, lift: 0, hop: 0, bub: '', bt: 0 }; }
   function setup() {
     actors = {}; foods = []; fx = []; queue = []; nest = null; askId = null; growId = null; scene = null; sceneT = 9; seasonNow = season();
-    L.present(S).forEach((key, i) => { const p = L.kind(key) === 'b' && (actors[L.sp(key) + ':f'] || actors[L.sp(key)]); actors[key] = p && formOf(key) < 2 ? actor(key, clamp(p.x + 22, 12, W - 12), clamp(p.y + .03, 0, 1)) : actor(key, 200 + (i * 137) % 330, .18 + (i * .31) % .66); });
+    L.present(S).forEach((key, i) => { const p = L.kind(key) === 'b' && (actors[L.sp(key) + ':f'] || actors[L.sp(key)]); actors[key] = p && formOf(key) < 2 ? actor(key, clamp(p.x + 22, 12, W - 12), clamp(p.y + .03, 0, 1)) : actor(key, 60 + (i * 137) % 600, .12 + (i * .31) % .8); if (!swims(actors[key])) Object.assign(actors[key], (q => ({ x: q.x, y: q.y, tx: q.x, ty: q.y }))(dryNear(actors[key].x, actors[key].y))); });
     sel = null; det = false; const a = Object.values(actors)[0]; a ? center(a.x, sy(a.y)) : center(W / 2, H / 2);
   }
   const awake = a => (D.animals[a.id].active === 'night') === L.isNight(S);
   function say(a, k, t = 1.6) { a.bub = k; a.bt = t; }
   function go(a, x, y, st, after) { a.tx = clamp(x, 10, W - 10); a.ty = clamp(y, 0, 1); a.st = st; a.after = after || null; }
   function rest(a, act, t) { a.st = act === 'walk' ? 'idle' : 'pose'; a.act = act; a.t = t; a.after = null; }
+  // 眠る場所。すみか（home）があればそこへ帰る。水辺の動物（swim）のほかは、水の中では眠らない
+  const swims = a => D.animals[a.id].swim, dry = (x, y, m = 6) => !inWater(x, sy(y), m);
+  function dryNear(x, y) {
+    if (dry(x, y)) return { x, y };
+    for (let q = 12; q < 460; q += 12) for (let k = 0; k < 20; k++) { const t = k * Math.PI / 10, px = x + Math.cos(t) * q, py = y + Math.sin(t) * q / (BOT - TOP); if (px > 16 && px < W - 16 && py >= 0 && py <= 1 && dry(px, py)) return { x: px, y: py }; }
+    return { x, y };
+  }
+  function bedOf(a) {
+    const kind = D.animals[a.id].home, b = here().filter(i => i.kind === kind).sort((p, q) => dist(p, a) - dist(q, a))[0]; if (!b) return null;
+    const n = Object.values(actors).filter(q => D.animals[q.id].home === kind).map(q => q.key).sort().indexOf(a.key), flat = FLAT.includes(kind);
+    return { x: clamp(b.x + [0, -23, 23][n % 3], 14, W - 14), y: clamp(b.y + (flat ? .006 : .024) + (n / 3 | 0) * .034, 0, 1) };
+  }
+  function goSleep(a, t) {
+    const b = bedOf(a), p = b && (swims(a) || dry(b.x, b.y)) ? b : swims(a) ? b || a : dryNear((b || a).x, (b || a).y), x = p.x, y = p.y;
+    if (dist(a, { x, y }) < 6) { a.x = x; a.y = y; return rest(a, 'sleep', t); }
+    go(a, x, y, 'move', () => rest(a, 'sleep', t));
+  }
   function think(a) {
     // 近くのエサ
     const near = foods.filter(f => !f.by && D.animals[a.id].eats.includes(f.kind)).sort((p, q) => dist(p, a) - dist(q, a))[0];
@@ -1771,14 +2472,14 @@ const Music = (() => {
     if (mum) {   // 赤ちゃんは、親のそばにいる
       const d = dist(a, mum), side = mum.x > W / 2 ? -1 : 1;
       if (d > 46) return go(a, mum.x + side * rand(16, 26), mum.y + rand(0, .05), d > 100 ? 'run' : 'move');
-      if (mum.act === 'sleep' && r < .8) return rest(a, 'sleep', rand(6, 12));
+      if (mum.act === 'sleep' && r < .8) return goSleep(a, rand(6, 12));
       if (r < .4) return go(a, mum.x + rand(-36, 36), mum.y + rand(-.07, .07), r < .16 ? 'run' : 'move');
       if (r < .6) return rest(a, 'joy', 1.4);
     }
-    if (!awake(a) && r < .5) return rest(a, 'sleep', rand(14, 26));
+    if (!awake(a) && r < .7) return goSleep(a, rand(14, 26));
     const w = sky().w;
     if (w === 'rain' && !D.rainFans.includes(a.id) && r < .7) {   // 雨やどり
-      const tree = here().filter(i => (TREE.includes(i.kind) || i.kind === 'igloo') && L.growth(S, i) >= 1 && dist(i, a) < 300 && !inWater(i.x, sy(i.y))).sort((p, q) => dist(p, a) - dist(q, a))[0];
+      const tree = here().filter(i => (TREE.includes(i.kind) || i.kind === 'igloo' || i.kind === 'cave' || i.kind === 'treehole') && L.growth(S, i) >= 1 && dist(i, a) < 300 && !inWater(i.x, sy(i.y))).sort((p, q) => dist(p, a) - dist(q, a))[0];
       if (tree) return dist(tree, a) < 34 ? rest(a, 'walk', rand(5, 10)) : go(a, tree.x + rand(-20, 20), tree.y + .012, 'run', () => rest(a, 'walk', rand(5, 10)));
     }
     if ((w === 'rain' && D.rainFans.includes(a.id) || w === 'snow' && (D.animals[a.id].area === 'snowfield' || a.id === 'fox')) && r > .8) { say(a, 'note', 2); return rest(a, 'joy', 2); }
@@ -1820,10 +2521,12 @@ const Music = (() => {
     if (r.up) {
       SND.up(); for (let i = 0; i < 10; i++) heart(a, i * .07);
       toast(r.up === 3 ? n + 'と仲良しになった！' + (a.v === 'm' ? '　図鑑のページが完成' : '') : n + 'がなついた！' + (a.v === 'm' ? '　図鑑の説明が読める' : ''));
-      if (r.up === 3 && a.v === 'm' && L.friends(S, ar) === L.idsIn(ar).length && !S.done[ar]) { S.done[ar] = true; setTimeout(() => { toast(areaName(ar) + 'の図鑑が完成！　5種類みんなと仲良しになった', 6); SND.come(); }, 3200); }
+      if (r.up === 3 && a.v === 'm' && L.friends(S, ar) === L.idsIn(ar).length && !S.done[ar]) { S.done[ar] = true; setTimeout(() => { toast(areaName(ar) + `の図鑑が完成！　${L.idsIn(ar).length}種類みんなと仲良しになった`, 6); SND.come(); }, 3200); }
       if (r.up === 3 && L.canBaby(S, a.id)) { askId = a.id; askIn = 2.6; }
     }
-    const next = L.nextArea(ar), pt = L.points(S, ar);
+    const pt = L.points(S, ar), next = r.add && L.nextAreas(ar).find(q => S.openDay[q] === undefined && pt >= D.areas[q].need.points && pt - r.add < D.areas[q].need.points);
+    if (next) setTimeout(() => { toast(`なつきゲージがいっぱい！　真ん中のゲージをたたくと、${D.areas[next].name}へ行ける`, 6); SND.come(); }, r.up ? 3200 : 600);
+    if (r.up === 2 && a.v === 'm' && !S.animals[a.id].mate.found) setTimeout(() => toast(L.hasHome(S, a.id) ? `しばらくすると、${D.animals[a.id].name}のメスがやって来るかも` : `すみか「${D.items[D.animals[a.id].home].name}」を用意すると、メスがやって来るかも`, 4.5), next ? 9400 : 3400);
     if (next && r.add && S.openDay[next] === undefined && pt >= D.areas[next].need.points && pt - r.add < D.areas[next].need.points) setTimeout(() => { toast(`なつきゲージがいっぱい！　真ん中のゲージをたたくと、${D.areas[next].name}へ行ける`, 6); SND.come(); }, r.up ? 3200 : 600);
     if (r.up === 3 && L.complete(S) && !S.done.all) { S.done.all = true; partyIn = 9.5; }
     if (r.add || r.up) save();
@@ -1884,7 +2587,7 @@ const Music = (() => {
   const idle = a => (a.st === 'idle' || a.st === 'move') && !a.lift && !a.sc && !L.lonely(rc(a));
   const stand = a => { a.st = 'scene'; a.act = 'walk'; a.still = true; a.f = 0; };
   function cast(c) {
-    const all = Object.values(actors).filter(idle), dry = a => !inWater(a.x, sy(a.y));
+    const all = Object.values(actors).filter(idle), dry = a => !inWater(a.x, sy(a.y), c.type === 'nap' ? 20 : 0);
     if (c.night && !L.isNight(S)) return null;
     if (c.same) { const q = all.filter(a => a.id === c.same).slice(0, 4); return q.length > 1 ? q : null; }
     if (c.type === 'nap') { for (const kid of all.filter(a => formOf(a.key) < 2)) { const p = all.find(a => a.id === kid.id && a.v !== 'b' && dry(a)); if (p) return [p, kid]; } return null; }
@@ -1950,7 +2653,7 @@ const Music = (() => {
       if (a.lift > 0) { a.lift = Math.max(0, a.lift - dt * 130); if (!a.lift) { SND.put(); puff(a.x, sy(a.y)); } continue; }
       if (a.st === 'petted') { a.t -= dt; if (a.t <= 0) rest(a, 'walk', rand(1, 2)); continue; }
       if (a.st === 'move' || a.st === 'run') {
-        const run = a.st === 'run', v = SPEED[a.id] * (run ? (formOf(a.key) < 2 ? 3.4 : a.id === 'squirrel' || a.id === 'zebra' ? 5 : 4) : L.lonely(rc(a)) ? .6 : 1) * dt;
+        const run = a.st === 'run', v = SPEED[a.id] * (run ? (formOf(a.key) < 2 ? 3.4 : a.id === 'cheetah' ? 6.4 : ['squirrel', 'zebra', 'ostrich'].includes(a.id) ? 5 : 4) : L.lonely(rc(a)) ? .6 : 1) * dt;
         const dx = a.tx - a.x, dy = (a.ty - a.y) * (BOT - TOP), d = Math.hypot(dx, dy);
         a.act = run ? 'run' : L.lonely(rc(a)) ? 'sad' : 'walk';
         if (d <= v) { a.x = a.tx; a.y = a.ty; const f = a.after; a.after = null; f ? f() : rest(a, 'walk', rand(1.5, 4)); }
@@ -1958,6 +2661,7 @@ const Music = (() => {
       } else {
         a.t -= dt;
         if (a.st === 'idle' && a.t > 1 && foods.some(f => !f.by && D.animals[a.id].eats.includes(f.kind))) a.t = Math.min(a.t, .4);
+        if (a.act === 'sleep' && !swims(a) && inWater(a.x, sy(a.y))) { goSleep(a, Math.max(a.t, 6)); continue; }
         if (a.act === 'sleep' && awake(a) && a.t > 2) a.t = 2;
         if (a.t <= 0) { const f = a.done; a.done = null; f ? f() : think(a); }
       }
@@ -1981,13 +2685,16 @@ const Music = (() => {
 
   // ===== 描く =====
   const HEART = ['.r.r.', 'rrrrr', 'rrrrr', '.rrr.', '..r..'], WIDE = { squirrel: 7, deer: 9, fox: 9, bear: 13, owl: 8, rabbit: 7, zebra: 10, giraffe: 8, elephant: 13, lion: 10, capybara: 10, otter: 8, flamingo: 6, hippo: 13, crocodile: 13, penguin: 7, seal: 11, reindeer: 9, arcticfox: 9, polarbear: 13 };
+  L.ids.forEach(i => { WIDE[i] = WIDE[i] || clamp(Math.round(Sprites.dim(i).w * .4), 6, 13); });
+  // 吹き出しと、つまんだときの高さ。追加した動物は、絵の高さから求める
+  const TALL = { squirrel: 27, fox: 27, otter: 21, arcticfox: 25 }, LOW = {}; L.ids.slice(20).forEach(i => { TALL[i] = Sprites.dim(i).h + 2; LOW[i] = Sprites.dim(i, 'sleep').h + 5; });
   const wide = a => Math.round(WIDE[a.id] * scale(a));
   // 足もとの小さなオス・メスの印
   const SIGN = { m: ['..bbb', '...bb', '.bb.b', 'b..b.', '.bb..'], f: ['.rrr.', 'r...r', '.rrr.', '..r..', '.rrr.'] };
   function night() { const p = S.t % R.dayLen, k = 14; return p < k ? 1 - p / k : p < R.dayPart - k ? 0 : p < R.dayPart ? (p - R.dayPart + k) / k : 1; }
   function shadow(x, y, r, g = cx) { g.fillStyle = '#2c3a1a4d'; g.fillRect(x - r, y - 1, r * 2, 2); g.fillRect(x - r + 2, y - 2, r * 2 - 4, 4); }
-  const FLAT = ['water', 'mud', 'shallows', 'sand', 'icehole', 'floe'], TREE = ['appletree', 'oldtree', 'acacia', 'bananatree', 'willow', 'firtree'];
-  const SINK = { flamingo: 7, crocodile: 4, otter: 6, hippo: 10, capybara: 9, penguin: 12, seal: 5, polarbear: 11, reindeer: 10 };
+  const FLAT = ['water', 'mud', 'shallows', 'sand', 'icehole', 'floe', 'grassbed', 'mudbed', 'reednest', 'icebed', 'snowbed', 'paddy'], TREE = ['appletree', 'oldtree', 'acacia', 'bananatree', 'willow', 'firtree', 'kakinoki', 'donguri', 'bamboo', 'cedar', 'baobab'];
+  const SINK = { flamingo: 7, crocodile: 4, otter: 6, hippo: 10, capybara: 9, penguin: 12, seal: 5, polarbear: 11, reindeer: 10, beaver: 7, shoebill: 5, swan: 4, pelican: 4, kingfisher: 4, walrus: 5, wolf: 9, moose: 10, rhino: 10, ostrich: 8, muskox: 10, hedgehog: 4, dormouse: 3, meerkat: 5, badger: 5, marten: 5, stork: 6, pheasant: 4 };
   function itemSize(i) { const g = L.growth(S, i), big = TREE.includes(i.kind), kid = g < (big ? .35 : .5), s = Sprites.item(kid ? 'sprout' : i.kind, S.area === 'savanna' || S.area === 'snowfield' ? 1 : season()), k = g >= 1 || kid ? 1 : big ? .6 : .75; return { s, big, kid, sw: Math.round(s.width * k), sh: Math.round(s.height * k) }; }
   function drawItem(i, x, y) {
     const { s, big, kid, sw, sh } = itemSize(i);
@@ -2023,7 +2730,7 @@ const Music = (() => {
     const n6 = Object.keys(actors).length > 7;
     for (const a of Object.values(actors)) {
       const m = mood(a.key), [x, y] = scr(a);
-      if (a.bt > 0 || m === 'lonely' || m === 'hungry' || m === 'sleep' || a.key === sel && a.selT > 0 || (S.t + a.x * .01 + WIDE[a.id] * 1.7 + (a.v === 'f' ? 4 : 0)) % (n6 ? 16 : 9) < 2.4) bubble(x, y - Math.round(a.lift) - (formOf(a.key) === 0 ? (a.act === 'sleep' ? 14 : 20) : Math.round((a.id === 'crocodile' ? 15 : a.id === 'seal' ? 23 : a.act === 'sleep' ? (a.id === 'flamingo' ? 28 : 20) : { squirrel: 27, fox: 27, otter: 21, arcticfox: 25 }[a.id] || 31) * (.3 + .7 * scale(a)))), emo(a.key, m));
+      if (a.bt > 0 || m === 'lonely' || m === 'hungry' || m === 'sleep' || a.key === sel && a.selT > 0 || (S.t + a.x * .01 + WIDE[a.id] * 1.7 + (a.v === 'f' ? 4 : 0)) % (n6 ? 16 : 9) < 2.4) bubble(x, y - Math.round(a.lift) - (formOf(a.key) === 0 ? (a.act === 'sleep' ? 14 : 20) : Math.round((a.id === 'crocodile' ? 15 : a.id === 'seal' ? 23 : a.act === 'sleep' ? (a.id === 'flamingo' ? 28 : LOW[a.id] || 20) : TALL[a.id] || 31) * (.3 + .7 * scale(a)))), emo(a.key, m));
     }
     for (const p of fx) if (p.t > 0) {
       const x = Math.round(p.x) - X, y = Math.round(p.y) - Y;
@@ -2043,7 +2750,7 @@ const Music = (() => {
   // 天気と季節：雨・雪・くもり・にじ、花びら・落ち葉・ホタル
   function rainbow(g, X, Y, k) { g.save(); g.beginPath(); g.rect(0, 0, W, 94 - Y); g.clip(); ['#e8605a', '#f2a04a', '#f6d95a', '#7cc96a', '#5fa8e0', '#8f7bd1'].forEach((c, i) => { g.strokeStyle = c; g.globalAlpha = .55 * k; g.lineWidth = 3; g.beginPath(); g.arc(300 - X, 262 - Y, 236 - i * 3, Math.PI * 1.2, Math.PI * 1.8); g.stroke(); }); g.restore(); }
   function drawSky(X, Y, n) {
-    const { w: wt, k } = sky(), se = season(), wrap = (v, m) => ((v % m) + m) % m | 0, green = S.area === 'forest' || S.area === 'waterside' || S.area === 'plaza', T = calm ? 0 : S.t;
+    const { w: wt, k } = sky(), se = season(), wrap = (v, m) => ((v % m) + m) % m | 0, green = ['forest', 'waterside', 'satoyama', 'plaza'].includes(S.area), T = calm ? 0 : S.t;
     if (wt === 'rainbow' && Y < 90) rainbow(cx, X, Y, k);
     if (wt === 'rain' || wt === 'cloudy' || wt === 'snow') { const q = (wt === 'rain' ? 1 : .5) * k; cx.globalCompositeOperation = 'multiply'; cx.fillStyle = `rgb(${255 - 74 * q | 0},${255 - 60 * q | 0},${255 - 40 * q | 0})`; cx.fillRect(0, 0, w, h); cx.globalCompositeOperation = 'source-over'; }
     if (wt === 'rain') {
@@ -2059,7 +2766,7 @@ const Music = (() => {
   }
   function drawActor(a, x, y) {
     if (x < -30 || x > w + 30 || y < -10 || y > h + 60) return;
-    const img = Sprites.get(skin(a.key), a.act, a.dir, a.f), fly = a.act === 'run' && formOf(a.key) > 0 && (a.id === 'flamingo' || a.id === 'owl');
+    const img = Sprites.get(skin(a.key), a.act, a.dir, a.f), fly = a.act === 'run' && formOf(a.key) > 0 && Sprites.flies(a.id);
     if (!a.lift && !fly && a.st !== 'held' && inWater(a.x, sy(a.y))) {   // 水の中：下のほうをかくして、波紋を描く
       const k = Math.round((SINK[a.id] || 8) * (scale(a) < .7 ? .55 : scale(a))), top = y - 30 + k, r = wide(a) + 2;
       cx.drawImage(img, 0, 0, 32, 31 - k, x - 16, top, 32, 31 - k);
@@ -2102,11 +2809,11 @@ const Music = (() => {
   }
   // 真ん中の区切り：なつきゲージ
   function gauge() {
-    const nx = L.nextArea(S.area), plaza = S.area === 'plaza', need = nx && D.areas[nx].need.points, p = plaza ? S.plaza.length : nx ? L.points(S, S.area) : L.friends(S, S.area), open = nx && L.unlocked(S, nx), max = plaza ? D.plaza.maxGuests : need || 5;
-    const pct = open || plaza ? 100 : Math.min(100, nx ? p / max * 100 : L.idsIn(S.area).reduce((n, i) => n + S.animals[i].f, 0) / 5), key = [S.area, p, open].join(); if (key === gaugeKey) return; gaugeKey = key;
+    const nx = L.nextArea(S, S.area), num = L.idsIn(S.area).length, plaza = S.area === 'plaza', need = nx && D.areas[nx].need.points, p = plaza ? S.plaza.length : nx ? L.points(S, S.area) : L.friends(S, S.area), open = nx && L.unlocked(S, nx), max = plaza ? D.plaza.maxGuests : need || num, both = nx && L.nextAreas(S.area).length > 1 && L.nextAreas(S.area).every(q => S.openDay[q] !== undefined);
+    const pct = open || plaza ? 100 : Math.min(100, nx ? p / max * 100 : L.idsIn(S.area).reduce((n, i) => n + S.animals[i].f, 0) / num), key = [S.area, p, open, nx, both].join(); if (key === gaugeKey) return; gaugeKey = key;
     $('hinge').style.setProperty('--p', pct + '%'); $('hinge').classList.toggle('on', !!open || plaza);
-    $('gTxt').textContent = plaza ? `ひろば ${p}/${max}匹　動物を招く ▶` : open ? `${D.areas[nx].name}へ行ける ▶` : nx ? `なつきゲージ ${p}/${need}` : `仲良しになった動物 ${p}/${max}`;
-    $('hinge').onclick = () => { audio(); if (plaza) openInvite(); else if (open) goArea(nx); else toast(nx ? `動物とふれあってゲージをいっぱいにすると、${D.areas[nx].name}へ行ける` : '雪原の5種類みんなと仲良しになろう', 3.4); };
+    $('gTxt').textContent = plaza ? `ひろば ${p}/${max}匹　動物を招く ▶` : both ? '次のエリアを選ぶ ▶' : open ? `${D.areas[nx].name}へ行ける ▶` : nx ? `なつきゲージ ${p}/${need}` : `仲良しになった動物 ${p}/${max}`;
+    $('hinge').onclick = () => { audio(); if (plaza) openInvite(); else if (both) $('bMap').onclick(); else if (open) goArea(nx); else toast(nx ? `動物とふれあってゲージをいっぱいにすると、${D.areas[nx].name}へ行ける` : `${D.areas[S.area].name}の${num}種類みんなと仲良しになろう`, 3.4); };
   }
   let miniOn = false;
   const miniTo = e => { const r = mini.getBoundingClientRect(); look = null; center((e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H + h * .08); };
@@ -2130,7 +2837,7 @@ const Music = (() => {
       SND.pick(); if (L.lift(S, a.key)) { say(a, 'angry', 2.6); SND.no(); } moveHeld();
     } else if (drag.it) { drag.mode = 'item'; drag.item = drag.it; SND.pick(); bars('dropz'); }
   }
-  function moveHeld() { const a = drag.a, y = Math.min(ptr.y / Z, h) + cam.y + (formOf(a.key) === 0 ? 20 : (formOf(a.key) === 1 ? .85 : 1) * ({ squirrel: 27, fox: 27, owl: 27, rabbit: 27, otter: 21, crocodile: 19, seal: 24, arcticfox: 25, penguin: 29 }[a.id] || 31)); a.x = clamp(ptr.x / Z + cam.x, 12, W - 12); a.y = clamp((y + 14 - TOP) / (BOT - TOP), 0, 1); a.lift = Math.max(6, sy(a.y) - y); }
+  function moveHeld() { const a = drag.a, y = Math.min(ptr.y / Z, h) + cam.y + (formOf(a.key) === 0 ? 20 : (formOf(a.key) === 1 ? .85 : 1) * ({ squirrel: 27, fox: 27, owl: 27, rabbit: 27, otter: 21, crocodile: 19, seal: 24, arcticfox: 25, penguin: 29 }[a.id] || TALL[a.id] || 31)); a.x = clamp(ptr.x / Z + cam.x, 12, W - 12); a.y = clamp((y + 14 - TOP) / (BOT - TOP), 0, 1); a.lift = Math.max(6, sy(a.y) - y); }
   function takeBack(i) { L.remove(S, i.id); puff(i.x, sy(i.y)); SND.pick(); toast(D.items[i.kind].name + 'を回収した', 1.6); save(); }
   function setRecall(on) { recall = on; closeTray(); $('card').hidden = true; bars(on ? 'recall' : 'bar'); if (on && !here().length) { toast('回収する物はないみたい'); setRecall(false); } }
   $('bRecall').onclick = () => { audio(); setRecall(true); }; $('bRecallEnd').onclick = () => setRecall(false);
@@ -2227,7 +2934,8 @@ const Music = (() => {
   let cardTimer, toastTimer;
   function cardItem(i) {
     const g = L.growth(S, i), c = $('card');
-    c.innerHTML = `<span>${D.items[i.kind].name}${g < 1 ? `<br>成長中。あと${Math.ceil((1 - g) * R.growSec / 10) * 10}秒` : ''}</span><button class="btn" id="bDel">回収する</button>`; c.hidden = false;
+    const who = D.items[i.kind].home ? [...new Set(Object.values(actors).filter(a => D.animals[a.id].home === i.kind).map(a => D.animals[a.id].name))] : [];
+    c.innerHTML = `<span>${D.items[i.kind].name}${D.items[i.kind].home ? `<br>${who.length ? who.slice(0, 4).join('、') + (who.length > 4 ? 'など' : '') + 'の' : 'まだだれも使っていない'}すみか` : ''}${g < 1 ? `<br>成長中。あと${Math.ceil((1 - g) * R.growSec / 10) * 10}秒` : ''}</span><button class="btn" id="bDel">回収する</button>`; c.hidden = false;
     c.style.left = clamp((i.x - cam.x) * Z - 88, 6, $('stage').clientWidth - 182) + 'px'; c.style.top = clamp((sy(i.y) - cam.y - 20) * Z - c.offsetHeight, 6, $('stage').clientHeight - c.offsetHeight - 6) + 'px';
     clearTimeout(cardTimer); cardTimer = setTimeout(() => c.hidden = true, 6000);
     $('bDel').onclick = () => { c.hidden = true; takeBack(i); };
@@ -2249,7 +2957,7 @@ const Music = (() => {
     const plaza = S.area === 'plaza', open = L.areas.filter(q => S.openDay[q] !== undefined), A = D.areas[plaza ? (open.includes(trayArea) ? trayArea : 'forest') : S.area], box = $('tray');
     const chips = plaza && t !== 'toy' ? open.map(q => { const c = document.createElement('button'); c.className = 'chip'; c.textContent = D.areas[q].name; c.setAttribute('aria-pressed', D.areas[q] === A); c.onclick = () => { trayArea = q; fillTray(t); }; return c; }) : [];
     const row = document.createElement('div'); row.className = 'chips'; row.append(...chips);
-    box.replaceChildren(...(chips.length ? [row] : []), ...(t === 'food' ? A.foods : t === 'toy' ? D.toys : A.items).map(k => {
+    box.replaceChildren(...(chips.length ? [row] : []), ...(t === 'food' ? A.foods : t === 'toy' ? D.toys : t === 'home' ? A.homes : A.items).map(k => {
       const el = document.createElement('button'); el.className = 'tool'; el.dataset.kind = k; const s = copyOf(Sprites.item(k)); s.style.height = Math.min(38, s.height * 3) + 'px';
       el.append(s, (D.foods[k] || D.items[k]).name);
       el.onpointerdown = e => { e.preventDefault(); if (drag) return; try { el.releasePointerCapture(e.pointerId); } catch {} track(e); ptr.show = true; drag = { id: e.pointerId, ghost: k, mode: 'ghost', sx: ptr.x, sy: ptr.y }; };
@@ -2291,7 +2999,7 @@ const Music = (() => {
     const q = plain($('bFind').value), ids = bookIds(q); $('bClear').hidden = !$('bFind').value; $('listBox').scrollTop = 0;
     if (ids.length && !ids.includes(cur)) pickBook(ids[0]); else book();
   }
-  const bookIds = (q, ar = bookArea) => (ar === 'all' ? L.ids : L.idsIn(ar)).filter(id => !q || hit(id, q));
+  const bookIds = (q, ar = bookArea) => (ar === 'all' ? L.areas.flatMap(L.idsIn) : L.idsIn(ar)).filter(id => !q || hit(id, q));
   function book() {
     const q = plain($('bFind').value), ids = bookIds(q);
     $('bArea').replaceChildren(...['all', ...L.areas].map(ar => { const o = document.createElement('option'), all = ar === 'all', on = L.areas.reduce((n, a) => n + (all || a === ar ? L.found(S, a) : 0), 0); o.value = ar; o.textContent = `${all ? 'すべて' : D.areas[ar].name}　${on}/${all ? L.ids.length : L.idsIn(ar).length}`; return o; })); $('bArea').value = bookArea;
@@ -2312,12 +3020,12 @@ const Music = (() => {
     else t += '<p>まだ出会っていない</p>';
     t += `</div>${s === 3 ? '<div class="stamp">仲良し<br>記念</div>' : ''}</div>`;
     if (s && bookV === 'b') t += `<div class="row"><span>見た目</span><div class="fam" style="flex:1">${FORM.map((n, i) => `<button data-form="${i}" aria-pressed="${va.form === i}"${i > L.maxForm(va) ? ' disabled' : ''}>${n}</button>`).join('')}</div></div><p class="lock">なでたりエサをあげたりすると育ちます。成長度50で子ども、100で大人の姿を選べます。</p>`;
-    if (!s) t += !L.unlocked(S, A.area) || A.start ? '<p class="lock">' + D.areas[A.area].name + 'へ行くと出会えます。</p>' : '<dl>' + L.hints(S, cur).map((x, i) => row(i ? 'もう少しヒント' : 'ヒント', '「' + x + '」')).join('') + '</dl>';
+    if (!s) t += !L.unlocked(S, A.area) || A.start ? '<p class="lock">' + D.areas[A.area].name + 'へ行くと出会えます。</p>' : '<dl>' + L.hints(S, cur).map((x, i) => row(i ? 'もう少しヒント' : 'ヒント', '「' + x + '」')).join('') + row('必要なすみか', D.items[A.home].name) + '</dl>';
     if (s === 1) t += '<p class="lock">なつき度が40になると、くわしい説明が読めます。</p>';
-    if (s >= 2) t += '<dl>' + row('大きさ', A.size) + row('好物（ゲーム内）', D.foods[A.fav].name) + row('暮らし', A.life) + row('鳴き声', A.cry) + row('オスとメス', A.sexes || 'ゲームでは、見分けやすいように、メスの色を少し明るくしています。') + (a.baby.found ? A.baby ? row('赤ちゃん', A.baby) : '' : '') + '</dl><div class="acts"><button class="btn" id="bCry">鳴き声を聞く</button></div>';
-    if (s >= 2 && !a.baby.found) t += '<p class="lock">' + (a.mate.found ? 'オスもメスもなつき度が100になると、赤ちゃんを1度だけ迎えられます。' : 'なつくと、メスがやって来ます。') + '</p>';
+    if (s >= 2) t += '<dl>' + (A.size ? row('大きさ', A.size) : '') + row('すみか（ゲーム内）', D.items[A.home].name) + row('好物（ゲーム内）', D.foods[A.fav].name) + row('暮らし', A.life) + row('鳴き声', A.cry) + row('オスとメス', A.sexes || 'ゲームでは、見分けやすいように、メスの色を少し明るくしています。') + (a.baby.found ? A.baby ? row('赤ちゃん', A.baby) : '' : '') + '</dl><div class="acts"><button class="btn" id="bCry">鳴き声を聞く</button></div>';
+    if (s >= 2 && !a.baby.found) t += '<p class="lock">' + (a.mate.found ? 'オスもメスもなつき度が100になると、赤ちゃんを1度だけ迎えられます。' : `すみか（${D.items[A.home].name}）があると、なついてから数分後にメスがやって来ます。`) + '</p>';
     if (s === 2) t += '<p class="lock">なつき度が100になると、豆知識とすべての動きが見られます。</p>';
-    if (s === 3) t += '<dl>' + row('豆知識', A.trivia) + '</dl><div class="acts">' + [['walk', '歩く'], ['run', cur === 'owl' || cur === 'flamingo' ? '飛ぶ' : '走る'], ['cry', '鳴く'], ['eat', '食べる'], ['sleep', '眠る'], ['joy', '喜ぶ'], ['held', 'つままれる']].map(([k, n]) => `<button class="btn${k === showAct ? ' main' : ''}" data-act="${k}">${n}</button>`).join('') + '</div>';
+    if (s === 3) t += '<dl>' + row('豆知識', A.trivia) + '</dl><div class="acts">' + [['walk', '歩く'], ['run', Sprites.flies(cur) ? '飛ぶ' : '走る'], ['cry', '鳴く'], ['eat', '食べる'], ['sleep', '眠る'], ['joy', '喜ぶ'], ['held', 'つままれる']].map(([k, n]) => `<button class="btn${k === showAct ? ' main' : ''}" data-act="${k}">${n}</button>`).join('') + '</div>';
     $('page').innerHTML = t;
     if ($('bCry')) $('bCry').onclick = () => { audio(); cry(cur + (bookV === 'm' ? '' : ':' + bookV)); };
     $('page').querySelectorAll('[data-v]').forEach(b => b.onclick = () => { bookV = b.dataset.v; book(); });
@@ -2337,12 +3045,15 @@ const Music = (() => {
   function goArea(ar) { if (S.seen[ar]) enterArea(ar); else openIntro(ar); }
   function enterArea(ar) {
     if (ar !== S.area) { save(); if (!L.visit(S, ar)) return; queue = []; look = null; setup(); save(); SND.come(); } else { S.seen[ar] = true; save(); }
-    closeAll(); $('intro').hidden = true; gaugeKey = infoKey = ''; hud(); toast(areaName(ar) + 'に着いた');
+    closeAll(); $('intro').hidden = true; gaugeKey = infoKey = ''; hud(); toast(areaName(ar) + 'に着いた'); homeTip();
   }
+  // すみかがまだ1つもないエリアでは、1度だけ知らせる
+  const tipped = {};
+  function homeTip() { const ar = S.area; if (ar === 'plaza' || tipped[ar] || here().some(i => D.items[i.kind].home)) return; tipped[ar] = true; setTimeout(() => { if (S.area === ar && !openModal() && !here().some(i => D.items[i.kind].home)) toast('下の「すみか」から、眠る場所を置いてあげよう。新しい動物が来やすくなる', 5.5); }, 3600); }
   const icv = $('icv'), ix = icv.getContext('2d');
   let introAr = '';
-  const VIEW = { forest: [70, 0], savanna: [470, 0], waterside: [430, 30], snowfield: [470, 0], plaza: [470, 24] };
-  const DECOR = { forest: [['oldtree', 40, 168], ['appletree', 205, 150], ['bush', 160, 190], ['flower', 95, 192], ['lantern', 118, 158], ['stump', 222, 192]], savanna: [['acacia', 50, 162], ['tallgrass', 196, 188], ['water', 150, 176], ['bananatree', 214, 152], ['rock', 24, 194], ['mound', 105, 190]], waterside: [['willow', 32, 150], ['reeds', 60, 190], ['pebbles', 28, 196]], snowfield: [['firtree', 40, 164], ['igloo', 196, 158], ['snowman', 82, 188], ['bonfire', 158, 190], ['moss', 222, 192]], plaza: [['bush', 30, 176], ['ball', 120, 186], ['snowman', 214, 150]] };
+  const VIEW = { forest: [70, 0], savanna: [470, 0], waterside: [430, 30], snowfield: [470, 0], plaza: [470, 24], satoyama: [36, 0] };
+  const DECOR = { forest: [['oldtree', 40, 168], ['appletree', 205, 150], ['bush', 160, 190], ['flower', 95, 192], ['lantern', 118, 158], ['stump', 222, 192]], savanna: [['acacia', 50, 162], ['tallgrass', 196, 188], ['water', 150, 176], ['bananatree', 214, 152], ['rock', 24, 194], ['mound', 105, 190]], waterside: [['willow', 32, 150], ['reeds', 60, 190], ['pebbles', 28, 196]], snowfield: [['firtree', 40, 164], ['igloo', 196, 158], ['snowman', 82, 188], ['bonfire', 158, 190], ['moss', 222, 192]], satoyama: [['kakinoki', 206, 154], ['paddy', 176, 192], ['scarecrow', 146, 172], ['bamboo', 22, 160], ['burrow', 58, 190]], plaza: [['bush', 30, 176], ['ball', 120, 186], ['snowman', 214, 150]] };
   function openIntro(ar) {
     introAr = ar; closeAll(); $('iName').textContent = areaName(ar); const A = ar === 'plaza' ? D.plaza : D.areas[ar]; $('iLead').textContent = A.lead; $('iDesc').textContent = A.desc;
     const first = ar === S.area; $('bBack').hidden = first; $('bGo').textContent = areaName(ar) + 'へ出発'; $('intro').hidden = false; SND.up(); bgm(); $('bGo').focus({ preventScroll: true });
@@ -2363,15 +3074,15 @@ const Music = (() => {
   const WM = $('wmap'), wx = WM.getContext('2d');
   // 横長と縦長の画面で、大陸の並びを変える。[x, y, 横の半径, 縦の半径]
   const MAPS = {
-    wide: { w: 250, h: 200, ship: 132, kx: 24, ky: 182, place: { snowfield: [150, 34, 66, 20], forest: [56, 82, 40, 27], plaza: [122, 98, 17, 12], savanna: [196, 104, 40, 29], waterside: [116, 160, 56, 25] }, isles: [['forest', 88, 52, 9, 5], ['forest', 16, 118, 8, 6], ['savanna', 236, 142, 9, 6], ['waterside', 40, 160, 11, 6], ['snowfield', 48, 22, 18, 8], ['snowfield', 232, 30, 8, 5], ['waterside', 196, 172, 12, 6], ['savanna', 158, 74, 6, 4]] },
-    tall: { w: 180, h: 250, ship: 172, kx: 20, ky: 230, place: { snowfield: [96, 36, 62, 21], forest: [46, 104, 36, 30], plaza: [96, 142, 17, 12], savanna: [138, 110, 33, 32], waterside: [98, 206, 54, 27] }, isles: [['snowfield', 18, 22, 11, 6], ['snowfield', 164, 62, 9, 5], ['forest', 90, 78, 8, 5], ['forest', 14, 156, 9, 6], ['forest', 48, 154, 7, 4], ['savanna', 162, 162, 10, 6], ['waterside', 26, 194, 11, 6], ['waterside', 166, 226, 8, 5]] } };
+    wide: { w: 250, h: 200, ship: 130, kx: 232, ky: 182, place: { snowfield: [150, 34, 66, 20], forest: [56, 82, 40, 27], plaza: [122, 98, 17, 12], savanna: [196, 104, 40, 29], waterside: [134, 162, 50, 24], satoyama: [40, 160, 31, 18] }, isles: [['forest', 88, 52, 9, 5], ['forest', 16, 118, 8, 6], ['savanna', 236, 142, 9, 6], ['snowfield', 48, 22, 18, 8], ['snowfield', 232, 30, 8, 5], ['waterside', 196, 172, 12, 6], ['savanna', 158, 74, 6, 4]] },
+    tall: { w: 180, h: 250, ship: 64, kx: 20, ky: 230, place: { snowfield: [96, 36, 62, 21], forest: [46, 104, 36, 30], plaza: [96, 142, 17, 12], savanna: [138, 110, 33, 32], waterside: [104, 208, 52, 26], satoyama: [38, 162, 28, 17] }, isles: [['snowfield', 18, 22, 11, 6], ['forest', 90, 82, 8, 5], ['savanna', 162, 162, 10, 6], ['waterside', 30, 200, 10, 6], ['waterside', 166, 238, 8, 5]] } };
   let PLACE = MAPS.wide.place, MW = 250, MH = 200, wm = MAPS.wide, wbase = null, spot = 'forest', shipX = 0;
   function mapBase() {
     if (wbase) return wbase; const c = document.createElement('canvas'); c.width = MW; c.height = MH; const x = c.getContext('2d');
     const edge = (n, a) => 1 + .13 * Math.sin(a * 3 + n * 1.7) + .09 * Math.sin(a * 5 + n * 2.9) + .06 * Math.sin(a * 9 + n) + .04 * Math.sin(a * 17 + n * 3);
     const lands = [...Object.entries(PLACE).map(([k, p], n) => [k, ...p, n + 1]), ...wm.isles.map((q, n) => [...q, n + 8])];
     const at = (px, py) => { let best = ['', 9]; for (const [k, a, b, rx, ry, n] of lands) { const dx = (px - a) / rx, dy = (py - b) / ry, d = Math.hypot(dx, dy) / edge(n, Math.atan2(dy, dx)); if (d < best[1]) best = [k, d, Math.min(rx, ry), dx, dy]; } return best; };
-    const COL = { forest: ['#6fa84a', '#83bb5a', '#5b933d'], savanna: ['#dcb455', '#e8c76f', '#c99a3f'], waterside: ['#93c46a', '#a9d57f', '#7fb058'], snowfield: ['#eef5f9', '#ffffff', '#cfdfe9'], plaza: ['#a8d072', '#bfe08a', '#8dbb58'] };
+    const COL = { forest: ['#6fa84a', '#83bb5a', '#5b933d'], savanna: ['#dcb455', '#e8c76f', '#c99a3f'], waterside: ['#93c46a', '#a9d57f', '#7fb058'], snowfield: ['#eef5f9', '#ffffff', '#cfdfe9'], plaza: ['#a8d072', '#bfe08a', '#8dbb58'], satoyama: ['#8fbf62', '#a8d47a', '#78a850'] };
     for (let py = 0; py < MH; py++) for (let px = 0; px < MW; px++) {
       const [k, d, sz, dx, dy] = at(px, py), g = (d - 1) * sz; let q;
       if (g <= 0) { const C = COL[k], n = rnd(px >> 1, py >> 1); q = g > -1.2 ? '#f0dfa8' : n > .86 ? C[1] : n < .14 ? C[2] : C[0]; if (k === 'waterside' && sz > 20 && Math.hypot((dx - .1) / .42, (dy + .05) / .42) < 1 + .1 * Math.sin(px / 3)) q = '#4f9fc6'; }
@@ -2385,6 +3096,7 @@ const Music = (() => {
     scatter('savanna', 13, (p, q, i) => { if (i % 4 === 0) { R1('#a9743a', p - 3, q - 1, 7, 2); R1('#c08a4c', p - 2, q - 3, 5, 2); } else { R1('#6b5128', p, q - 3, 1, 4); R1('#6f8a34', p - 3, q - 5, 7, 2); } });
     scatter('snowfield', 15, (p, q, i) => { if (i % 3 === 0) for (let j = 0; j < 8; j++) R1(j < 3 ? '#ffffff' : j % 2 ? '#8fa9bd' : '#9db8cc', p - j, q - 8 + j, j * 2 + 1, 1); else for (let j = 0; j < 5; j++) R1('#4b7d6f', p - (j >> 1), q - 5 + j, (j >> 1) * 2 + 1, 1); });
     scatter('waterside', 11, (p, q) => { const c1 = x.getImageData(p, q, 1, 1).data; if (c1[2] > 170 && c1[0] < 120) return; R1('#6a5a35', p, q - 2, 1, 3); blob(x, p, q - 4, 2, '#5d9a5c'); });
+    scatter('satoyama', 12, (p, q, i) => { if (i % 4 === 1) { R1('#efe3c6', p - 2, q - 2, 5, 3); R1('#8a6a3e', p - 3, q - 4, 7, 2); R1('#8a6a3e', p - 2, q - 5, 5, 1); } else if (i % 4 === 3) { R1('#8b5e3c', p - 4, q - 2, 8, 5); R1('#6bb6d6', p - 3, q - 1, 6, 3); R1('#4f8a3a', p - 2, q, 1, 1); R1('#4f8a3a', p + 1, q, 1, 1); } else { R1('#5b4326', p, q, 1, 2); blob(x, p, q - 2, 2, i % 2 ? '#4a854a' : '#c9772f'); } });
     { const [a, b] = PLACE.plaza; R1('#b06a4a', a - 3, b - 6, 7, 4); R1('#8c3f63', a - 4, b - 8, 9, 2); R1('#fff4d6', a - 1, b - 5, 3, 3); }
     // 方位記号
     const { kx, ky } = wm; blob(x, kx, ky, 9, '#f3dfae'); for (let j = 0; j < 8; j++) { R1('#c5362f', kx - (j >> 2), ky - 8 + j, (j >> 2) * 2 + 1, 1); R1('#2f2416', kx - (j >> 2), ky + 8 - j, (j >> 2) * 2 + 1, 1); R1('#6b5a3c', kx - 8 + j, ky - (j >> 2), 1, (j >> 2) * 2 + 1); R1('#6b5a3c', kx + 8 - j, ky - (j >> 2), 1, (j >> 2) * 2 + 1); }
@@ -2393,7 +3105,7 @@ const Music = (() => {
   function drawMap(t) {
     wx.drawImage(mapBase(), 0, 0); const T = calm ? 0 : t / 1000;
     const path = (a, b, on) => { const [x1, y1] = PLACE[a], [x2, y2] = PLACE[b], n = Math.hypot(x2 - x1, y2 - y1) / 5 | 0; for (let i = 1; i < n; i++) { const k = i / n; wx.fillStyle = on ? '#c5362f' : '#2f241666'; wx.fillRect(x1 + (x2 - x1) * k | 0, y1 + (y2 - y1) * k - Math.sin(k * Math.PI) * 9 | 0, 2, 2); } };
-    [['forest', 'savanna'], ['savanna', 'waterside'], ['waterside', 'snowfield'], ['forest', 'plaza']].forEach(([a, b]) => path(a, b, L.unlocked(S, b)));
+    [['forest', 'savanna'], ['savanna', 'waterside'], ['waterside', 'snowfield'], ['forest', 'satoyama'], ['forest', 'plaza']].forEach(([a, b]) => path(a, b, L.unlocked(S, b)));
     // 船
     const sx = Math.round((T * 4) % (MW + 40)) - 20, syy = wm.ship + Math.round(Math.sin(T * 1.6)); wx.fillStyle = '#7a5230'; wx.fillRect(sx - 5, syy, 11, 2); wx.fillRect(sx - 4, syy + 2, 9, 1); wx.fillStyle = '#fff8e4'; wx.fillRect(sx, syy - 7, 5, 6); wx.fillStyle = '#553619'; wx.fillRect(sx - 1, syy - 8, 1, 8); wx.fillStyle = '#bfe6f2'; wx.fillRect(sx - 10, syy + 3, 5, 1);
     // まだ行けない所は雲におおわれている
@@ -2404,7 +3116,7 @@ const Music = (() => {
     spot = ar; const plaza = ar === 'plaza', A = plaza ? D.plaza : D.areas[ar], on = L.unlocked(S, ar), nd = A.need;
     document.querySelectorAll('#pins button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ar === ar));
     $('mName').textContent = A.name; $('mLead').textContent = on ? A.lead : 'まだ雲におおわれている';
-    $('mInfo').textContent = !on ? `${D.areas[nd.area].name}のなつきゲージ　${Math.min(nd.points, L.points(S, nd.area))}/${nd.points}` : plaza ? `招いた動物　${S.plaza.length}/${D.plaza.maxGuests}匹` : `発見 ${L.found(S, ar)}/5　仲良し ${L.friends(S, ar)}/5　天気 ${D.weathers[L.weather(S, ar)]}`;
+    $('mInfo').textContent = !on ? `${D.areas[nd.area].name}のなつきゲージ　${Math.min(nd.points, L.points(S, nd.area))}/${nd.points}` : plaza ? `招いた動物　${S.plaza.length}/${D.plaza.maxGuests}匹` : `発見 ${L.found(S, ar)}/${L.idsIn(ar).length}　仲良し ${L.friends(S, ar)}/${L.idsIn(ar).length}　天気 ${D.weathers[L.weather(S, ar)]}`;
     $('mGoBtn').disabled = !on || ar === S.area; $('mGoBtn').textContent = !on ? 'ゲージがたまると行ける' : ar === S.area ? '今いる場所' : 'ここへ行く';
   }
   $('mGoBtn').onclick = () => { audio(); goArea(spot); };
@@ -2430,7 +3142,7 @@ const Music = (() => {
   [['bBook2', 'book'], ['bScenes', 'note'], ['bAch', 'trophy'], ['bHelp', 'q'], ['bSet', 'gear'], ['bTitle', 'home']].forEach(([id, k]) => $(id).prepend(copyOf(k === 'q' ? Sprites.hand('open') : k === 'home' ? Sprites.get('squirrel', 'joy', 1, 0) : Sprites.icon(k))));
   put($('iTime'), Sprites.icon('clock'));
   $('bMenu').onclick = () => { audio(); openMenu(false); };
-  $('mGo').onclick = () => { audio(); SND.up(); $('menu').hidden = true; fromTitle = false; size(); gaugeKey = infoKey = ''; hud(); if (!S.seen[S.area]) openIntro(S.area); };
+  $('mGo').onclick = () => { audio(); SND.up(); $('menu').hidden = true; fromTitle = false; size(); gaugeKey = infoKey = ''; hud(); if (!S.seen[S.area]) openIntro(S.area); else homeTip(); };
   $('bBook2').onclick = () => $('bBook').onclick(); $('bScenes').onclick = openScenes; $('bSet').onclick = () => openSet(); $('bHelp').onclick = () => openHelp(0); $('bAch').onclick = openAch;
   $('bTitle').onclick = () => { save(); $('menu').hidden = true; showTitle(); };
   // メニューの背景：その季節の森を、出会った動物たちが歩く
@@ -2505,7 +3217,12 @@ const Music = (() => {
     ['ウサギ：政府広報オンライン', 'https://www.gov-online.go.jp/hlj/ja/september_2025/september_2025-12.html'], ['ウサギ：仙台市八木山動物公園', 'https://www.city.sendai.jp/zoo/sns/documents/20261125_usagimiminagai.pdf'], ['シマウマ：千葉市動物公園', 'https://www.city.chiba.jp/sogoseisaku/shichokoshitsu/hisho/hodo/documents/220525-3.pdf'], ['シマウマ：円山動物園', 'https://www.city.sapporo.jp/zoo/014-b.html'], ['シマウマ：京都市動物園', 'https://zoo.city.kyoto.lg.jp/zoo/uploads/image/anone331.pdf'], ['シマウマ：ナゾロジー', 'https://nazology.kusuguru.co.jp/zukan/ikimono/shimauma'], ['キリン：円山動物園', 'https://www.city.sapporo.jp/zoo/015-b.html'], ['キリン：仙台市八木山動物公園', 'https://www.city.sendai.jp/zoo/group/dantai/documents/r7_giraffe-master.pdf'], ['キリン：ナゾロジー', 'https://nazology.kusuguru.co.jp/zukan/ikimono/kirin'], ['ゾウ：仙台市八木山動物公園', 'https://www.city.sendai.jp/zoo/group/dantai/documents/r7_elephant-master.pdf'], ['ゾウ：るるぶKids', 'https://kids.rurubu.jp/article/105663'], ['ゾウ：ナゾロジー', 'https://nazology.kusuguru.co.jp/zukan/ikimono/zou'], ['ライオン：円山動物園', 'https://www.city.sapporo.jp/zoo/011-b.html'], ['ライオン：ナゾロジー', 'https://nazology.kusuguru.co.jp/zukan/ikimono/raion'],
     ['カピバラ：Discover Wildlife', 'https://www.discoverwildlife.com/animal-facts/mammals/biggest-rodent-capybara'], ['カピバラ：コロンバス動物園', 'https://www.columbuszoo.org/animals/capybara'], ['カピバラ：PBS', 'https://www.pbs.org/wnet/nature/blog/capybara-fact-sheet/'], ['カワウソ：円山動物園', 'https://www.city.sapporo.jp/zoo/008-a.html'], ['フラミンゴ：円山動物園', 'https://www.city.sapporo.jp/zoo/121-o.html'], ['フラミンゴ：大森山動物園', 'https://www.city.akita.lg.jp/zoo/information/1003682/1005303/1003866.html'], ['フラミンゴ：仙台市八木山動物公園', 'https://www.city.sendai.jp/zoo/sns/documents/20240117_furamingo-kataashi.pdf'], ['フラミンゴ：京都市動物園', 'https://zoo.city.kyoto.lg.jp/zoo/uploads/image/Q598.pdf'], ['カバ：東山動植物園', 'https://www.higashiyama.city.nagoya.jp/document/education/selfguide7.pdf'], ['カバ：京都市動物園', 'https://zoo.city.kyoto.lg.jp/zoo/uploads/image/anone785.pdf'], ['ワニ：ナゾロジー', 'https://nazology.kusuguru.co.jp/zukan/ikimono/wani'],
     ['ペンギン：国立極地研究所', 'https://www.nipr.ac.jp/science-museum/archive/special/ouchi/kikaku2019SMMR/pdf/manabou20.pdf'], ['アザラシ：札幌市', 'https://www.city.sapporo.jp/somu/koho-shi/201806/documents/20180611.pdf'], ['アザラシ：北海道新聞', 'https://www.hokkaido-np.co.jp/movies/detail/5293210352001/'], ['トナカイ：大森山動物園', 'https://www.city.akita.lg.jp/zoo/information/1003682/1005302/1003858.html'], ['トナカイ：ウェザーニュース', 'https://weathernews.jp/s/topics/201812/260145/'], ['トナカイ：PBS', 'https://www.pbs.org/wnet/nature/blog/reindeer-fact-sheet'], ['ホッキョクギツネ：Zaonce', 'https://cms.zaonce.net/ja-JP/node/2133'], ['ホッキョクギツネ：ウォーカープラス', 'https://www.walkerplus.com/article/140418/'], ['ホッキョクギツネ：動物図鑑', 'https://pedia.3rd-in.co.jp/wiki/ホッキョクキツネ'], ['ホッキョクグマ：円山動物園', 'https://www.city.sapporo.jp/zoo/s077/29355.html'], ['ホッキョクグマ：円山動物園（毛のひみつ）', 'https://www.city.sapporo.jp/zoo/103-l.html'], ['ホッキョクグマ：るるぶKids', 'https://kids.rurubu.jp/article/120941/'],
-    ['キツネの子育て：vegcale', 'https://vegcale.com/?p=7124'], ['フクロウのヒナ：現代メディア', 'https://gendai.media/articles/-/69581'], ['ウサギの赤ちゃん：カラパイア', 'https://karapaia.com/?p=51083'], ['シマウマ：Zaonce', 'https://cms.zaonce.net/ja-JP/node/426'], ['シマウマの子：Weblio', 'https://www.weblio.jp/content/Plains+zebra'], ['キリンの赤ちゃん：京都市動物園', 'https://zoo.city.kyoto.lg.jp/zoo/uploads/image/anone396.pdf'], ['キリンの赤ちゃん：フェニックス自然動物園', 'https://iko-yo.net/facilities/4707/news/114613'], ['キリンの角：大森山動物園', 'https://www.city.akita.lg.jp/zoo/information/1003682/1005302/1003826.html'], ['キリン：るるぶKids', 'https://kids.rurubu.jp/article/141006/'], ['カピバラ：サンディエゴ動物園', 'https://ielc.libguides.com/sdzg/factsheets/capybaras/behavior'], ['カピバラの子：Wikipedia', 'https://en.wikipedia.org/wiki/Capybara'], ['カワウソの子：Weblio', 'https://www.weblio.jp/content/%E3%82%B3%E3%83%84%E3%83%A1%E3%82%AB%E3%83%AF%E3%82%A6%E3%82%BD'], ['フラミンゴのヒナ：おびひろ動物園', 'https://www.city.obihiro.hokkaido.jp/_res/projects/default_project/_page_/001/006/720/21/20090804.pdf'], ['フラミンゴミルク：LIMO', 'https://limo.media/articles/-/132086'], ['カバ：Zaonce', 'https://cms.zaonce.net/ja-JP/node/388'], ['ペンギンの子育て：国立極地研究所', 'https://www.nipr.ac.jp/science-museum/archive/special/ouchi/kikaku2019SMMR/pdf/manabou08b.pdf'], ['ペンギンのくらし：国立極地研究所', 'https://www.nipr.ac.jp/science-museum/archive/special/ouchi/kikaku2019SMMR/pdf/manabou18.pdf'], ['ペンギンのヒナ：ナゾロジー', 'https://nazology.kusuguru.co.jp/zukan/ikimono/pengin'], ['シカの子：ナゾロジー', 'https://nazology.kusuguru.co.jp/zukan/ikimono/shika/shika-kojika']];
+    ['キツネの子育て：vegcale', 'https://vegcale.com/?p=7124'], ['フクロウのヒナ：現代メディア', 'https://gendai.media/articles/-/69581'], ['ウサギの赤ちゃん：カラパイア', 'https://karapaia.com/?p=51083'], ['シマウマ：Zaonce', 'https://cms.zaonce.net/ja-JP/node/426'], ['シマウマの子：Weblio', 'https://www.weblio.jp/content/Plains+zebra'], ['キリンの赤ちゃん：京都市動物園', 'https://zoo.city.kyoto.lg.jp/zoo/uploads/image/anone396.pdf'], ['キリンの赤ちゃん：フェニックス自然動物園', 'https://iko-yo.net/facilities/4707/news/114613'], ['キリンの角：大森山動物園', 'https://www.city.akita.lg.jp/zoo/information/1003682/1005302/1003826.html'], ['キリン：るるぶKids', 'https://kids.rurubu.jp/article/141006/'], ['カピバラ：サンディエゴ動物園', 'https://ielc.libguides.com/sdzg/factsheets/capybaras/behavior'], ['カピバラの子：Wikipedia', 'https://en.wikipedia.org/wiki/Capybara'], ['カワウソの子：Weblio', 'https://www.weblio.jp/content/%E3%82%B3%E3%83%84%E3%83%A1%E3%82%AB%E3%83%AF%E3%82%A6%E3%82%BD'], ['フラミンゴのヒナ：おびひろ動物園', 'https://www.city.obihiro.hokkaido.jp/_res/projects/default_project/_page_/001/006/720/21/20090804.pdf'], ['フラミンゴミルク：LIMO', 'https://limo.media/articles/-/132086'], ['カバ：Zaonce', 'https://cms.zaonce.net/ja-JP/node/388'], ['ペンギンの子育て：国立極地研究所', 'https://www.nipr.ac.jp/science-museum/archive/special/ouchi/kikaku2019SMMR/pdf/manabou08b.pdf'], ['ペンギンのくらし：国立極地研究所', 'https://www.nipr.ac.jp/science-museum/archive/special/ouchi/kikaku2019SMMR/pdf/manabou18.pdf'], ['ペンギンのヒナ：ナゾロジー', 'https://nazology.kusuguru.co.jp/zukan/ikimono/pengin'], ['シカの子：ナゾロジー', 'https://nazology.kusuguru.co.jp/zukan/ikimono/shika/shika-kojika'],
+    ['オオカミ：ナゾロジー', 'https://nazology.kusuguru.co.jp/zukan/ikimono/ookami'], ['オオカミ：円山動物園', 'https://www.city.sapporo.jp/zoo/021-c.html'], ['アライグマ：環境省', 'https://www.env.go.jp/guide/info/ecojin/quiz/20210519.html'], ['アライグマ：佐賀県', 'https://www.pref.saga.lg.jp/kiji00314135/3_14135_5_1araigumatokuchou.pdf'], ['アライグマ：茨城県', 'https://www.pref.ibaraki.jp:443/seikatsukankyo/kansei/chojyuhogo/documents/araiguma_seitai.pdf'], ['アライグマの見分け方：東京都', 'https://www.kankyo.metro.tokyo.lg.jp/documents/d/kankyo/raccoon-racc_manual-files-miwakekata'], ['ヘラジカ：Zaonce', 'https://cms.zaonce.net/ja-JP/node/2136'], ['ヘラジカ：ナショナル ジオグラフィック', 'https://www.nationalgeographic.com/animals/mammals/m/moose/'], ['ヘラジカの角：カラパイア', 'https://karapaia.com/?p=75050'], ['ヘラジカ：BE-PAL', 'https://www.bepal.net/archives/709985'], ['ハリネズミ：ナショナル ジオグラフィック キッズ', 'https://kids.nationalgeographic.com/animals/mammals/hedgehog/'], ['ハリネズミ：EBSCO', 'https://www.ebsco.com/research-starters/science/western-european-hedgehog'], ['オオヤマネコ：Zaonce', 'https://cms.zaonce.net/ja-JP/node/2465'], ['オオヤマネコの耳：京都市動物園', 'https://zoo.city.kyoto.lg.jp/zoo/uploads/image/Q586.pdf'],
+    ['チーター：るるぶKids', 'https://kids.rurubu.jp/article/241483/'], ['チーター：PBS', 'https://www.pbs.org/wnet/nature/group/mammals/cheetah'], ['チーターの家族：スミソニアン国立動物園', 'https://www.nationalzoo.si.edu/node/6886'], ['サイの違い：BE-PAL', 'https://www.bepal.net/archives/719617'], ['サイの角：仙台市八木山動物公園', 'https://www.city.sendai.jp/zoo/sns/documents/20241002_saitunoriyuu.pdf'], ['サイの角：那須サファリパーク', 'https://www.nasusafari.com/book/07.html'], ['ミーアキャット：円山動物園', 'https://www.city.sapporo.jp/zoo/018-b.html'], ['ミーアキャット：大森山動物園', 'https://www.city.akita.lg.jp/zoo/information/1003682/1005302/1003845.html'], ['ミーアキャット：スミソニアン国立動物園', 'https://www.nationalzoo.si.edu/node/6923'], ['ミーアキャットの声：カラパイア', 'https://karapaia.com/?p=78286'], ['ダチョウ：円山動物園', 'https://www.city.sapporo.jp/zoo/016-b.html'], ['ダチョウ：Zaonce', 'https://cms.zaonce.net/ja-JP/node/389'], ['ダチョウの声：スミソニアン国立動物園', 'https://nationalzoo.si.edu/node/16963'], ['ダチョウの卵：Oiseaux', 'https://oiseaux.net/birds/common.ostrich.html'], ['リカオン：いこレポ（ズーラシア）', 'https://report.iko-yo.net/articles/14606'],
+    ['ビーバー：Zaonce', 'https://cms.zaonce.net/ja-JP/node/2137'], ['ビーバー：PBS', 'https://www.pbs.org/wnet/nature/blog/beaver-fact-sheet'], ['ビーバー：スミソニアン国立動物園', 'https://nationalzoo.si.edu/node/6828'], ['ビーバーの家：BioKIDS', 'https://biokids.umich.edu/critters/Castor_canadensis/'], ['ハシビロコウ：ホンシェルジュ', 'https://honcierge.jp/articles/shelf_story/11431'], ['ハシビロコウ：ジョルダン', 'https://sp.jorudan.co.jp/zoo_aqua/hashibirokou.html'], ['オオハクチョウ：サントリーの愛鳥活動', 'https://www.suntory.co.jp/eco/birds/encyclopedia/detail/1392.html'], ['コハクチョウとの違い：サントリーの愛鳥活動', 'https://www.suntory.co.jp/eco/birds/encyclopedia/detail/4647.html'], ['ハクチョウ：キヤノン', 'https://global.canon/ja/bird-branch/photo-gallery/kohakucho/index.html'], ['ペリカン：北海道新聞', 'https://www.hokkaido-np.co.jp/movies/detail/5293459300001/'], ['ペリカン：ナショナル ジオグラフィック', 'https://www.nationalgeographic.com/animals/birds/facts/pelicans'], ['ペリカンのヒナ：アドベンチャーワールド', 'https://iko-yo.net/facilities/641/news/119910'], ['カワセミ：サントリーの愛鳥活動', 'https://www.suntory.co.jp/eco/birds/encyclopedia/detail/1408.html'],
+    ['セイウチ：ホンシェルジュ', 'https://honcierge.jp/articles/shelf_story/6176'], ['セイウチ：カラパイア', 'https://karapaia.com/?p=6081'], ['セイウチ：PBS', 'https://www.pbs.org/wnet/nature/blog/walrus-fact-sheet'], ['セイウチ：アラスカ州', 'https://www.adfg.alaska.gov/index.cfm?adfg=walrus.main'], ['シロフクロウ：円山動物園', 'https://www.city.sapporo.jp/zoo/099-k.html'], ['シロフクロウ：大森山動物園', 'https://www.city.akita.lg.jp/zoo/information/1003682/1005303/1003878.html'], ['シロフクロウの巣：ナショナル ジオグラフィック キッズ', 'https://kids.nationalgeographic.com/animals/snowy-owl/'], ['ジャコウウシ：PBS', 'https://www.pbs.org/wnet/nature/blog/musk-ox-fact-sheet'], ['ジャコウウシ：ナショナル ジオグラフィック', 'https://www.nationalgeographic.com/animals/mammals/facts/musk-ox'], ['ジャコウウシの毛：Oceanwide', 'https://oceanwide-expeditions.com/blog/eight-facts-about-the-rowdy-resilient-musk-ox'],
+    ['タヌキとアナグマ：公募ガイド', 'https://koubo.jp/article/47825'], ['ニホンアナグマ：政府広報オンライン', 'https://www.gov-online.go.jp/hlj/ja/november_2025/november_2025-12.html'], ['ニホンザル：政府広報オンライン', 'https://www.gov-online.go.jp/hlj/ja/january_2026/january_2026-12.html'], ['ニホンザル：WikiD', 'https://ja.wikid.org/%E3%83%8B%E3%83%9B%E3%83%B3%E3%82%B6%E3%83%AB'], ['ニホンザルの子：国土交通省', 'https://www.mlit.go.jp/tagengo-db/common/001557575.pdf'], ['イノシシとサル：群馬県', 'https://www.pref.gunma.jp/uploaded/attachment/46116.pdf'], ['イノシシ：熊本県', 'https://www.pref.kumamoto.jp/uploaded/attachment/57898.pdf'], ['ムササビ：京都府', 'https://www.pref.kyoto.jp/kankyo/rdb2002/bio/db/man0018.html'], ['ムササビ：神奈川県', 'https://www.pref.kanagawa.jp/docs/f4y/01about/ikimono/mammalian.html'], ['ムササビの滑空：Wikipedia', 'https://wikipedia.com/wiki/Petaurista_leucogenys'], ['ヤマネ：国土交通省', 'https://www.mlit.go.jp/tagengo-db/common/001653599.pdf'], ['ヤマネ：近畿地方環境事務所', 'https://kinki.env.go.jp/nature/odaigahara/about/ikimono/honyu.html'], ['ツシマヤマネコ：環境省', 'https://www.env.go.jp/nature/kisho/hogozoushoku/tsushimayamaneko.html'], ['ツシマヤマネコ：東山動植物園', 'https://www.higashiyama.city.nagoya.jp/document/education/selfguide21.pdf'], ['コウノトリ：サライ', 'https://serai.jp/hobby/1273379'], ['コウノトリ：国土交通省', 'https://www.ktr.mlit.go.jp/ktr_content/content/000743648.pdf'], ['キジ：キヤノン', 'https://global.canon/ja/bird-branch/photo-gallery/kiji/index.html'], ['キジ：tenki.jp', 'https://tenki.jp/suppl/kous4/2016/01/17/9481.html'], ['夜行性の動物：Wikipedia', 'https://en.wikipedia.org/wiki/List_of_nocturnal_animals']];
   $('srcNum').textContent = SRC.length + '件';
   $('srcs').innerHTML = SRC.map(([n, u]) => `<a href="${u}">${n}</a>`).join('、');
   // ===== 遊び方：動く絵を見ながらめくる =====
@@ -2521,9 +3238,10 @@ const Music = (() => {
     ['片づける', '「回収」を押してから、物をたたくと片づけられます。物を長押しして、いちばん下の「ここで離すと回収」まで運んでも同じです。', (T) => { hBack('forest', 60, 70); const p = T % 3.6; hIt('stump', 50, 88); if (p < 1.8) hIt('ball', 104, 86); hIt('flower', 146, 90); [[50, 62], [104, 68], [146, 72]].forEach(([x, y], i) => { if (i === 1 && p > 1.8) return; const b = Math.sin(T * 5 + i) * 2 | 0; hx2.fillStyle = '#2f2416'; hx2.fillRect(x - 5, y - 9 + b, 11, 11); hx2.fillStyle = '#f6c945'; hx2.fillRect(x - 4, y - 8 + b, 9, 9); hx2.fillStyle = '#2f2416'; hx2.fillRect(x, y - 7 + b, 1, 5); hx2.fillRect(x - 2, y - 3 + b, 5, 1); }); hHand(ease(140, 106, p / 1.4), ease(110, 80, p / 1.4), p > 1.4 && p < 2 ? 'grab' : 'open'); hBox(60, 100, 60, 18, '#2f5f33'); hx2.fillStyle = '#fff8e4'; hx2.font = '10px DotGothic16'; hx2.textAlign = 'center'; hx2.fillText('回収', 90, 113); }],
     ['動物のようすを見る', '動物を軽くたたくと、上の画面に、気持ちとなつき度が出ます。地面をたたくと、地図にもどります。', (T, f) => { const on = T % 4 > 1.3; hx2.fillStyle = '#2f5f33'; hx2.fillRect(0, 0, 180, 120); hBox(34, 4, 112, 50, on ? '#fff4d6' : '#86b356'); if (on) { hx2.fillStyle = '#a9cb7b'; hx2.fillRect(40, 10, 38, 38); hx2.drawImage(Sprites.get('fox', 'walk', 1, f), 43, 13); hx2.drawImage(Sprites.icon('happy'), 86, 12); hx2.fillStyle = '#2f2416'; hx2.fillRect(104, 17, 32, 3); hBox(86, 32, 52, 9, '#fff'); hx2.fillStyle = '#c5362f'; hx2.fillRect(88, 34, 30, 5); } else { hx2.drawImage(world('forest', 1), 0, 0, W, H, 36, 6, 108, 46); hx2.strokeStyle = '#c5362f'; hx2.strokeRect(60.5, 22.5, 26, 16); } hBox(34, 58, 112, 58, '#86b356'); hAn('fox', 'walk', 1, 86, 104, on ? f : 0); hHand(on ? 122 : 100 - Math.min(1, T % 4) * 8, on ? 96 : 92, !on && T % 4 > 1 ? 'grab' : 'open'); }],
     ['気持ちを読む', '動物の吹き出しで、気持ちがわかります。エサの絵が出たら、おなかがすいています。その絵の物が、いちばんの好物です。', (T) => { hBack('savanna', 60, 70); [['happy', 'ごきげん'], ['lonely', 'さびしい'], ['food', 'はらぺこ'], ['note', '大満足'], ['angry', 'いやがる'], ['sleep', 'おやすみ']].forEach(([k, n], i) => { const x = 32 + (i % 3) * 58, y = 26 + (i / 3 | 0) * 54 + (Math.sin(T * 3 + i) > .4 ? -1 : 0); hBox(x - 11, y - 11, 22, 22, '#fffaf0'); if (k === 'food') { const s = Sprites.item('carrot'); hx2.drawImage(s, x - (s.width >> 1), y - (s.height >> 1)); } else hx2.drawImage(Sprites.icon(k), x - 6, y - 6); hx2.font = '10px DotGothic16'; hx2.textAlign = 'center'; hx2.fillStyle = '#2f2416'; hx2.fillText(n, x, y + 23); }); }],
-    ['新しい動物を呼ぶ', '図鑑の「？」にヒントがあります。植物を育てる、物を置く、ほかの動物と仲良くなるなど、条件がそろうと、新しい動物がやって来ます。', (T, f) => { hBack('forest', 60, 70); const p = T % 5; hIt(p < 1.4 ? 'sprout' : 'clover', 60, 92); hIt(p < 1.4 ? 'sprout' : 'clover', 86, 100); const x = p < 1.8 ? 210 : ease(200, 118, (p - 1.8) / 1.7); if (p > 1.8) hAn('deer', p > 3.5 ? 'cry' : 'walk', 1, x, 92, f); if (p > 3.5) hIcon('note', 118, 44); }],
+    ['新しい動物を呼ぶ', '図鑑の「？」にヒントがあります。植物を育てる、物を置く、ほかの動物と仲良くなるなど、条件がそろうと、新しい動物がやって来ます。すみかも必要です。', (T, f) => { hBack('forest', 60, 70); const p = T % 5; hIt(p < 1.4 ? 'sprout' : 'clover', 60, 92); hIt(p < 1.4 ? 'sprout' : 'clover', 86, 100); const x = p < 1.8 ? 210 : ease(200, 118, (p - 1.8) / 1.7); if (p > 1.8) hAn('deer', p > 3.5 ? 'cry' : 'walk', 1, x, 92, f); if (p > 3.5) hIcon('note', 118, 44); }],
+    ['すみかを作る', '下の「すみか」から、動物が眠る場所を置けます。動物は、合うすみかがあると来るようになり、眠くなるとそこへ帰ります。必要なすみかは、図鑑でわかります。', (T, f) => { hBack('forest', 60, 70); const p = T % 6, k = ease(0, 1, (p - .4) / 1.1); hIt('burrow', ease(150, 62, k), ease(112, 82, k)); if (p < 1.8) hHand(ease(150, 62, k), ease(100, 66, k), 'grab'); if (p > 2) { const x = ease(200, 64, (p - 2) / 2), z = p > 4.1; hAn('fox', z ? 'sleep' : 'walk', 1, x, 96, z ? (T * 1.4 | 0) % 4 : f); if (z) hIcon('sleep', 64, 60); } }],
     ['ゲージをためて次の場所へ', '動物がなつくほど、真ん中の「なつきゲージ」がたまります。いっぱいになったら、ゲージをたたくと次のエリアへ行けます。', (T, f) => { const p = T % 5, k = ease(.2, 1, p / 2.6), full = k >= 1; hBack(p > 3.7 ? 'savanna' : 'forest', 60, 70); hAn(p > 3.7 ? 'rabbit' : 'squirrel', p > 3.7 ? 'walk' : 'joy', p > 3.7 ? 0 : 1, 90, 104, p > 3.7 ? 0 : f); hBox(16, 40, 148, 20, '#24452c'); hx2.fillStyle = full ? '#f6c945' : '#e0716a'; hx2.fillRect(18, 42, 144 * k, 16); hx2.fillStyle = full ? '#2f2416' : '#fff8e4'; hx2.font = '10px DotGothic16'; hx2.textAlign = 'center'; hx2.fillText(full ? '草原へ行ける ▶' : 'なつきゲージ', 90, 54); if (full) hHand(ease(150, 118, (p - 2.6) / .8), ease(90, 54, (p - 2.6) / .8), p > 3.4 ? 'grab' : 'open'); }],
-    ['家族になる', 'なつくとメスもやって来ます。オスもメスもなつき度が100になると、赤ちゃんを1度だけ迎えられます。ふれあうと、子ども、大人へ育ちます。', (T, f) => { hBack('savanna', 60, 70); hAn('lion', 'joy', 2, 32, 80, f); hAn('lion:f', 'joy', 1, 62, 80, f); hHeart(45, 38 - Math.abs(Math.sin(T * 3)) * 4); hx2.fillStyle = '#2f2416'; hx2.font = '12px DotGothic16'; hx2.textAlign = 'center'; hx2.fillText('▶', 84, 70); hAn('lion:b', 'walk', 1, 106, 80, f); hAn('lion:c', 'walk', 1, 134, 80, f); hAn('lion', 'walk', 1, 163, 80, f); hx2.font = '8px DotGothic16'; hx2.fillStyle = '#2f2416'; ['赤ちゃん', '子ども', '大人'].forEach((n, i) => hx2.fillText(n, [104, 135, 163][i], 95)); }],
+    ['家族になる', 'なついてしばらくすると、メスもやって来ます。オスもメスもなつき度が100になると、赤ちゃんを1度だけ迎えられます。ふれあうと、子ども、大人へ育ちます。', (T, f) => { hBack('savanna', 60, 70); hAn('lion', 'joy', 2, 32, 80, f); hAn('lion:f', 'joy', 1, 62, 80, f); hHeart(45, 38 - Math.abs(Math.sin(T * 3)) * 4); hx2.fillStyle = '#2f2416'; hx2.font = '12px DotGothic16'; hx2.textAlign = 'center'; hx2.fillText('▶', 84, 70); hAn('lion:b', 'walk', 1, 106, 80, f); hAn('lion:c', 'walk', 1, 134, 80, f); hAn('lion', 'walk', 1, 163, 80, f); hx2.font = '8px DotGothic16'; hx2.fillStyle = '#2f2416'; ['赤ちゃん', '子ども', '大人'].forEach((n, i) => hx2.fillText(n, [104, 135, 163][i], 95)); }],
     ['ひろばと季節', '地図の「ひろば」には、なついた動物をエリアに関係なく招けます。季節は3日ごとに変わり、雨の日は植物が速く育ちます。', (T, f) => { const se = (T / 1.6 | 0) % 4; hx2.drawImage(world('plaza', se), -300, -50); ['lion', 'penguin', 'flamingo', 'rabbit'].forEach((k, i) => hAn(k, i % 2 ? 'joy' : 'walk', 1, 34 + i * 38, 62 + i % 2 * 8, (f + i) % 4)); hIcon(D.seasons[se].id, 162, 16); }]
   ];
   function openHelp(n) { hp = n; open('help'); helpPage(); }
@@ -2542,8 +3260,8 @@ const Music = (() => {
   function titleSize() { const dpr = window.devicePixelRatio || 1; TZ = Math.max(2, Math.round(Math.min(innerWidth / 150, innerHeight / 230) * dpr) / dpr); tcv.width = Math.ceil(innerWidth / TZ); tcv.height = Math.ceil(innerHeight / TZ); tcv.style.width = tcv.width * TZ + 'px'; tcv.style.height = tcv.height * TZ + 'px'; }
   function showTitle(quiet) {
     $('title').hidden = false; titleSize();
-    const known = L.ids.filter(id => S.animals[id].found); march = [...new Set(['lion', 'rabbit', ...known, 'elephant', 'capybara'])].map((id, i) => ({ id, x: -30 - i * 38 }));
-    $('ver').textContent = 'Ver. ' + D.version; $('tstat').textContent = L.complete(S) ? '図鑑 完成！　20種類みんな仲良し' : '20種類の動物と、その家族';
+    const known = L.ids.filter(id => S.animals[id].found); march = [...new Set(['lion', 'rabbit', ...known.sort((a, b) => rnd(a.length, a.charCodeAt(1)) - rnd(b.length, b.charCodeAt(1))).slice(0, 18), 'elephant', 'capybara'])].map((id, i) => ({ id, x: -30 - i * 38 }));
+    $('ver').textContent = 'Ver. ' + D.version; $('tstat').textContent = L.complete(S) ? `図鑑 完成！　${L.ids.length}種類みんな仲良し` : `${L.ids.length}種類の動物と、その家族`;
     if (!quiet) $('bStart').focus({ preventScroll: true });
   }
   function drawTitle(t, dt) {
@@ -2562,18 +3280,18 @@ const Music = (() => {
   }
   $('bStart').onclick = () => { audio(); SND.up(); openMenu(true); };
 
-  // ===== 図鑑完成のお祝い：20種類が集まる =====
+  // ===== 図鑑完成のお祝い：みんなが集まる =====
   const pcv = $('pcv'), pc = pcv.getContext('2d');
   let PZ = 2, seats = [];
   function partySize() {
-    const dpr = window.devicePixelRatio || 1, cols = innerWidth > innerHeight ? 10 : 5, rows = 20 / cols;
+    const dpr = window.devicePixelRatio || 1, cols = innerWidth > innerHeight ? 17 : 7, rows = Math.ceil(L.ids.length / cols);
     PZ = Math.max(1, Math.floor(Math.min(innerWidth / (cols * 35 + 8), innerHeight * .62 / (rows * 38 + 6)) * dpr)) / dpr;
     pcv.width = Math.ceil(innerWidth / PZ); pcv.height = Math.ceil(innerHeight / PZ); pcv.style.width = pcv.width * PZ + 'px'; pcv.style.height = pcv.height * PZ + 'px';
-    const order = [...L.ids].sort((a, b) => Sprites.get(b, 'joy', 1, 0).height - Sprites.get(a, 'joy', 1, 0).height || WIDE[b] - WIDE[a]), x0 = (pcv.width - (cols - 1) * 35) / 2, y0 = pcv.height * .36 + 34;
+    const order = [...L.ids].sort((a, b) => Sprites.dim(b).h - Sprites.dim(a).h || WIDE[b] - WIDE[a]), x0 = (pcv.width - (cols - 1) * 35) / 2, y0 = pcv.height * .36 + 34;
     seats = order.map((id, i) => ({ id, x: Math.round(x0 + (i % cols) * 35), y: Math.round(y0 + (i / cols | 0) * 38), p: rnd(i, 7) * 4 }));
   }
   let partyKind = '';
-  function party(kind) { partyIn = 0; partyKind = kind || (S.done.babies && L.babies(S) === L.ids.length ? ':b' : ''); $('hParty').textContent = partyKind ? '家族 大集合！' : '図鑑 完成！'; closeTray(); $('card').hidden = true; $('toast').hidden = true; $('party').hidden = false; $('days').textContent = partyKind ? '20種類すべてに、赤ちゃんが生まれた！' : `${L.dayOf(S) + 1}日目に、みんなと仲良しになった！`; partySize(); audio(); [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => { tone(i * .16, f, f, .3, .1, 'triangle'); tone(i * .16, f / 2, f / 2, .3, .06); }); $('bParty').focus({ preventScroll: true }); }
+  function party(kind) { partyIn = 0; partyKind = kind || (S.done.babies && L.babies(S) === L.ids.length ? ':b' : ''); $('hParty').textContent = partyKind ? '家族 大集合！' : '図鑑 完成！'; closeTray(); $('card').hidden = true; $('toast').hidden = true; $('party').hidden = false; $('days').textContent = partyKind ? `${L.ids.length}種類すべてに、赤ちゃんが生まれた！` : `${L.dayOf(S) + 1}日目に、みんなと仲良しになった！`; partySize(); audio(); [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => { tone(i * .16, f, f, .3, .1, 'triangle'); tone(i * .16, f / 2, f / 2, .3, .06); }); $('bParty').focus({ preventScroll: true }); }
   function drawParty(t) {
     const tw = pcv.width, th = pcv.height, gy = Math.round(th * .36);
     pc.fillStyle = '#a7dbe8'; pc.fillRect(0, 0, tw, th); pc.fillStyle = '#86b356'; pc.fillRect(0, gy, tw, th);
@@ -2619,7 +3337,7 @@ const Music = (() => {
     new ResizeObserver(size).observe($('stage')); addEventListener('resize', size);
     addEventListener('visibilitychange', () => { if (document.hidden) { save(); if (ac) ac.suspend().catch(() => {}); } else if (ac) audio(); });
     addEventListener('pointerdown', audio, true); addEventListener('keydown', audio, true); setInterval(bgm, 120); addEventListener('pagehide', save);
-    if (location.protocol === 'file:' || location.hostname === 'localhost') window.__GAME__ = { get S() { return S; }, get actors() { return actors; }, cam, get Z() { return Z; }, sy, center, setup, L, pick: pickOne, startScene, get scene() { return scene; }, bg, get ac() { return ac; }, sky, say, set queue(q) { queue = q; }, hush() { quiet = true; } };
+    if (location.protocol === 'file:' || location.hostname === 'localhost') window.__GAME__ = { get S() { return S; }, get actors() { return actors; }, cam, get Z() { return Z; }, sy, center, setup, L, pick: pickOne, inWater, goSleep, startScene, get scene() { return scene; }, bg, get ac() { return ac; }, sky, say, set queue(q) { queue = q; }, hush() { quiet = true; } };
     requestAnimationFrame(loop);
   }
   const hot = window.claude && window.claude.hot;

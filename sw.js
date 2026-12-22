@@ -1,5 +1,5 @@
 // てのひらどうぶつ図鑑 Service Worker（一度開けば、オフラインでも遊べるようにする）
-const NAME = 'tenohira-zukan-', CACHE = NAME + 'v1.2.0';
+const NAME = 'tenohira-zukan-', CACHE = NAME + 'v2.0.0';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
