@@ -81,7 +81,7 @@ canvas{image-rendering:pixelated;display:block}
     <div id="stage"><canvas id="scene" role="application" aria-label="遊ぶ場所。動物をこするとなでる、長押しでつまみ上げる"></canvas><div id="card" hidden></div><div id="toast" role="status" hidden></div><div id="achv" role="status" hidden><canvas id="achI"></canvas><span>実績達成！<b id="achvT"></b></span></div></div>
     <nav class="bar" id="bar" aria-label="道具"><button class="btn" data-tab="food" id="tabFood" aria-expanded="false">カバン</button><button class="btn" data-tab="plant" aria-expanded="false">植物・物</button><button class="btn" data-tab="home" aria-expanded="false">すみか</button><button class="btn" data-tab="toy" aria-expanded="false">おもちゃ</button><button class="btn" id="bRecall">回収</button></nav>
     <div class="bar" id="recall" hidden><span>回収する物をたたいてね</span><button class="btn" id="bRecallEnd">終わる</button></div>
-    <div class="bar" id="dropz" hidden>ここで離すと回収</div>
+    <div class="bar" id="dropz" hidden>置きたい場所で指をはなすと、動かせます</div>
     <div id="tray" hidden></div>
   </section>
 </main>
@@ -195,8 +195,8 @@ textarea{font:16px/1.4 monospace;width:100%;height:64px;border:3px solid var(--i
     </div>
     <div class="pn" data-pn="data" hidden><h3>セーブデータ</h3>
       <p>進み具合は、この端末のブラウザに自動で保存されます。消えたときや、別の端末で続けるときのために、ファイルに残せます。</p>
-      <button class="btn main wide" id="bSave">ファイルに保存</button><button class="btn wide" id="bLoad">ファイルから読み込む</button><button class="btn main wide" id="bUse" hidden>このデータで遊ぶ</button>
-      <input type="file" id="file" accept=".json,.txt,application/json,text/plain" hidden aria-label="セーブデータのファイル">
+      <button class="btn main wide" id="bSave">ファイルに保存</button><button class="btn wide" id="bShare" hidden>共有して保存</button><button class="btn wide" id="bLoad">ファイルから読み込む</button><button class="btn main wide" id="bUse" hidden>このデータで遊ぶ</button>
+      <input type="file" id="file" hidden aria-label="セーブデータのファイル">
       <p id="setMsg" role="status"></p>
       <details class="acc" id="codeBox"><summary>コードで控える</summary><div><p>ファイルを使えないときは、コードをメモなどに残せます。</p>
         <textarea id="code" aria-label="セーブデータのコード" placeholder="控えのコードをここに貼り付ける" spellcheck="false" autocomplete="off"></textarea>
@@ -233,7 +233,7 @@ textarea{font:16px/1.4 monospace;width:100%;height:64px;border:3px solid var(--i
 #mapZoom{position:absolute;right:10px;top:72px;display:grid;gap:8px}#mapZoom .btn{width:48px;height:48px;padding:0;font-size:24px}#mapZoom .btn:disabled{opacity:.45}#pins .new::after{content:'NEW';position:absolute;right:-8px;top:-5px;background:var(--red);color:#fff;font-size:12px;line-height:1.3;padding:0 5px;border:2px solid var(--ink)}
 @media(min-aspect-ratio:11/10){#mapZoom{top:auto;right:auto;left:12px;bottom:12px;grid-auto-flow:column}}
 #setTabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--leaf);padding:0 6px;gap:4px}#setTabs button{min-height:48px;border:3px solid var(--ink);border-bottom:0;background:var(--paper2);padding:0 2px;font-size:15px;line-height:1.15}#setTabs button[aria-selected=true]{background:var(--paper)}#set .sheet{height:min(100%,640px)}#set .in{flex:1;align-content:start}
-.pn{display:grid;gap:12px;align-content:start}.btn.wide{width:100%}.pick2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pick2 button{min-height:62px;border:3px solid var(--ink);background:#fff;font-size:19px}.pick2 button[aria-pressed=true]{background:var(--sun)}.cap4{grid-template-columns:repeat(4,1fr);gap:6px}.cap4 button{min-height:48px;font-size:16px;padding:0 2px}#palList{display:grid;gap:8px}.palG{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.pal{display:flex;border:2px solid var(--ink);background:#fff;min-width:0}.pal.off{background:var(--paper2)}.pal.off canvas{opacity:.7}.palB{flex:1;min-width:0;display:flex;align-items:center;gap:4px;border:0;background:none;padding:3px 0 3px 3px;text-align:left;min-height:56px}.en .palG{grid-template-columns:repeat(auto-fill,minmax(172px,1fr))}.palB canvas{width:44px;height:44px;flex:none}.palB span{min-width:0;display:grid;gap:3px}.palB b{font-weight:400;font-size:14px;line-height:1.15;overflow-wrap:anywhere}.palB small{font-size:12px;line-height:1.2}.pin{flex:0 0 32px;border:0;border-left:2px solid var(--ink);background:none;font-size:20px;color:#8a7a5c}.pin[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+.pn{display:grid;gap:12px;align-content:start}.btn.wide{width:100%}.pick2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pick2 button{min-height:62px;border:3px solid var(--ink);background:#fff;font-size:19px}.pick2 button[aria-pressed=true]{background:var(--sun)}.cap4{grid-template-columns:repeat(4,1fr);gap:6px}.cap4 button{min-height:48px;font-size:16px;padding:0 2px}#palList{display:grid;gap:8px}.palG{display:grid;grid-template-columns:repeat(auto-fill,minmax(154px,1fr));gap:6px}.pal{display:flex;border:2px solid var(--ink);background:#fff;min-width:0}.pal.off{background:var(--paper2)}.pal.off canvas{opacity:.7}.palB{flex:1;min-width:0;display:flex;align-items:center;gap:4px;border:0;background:none;padding:3px 0 3px 3px;text-align:left;min-height:56px}.en .palG{grid-template-columns:repeat(auto-fill,minmax(172px,1fr))}.palB canvas{width:44px;height:44px;flex:none}.palB span{min-width:0;display:grid;gap:3px}.palB b{font-weight:400;font-size:14px;line-height:1.15;overflow-wrap:anywhere}.palB small{font-size:12px;line-height:1.2}.pal{flex-direction:column}.palA{display:flex;border-top:2px solid var(--ink)}.palA button{flex:1 1 0;min-width:0;min-height:40px;border:0;background:none;font-size:14px;padding:0 1px}.palA button+button{border-left:2px solid var(--ink)}.palA .rst{background:#e6ddf6}.pin{color:var(--mute)}.palH{display:flex;align-items:center;gap:8px}.palH canvas{width:26px;height:26px}.palAll{flex-wrap:wrap}.palAll .btn{flex:1 1 150px;white-space:normal}.palAll .btn:disabled{opacity:.45}.palB small{display:flex;flex-wrap:wrap;gap:3px}.fl{font-style:normal;display:inline-flex;align-items:center;gap:3px;padding:1px 4px 1px 2px;background:#eee6cd}.fl i{width:20px;height:20px;display:grid;place-items:center}.fl canvas{width:auto;height:auto;max-width:20px;max-height:20px;image-rendering:pixelated}.f-happy,.f-heart,.f-note,.f-star{background:#ffe994}.f-hungry{background:#ffd0a3}.f-lonely,.f-dots{background:#c3e0f7}.f-sleep{background:#ddd3f5}.f-angry,.f-bang{background:#ffc4bc}.f-bed{background:#d5c6f2}.f-house{background:#f6dcb4}.pin[aria-pressed=true]{background:var(--sun);color:var(--ink)}
 #menu>#bSet{position:absolute!important;right:10px;top:10px;width:50px;height:50px;padding:0;border:3px solid var(--ink);background:var(--paper);display:grid;place-items:center;z-index:1}#bSet canvas{width:32px;height:32px}
 .en #list button{white-space:normal;font-size:11px}.en #mGrid button{font-size:16px}.en #tray .tool{font-size:12px}.en .btn{white-space:normal;line-height:1.15}.en .lad span{font-size:11px}
 #helpS{max-width:560px}#hBody{overflow:auto;touch-action:pan-y}#hcv{width:100%;height:auto;image-rendering:auto;border-bottom:4px solid var(--ink)}#hTxt{padding:14px 18px 6px;min-height:150px}#hpT{font-size:24px;line-height:1.25;color:var(--ink);margin-bottom:6px}
@@ -292,8 +292,9 @@ textarea{font:16px/1.4 monospace;width:100%;height:64px;border:3px solid var(--i
 <script>
 // ===== データ：動物・道具・条件・数値（種類を足すときはここに書く） =====
 const DATA = {
-  version: '3.5.1',
+  version: '3.5.2',
   updates: [
+    ['3.5.2', '2026-12-23', ['物の回収は「回収」を押している間だけに変更。収穫は、エサの絵をたたいたときだけに変更', '誕生の直前に、赤ちゃんが先にマップに出てしまう不具合を修正', '「なかま」から、好きな動物を何匹でもすみかで休ませられるように。動物の状態をアイコンで表示', 'スマホでセーブをファイルに保存できない問題を改善。保存できないときは、かわりにコードを作る', '図鑑で、出会ったあとも来たときの条件を読めるように', '食べなかったエサを「回収」でカバンに戻せるように', 'おもちゃ、エサ、植物、すみかを、長押しで持って動かしやすく。画面の端まで運ぶとマップが動く']],
     ['3.5.1', '2026-12-23', ['遊び方のページを表す四角が、せまい画面ではみ出しそうになるのを修正', '設定からデータを削除するとき、警告のパネルで確かめるように変更', 'データを削除したあとは、タイトル画面に戻るように変更']],
     ['3.5.0', '2026-12-23', ['20種類の動物を追加し、全部で220種類、22エリアに', '新しいエリア「ガラパゴス」「ニュージーランド」を追加（アマゾンのなつきゲージをためるとガラパゴスへ、オセアニアのゲージをためるとニュージーランドへ行ける）', 'オスのアメリカグンカンドリは、赤いのど袋をふくらませる。サリーライトフットクラブは、赤ちゃんのときは黒っぽい色', 'しぐさを6種類、実績を6個、2つのエリアの曲、すみかとエサを追加']],
     ['3.4.0', '2026-12-23', ['20種類の動物を追加し、全部で200種類、20エリアに', '新しいエリア「マングローブ」「深海」を追加（アマゾンのなつきゲージをためるとマングローブへ、南極のゲージをためると深海へ行ける）', 'ダイオウイカ、マッコウクジラ、リュウグウノツカイは、深海ではとても大きな姿で泳ぐ', 'しぐさを6種類、実績を6個、2つのエリアの曲、すみかとエサを追加']],
@@ -2812,7 +2813,7 @@ const ENGLISH = {
   page: {
     '画面に出る動物の数': 'Animals on screen', 'おまかせ': 'Auto', '少なめ': 'Fewer', 'ふつう': 'Normal', '全員': 'Everyone', 'なかま': 'Friends', '動物が多いエリアでは、決めた数だけが画面に出て、交代で遊びに来ます。ほかの動物はすみかで休み、機嫌は下がりません。': 'In busy areas, only this many animals are out at once and they take turns. The others rest at home, and their mood does not drop.', '「おまかせ」は、動きが重くなると自動で数をへらします。': '"Auto" lowers the number by itself when the game gets slow.', '休んでいる動物をたたくと、呼び出せます。出ている動物をたたくと、いる場所へ移動します。': 'Tap a resting animal to call it out. Tap one that is out to go to it.',
     '図鑑': 'Guide', '地図': 'Map', 'ひとやすみ': 'Rest', 'メニュー': 'Menu', '赤ちゃんを迎える': 'Welcome a baby', '実績達成！': 'Achievement!', 'カバン': 'Bag', '植物・物': 'Plants', 'すみか': 'Homes', 'おもちゃ': 'Toys', '回収': 'Put away',
-    '回収する物をたたいてね': 'Tap things to put away', '終わる': 'Done', 'ここで離すと回収': 'Drop here to put away', 'とじる': 'Close', 'エリア': 'Area', '図鑑完成のお祝い': 'Guide party', '家族のお祝い': 'Family party', '世界地図': 'World Map', '2本の指でひろげると、大きくなります': 'Pinch with two fingers to zoom',
+    '回収する物をたたいてね': 'Tap things to put away', '終わる': 'Done', '置きたい場所で指をはなすと、動かせます': 'Release where you want it to move it', '共有して保存': 'Save by sharing', 'とじる': 'Close', 'エリア': 'Area', '図鑑完成のお祝い': 'Guide party', '家族のお祝い': 'Family party', '世界地図': 'World Map', '2本の指でひろげると、大きくなります': 'Pinch with two fingers to zoom',
     '新しい家族': 'A New Family', 'まだにする': 'Not yet', 'ひろばに招く': 'Invite to the Plaza', '決定': 'Done', 'なついた動物と赤ちゃんを、10匹まで招けます。招いている間は、もとのエリアを留守にします。': 'You can invite up to 10 tame animals and babies. While invited, they are away from their own area.',
     'メインメニュー': 'Main Menu', 'プレイ時間': 'Play time', 'しぐさ集': 'Moments', '実績': 'Trophies', '遊び方': 'How to Play', 'タイトルへ': 'Title', 'カバンを大きくする': 'Get a bigger bag', '動物どうしが同じ場所にいると、ときどき特別なしぐさを見せます。ゲームの中だけの場面です。': 'When animals are together, they sometimes share a special moment. These scenes happen only in the game.',
     '大きくなったね': 'All Grown Up', '姿は、図鑑の「子」のページでいつでも変えられます。': 'You can change its look any time on the "Baby" page of the guide.', '大人の姿になる': 'Become an adult', '今の姿のまま': 'Stay as it is',
@@ -2883,6 +2884,7 @@ const ENGLISH = {
     musicians: ['Town Musicians', 'A bird on the farm wants to ride on a long-eared back', 'The chicken rides the donkey, and they pretend to be a band.'], neighbors: ['Burrow Neighbours', 'When two kinds that live under the plains are together...', 'They say hello at the burrow door.'], partners: ['Hunting Partners', 'When a good runner and a good digger of the plains are together...', 'Which way today? They run across the plains together.'], turkeydance: ['Fan Dance', 'When there are two or more turkeys...', 'With tails spread wide, they turn right and left.']
   },
   updates: [
+    ['3.5.2', '2026-12-23', ['Things are put away only while "Put away" is on. Harvest by tapping the food picture', 'Fixed a baby appearing on the map just before it was born', 'In Friends, you can let any number of animals rest at home. Moods are now shown with icons', 'Improved saving to a file on phones. If it can\'t be saved, a save code is made instead', 'The guide keeps showing what an animal needed to visit, even after you meet it', 'Uneaten food can be returned to the bag with "Put away"', 'Easier to press and hold toys, food, plants and homes to move them. Carry to the edge to scroll the map']],
     ['3.5.1', '2026-12-23', ['Fixed the page squares in How to Play, which were almost running off narrow screens', 'Erasing data from Settings now shows a warning panel first', 'After erasing data, the game returns to the title screen']],
     ['3.5.0', '2026-12-23', ["20 new animals and 2 new areas, the Galápagos and New Zealand, for 220 kinds and 22 areas", "Male frigatebirds puff up a red throat pouch, and baby Sally Lightfoot crabs are dark", "6 new moments, 6 new achievements, new music, homes and food"]],
     ['3.4.0', '2026-12-23', ["20 new animals and 2 new areas, the Mangroves and the Deep Sea, for 200 kinds and 20 areas", "The giant squid, sperm whale and oarfish look huge in the Deep Sea", "6 new moments, 6 new achievements, new music, homes and food"]],
@@ -2913,7 +2915,7 @@ const Logic = (D => {
   const present = (s, area = s.area) => ids.flatMap(family).filter(k => rec(s, k).found && home(s, k) === area);
 
   function newState() {
-    const s = { v: 1, t: 60, nextId: 2, animals: {}, area: 'forest', openDay: { forest: 0 }, items: [{ id: 1, kind: 'lantern', area: 'forest', x: 292, y: .35, born: 0 }], plaza: [], vol: { bgm: 50, se: 70 }, scenes: {}, done: {}, play: 0, bag: {}, bagLv: 0, made: {}, cap: 'auto', pins: [], stat: { make: 0, pet: 0, feed: 0, fav: 0, toy: 0, place: 0, rainbow: 0 }, ach: {}, seen: {} };
+    const s = { v: 1, t: 60, nextId: 2, animals: {}, area: 'forest', openDay: { forest: 0 }, items: [{ id: 1, kind: 'lantern', area: 'forest', x: 292, y: .35, born: 0 }], plaza: [], vol: { bgm: 50, se: 70 }, scenes: {}, done: {}, play: 0, bag: {}, bagLv: 0, made: {}, cap: 'auto', pins: [], rest: [], stat: { make: 0, pet: 0, feed: 0, fav: 0, toy: 0, place: 0, rainbow: 0 }, ach: {}, seen: {} };
     ids.forEach(id => { s.animals[id] = fresh(); }); s.animals.squirrel.found = true;
     return s;
   }
@@ -2970,7 +2972,9 @@ const Logic = (D => {
   function wait(s, key, lastOut) { const a = rec(s, key); return (lastOut[key] === undefined ? 1e5 : s.play - lastOut[key]) + (a.f < R.friend || canBaby(s, sp(key)) ? 240 : 0) + (a.mood < R.hungry ? 180 : 0); }
   const callOrder = (s, keys, lastOut) => [...pinned(s, keys), ...keys.filter(k => !pinned(s, keys).includes(k)).sort((p, q) => wait(s, q, lastOut) - wait(s, p, lastOut) || keys.indexOf(p) * 7 % 11 - keys.indexOf(q) * 7 % 11)];
   function roster(s, keys, cap, lastOut = {}) { if (keys.length <= cap) return [...keys]; const go = callOrder(s, keys, lastOut).slice(0, cap); return keys.filter(k => go.includes(k)); }
-  function pin(s, key) { if (s.pins.includes(key)) { s.pins = s.pins.filter(k => k !== key); return true; } if (s.pins.filter(k => D.animals[sp(k)].area === D.animals[sp(key)].area).length >= R.pins) return false; s.pins.push(key); return true; }
+  function pin(s, key) { if (s.pins.includes(key)) { s.pins = s.pins.filter(k => k !== key); return true; } if (s.pins.filter(k => D.animals[sp(k)].area === D.animals[sp(key)].area).length >= R.pins) return false; s.pins.push(key); s.rest = s.rest.filter(k => k !== key); return true; }
+  // 自分で休ませる動物。何匹でもよい。★の印とは、どちらか一方だけ
+  function restSet(s, key, on) { s.rest = s.rest.filter(k => k !== key); if (on) { s.rest.push(key); s.pins = s.pins.filter(k => k !== key); } }
   // すみか（眠る場所）が、そのエリアにあるか
   const hasHome = (s, id, area = D.animals[id].area) => count(s, D.animals[id].home, area) > 0;
   const unlocked = (s, area) => { if (area === 'plaza' || s.openDay[area] !== undefined) return true; const n = D.areas[area].need; return !n || points(s, n.area) >= n.points && (!n.plus || points(s, n.plus.area) >= n.plus.points); };
@@ -3137,7 +3141,7 @@ const Logic = (D => {
       .filter((i, n, all) => all.slice(0, n).filter(j => j.area === i.area && isPlot(j) === isPlot(i)).length < (isPlot(i) ? 6 : i.area === 'plaza' ? D.plaza.maxItems : R.maxItems));
     s.plaza = [...new Set(Array.isArray(o.plaza) ? o.plaza : [])].filter(k => typeof k === 'string' && Object.hasOwn(D.animals, sp(k)) && canInvite(s, k)).slice(0, D.plaza.maxGuests * 1.5);   // ひろばで生まれた赤ちゃんの分だけ、上限をこえてよい
     s.bagLv = Math.round(num(o.bagLv, 0, D.bags.length - 1, 0)); [['bag', bagOf(s).each], ['made', 1e9]].forEach(([k, top]) => { if (o[k] && typeof o[k] === 'object') Object.keys(D.foods).forEach(f => { const n = Math.floor(num(o[k][f], 0, top, 0)); if (n) s[k][f] = n; }); });
-    s.cap = Object.hasOwn(R.caps, o.cap || '') ? o.cap : 'auto'; [...new Set(Array.isArray(o.pins) ? o.pins : [])].forEach(k => { if (typeof k === 'string' && Object.hasOwn(D.animals, sp(k)) && [sp(k), sp(k) + ':f', sp(k) + ':b'].includes(k) && rec(s, k).found) pin(s, k); });
+    s.cap = Object.hasOwn(R.caps, o.cap || '') ? o.cap : 'auto'; [...new Set(Array.isArray(o.pins) ? o.pins : [])].forEach(k => { if (typeof k === 'string' && Object.hasOwn(D.animals, sp(k)) && [sp(k), sp(k) + ':f', sp(k) + ':b'].includes(k) && rec(s, k).found) pin(s, k); }); [...new Set(Array.isArray(o.rest) ? o.rest : [])].forEach(k => { if (typeof k === 'string' && Object.hasOwn(D.animals, sp(k)) && family(sp(k)).includes(k) && rec(s, k).found && !s.pins.includes(k)) s.rest.push(k); });
     s.play = num(o.play, 0, 1e9, 0); Object.keys(s.stat).forEach(k => { s.stat[k] = Math.floor(num(o.stat && o.stat[k], 0, 1e9, 0)); });
     // 動物が増えたら、達成の記録はもう一度集め直す
     areas.forEach(a => { if (friends(s, a) < idsIn(a).length) delete s.done[a]; }); if (!complete(s)) delete s.done.all; if (babies(s) < ids.length) delete s.done.babies;
@@ -3149,14 +3153,15 @@ const Logic = (D => {
     return s;
   }
   const sum = str => { let h = 7; for (const c of str) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h.toString(36); };
-  const toCode = s => { const b = btoa(JSON.stringify(s)); return 'MORI1.' + sum(b) + '.' + b; };
+  // まだ出会っていない動物は省いて、短くする（読み込むときに補われる）
+  const toCode = s => { const b = btoa(JSON.stringify({ ...s, animals: Object.fromEntries(Object.entries(s.animals).filter(([, a]) => a.found)) })); return 'MORI1.' + sum(b) + '.' + b; };
   function fromCode(code) {
     const m = /^MORI1\.([0-9a-z]+)\.([A-Za-z0-9+/=]+)$/.exec(String(code).replace(/\s+/g, ''));
     if (!m || sum(m[2]) !== m[1]) return null;
     try { return normalize(JSON.parse(atob(m[2]))); } catch { return null; }
   }
   const complete = s => ids.every(id => stage(s.animals[id]) === 3);
-  return { roster, callOrder, pinned, pin, isPlot, bagOf, bagKinds, bagAdd, bagUse, bagReady, bagUp, tameNum, plots, plotKind, plant, cropOf, cropLeft, ripe, harvest, more, bookStage, sceneKnown, achKnown, points, nextArea, nextAreas, hasHome, metrics, newAch, season, weather, weatherAt, maxForm, setForm, findScene, sceneNum, sp, kind, rec, family, home, present, canBaby, birth, babies, canInvite, invite, complete, ids, areas, W, idsIn, here, tamed, unlocked, visit, feeling, newState, dayOf, isNight, clock, advance, rest, growth, count, stage, lonely, meets, arrivals, hints, pet, play, feed, lift, place, remove, found, friends, normalize, toCode, fromCode };
+  return { roster, callOrder, pinned, pin, restSet, isPlot, bagOf, bagKinds, bagAdd, bagUse, bagReady, bagUp, tameNum, plots, plotKind, plant, cropOf, cropLeft, ripe, harvest, more, bookStage, sceneKnown, achKnown, points, nextArea, nextAreas, hasHome, metrics, newAch, season, weather, weatherAt, maxForm, setForm, findScene, sceneNum, sp, kind, rec, family, home, present, canBaby, birth, babies, canInvite, invite, complete, ids, areas, W, idsIn, here, tamed, unlocked, visit, feeling, newState, dayOf, isNight, clock, advance, rest, growth, count, stage, lonely, meets, arrivals, hints, pet, play, feed, lift, place, remove, found, friends, normalize, toCode, fromCode };
 })(typeof DATA !== 'undefined' ? DATA : require('./data.js'));
 // ===== エリアの景色・地図・動物の速さと鳴き声（Ver. 3.2.0 から足したエリアは、ここにまとめて書く） =====
 // G 地面の色、far 遠くの景色、near 地面の飾り、edge 端のしげみ、season 季節の色の差しかえ（なければ一年中同じ）、water 水の形、waterC 水の色
@@ -5615,6 +5620,8 @@ const Sprites = (() => {
     () => { const g = grid(25, 25); for (let a = 0; a < 16; a++) line(g, 12, 13, Math.round(12 + Math.cos(a * Math.PI / 8) * 12), Math.round(13 + Math.sin(a * Math.PI / 8) * (a % 2 ? 9 : 11)), 1, a % 2 ? 'c' : 'y'); part(g, t => { rect(t, 5, 16, 5, 8, 'r'); rect(t, 15, 16, 5, 8, 'r'); oval(t, 12, 13, 8.6, 8.6, 'y'); }); oval(g, 12, 13, 7.2, 7.2, 'Y'); paw(g, 12, 14, 'c'); part(g, t => { rect(t, 6, 3, 13, 4, 'y'); [[6, 0], [12, -1], [17, 0]].forEach(([x, y]) => rect(t, x, y + 1, 2, 3, 'y')); }); put(g, 9, 5, 'r'); put(g, 12, 4, 'b'); put(g, 15, 5, 'r'); [[4, 9], [20, 9], [12, 21]].forEach(([x, y]) => { put(g, x, y, 'w'); put(g, x - 1, y, 'w'); put(g, x + 1, y, 'w'); put(g, x, y - 1, 'w'); put(g, x, y + 1, 'w'); }); return g; }];
   const badge = n => cache['b' + n] || (cache['b' + n] = canvas(BADGE[n](), EP));
   const ICON = {
+    house: () => { const g = grid(13, 13); part(g, t => rect(t, 3, 6, 7, 6, 'Y')); part(g, t => { for (let j = 0; j < 5; j++) rect(t, 6 - j, 1 + j, 1 + j * 2, 1, 'r'); }); rect(g, 5, 8, 3, 4, 'n'); return g; },
+    bed: () => { const g = grid(13, 13); part(g, t => { rect(t, 1, 4, 2, 8, 'n'); rect(t, 1, 9, 11, 2, 'n'); rect(t, 10, 8, 2, 4, 'n'); }); part(g, t => rect(t, 3, 6, 8, 3, 'v')); rect(g, 3, 6, 3, 2, 'w'); stamp(g, 8, 0, ['kkkk', '..k.', '.k..', 'kkkk']); return g; },
     happy: () => face('y', g => { [[3, 5], [4, 4], [5, 5], [7, 5], [8, 4], [9, 5]].forEach(([x, y]) => put(g, x, y, 'k')); rect(g, 4, 7, 5, 1, 'k'); rect(g, 5, 8, 3, 1, 'r'); }),
     calm: () => face('y', g => { rect(g, 4, 4, 1, 2, 'k'); rect(g, 8, 4, 1, 2, 'k'); rect(g, 5, 8, 3, 1, 'k'); put(g, 4, 7, 'k'); put(g, 8, 7, 'k'); }),
     lonely: () => face('B', g => { rect(g, 4, 4, 1, 2, 'k'); rect(g, 8, 4, 1, 2, 'k'); rect(g, 5, 8, 3, 1, 'k'); put(g, 4, 9, 'k'); put(g, 8, 9, 'k'); rect(g, 9, 6, 2, 3, 'b'); put(g, 9, 5, 'b'); }),
@@ -6399,8 +6406,9 @@ const Music = (() => {
     sheep: 13, horse: 22, cow: 11, pig: 13, goat: 17, chicken: 15, duck: 11, donkey: 14, alpaca: 15, collie: 23, prairiedog: 17, bison: 13, coyote: 21, amebadger: 14, ferret: 21, burrowowl: 14, skunk: 11, turkey: 15, puma: 20, eagle: 12 };
   function actor(key, x, y) { return { key, id: L.sp(key), v: L.kind(key), x, y, dir: 1, act: 'walk', st: 'idle', f: 0, ft: 0, t: rand(.5, 2), tx: x, ty: y, after: null, lift: 0, hop: 0, bub: '', bt: 0 }; }
   function setup() {
+    if (nest) L.birth(S, nest.id);   // 誕生の途中でエリアを移っても、赤ちゃんは生まれている
     foods.forEach(f => L.bagAdd(S, f.kind, 1)); actors = {}; foods = []; fx = []; queue = []; nest = null; askId = null; growId = null; scene = null; sceneT = 9; seasonNow = season(); swapT = 0; crowdT = 0;
-    L.roster(S, L.present(S), capNow(), lastOut).forEach((key, i) => { const p = L.kind(key) === 'b' && (actors[L.sp(key) + ':f'] || actors[L.sp(key)]); actors[key] = p && formOf(key) < 2 ? actor(key, clamp(p.x + 22, 12, W - 12), clamp(p.y + .03, 0, 1)) : actor(key, ...open1(i)); if (!swims(actors[key])) Object.assign(actors[key], (q => ({ x: q.x, y: q.y, tx: q.x, ty: q.y }))(dryNear(actors[key].x, actors[key].y))); });
+    L.roster(S, L.present(S).filter(k => !off(k)), capNow(), lastOut).forEach((key, i) => { const p = L.kind(key) === 'b' && (actors[L.sp(key) + ':f'] || actors[L.sp(key)]); actors[key] = p && formOf(key) < 2 ? actor(key, clamp(p.x + 22, 12, W - 12), clamp(p.y + .03, 0, 1)) : actor(key, ...open1(i)); if (!swims(actors[key])) Object.assign(actors[key], (q => ({ x: q.x, y: q.y, tx: q.x, ty: q.y }))(dryNear(actors[key].x, actors[key].y))); });
     sel = null; det = false; const a = Object.values(actors)[0]; a ? center(a.x, sy(a.y)) : center(W / 2, H / 2);
   }
   // ===== 動物が多いエリア：決めた数だけが外に出て、ほかはすみかで休み、交代で遊びに来る =====
@@ -6411,6 +6419,7 @@ const Music = (() => {
   const autoTop = () => innerWidth * innerHeight > 560000 ? R.autoMax : R.caps.mid;
   const capNow = () => S.area === 'plaza' ? R.caps.all : S.cap !== 'auto' ? R.caps[S.cap] : autoCap || (autoCap = autoTop());
   const resting = () => { const l = L.present(S); return l.length > Object.keys(actors).length ? l.filter(k => !actors[k]) : []; };
+  const off = k => S.area !== 'plaza' && S.rest.includes(k);   // 自分で休ませている動物
   const visible = (a, m = 30) => a.x > cam.x - m && a.x < cam.x + w + m && sy(a.y) > cam.y - 10 && sy(a.y) < cam.y + h + 50;
   const busy = a => a.stay > 0 || a.sc || a.lift || a.st === 'held' || a.st === 'petted' || a.act === 'eat' || a.act === 'held' || a.key === sel && (det || a.selT > 0) || look && look.a === a || a.bt > 0 || nest && nest.id === a.id || askId === a.id || growId === a.id || foods.some(f => f.by === a.key) || S.pins.includes(a.key);
   function sendHome(a) { a.bye = 9; a.done = null; const b = bedOf(a); b ? go(a, b.x, b.y, 'move', () => { a.bye = .01; }) : rest(a, 'walk', 9); }
@@ -6423,12 +6432,13 @@ const Music = (() => {
   function crowd(dt) {
     for (const a of Object.values(actors)) { if (a.stay > 0) a.stay -= dt; if (a.bye) { if (busy(a)) { a.bye = 0; if (a.st === 'move') rest(a, 'walk', 1); } else if ((a.bye -= dt) <= 0 || !visible(a)) goneHome(a); } }
     crowdT += dt; swapT += dt; if (crowdT < 1) return; crowdT = 0;
-    const cap = capNow(), out = Object.values(actors).filter(a => !a.bye), home1 = L.present(S).length - Object.keys(actors).length, turn = swapT > R.swapSec && home1 > 0;
+    Object.values(actors).forEach(a => { if (!a.bye && off(a.key) && !busy(a)) sendHome(a); });
+    const cap = capNow(), out = Object.values(actors).filter(a => !a.bye), wait1 = resting().filter(k => !off(k)), home1 = wait1.length, turn = swapT > R.swapSec && home1 > 0;
     if (swapT > R.swapSec) swapT = 0;
     const n = Math.max(0, out.length - cap) + (turn ? Math.min(home1, Math.max(2, Math.round(cap / 5))) : 0);
     // 画面の外にいる動物、長く出ている動物から帰る
     if (n) { const l = out.filter(a => !busy(a)).sort((p, q) => visible(p) - visible(q) || (p.since || 0) - (q.since || 0)); l.slice(0, n).forEach(sendHome); return; }
-    if (home1 > 0 && out.length < cap) L.callOrder(S, resting(), lastOut).slice(0, Math.min(cap - out.length, 4)).forEach(k => { const a = comeOut(k); a.since = S.play; });
+    if (home1 > 0 && out.length < cap) L.callOrder(S, wait1, lastOut).slice(0, Math.min(cap - out.length, 4)).forEach(k => { const a = comeOut(k); a.since = S.play; });
   }
   // 動きの重さを見はる。「おまかせ」で重い状態が続いたら、出る数と雨や雪のつぶをへらす
   function watchFps(sec) {
@@ -6559,7 +6569,7 @@ const Music = (() => {
     $('bBirth').disabled = !both; $('bBirth').onclick = () => { closeAll(); startNest(id); }; open('pair');
   }
   function startNest(id) {
-    const a = actors[id], b = actors[id + ':f']; if (!a || !b || !L.birth(S, id)) return; endScene();
+    const a = actors[id], b = actors[id + ':f']; if (!a || !b || !L.canBaby(S, id)) return; endScene();
     let x = clamp((a.x + b.x) / 2, 50, W - 50), y = clamp((a.y + b.y) / 2, .06, .94);
     for (let i = 0; i < 80 && inWater(x, sy(y)); i++) { x = clamp(x + rand(-40, 30), 50, W - 50); y = clamp(y + rand(-.12, .1), .06, .94); }
     nest = { id, x, y, t: 0, ph: 0 }; look = { a: nest, t: 14 };
@@ -6571,6 +6581,7 @@ const Music = (() => {
     if (nest.ph === 1) { if (Math.random() < dt * 9) heart(Math.random() < .5 ? a : b); if (nest.t > 2.4) { nest.ph = egg ? 2 : 3; nest.t = 0; if (egg) { SND.put(); toast(_('たまごが生まれた！', 'An egg was laid!'), 3); } } }
     if (nest.ph === 2 && nest.t > 3.8) nest.ph = 3;
     if (nest.ph === 3) {
+      if (!L.birth(S, nest.id)) { nest = null; return; }
       const key = nest.id + ':b', c = actors[key] = actor(key, nest.x, nest.y + .012); c.stay = a.stay = b.stay = R.staySec; rest(c, 'joy', 3.4); say(c, 'heart', 3); [a, b].forEach(q => { if (q.st === 'pose') q.t = 3; say(q, 'happy', 3); });
       puff(c.x, sy(c.y)); for (let i = 0; i < 12; i++) heart(c, i * .06); SND.come(); setTimeout(() => cry(key), 700);
       toast(D.animals[nest.id].name + _('の赤ちゃんが生まれた！', ' baby was born!'), 4.5); if (!det) sel = key; look = { a: c, t: 3 }; nest = null; save(); hud();
@@ -6661,7 +6672,7 @@ const Music = (() => {
 
   function step(dt) {
     L.advance(S, dt, Object.keys(actors)); crowd(dt); if (nest) stepNest(dt);
-    foods = foods.filter(f => { if ((f.t += dt) < R.foodSec || f.by) return true; L.bagAdd(S, f.kind, 1); return false; });   // 食べられなかったエサは、カバンにもどる
+    foods = foods.filter(f => { if ((f.t += dt) < R.foodSec || f.by) return true; if (L.bagAdd(S, f.kind, 1)) return false; f.t = 0; return true; });   // 食べられなかったエサは、カバンにもどる
     for (const a of Object.values(actors)) {
       a.ft += dt; a.bt -= dt;
       const rate = { run: 12, walk: 7, sad: 4, joy: 8, sleep: 1.4, eat: 5, cry: 5, held: 6 }[a.act] || 6;
@@ -6732,7 +6743,7 @@ const Music = (() => {
     const items = here().filter(i => !(drag && drag.item === i));
     if (WATERY.includes(S.area)) for (let i = 0; i < 80; i++) { const q = (S.t * .35 + rnd(i, 95)) % 1, px = (SC[S.area] || S.area === 'amazon' ? 0 : S.area === 'jungle' ? -120 : S.area === 'antarctic' ? -60 : 280) + rnd(i, 96) * (SC[S.area] || S.area === 'amazon' ? W : 420) | 0, py = 120 + rnd(i, 97) * 370 | 0; if (q < .5 && inWater(px, py) && inWater(px + 8, py)) { cx.fillStyle = S.area === 'amazon' ? '#ecd9b4' : '#c9ecf5'; cx.fillRect(px - X, py - Y, q < .15 || q > .35 ? 3 : 7, 1); } }
     items.filter(i => FLAT.includes(i.kind)).forEach(i => drawItem(i, ...scr(i)));
-    const list = [...items.filter(i => !FLAT.includes(i.kind)).map(i => ({ y: i.y, i })), ...foods.map(f => ({ y: f.y, f })), ...(nest && nest.ph === 2 ? [{ y: nest.y + .002, egg: 1 }] : []), ...Object.values(actors).map(a => ({ y: a.y + .001, a }))].sort((p, q) => p.y - q.y);
+    const list = [...items.filter(i => !FLAT.includes(i.kind)).map(i => ({ y: i.y, i })), ...foods.filter(f => !(drag && drag.item === f)).map(f => ({ y: f.y, f })), ...(nest && nest.ph === 2 ? [{ y: nest.y + .002, egg: 1 }] : []), ...Object.values(actors).map(a => ({ y: a.y + .001, a }))].sort((p, q) => p.y - q.y);
     for (const o of list) {
       if (o.i) drawItem(o.i, ...scr(o.i));
       else if (o.egg) { const s = Sprites.item('egg'), [x, y] = scr(nest), q = nest.t > 2 && !calm ? Math.round(Math.sin(nest.t * 26)) : 0; shadow(x, y + 3, 5); cx.drawImage(s, x - 6 + q, y - 10); }
@@ -6767,12 +6778,12 @@ const Music = (() => {
     // 収穫できる物の目印
     if (!recall) items.forEach((i, q) => { if (!L.ripe(S, i) || drag && drag.it === i) return; const [x, y] = scr(i); bubble(x, y - Math.min(itemSize(i).sh, 44) - 5 - (calm ? 0 : Math.round(Math.abs(Math.sin(performance.now() / 420 + q)) * 3)), Sprites.item(L.cropOf(i))); });
     // 回収できる物の目印
-    if (recall) items.forEach((i, q) => { const [x, y] = scr(i), t = y - Math.min(itemSize(i).sh, 40) - 4 - (calm ? 0 : Math.sin(performance.now() / 180 + q) * 2 | 0); cx.fillStyle = '#2f2416'; cx.fillRect(x - 5, t - 9, 11, 11); cx.fillStyle = '#f6c945'; cx.fillRect(x - 4, t - 8, 9, 9); cx.fillStyle = '#2f2416'; cx.fillRect(x, t - 7, 1, 5); [[-1, -3], [1, -3], [-2, -4], [2, -4]].forEach(([a, b]) => cx.fillRect(x + a, t + b, 1, 1)); cx.fillRect(x - 3, t - 1, 7, 1); });
+    if (recall) [...items, ...foods].forEach((i, q) => { const [x, y] = scr(i), t = y - (D.foods[i.kind] ? Sprites.item(i.kind).height : Math.min(itemSize(i).sh, 40)) - 4 - (calm ? 0 : Math.sin(performance.now() / 180 + q) * 2 | 0); cx.fillStyle = '#2f2416'; cx.fillRect(x - 5, t - 9, 11, 11); cx.fillStyle = '#f6c945'; cx.fillRect(x - 4, t - 8, 9, 9); cx.fillStyle = '#2f2416'; cx.fillRect(x, t - 7, 1, 5); [[-1, -3], [1, -3], [-2, -4], [2, -4]].forEach(([a, b]) => cx.fillRect(x + a, t + b, 1, 1)); cx.fillRect(x - 3, t - 1, 7, 1); });
     if (drag && (drag.item || drag.ghost)) {
       const x = Math.round(ptr.x / Z), y = Math.round(ptr.y / Z);
       const kind = drag.item ? drag.item.kind : itemOf(drag.ghost), q = toWorld(ptr.x, ptr.y + 8 * Z), bad = below() || ptr.y < 0 || D.items[kind] && !D.items[kind].wet && inWater(q.x, sy(q.y)), rx = Math.round(q.x) - X, ry = Math.round(sy(q.y)) - Y;
       if (!below()) { cx.strokeStyle = bad ? '#e0403f' : '#fff8d8'; cx.lineWidth = 2; cx.beginPath(); cx.ellipse(rx, ry, 15, 6, 0, 0, 7); cx.stroke(); cx.fillStyle = cx.strokeStyle; cx.fillRect(rx - 1, ry - 1, 2, 2); }
-      if (drag.item) drawItem(drag.item, x, y + 8); else { const s = Sprites.item(itemOf(drag.ghost)); cx.drawImage(s, x - (s.width >> 1), y - s.height + 8); }
+      if (drag.item && !D.foods[drag.item.kind]) drawItem(drag.item, x, y - 5); else { const s = Sprites.item(drag.item ? drag.item.kind : itemOf(drag.ghost)); cx.drawImage(s, x - (s.width >> 1), y - s.height - 5); }
     }
     if (ptr.show) cx.drawImage(Sprites.hand(drag && (drag.mode === 'held' || drag.mode === 'item' || drag.mode === 'ghost') ? 'grab' : 'open'), Math.round(ptr.x / Z) - 6, Math.round(ptr.y / Z) - (drag && drag.mode === 'pet' ? 6 : 3));
   }
@@ -6874,34 +6885,56 @@ const Music = (() => {
   const below = () => ptr.y > $('stage').clientHeight;
   const hitActor = (px, py, only) => { const x = px / Z + cam.x, y = py / Z + cam.y; return (only ? [only] : Object.values(actors)).filter(a => Math.abs(a.x - x) < (isBig(a) ? 32 : [13, 16, 18][formOf(a.key)]) && y > sy(a.y) - a.lift - flo(a) - (isBig(a) ? 56 : [23, 29, 34][formOf(a.key)]) && y < sy(a.y) - a.lift + 6).sort((p, q) => q.y - p.y)[0]; };
   const hitItem = (px, py) => { const x = px / Z + cam.x, y = py / Z + cam.y; return here().filter(i => { const { sw, sh } = itemSize(i), low = FLAT.includes(i.kind) ? sh / 2 : 0; return Math.abs(i.x - x) < Math.max(11, sw / 2) && y > sy(i.y) + low - Math.max(18, sh) && y < sy(i.y) + low + 6; }).sort((p, q) => q.y - p.y)[0]; };
+  // 地面に置いたエサ。小さいので、少し広めに当たりをとる
+  const hitFood = (px, py) => { const x = px / Z + cam.x, y = py / Z + cam.y; return foods.filter(f => Math.abs(f.x - x) < 11 && y > sy(f.y) - 18 && y < sy(f.y) + 8).sort((p, q) => Math.abs(p.x - x) - Math.abs(q.x - x))[0]; };
+  // 動物のそばにあるおもちゃやエサ。動物より指に近いときは、長押しでそちらを持つ
+  const nearThing = (px, py, a) => { const x = px / Z + cam.x, i = hitFood(px, py) || (q => q && D.items[q.kind].toy ? q : null)(hitItem(px, py)); return i && Math.abs(i.x - x) < Math.abs(a.x - x) ? i : null; };
+  // エサを手に取る。食べに来ていた動物は、あきらめる
+  const claim = f => { const a = actors[f.by]; f.by = 'hand'; if (a) { free(a); if (a.st === 'move') rest(a, 'walk', 1); } };
+  // 実った物の上に出る、エサの絵の吹き出し
+  const hitCrop = (px, py) => { const x = px / Z + cam.x, y = py / Z + cam.y; return here().filter(i => { const t = sy(i.y) - Math.min(itemSize(i).sh, 44) - 5; return L.ripe(S, i) && Math.abs(i.x - x) < 12 && y > t - 23 && y < t + 3; }).sort((p, q) => q.y - p.y)[0]; };
   const free = a => { a.after = a.done = null; a.food = null; foods.forEach(f => { if (f.by === a.key) f.by = null; }); };
   const bars = k => { $('bar').hidden = k !== 'bar'; $('recall').hidden = k !== 'recall'; $('dropz').hidden = k !== 'dropz'; };
   function hold() {
     if (!drag || drag.mode !== 'wait') return;
-    if (drag.a) {
+    if (drag.a && !drag.it) {
       const a = drag.a; free(a); drag.mode = 'held'; a.st = 'held'; a.act = 'held'; if (det) sel = a.key;
       SND.pick(); if (L.lift(S, a.key)) { say(a, 'angry', 2.6); SND.no(); } moveHeld();
-    } else if (drag.it) { drag.mode = 'item'; drag.item = drag.it; SND.pick(); bars('dropz'); }
+    } else if (drag.it) { drag.mode = 'item'; drag.item = drag.it; if (D.foods[drag.it.kind]) { if (!foods.includes(drag.it)) { drag.mode = 'pan'; drag.item = null; return; } claim(drag.it); } SND.pick(); if (navigator.vibrate) try { navigator.vibrate(15); } catch {} bars('dropz'); }
+  }
+  // 持ったまま画面の端へ運ぶと、その方向へマップが動く
+  function edge(dt) {
+    const c = $('stage'), k = 34, sw = c.clientWidth, sh = c.clientHeight, v = (p, n) => p < 0 || p > n ? 0 : p < k ? (p - k) / k : p > n - k ? (p - n + k) / k : 0;
+    if (Math.hypot(ptr.x - drag.sx, ptr.y - drag.sy) < 16) return;
+    const x = v(ptr.x, sw), y = v(ptr.y, sh); if (!x && !y) return;
+    cam.x += x * dt * 130; cam.y += y * dt * 130; clampCam(); if (drag.mode === 'held') moveHeld();
   }
   function moveHeld() { const a = drag.a, y = Math.min(ptr.y / Z, h) + cam.y + (formOf(a.key) === 0 ? 20 : (formOf(a.key) === 1 ? .85 : 1) * ({ squirrel: 27, fox: 27, owl: 27, rabbit: 27, otter: 21, crocodile: 19, seal: 24, arcticfox: 25, penguin: 29 }[a.id] || (TALL[a.id] || 31) + flo(a) + (isBig(a) ? 26 : 0))); a.x = clamp(ptr.x / Z + cam.x, 12, W - 12); a.y = clamp((y + 14 - TOP) / (BOT - TOP), 0, 1); a.lift = Math.max(6, sy(a.y) - y); }
   function takeBack(i) { L.remove(S, i.id); puff(i.x, sy(i.y)); SND.pick(); toast(itemName(i) + _('を回収した', ' put away'), 1.6); save(); }
-  function setRecall(on) { recall = on; closeTray(); $('card').hidden = true; bars(on ? 'recall' : 'bar'); if (on && !here().length) { toast(_('回収する物はないみたい', 'There is nothing to put away')); setRecall(false); } }
+  function takeFood(f) {
+    if (!foods.includes(f)) return;
+    if (!L.bagAdd(S, f.kind, 1)) { toast(_(`${D.foods[f.kind].name}は、もうカバンに入らない`, `No more ${D.foods[f.kind].name} fits in the bag`), 2.6); SND.no(); return; }
+    claim(f); foods = foods.filter(q => q !== f); puff(f.x, sy(f.y)); SND.pick(); toast(D.foods[f.kind].name + _('をカバンに戻した', ' went back in the bag'), 1.6); save(); hud();
+  }
+  const noThings = () => !here().length && !foods.length;
+  function setRecall(on) { recall = on; closeTray(); $('card').hidden = true; bars(on ? 'recall' : 'bar'); if (on && noThings()) { toast(_('回収する物はないみたい', 'There is nothing to put away')); setRecall(false); } }
   $('bRecall').onclick = () => { audio(); setRecall(true); }; $('bRecallEnd').onclick = () => setRecall(false);
   cv.addEventListener('pointerdown', e => {
     audio(); closeTray(); $('card').hidden = true; look = null;
     if (drag) return;
     track(e); ptr.show = true;
     try { cv.setPointerCapture(e.pointerId); } catch {}
-    const a = recall ? null : hitActor(ptr.x, ptr.y), it = a ? null : hitItem(ptr.x, ptr.y);
+    const a = recall ? null : hitActor(ptr.x, ptr.y), it = a ? nearThing(ptr.x, ptr.y, a) : hitFood(ptr.x, ptr.y) || hitItem(ptr.x, ptr.y);
     drag = { id: e.pointerId, a, it, sx: ptr.x, sy: ptr.y, mode: 'wait', rub: 0, last: 0, cx: cam.x, cy: cam.y };
-    if ((a || it) && !recall) drag.timer = setTimeout(hold, 420);
+    if ((a || it) && !recall) drag.timer = setTimeout(hold, it ? 340 : 420);
   });
   function onMove(e) {
     if (!drag) { if (e.pointerType === 'mouse') { track(e); ptr.show = e.target === cv; } return; }
     if (e.pointerId !== drag.id) return;
     const ox = ptr.x, oy = ptr.y; track(e);
     const moved = Math.hypot(ptr.x - drag.sx, ptr.y - drag.sy);
-    if (drag.mode === 'wait' && moved > 9) { clearTimeout(drag.timer); drag.mode = drag.a ? 'pet' : 'pan'; if (drag.a && det) sel = drag.a.key; }
+    if (drag.mode === 'wait' && moved > (drag.it && !drag.a && e.pointerType !== 'mouse' ? 15 : 9)) {   // 物は、指が少しずれても持てるようにする
+      clearTimeout(drag.timer); drag.mode = drag.a ? 'pet' : 'pan'; if (drag.a && det) sel = drag.a.key; }
     if (drag.ghost && moved > 12) { drag.moved = true; $('tray').style.visibility = 'hidden'; }
     if (drag.mode === 'pan') { cam.x = drag.cx - (ptr.x - drag.sx) / Z; cam.y = drag.cy - (ptr.y - drag.sy) / Z; clampCam(); }
     if (drag.mode === 'held') moveHeld();
@@ -6923,14 +6956,23 @@ const Music = (() => {
     if (d.mode === 'held') { d.a.st = 'idle'; d.a.act = 'walk'; d.a.t = rand(.8, 1.6); if (d.a.lift <= 0) d.a.lift = 1; }
     if (d.mode === 'item') {
       bars('bar');
-      if (below() && !cancel) takeBack(d.item);
-      else if (!cancel && !D.items[d.item.kind].wet && (q => inWater(q.x, sy(q.y)))(toWorld(ptr.x, ptr.y + 8 * Z))) wetNo(d.item.kind);
-      else if (!cancel) { const p = toWorld(ptr.x, ptr.y + 8 * Z); d.item.x = p.x; d.item.y = p.y; SND.put(); puff(p.x, sy(p.y)); invite(d.item); save(); }
+      const fd = D.foods[d.item.kind], out = below() || cancel || ptr.y < 0 || ptr.x < 0 || ptr.x > $('stage').clientWidth;
+      if (fd && foods.includes(d.item)) {
+        const f = d.item, a = !out && hitActor(ptr.x, ptr.y), p = toWorld(ptr.x, ptr.y + 8 * Z); f.by = null;
+        if (!out) {
+          f.t = 0; f.x = p.x; f.y = p.y; SND.put();
+          if (a && D.animals[a.id].eats.includes(f.kind)) give(a, f); else if (a) { say(a, 'angry', 2); SND.no(); toast(D.animals[a.id].name + _('は', " doesn't seem to eat ") + fd.name + _('を食べないみたい', '...')); }
+        }
+      } else if (fd || out) {}   // 下へ運んでも回収しない。元の場所のまま
+      else if (!D.items[d.item.kind].wet && (q => inWater(q.x, sy(q.y)))(toWorld(ptr.x, ptr.y + 8 * Z))) wetNo(d.item.kind);
+      else { const p = toWorld(ptr.x, ptr.y + 8 * Z); d.item.x = p.x; d.item.y = p.y; SND.put(); puff(p.x, sy(p.y)); invite(d.item); save(); }
     }
     if (d.ghost && !cancel) { if (Math.hypot(ptr.x - d.sx, ptr.y - d.sy) > 40) drop(d.ghost, true); else { toast(_('置きたい場所まで、指で引っぱって運ぼう', 'Drag it with your finger to where you want it'), 2.6); SND.no(); } }
     if (d.mode === 'wait' && !cancel) {
-      if (recall) { if (d.it) { takeBack(d.it); if (!here().length) setRecall(false); } }
-      else if (d.a) { if (scene && scene.hid && scene.ph && d.a.sc) foundScene(); else pickOne(d.a.key); } else { if (det) toMap(); if (skyTap()) {} else if (d.it) L.ripe(S, d.it) ? pickCrop(d.it) : cardItem(d.it); }
+      const crop = !recall && hitCrop(d.sx, d.sy);
+      if (recall) { if (d.it) { D.foods[d.it.kind] ? takeFood(d.it) : takeBack(d.it); if (noThings()) setRecall(false); } }
+      else if (crop) pickCrop(crop);
+      else if (d.a) { if (scene && scene.hid && scene.ph && d.a.sc) foundScene(); else pickOne(d.a.key); } else { if (det) toMap(); if (skyTap()) {} else if (d.it) D.foods[d.it.kind] ? toast(D.foods[d.it.kind].name + _('。長押しで動かせる。「回収」でカバンに戻せる', ': press and hold to move it, or use "Put away" to return it to the bag'), 3) : cardItem(d.it); }
     }
   }
   addEventListener('pointermove', onMove); addEventListener('pointerup', onUp); addEventListener('pointercancel', onUp);
@@ -6947,6 +6989,7 @@ const Music = (() => {
   const mkOf = k => k.startsWith('mk:') ? k.slice(3) : '', itemOf = k => mkOf(k) ? L.plotKind(mkOf(k)) : k;
   const itemName = i => i.crop ? _(`${D.foods[i.crop].name}の${D.items[i.kind].name}`, `${D.foods[i.crop].name} ${D.items[i.kind].name}`) : D.items[i.kind].name;
   const wetNo = kind => { toast(D.items[kind].name + _('は、水の中には置けない', " can't go in the water")); SND.no(); };
+  const give = (a, f) => { free(a); f.by = a.key; f.y = a.y; f.x = clamp(a.x + (a.dir === 2 ? 13 : -13), 6, W - 6); a.lift = 0; eat(a, f); };
   function drop(kind, dragged) {
     if (dragged && (below() || ptr.y < 0 || ptr.x < 0 || ptr.x > $('stage').clientWidth)) return;
     let p = dragged ? toWorld(ptr.x, ptr.y + 8 * Z) : toWorld((w / 2 + rand(-34, 34)) * Z, (h / 2 + rand(-20, 30)) * Z);
@@ -6957,15 +7000,15 @@ const Music = (() => {
     }
     if (mk) {
       const it = L.plant(S, mk, p.x, p.y); if (!it) { toast(_(`エサ場は、1つのエリアに${L.bagOf(S).plots}個まで。カバンが大きくなると増やせる`, `Up to ${L.bagOf(S).plots} food makers in one area. A bigger bag lets you place more`), 3.6); SND.no(); return; }
-      SND.put(); puff(p.x, sy(p.y)); save(); if (tab) fillTray(tab); if (!S.stat.make) toast(_(`${R.plotSec}秒ほどでできあがる。できたらタップして収穫しよう`, `Ready in about ${R.plotSec} seconds. Tap it to harvest when it is done`), 4); return;
+      SND.put(); puff(p.x, sy(p.y)); save(); if (tab) fillTray(tab); if (!S.stat.make) toast(_(`${R.plotSec}秒ほどでできあがる。できたら、エサの絵をたたいて収穫しよう`, `Ready in about ${R.plotSec} seconds. Tap the food picture to harvest when it is done`), 4); return;
     }
     if (D.foods[kind]) {
       if (!S.bag[kind]) return;
       const a = dragged && hitActor(ptr.x, ptr.y);
       if (a && !D.animals[a.id].eats.includes(kind)) { say(a, 'angry', 2); SND.no(); toast(D.animals[a.id].name + _('は', " doesn't seem to eat ") + D.foods[kind].name + _('を食べないみたい', '...')); return; }
-      if (foods.length >= R.maxFood) { toast(_('エサは5個まで。食べ終わるのを待とう', 'Up to 5 foods at a time. Wait until they are eaten')); return; }
+      if (foods.length >= R.maxFood) { toast(_('エサは5個まで。食べ終わるのを待つか、「回収」でカバンに戻そう', 'Up to 5 foods at a time. Wait until they are eaten, or use "Put away"')); return; }
       const f = { kind, x: p.x, y: p.y, t: 0, by: null }; L.bagUse(S, kind); foods.push(f); SND.put(); hud(); if (tab) fillTray(tab);
-      if (a) { free(a); f.by = a.key; f.y = a.y; f.x = clamp(a.x + (a.dir === 2 ? 13 : -13), 6, W - 6); a.lift = 0; eat(a, f); }
+      if (a) give(a, f);
       else Object.values(actors).forEach(b => { if (b.act === 'sleep' && dist(b, f) < 60 && D.animals[b.id].eats.includes(kind)) b.t = Math.min(b.t, .5); });
       return;
     }
@@ -6974,7 +7017,7 @@ const Music = (() => {
     SND.put(); puff(p.x, sy(p.y)); invite(it); save();
     if (D.items[kind].toy && !toyTip) { toyTip = true; toast(_('遊び終わったら、下の「回収」で片づけられる', 'When you finish playing, use "Put away" below'), 3.6); }
   }
-  // 収穫：できあがったエサ場や、実のなった植物をタップする
+  // 収穫：できあがったエサ場や、実のなった植物の、エサの絵をタップする
   function pickCrop(i) {
     const q = L.harvest(S, i); if (!q) return; const name = D.foods[q.food].name;
     if (!q.n) { toast(S.bag[q.food] ? _(`${name}は、もうカバンに入らない（1種類${L.bagOf(S).each}個まで）`, `No more ${name} fits in the bag (up to ${L.bagOf(S).each} of each)`) : _(`カバンがいっぱい。入るのは${L.bagOf(S).kinds}種類まで`, `The bag is full. It holds ${L.bagOf(S).kinds} kinds`), 3); SND.no(); return; }
@@ -6994,12 +7037,12 @@ const Music = (() => {
   // ===== 物の札とお知らせ =====
   let cardTimer, toastTimer;
   function cardItem(i) {
-    const g = L.growth(S, i), c = $('card'), left = L.cropLeft(S, i);
+    const g = L.growth(S, i), c = $('card'), left = L.cropLeft(S, i), ripe = L.ripe(S, i);
     const who = D.items[i.kind].home ? [...new Set(Object.values(actors).filter(a => D.animals[a.id].home === i.kind).map(a => D.animals[a.id].name))] : [];
-    c.innerHTML = _(`<span>${itemName(i)}${D.items[i.kind].home ? `<br>${who.length ? who.slice(0, 4).join('、') + (who.length > 4 ? 'など' : '') + 'の' : 'まだだれも使っていない'}すみか` : ''}${g < 1 ? `<br>成長中。あと${Math.ceil((1 - g) * R.growSec / 10) * 10}秒` : left > 0 ? `<br>${D.foods[L.cropOf(i)].name}ができるまで、あと${Math.ceil(left / 5) * 5}秒` : ''}</span><button class="btn" id="bDel">回収する</button>`, `<span>${itemName(i)}${D.items[i.kind].home ? `<br>${who.length ? `Home of: ${who.slice(0, 4).join(', ')}${who.length > 4 ? '...' : ''}` : 'Nobody lives here yet'}` : ''}${g < 1 ? `<br>Growing. ${Math.ceil((1 - g) * R.growSec / 10) * 10} s left` : left > 0 ? `<br>${D.foods[L.cropOf(i)].name}: ready in ${Math.ceil(left / 5) * 5} s` : ''}</span><button class="btn" id="bDel">Put away</button>`); c.hidden = false;
+    c.innerHTML = _(`<span>${itemName(i)}${D.items[i.kind].home ? `<br>${who.length ? who.slice(0, 4).join('、') + (who.length > 4 ? 'など' : '') + 'の' : 'まだだれも使っていない'}すみか` : ''}${g < 1 ? `<br>成長中。あと${Math.ceil((1 - g) * R.growSec / 10) * 10}秒` : left > 0 ? `<br>${D.foods[L.cropOf(i)].name}ができるまで、あと${Math.ceil(left / 5) * 5}秒` : ''}${ripe ? `<br>${D.foods[L.cropOf(i)].name}ができている` : ''}</span>${ripe ? '<button class="btn" id="bPick">収穫する</button>' : ''}`, `<span>${itemName(i)}${D.items[i.kind].home ? `<br>${who.length ? `Home of: ${who.slice(0, 4).join(', ')}${who.length > 4 ? '...' : ''}` : 'Nobody lives here yet'}` : ''}${g < 1 ? `<br>Growing. ${Math.ceil((1 - g) * R.growSec / 10) * 10} s left` : left > 0 ? `<br>${D.foods[L.cropOf(i)].name}: ready in ${Math.ceil(left / 5) * 5} s` : ''}${ripe ? `<br>${D.foods[L.cropOf(i)].name}: ready` : ''}</span>${ripe ? '<button class="btn" id="bPick">Harvest</button>' : ''}`); c.hidden = false;
     c.style.left = clamp((i.x - cam.x) * Z - 88, 6, $('stage').clientWidth - 182) + 'px'; c.style.top = clamp((sy(i.y) - cam.y - 20) * Z - c.offsetHeight, 6, $('stage').clientHeight - c.offsetHeight - 6) + 'px';
     clearTimeout(cardTimer); cardTimer = setTimeout(() => c.hidden = true, 6000);
-    $('bDel').onclick = () => { c.hidden = true; takeBack(i); };
+    if (ripe) $('bPick').onclick = () => { c.hidden = true; pickCrop(i); };
   }
   function toast(t, sec = 2.8) { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => el.hidden = true, sec * 1000); }
 
@@ -7069,6 +7112,22 @@ const Music = (() => {
   const areaKnown = ar => ar === 'plaza' || L.unlocked(S, ar), knownName = ar => areaKnown(ar) ? areaName(ar) : '？？？';
   // 図鑑の段階の名前と、次の段階へ進む方法
   const BST = () => [_('まだ出会っていない', 'Not met yet'), _('出会った', 'Met'), _('なついた', 'Tame'), _('メスを発見', 'Female found'), _('赤ちゃんを発見', 'Baby found'), _('すべて網羅', 'Complete')];
+  // 出会った動物の、来たときの条件を全部書き出す
+  function metList(id) {
+    const A = D.animals[id], w = A.when, n = k => D.animals[k].name, out = [_(`すみか「${D.items[A.home].name}」を置く`, `Place its home: ${D.items[A.home].name}`)], num = Object.fromEntries(L.more(S, id).map(q => [q.k, q.need]));
+    Object.entries(w.items || {}).forEach(([k, c]) => { const T = D.items[k]; out.push(T.grows ? _(`育った「${T.name}」が${c}つ`, `Fully grown: ${T.name} × ${c}`) : _(`「${T.name}」を${c}つ置く`, `Place: ${T.name} × ${c}`)); });
+    (w.none || []).forEach(k => out.push(_(`「${D.items[k].name}」を片づけておく`, `Put away: ${D.items[k].name}`)));
+    (w.tame || []).forEach(k => out.push(_(`${n(k)}がなついている`, `${n(k)} is tame`)));
+    (w.friend || []).forEach(k => out.push(_(`${n(k)}と仲良しになっている`, `Best friends with: ${n(k)}`)));
+    if (w.food) out.push(_(`「${D.foods[w.food].name}」を地面に置いておく`, `Leave this food out: ${D.foods[w.food].name}`));
+    if (w.day) out.push(_('昼のあいだ', 'During the day')); if (w.night) out.push(_('夜のあいだ', 'At night'));
+    if (w.rain) out.push(_('雨の日', 'While it is raining')); if (w.snow) out.push(_('雪の日', 'While it is snowing'));
+    if (w.season !== undefined) out.push(_(`季節が${D.seasons[w.season].name}`, `Season: ${D.seasons[w.season].name}`));
+    if (num.fav) out.push(_(`「${D.foods[A.fav].name}」を収穫したことがある`, `Have harvested: ${D.foods[A.fav].name}`));
+    if (num.kinds) out.push(_(`植物や物を${num.kinds}種類置く`, `Different plants or objects placed: ${num.kinds}`));
+    if (num.tame) out.push(_(`このエリアの動物を${num.tame}種類なつかせる`, `Animals tamed in this area: ${num.tame}`));
+    return out;
+  }
   function book() {
     const q = plain($('bFind').value), ids = bookIds(q);
     $('bArea').replaceChildren(...['all', ...L.areas].map(ar => { const o = document.createElement('option'), all = ar === 'all', on = L.areas.reduce((n, a) => n + (all || a === ar ? L.found(S, a) : 0), 0); o.value = ar; o.textContent = `${all ? _('すべて', 'All') : knownName(ar)}　${on}/${all ? L.ids.length : L.idsIn(ar).length}`; return o; })); $('bArea').value = bookArea;
@@ -7100,6 +7159,8 @@ const Music = (() => {
       t += '<dl>' + L.hints(S, cur).map((x, i) => row(i ? _('もう少しヒント', 'Another hint') : _('ヒント', 'Hint'), EN ? '“' + x + '”' : '「' + x + '」')).join('') + row(_('来るために必要なこと', 'What it needs to visit'), '<ul class="ck">' + ck(L.hasHome(S, cur), _(`すみか「${D.items[A.home].name}」を置く`, `Place its home: ${D.items[A.home].name}`)) + L.more(S, cur).map(q => ck(q.ok, M[q.k](q))).join('') + ck(false, _('ヒントの条件', 'What the hint says')) + '</ul>') + '</dl>';
     }
     if (s) t += '<dl>' + row(_('すみか（ゲーム内）', 'Home (in the game)'), D.items[A.home].name) + row(_('好物（ゲーム内）', 'Favourite food (in the game)'), D.foods[A.fav].name) + (st >= 2 && !A.size ? '' : un(2, _('大きさ', 'Size'), A.size, _('なつくと読める', 'Tame it to read this'))) + un(2, _('暮らし', 'Life'), A.life, _('なつくと読める', 'Tame it to read this')) + un(2, _('鳴き声', 'Sound'), A.cry, _('なつくと読める', 'Tame it to read this')) + un(3, _('オスとメス', 'Male and female'), A.sexes || _('ゲームでは、見分けやすいように、メスの色を少し明るくしています。', 'In the game, females are a little brighter so you can tell them apart.'), _('メスを発見すると読める', 'Find the female to read this')) + un(3, _('豆知識', 'Fun fact'), A.trivia, _('メスを発見すると読める', 'Find the female to read this')) + un(4, _('赤ちゃん', 'Baby'), A.baby, _('赤ちゃんを迎えると読める', 'Welcome a baby to read this')) + un(4, _('もっと豆知識', 'Another fun fact'), A.t2, _('赤ちゃんを迎えると読める', 'Welcome a baby to read this')) + un(5, _('とっておきの豆知識', 'Special fun fact'), A.t3, _('赤ちゃんを大人まで育てると読める', 'Raise the baby to an adult to read this')) + '</dl>';
+    if (s && !A.start) t += `<dl id="was">${row(_('来たときの条件', 'What it needed to visit'), `<ul class="ck">${metList(cur).map(x => `<li>・ ${x}</li>`).join('')}</ul>`)}</dl>`;
+    else if (s) t += `<dl id="was">${row(_('来たときの条件', 'What it needed to visit'), _(`${D.areas[A.area].name}へ行くと出会える`, `Go to: ${D.areas[A.area].name}`))}</dl>`;
     if (st > 0 && st < 5) t += _('<p class="lock">次の段階へ：', '<p class="lock">Next stage: ') + (st === 1 ? _('なつき度を40にする', 'reach friendship 40') : st === 2 ? _(`すみか（${D.items[A.home].name}）があると、なついてから数分後にメスがやって来る`, `with its home (${D.items[A.home].name}) set up, a female visits a few minutes after it becomes tame`) : st === 3 ? _('オスもメスもなつき度を100にして、赤ちゃんを迎える', 'raise both male and female to friendship 100 and welcome a baby') : _('赤ちゃんの成長度を100にする', "raise the baby's growth to 100")) + '</p>';
     if (st >= 2) t += _('<div class="acts"><button class="btn" id="bCry">鳴き声を聞く</button></div>', '<div class="acts"><button class="btn" id="bCry">Hear its sound</button></div>');
     if (s === 2) t += _('<p class="lock">なつき度が100になると、すべての動きが見られます。</p>', '<p class="lock">At friendship 100 you can see all its moves.</p>');
@@ -7303,7 +7364,7 @@ const Music = (() => {
   }
   // 設定
   let loaded = null, saver = null;
-  function setUi() { document.querySelectorAll('[data-cap]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cap === S.cap)); $('capNow').textContent = S.cap === 'all' ? _('エリアの動物が、全員出ます。動きが重くなることがあります。', 'Everyone in the area is out. The game may get slow.') : _(`1つのエリアで、${S.cap === 'auto' ? capAuto() : R.caps[S.cap]}匹まで出ます。`, `Up to ${S.cap === 'auto' ? capAuto() : R.caps[S.cap]} animals are out in an area.`); ['bgm', 'se'].forEach(k => { $('v_' + k).value = S.vol[k]; $('n_' + k).textContent = S.vol[k]; }); loaded = null; $('bUse').hidden = true; $('setMsg').textContent = ''; }
+  function setUi() { document.querySelectorAll('[data-cap]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cap === S.cap)); $('capNow').textContent = S.cap === 'all' ? _('エリアの動物が、全員出ます。動きが重くなることがあります。', 'Everyone in the area is out. The game may get slow.') : _(`1つのエリアで、${S.cap === 'auto' ? capAuto() : R.caps[S.cap]}匹まで出ます。`, `Up to ${S.cap === 'auto' ? capAuto() : R.caps[S.cap]} animals are out in an area.`); ['bgm', 'se'].forEach(k => { $('v_' + k).value = S.vol[k]; $('n_' + k).textContent = S.vol[k]; }); loaded = null; $('bUse').hidden = $('bShare').hidden = true; $('setMsg').textContent = ''; }
   function openSet() { setUi(); $('code').value = ''; open('set'); setTab('sound'); }
   function setTab(k) { $('setTabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.st === k)); $('set').querySelectorAll('[data-pn]').forEach(p => { p.hidden = p.dataset.pn !== k; }); $('set').querySelector('.in').scrollTop = 0; }
   $('setTabs').querySelectorAll('button').forEach(b => b.onclick = () => { audio(); SND.pick(); setTab(b.dataset.st); });
@@ -7315,44 +7376,74 @@ const Music = (() => {
   // なかまの一覧：出ている動物をさがす、休んでいる動物を呼ぶ、いつも出す印をつける
   function callKeys(keys) { keys.filter(k => L.present(S).includes(k)).forEach(k => { comeOut(k, R.staySec).since = S.play; }); }
   function openPals() { fillPals(); open('pals'); $('pals').querySelector('.in').scrollTop = 0; }
+  // 休ませる：その場ですみかへ帰る。しぐさや誕生の途中なら、終わってから帰る
+  function letRest(k, on) {
+    L.restSet(S, k, on); const a = actors[k];
+    if (on && a && !(nest && nest.id === a.id)) { if (a.sc) endScene(); if (look && look.a === a) look = null; goneHome(a); } else if (!on) comeOut(k, R.staySec).since = S.play;
+  }
   function fillPals() {
-    const all = L.present(S), out = all.filter(k => actors[k] && !actors[k].bye), rest1 = all.filter(k => !out.includes(k));
+    const all = L.present(S), out = all.filter(k => actors[k] && !actors[k].bye && !off(k)), long = all.filter(k => !out.includes(k) && off(k)), turn = all.filter(k => !out.includes(k) && !off(k)), plaza = S.area === 'plaza';
+    const again = () => { save(); const y = $('pals').querySelector('.in').scrollTop; fillPals(); $('pals').querySelector('.in').scrollTop = y; info(); };
     $('palNum').textContent = `${out.length}/${all.length}`;
-    $('palMsg').textContent = rest1.length ? _('休んでいる動物をたたくと、呼び出せます。出ている動物をたたくと、いる場所へ移動します。', 'Tap a resting animal to call it out. Tap one that is out to go to it.') + _(` ★の印をつけた動物は、いつも出ています（${R.pins}匹まで）。`, ` Animals with a star always stay out (up to ${R.pins}).`) : _('動物をたたくと、いる場所へ移動します。', 'Tap an animal to go to it.');
+    $('palMsg').textContent = _('動物の絵をたたくと、いる場所へ移動します。休んでいる動物は、呼び出します。', 'Tap an animal\'s picture to go to it. A resting animal is called out.') + (plaza ? '' : _(`「休ませる」は何匹でも選べます。★の動物は、いつも出ています（${R.pins}匹まで）。`, ` You can rest as many as you like. Animals with a star always stay out (up to ${R.pins}).`));
     const row = k => {
-      const box = document.createElement('div'), b = document.createElement('button'), t = document.createElement('span'), nm = document.createElement('b'), st = document.createElement('small'), a = actors[k], on = out.includes(k), p = document.createElement('button'), pn = S.pins.includes(k);
-      box.className = 'pal' + (on ? '' : ' off'); b.className = 'palB'; nm.textContent = D.animals[L.sp(k)].name; st.textContent = `${MARK()[L.kind(k)]} ${on ? FEEL()[mood(k)] : _('休んでいる', 'Resting')}`;
-      t.append(nm, st); b.append(copyOf(Sprites.get(skin(k), on && a.act !== 'sleep' ? 'walk' : 'sleep', 1, 0)), t); b.setAttribute('aria-label', `${nameOf(k)} ${on ? _('のいる場所へ', ': go to it') : _('を呼ぶ', ': call it out')}`);
-      b.onclick = () => { audio(); const q = comeOut(k, R.staySec); q.since = S.play; closeAll(); SND.pick(); sel = k; det = false; q.selT = 5; look = { a: q, t: 4 }; if (!on) { rest(q, 'joy', 1.6); say(q, 'note', 2); cry(k); toast(nameOf(k) + _('が遊びに来た！', ' came out to play!'), 3); } info(); };
-      p.className = 'pin'; p.textContent = '★'; p.setAttribute('aria-pressed', pn); p.setAttribute('aria-label', nameOf(k) + _('をいつも出す', ': always keep out'));
-      p.onclick = () => { audio(); if (L.pin(S, k)) { SND.pick(); if (S.pins.includes(k)) callKeys([k]); save(); const y = $('pals').querySelector('.in').scrollTop; fillPals(); $('pals').querySelector('.in').scrollTop = y; } else { SND.no(); $('palMsg').textContent = _(`いつも出しておけるのは、1つのエリアで${R.pins}匹までです。`, `You can keep up to ${R.pins} animals out per area.`); } };
-      box.append(b); if (S.area !== 'plaza') box.append(p); return box;
+      const el = (t, c, x) => { const q = document.createElement(t); if (c) q.className = c; if (x) q.textContent = x; return q; };
+      const box = el('div'), b = el('button', 'palB'), t = el('span'), a = actors[k], on = out.includes(k), pn = S.pins.includes(k), m = mood(k), A = D.animals[L.sp(k)], where = on ? '' : off(k) ? 'bed' : 'house';
+      const chip = (img, x, c) => { const q = el('em', 'fl f-' + c); const w = el('i'); w.append(copyOf(img)); q.append(w, x || ''); return q; };
+      box.className = 'pal' + (on ? '' : ' off'); const feel = chip(m === 'hungry' ? Sprites.item(A.fav) : Sprites.icon(m), on ? { calm: _('おちつき', 'Calm'), hungry: _('はらぺこ', 'Hungry'), heart: _('大好物！', 'Yum!'), angry: _('いやいや', 'Annoyed'), note: _('大満足', 'Full') }[m] || FEEL()[m] : '', m); if (!on) { feel.setAttribute('role', 'img'); feel.setAttribute('aria-label', FEEL()[m]); }
+      const st = el('small'); if (where) st.append(chip(Sprites.icon(where), where === 'bed' ? _('お休み中', 'Resting') : _('交代まち', 'Waiting'), where)); st.append(feel);
+      t.append(el('b', '', `${A.name} ${MARK()[L.kind(k)]}`), st); b.append(copyOf(Sprites.get(skin(k), on && a.act !== 'sleep' ? 'walk' : 'sleep', 1, 0)), t); b.setAttribute('aria-label', `${nameOf(k)} ${FEEL()[m]} ${on ? _('のいる場所へ', ': go to it') : _('を呼ぶ', ': call it out')}`);
+      b.onclick = () => { audio(); L.restSet(S, k, false); const q = comeOut(k, R.staySec); q.since = S.play; closeAll(); SND.pick(); sel = k; det = false; q.selT = 5; look = { a: q, t: 4 }; if (!on) { rest(q, 'joy', 1.6); say(q, 'note', 2); cry(k); toast(nameOf(k) + _('が遊びに来た！', ' came out to play!'), 3); } save(); info(); };
+      box.append(b); if (plaza) return box;
+      const bar = el('div', 'palA'), z = el('button', 'rst', on ? _('休ませる', 'Rest') : _('呼ぶ', 'Call')), p = el('button', 'pin', _('★ いつも', '★ Stay'));
+      z.setAttribute('aria-label', nameOf(k) + (on ? _('を休ませる', ': let it rest') : _('を呼ぶ', ': call it out'))); z.onclick = () => { audio(); SND.pick(); letRest(k, on); again(); };
+      const zz = turn.includes(k) && el('button', 'rst', _('休ませる', 'Rest')); if (zz) { zz.setAttribute('aria-label', nameOf(k) + _('を休ませる', ': let it rest')); zz.onclick = () => { audio(); SND.pick(); letRest(k, true); again(); }; }
+      p.setAttribute('aria-pressed', pn); p.setAttribute('aria-label', nameOf(k) + _('をいつも出す', ': always keep out'));
+      p.onclick = () => { audio(); if (L.pin(S, k)) { SND.pick(); if (S.pins.includes(k)) callKeys([k]); again(); } else { SND.no(); $('palMsg').textContent = _(`いつも出しておけるのは、1つのエリアで${R.pins}匹までです。`, `You can keep up to ${R.pins} animals out per area.`); $('pals').querySelector('.in').scrollTop = 0; } };
+      bar.append(z, ...(zz ? [zz] : []), p); box.append(bar); return box;
     };
-    const part = (title, l) => { if (!l.length) return []; const h1 = document.createElement('h3'), g = document.createElement('div'); h1.textContent = `${title}　${l.length}`; g.className = 'palG'; g.append(...l.map(row)); return [h1, g]; };
-    $('palList').replaceChildren(...part(_('外に出ている', 'Out now'), out), ...part(_('すみかで休んでいる', 'Resting at home'), rest1));
+    const part = (icon, title, l) => { if (!l.length) return []; const h1 = document.createElement('h3'), g = document.createElement('div'); if (icon) h1.append(copyOf(Sprites.icon(icon))); h1.append(`${title}　${l.length}`); h1.className = 'palH'; g.className = 'palG'; g.append(...l.map(row)); return [h1, g]; };
+    const both = document.createElement('div'), mk = (x, dis, f) => { const q = document.createElement('button'); q.className = 'btn'; q.textContent = x; q.disabled = dis; q.onclick = () => { audio(); SND.pick(); f(); again(); }; return q; }; both.className = 'row palAll';
+    const go1 = [...out, ...turn].filter(k => !S.pins.includes(k)); both.append(mk(_('★のほかを全員休ませる', 'Rest all except ★'), !go1.length, () => go1.forEach(k => letRest(k, true))), mk(_('お休み中の全員を起こす', 'Wake all resting'), !long.length, () => { long.forEach(k => L.restSet(S, k, false)); crowdT = 9; crowd(0); }));
+    $('palList').replaceChildren(...(plaza ? [] : [both]), ...part('happy', _('外に出ている', 'Out now'), out), ...part('house', _('交代まち（順番に出てくる）', 'Waiting for a turn'), turn), ...part('bed', _('お休み中（呼ぶまで休む）', 'Resting until you call'), long));
   }
   $('bPals').onclick = () => { audio(); openPals(); };
   let palKey = '';
   function palBtn() { const n = L.present(S).length, m = Object.keys(actors).length, k = [n, m, EN].join(); if (k === palKey) return; palKey = k; $('bPals').textContent = _('なかま\n', 'Friends\n') + (m < n ? `${m}/${n}` : n); }
   document.querySelectorAll('[data-cap]').forEach(b => b.onclick = () => { audio(); SND.pick(); S.cap = b.dataset.cap; save(); setUi(); });
-  const swap = s => { foods = []; s.vol = S.vol; S = s; setup(); save(); hud(); setUi(); if (!$('menu').hidden) { menuSize(); fillMenu(); } };
+  const swap = s => { nest = null; foods = []; s.vol = S.vol; S = s; setup(); save(); hud(); setUi(); if (!$('menu').hidden) { menuSize(); fillMenu(); } };
   if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { saver = d; }).catch(() => {});
+  // セーブのファイル。スマホでは使える方法が端末ごとにちがうので、だめなら次の方法へ進み、最後はコードを作る
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || /Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1, coarse = matchMedia('(pointer:coarse)').matches;
+  function saveFile() {
+    const d = new Date(), z = n => String(n).padStart(2, '0'), day = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`, name = `doubutsu-zukan_${day}_${z(d.getHours())}${z(d.getMinutes())}`;
+    return { name, text: JSON.stringify({ app: _('てのひらどうぶつ図鑑', 'Palm-Sized Animal Guide'), version: D.version, saved: `${day} ${z(d.getHours())}:${z(d.getMinutes())}`, progress: progress(S), code: L.toCode(S) }, null, 2) };
+  }
+  // 共有画面で渡せる形をえらぶ。.json を受けつけない端末では .txt にする
+  const shareable = q => { if (!navigator.share || !navigator.canShare) return null; for (const [e, type] of [['.json', 'application/json'], ['.txt', 'text/plain']]) { try { const f = new File([q.text], q.name + e, { type }); if (navigator.canShare({ files: [f] })) return f; } catch {} } return null; };
+  async function shareSave(q) { const f = shareable(q); if (!f) return 'no'; try { await navigator.share({ files: [f] }); return 'ok'; } catch (e) { return e && e.name === 'AbortError' ? 'cancel' : 'no'; } }
+  function linkSave(q) { const a = document.createElement('a'), u = URL.createObjectURL(new Blob([q.text], { type: 'application/json' })); a.href = u; a.download = q.name + '.json'; a.style.display = 'none'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 120000); }
+  async function copyCode() { const c = L.toCode(S); $('codeBox').open = true; $('code').value = c; try { await navigator.clipboard.writeText(c); return true; } catch { $('code').focus({ preventScroll: true }); $('code').select(); try { return document.execCommand('copy'); } catch { return false; } } }
+  const say1 = t => { $('setMsg').textContent = t; $('setMsg').scrollIntoView({ block: 'nearest' }); };
+  async function codeInstead(why) { const ok = await copyCode(); say1(why + (ok ? _('かわりに、セーブのコードをコピーしました。メモやメールに貼り付けて残してください。「コードから復元」で元に戻せます。', ' Instead, your save code was copied. Paste it into a note or email. You can restore it with "Restore from a code".') : _('かわりに、下の欄にセーブのコードを出しました。長押しで全部を選んでコピーし、メモなどに残してください。', ' Instead, your save code is in the box below. Press and hold to select all, copy it and keep it in a note.'))); }
+  let saving = false;
   $('bSave').onclick = async () => {
-    const d = new Date(), z = n => String(n).padStart(2, '0'), day = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`, name = `doubutsu-zukan_${day}_${z(d.getHours())}${z(d.getMinutes())}.json`;
-    const text = JSON.stringify({ app: _('てのひらどうぶつ図鑑', 'Palm-Sized Animal Guide'), version: D.version, saved: `${day} ${z(d.getHours())}:${z(d.getMinutes())}`, progress: progress(S), code: L.toCode(S) }, null, 2);
-    save();
+    if (saving) return; saving = true; save(); const q = saveFile(), done = _(`「${q.name}.json」を保存しました。`, `Saved "${q.name}.json".`), stop = _('保存をやめました。', 'Saving was cancelled.');
     try {
-      if (saver) await saver.save({ filename: name, data: text });
-      else if (!window.claude) {
-        // スマホで共有画面が使えるときは、そこから保存先を選べる
-        const f = new File([text], name, { type: 'application/json' });
-        if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); } catch (e) { throw e && e.name === 'AbortError' ? { code: 'declined' } : e; } }
-        else { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+      if (window.claude && window.claude.use) {
+        if (!saver) { say1(_('保存の準備をしています…', 'Getting ready to save...')); saver = await Promise.race([window.claude.use('downloads').catch(() => null), new Promise(f => setTimeout(f, 5000, null))]); }
+        if (!saver) return await codeInstead(_('この画面では、ファイルに保存できません。', 'Files can\'t be saved on this screen.'));
+        try { await saver.save({ filename: q.name + '.json', data: q.text }); say1(done); }
+        catch (e) { const c = e && e.code; if (c === 'declined') say1(stop); else if (c === 'rate_limited') say1(_('少し待ってから、もう一度押してください。', 'Please wait a moment and press again.')); else await codeInstead(c === 'host_unavailable' ? _('このアプリでは、ファイルに保存できません。', 'This app can\'t save files.') : _('ファイルに保存できませんでした。', 'The file could not be saved.')); }
+        return;
       }
-      else { $('codeBox').open = true; $('setMsg').textContent = _('この画面ではファイルに保存できません。「コードで控える」を使ってください。', 'Files can\'t be saved on this screen. Please use "Save as a code".'); return; }
-      $('setMsg').textContent = _(`「${name}」を保存しました。`, `Saved "${name}".`);
-    } catch (e) { const c = e && e.code; if (c !== 'declined') $('codeBox').open = true; $('setMsg').textContent = c === 'declined' ? _('保存をやめました。', 'Saving was cancelled.') : c === 'host_unavailable' ? _('このアプリではファイルに保存できません。ブラウザかパソコンで開くか、「コードで控える」を使ってください。', 'This app can\'t save files. Open the game in a browser or on a computer, or use "Save as a code".') : _('ファイルに保存できませんでした。もう一度試すか、「コードで控える」を使ってください。', 'The file could not be saved. Try again, or use "Save as a code".'); }
+      // iPhone・iPad は共有画面の「"ファイル"に保存」、ほかの端末はダウンロード
+      if (ios) { const r = await shareSave(q); if (r !== 'no') return say1(r === 'ok' ? done : stop); }
+      linkSave(q); if (!coarse) return say1(done);
+      $('bShare').hidden = !shareable(q); say1(_(`「${q.name}.json」のダウンロードを始めました。「ダウンロード」フォルダを確かめてください。見つからないときは、`, `Started downloading "${q.name}.json". Check your Downloads folder. If it isn't there, use `) + ($('bShare').hidden ? _('下の「コードで控える」を使ってください。', '"Save as a code" below.') : _('「共有して保存」か「コードで控える」を使ってください。', '"Save by sharing" or "Save as a code".')));
+    } finally { saving = false; }
   };
+  $('bShare').onclick = async () => { const r = await shareSave(saveFile()); r === 'no' ? await codeInstead(_('共有できませんでした。', 'Sharing failed.')) : say1(r === 'ok' ? _('共有しました。', 'Shared.') : _('共有をやめました。', 'Sharing was cancelled.')); };
   $('bLoad').onclick = () => { $('file').value = ''; $('file').click(); };
   $('file').onchange = async () => {
     const f = $('file').files[0]; if (!f) return; setUi(); let s = null;
@@ -7361,7 +7452,7 @@ const Music = (() => {
     loaded = s; $('bUse').hidden = false; $('setMsg').textContent = _(`${L.dayOf(s) + 1}日目のデータです（${progress(s)}）。読み込むと、今の進み具合と入れかわります。`, `This is data from day ${L.dayOf(s) + 1} (${progress(s)}). Loading it replaces your current progress.`);
   };
   $('bUse').onclick = () => { if (loaded) { swap(loaded); $('setMsg').textContent = _('読み込みました。', 'Loaded.'); } };
-  $('bOut').onclick = async () => { const c = L.toCode(S); $('code').value = c; try { await navigator.clipboard.writeText(c); $('setMsg').textContent = _('コードをコピーしました。メモなどに貼り付けて残してください。', 'Code copied. Paste it into a note to keep it.'); } catch { $('code').select(); $('setMsg').textContent = _('コードを選びました。長押しでコピーして残してください。', 'Code selected. Press and hold to copy it.'); } };
+  $('bOut').onclick = async () => { say1(await copyCode() ? _('コードをコピーしました。メモなどに貼り付けて残してください。', 'Code copied. Paste it into a note to keep it.') : _('コードを選びました。長押しでコピーして残してください。', 'Code selected. Press and hold to copy it.')); };
   $('bIn').onclick = () => { const s = L.fromCode($('code').value); if (!s) { $('setMsg').textContent = _('コードを読み取れませんでした。最後まで貼り付いているか確認してください。', 'The code could not be read. Please check that all of it was pasted.'); return; } swap(s); $('setMsg').textContent = _('復元しました。', 'Restored.'); };
   // データの削除：警告パネルで確かめてから消し、タイトル画面へ戻る
   const closeWipe = () => { $('wipe').hidden = true; $('set').inert = false; $('bReset').focus({ preventScroll: true }); };
@@ -7392,10 +7483,10 @@ const Music = (() => {
   const ease = (a, b, k) => a + (b - a) * clamp(k, 0, 1), hIcon = (k, x, y) => { hBox(x - 9, y - 9, 18, 18, '#fffaf0'); hx2.drawImage(Sprites.icon(k), x - 6, y - 6); };
   const PAGES = () => [
     [_('なでる', 'Petting'), _('動物の上で、指を左右にこすります。ハートが出ると、なつき度が上がります。1匹につき、1日に上がる量には上限があります。', 'Rub an animal left and right with your finger. When hearts appear, friendship goes up. There is a daily limit for each animal.'), (T, f) => { hBack('forest', 60, 70); const k = Math.sin(T * 7) * 9; hAn('squirrel', 'joy', 1, 90, 84, f); hHand(90 + k, 58); for (let i = 0; i < 3; i++) { const q = (T * .7 + i / 3) % 1; if (q < .85) hHeart([66, 106, 88][i], 58 - q * 24); } }],
-    [_('つまんで運ぶ', 'Pick up and carry'), _('動物や物を長押しすると、つまみ上げられます。そのまま動かして、離すと下ろせます。動物は、何度もつまむといやがります。', "Press and hold an animal or object to pick it up. Move it, then let go to put it down. Animals don't like being picked up too often."), (T, f) => { hBack('forest', 60, 70); const p = T % 4, up = p < .8 ? 0 : p < 1.3 ? (p - .8) * 40 : p < 2.8 ? 20 : Math.max(0, 20 - (p - 2.8) * 50), x = p < 1.3 ? 50 : ease(50, 130, (p - 1.3) / 1.4), h1 = up > 0; hAn('rabbit', h1 ? 'held' : 'walk', 0, x, 86, h1 ? f : 0, up); hHand(x, 56 - up, p > .3 && h1 ? 'grab' : 'open'); }],
-    [_('エサを作る', 'Making food'), _('下の「カバン」から「エサを作る」を選び、エサ場を置きます。できあがったら、タップして収穫します。リンゴの木など、実のなる植物からもとれます。', 'Open "Bag" below, choose "Make food", and place a food maker. When it is ready, tap it to harvest. Fruit plants such as apple trees give food too.'), (T, f) => { hBack('forest', 60, 70); const p = T % 5; hIt('field', 90, 88); if (p < 2.4) [-10, 0, 10].forEach(d => { const s = Sprites.item('sprout'); hx2.drawImage(s, 90 + d - 5, 84 - s.height * (.5 + p * .2) | 0, 10, 9); }); else if (p < 3.6) [-10, 0, 10].forEach(d => { const s = Sprites.item('apple'); hx2.drawImage(s, 90 + d - (s.width >> 1), 72); }); else { const k = (p - 3.6) / 1.2, s = Sprites.item('apple'); if (k < 1) hx2.drawImage(s, ease(85, 40, k) | 0, ease(70, 100, k) | 0); } hx2.drawImage(Sprites.icon('bag'), 26, 92, 26, 26); if (p > 2.4 && p < 3.9) hHand(ease(130, 96, (p - 2.4) / .8), ease(100, 74, (p - 2.4) / .8), p > 3.3 ? 'grab' : 'open'); }],
+    [_('つまんで運ぶ', 'Pick up and carry'), _('動物、おもちゃ、エサ、植物、すみかを長押しすると、持ち上げられます。そのまま動かして、離すと下ろせます。画面の端まで運ぶと、マップが動きます。動物は、何度もつまむといやがります。', "Press and hold an animal, toy, food, plant or home to pick it up. Move it, then let go to put it down. Carry it to the edge to scroll the map. Animals don't like being picked up too often."), (T, f) => { hBack('forest', 60, 70); const p = T % 4, up = p < .8 ? 0 : p < 1.3 ? (p - .8) * 40 : p < 2.8 ? 20 : Math.max(0, 20 - (p - 2.8) * 50), x = p < 1.3 ? 50 : ease(50, 130, (p - 1.3) / 1.4), h1 = up > 0; hAn('rabbit', h1 ? 'held' : 'walk', 0, x, 86, h1 ? f : 0, up); hHand(x, 56 - up, p > .3 && h1 ? 'grab' : 'open'); }],
+    [_('エサを作る', 'Making food'), _('下の「カバン」から「エサを作る」を選び、エサ場を置きます。できあがると、上にエサの絵が出ます。その絵をたたくと収穫できます。リンゴの木など、実のなる植物からもとれます。', 'Open "Bag" below, choose "Make food", and place a food maker. When it is ready, a food picture appears above it. Tap the picture to harvest. Fruit plants such as apple trees give food too.'), (T, f) => { hBack('forest', 60, 70); const p = T % 5; hIt('field', 90, 88); if (p < 2.4) [-10, 0, 10].forEach(d => { const s = Sprites.item('sprout'); hx2.drawImage(s, 90 + d - 5, 84 - s.height * (.5 + p * .2) | 0, 10, 9); }); else if (p < 3.6) [-10, 0, 10].forEach(d => { const s = Sprites.item('apple'); hx2.drawImage(s, 90 + d - (s.width >> 1), 72); }); else { const k = (p - 3.6) / 1.2, s = Sprites.item('apple'); if (k < 1) hx2.drawImage(s, ease(85, 40, k) | 0, ease(70, 100, k) | 0); } hx2.drawImage(Sprites.icon('bag'), 26, 92, 26, 26); if (p > 2.4 && p < 3.9) hHand(ease(130, 96, (p - 2.4) / .8), ease(100, 74, (p - 2.4) / .8), p > 3.3 ? 'grab' : 'open'); }],
     [_('引っぱって置く', 'Drag to place'), _('下の「カバン」「植物・物」「おもちゃ」を開き、置きたい場所まで指で引っぱって、離します。輪が出ている所に置かれます。', 'Open "Bag", "Plants" or "Toys" below, drag something to where you want it, and let go. It will be placed inside the ring.'), (T, f) => { hBack('forest', 60, 70); const p = T % 4, k = ease(0, 1, (p - .6) / 1.5), x = 60 + k * 62, y = 104 - k * 30; hBox(20, 88, 140, 30, '#fff4d6'); ['walnut', 'apple', 'berry'].forEach((i, n) => hIt(i, 60 + (n - 1) * 34 + 34, 110)); if (p > .5 && p < 2.4) { hx2.strokeStyle = '#fff8d8'; hx2.lineWidth = 2; hx2.beginPath(); hx2.ellipse(x, y + 8, 13, 5, 0, 0, 7); hx2.stroke(); } const done = p > 2.4; hIt('walnut', done ? 122 : x, done ? 82 : y + 6); hHand(done ? 134 : x, done ? 62 : y - 4, p > .4 && !done ? 'grab' : 'open'); hAn('squirrel', done ? 'joy' : 'walk', 1, 148, 82, done ? f : 0); }],
-    [_('片づける', 'Putting away'), _('「回収」を押してから、物をたたくと片づけられます。物を長押しして、いちばん下の「ここで離すと回収」まで運んでも同じです。', 'Press "Put away", then tap an object. You can also press and hold an object and carry it down to "Drop here to put away".'), (T) => { hBack('forest', 60, 70); const p = T % 3.6; hIt('stump', 50, 88); if (p < 1.8) hIt('ball', 104, 86); hIt('flower', 146, 90); [[50, 62], [104, 68], [146, 72]].forEach(([x, y], i) => { if (i === 1 && p > 1.8) return; const b = Math.sin(T * 5 + i) * 2 | 0; hx2.fillStyle = '#2f2416'; hx2.fillRect(x - 5, y - 9 + b, 11, 11); hx2.fillStyle = '#f6c945'; hx2.fillRect(x - 4, y - 8 + b, 9, 9); hx2.fillStyle = '#2f2416'; hx2.fillRect(x, y - 7 + b, 1, 5); hx2.fillRect(x - 2, y - 3 + b, 5, 1); }); hHand(ease(140, 106, p / 1.4), ease(110, 80, p / 1.4), p > 1.4 && p < 2 ? 'grab' : 'open'); hBox(60, 100, 60, 18, '#2f5f33'); hx2.fillStyle = '#fff8e4'; hx2.font = '10px DotGothic16'; hx2.textAlign = 'center'; hx2.fillText(_('回収', 'Put away'), 90, 113); }],
+    [_('片づける', 'Putting away'), _('下の「回収」を押してから、物をたたくと片づけられます。食べなかったエサは、カバンに戻ります。「回収」を押していないときは、物が片づくことはありません。長押しすると、置く場所を動かせます。', 'Press "Put away" below, then tap an object. Uneaten food goes back in your bag. Nothing is put away unless you press it first. Press and hold an object to move it.'), (T) => { hBack('forest', 60, 70); const p = T % 3.6; hIt('stump', 50, 88); if (p < 1.8) hIt('ball', 104, 86); hIt('flower', 146, 90); [[50, 62], [104, 68], [146, 72]].forEach(([x, y], i) => { if (i === 1 && p > 1.8) return; const b = Math.sin(T * 5 + i) * 2 | 0; hx2.fillStyle = '#2f2416'; hx2.fillRect(x - 5, y - 9 + b, 11, 11); hx2.fillStyle = '#f6c945'; hx2.fillRect(x - 4, y - 8 + b, 9, 9); hx2.fillStyle = '#2f2416'; hx2.fillRect(x, y - 7 + b, 1, 5); hx2.fillRect(x - 2, y - 3 + b, 5, 1); }); hHand(ease(140, 106, p / 1.4), ease(110, 80, p / 1.4), p > 1.4 && p < 2 ? 'grab' : 'open'); hBox(60, 100, 60, 18, '#2f5f33'); hx2.fillStyle = '#fff8e4'; hx2.font = '10px DotGothic16'; hx2.textAlign = 'center'; hx2.fillText(_('回収', 'Put away'), 90, 113); }],
     [_('動物のようすを見る', 'Checking on an animal'), _('動物を軽くたたくと、上の画面に、気持ちとなつき度が出ます。地面をたたくと、地図にもどります。', 'Tap an animal lightly to see its mood and friendship on the upper screen. Tap the ground to go back to the map.'), (T, f) => { const on = T % 4 > 1.3; hx2.fillStyle = '#2f5f33'; hx2.fillRect(0, 0, 180, 120); hBox(34, 4, 112, 50, on ? '#fff4d6' : '#86b356'); if (on) { hx2.fillStyle = '#a9cb7b'; hx2.fillRect(40, 10, 38, 38); hx2.drawImage(Sprites.get('fox', 'walk', 1, f), 43, 13); hx2.drawImage(Sprites.icon('happy'), 86, 12); hx2.fillStyle = '#2f2416'; hx2.fillRect(104, 17, 32, 3); hBox(86, 32, 52, 9, '#fff'); hx2.fillStyle = '#c5362f'; hx2.fillRect(88, 34, 30, 5); } else { hx2.drawImage(world('forest', 1), 0, 0, W, H, 36, 6, 108, 46); hx2.strokeStyle = '#c5362f'; hx2.strokeRect(60.5, 22.5, 26, 16); } hBox(34, 58, 112, 58, '#86b356'); hAn('fox', 'walk', 1, 86, 104, on ? f : 0); hHand(on ? 122 : 100 - Math.min(1, T % 4) * 8, on ? 96 : 92, !on && T % 4 > 1 ? 'grab' : 'open'); }],
     [_('気持ちを読む', 'Reading moods'), _('動物の吹き出しで、気持ちがわかります。エサの絵が出たら、おなかがすいています。その絵の物が、いちばんの好物です。', "Speech bubbles show how animals feel. A food picture means it is hungry, and that food is its favourite."), (T) => { hBack('savanna', 60, 70); [['happy', _('ごきげん', 'Happy')], ['lonely', _('さびしい', 'Lonely')], ['food', _('はらぺこ', 'Hungry')], ['note', _('大満足', 'Very satisfied')], ['angry', _('いやがる', 'Annoyed')], ['sleep', _('おやすみ', 'Asleep')]].forEach(([k, n], i) => { const x = 32 + (i % 3) * 58, y = 26 + (i / 3 | 0) * 54 + (Math.sin(T * 3 + i) > .4 ? -1 : 0); hBox(x - 11, y - 11, 22, 22, '#fffaf0'); if (k === 'food') { const s = Sprites.item('carrot'); hx2.drawImage(s, x - (s.width >> 1), y - (s.height >> 1)); } else hx2.drawImage(Sprites.icon(k), x - 6, y - 6); hx2.font = '10px DotGothic16'; hx2.textAlign = 'center'; hx2.fillStyle = '#2f2416'; hx2.fillText(n, x, y + 23); }); }],
     [_('新しい動物を呼ぶ', 'Calling new animals'), _('図鑑の「？」にヒントがあります。植物を育てる、物を置く、ほかの動物と仲良くなるなど、条件がそろうと、新しい動物がやって来ます。足りないことは、図鑑で確かめられます。', 'Look at "?" in the guide for hints. Grow plants, place objects, or make friends with other animals, and new animals will visit. The guide shows what is still missing.'), (T, f) => { hBack('forest', 60, 70); const p = T % 5; hIt(p < 1.4 ? 'sprout' : 'clover', 60, 92); hIt(p < 1.4 ? 'sprout' : 'clover', 86, 100); const x = p < 1.8 ? 210 : ease(200, 118, (p - 1.8) / 1.7); if (p > 1.8) hAn('deer', p > 3.5 ? 'cry' : 'walk', 1, x, 92, f); if (p > 3.5) hIcon('note', 118, 44); }],
@@ -7501,6 +7592,7 @@ const Music = (() => {
     else if (!$('menu').hidden) drawMenu(t, dt);
     else if (!$('intro').hidden) drawIntro(t);
     else if (!openModal()) {
+      if (drag && (drag.mode === 'item' || drag.mode === 'held')) edge(dt);
       if (look && !drag) { look.t -= dt; const k = Math.min(1, dt * 4); cam.x += (clamp(look.a.x - w / 2, 0, Math.max(0, W - w)) - cam.x) * k; cam.y += (clamp(sy(look.a.y) - h * .58, 0, Math.max(0, H - h)) - cam.y) * k; if (look.t <= 0) look = null; }
       if (raw < 1) watchFps(raw); S.play += dt; achStep(dt); step(dt); Object.values(actors).forEach(a => { if (a.selT > 0) a.selT -= dt; });
       tick += dt; saveT += dt; comeT -= dt; miniT += dt;
@@ -7523,7 +7615,7 @@ const Music = (() => {
     new ResizeObserver(size).observe($('stage')); addEventListener('resize', size);
     addEventListener('visibilitychange', () => { if (document.hidden) { save(); extStop(); if (ac) ac.suspend().catch(() => {}); } else if (ac) audio(); });
     addEventListener('pointerdown', audio, true); addEventListener('keydown', audio, true); setInterval(bgm, 120); addEventListener('pagehide', save);
-    if (location.protocol === 'file:' || location.hostname === 'localhost') window.__GAME__ = { get S() { return S; }, get foods() { return foods; }, setLang, get EN() { return EN; }, foundScene, bigHeart, pickCrop, get actors() { return actors; }, get crowd() { return { cap: capNow(), resting: resting(), fps, lite, lastOut }; }, set autoCap(v) { autoCap = v; }, watchFps, crowdSwap() { swapT = 1e9; crowdT = 9; }, openPals, askPair, cam, get Z() { return Z; }, sy, center, setup, L, pick: pickOne, inWater, goSleep, startScene, get scene() { return scene; }, bg, ext: { m: extM, e: extE, x: extX }, get ac() { return ac; }, sky, say, set queue(q) { queue = q; }, hush() { quiet = true; } };
+    if (location.protocol === 'file:' || location.hostname === 'localhost') window.__GAME__ = { get S() { return S; }, get foods() { return foods; }, setLang, get EN() { return EN; }, foundScene, bigHeart, pickCrop, get actors() { return actors; }, get crowd() { return { cap: capNow(), resting: resting(), fps, lite, lastOut }; }, set autoCap(v) { autoCap = v; }, watchFps, crowdSwap() { swapT = 1e9; crowdT = 9; }, openPals, book: pickBook, askPair, cam, get Z() { return Z; }, sy, center, setup, L, pick: pickOne, inWater, goSleep, startScene, get scene() { return scene; }, bg, ext: { m: extM, e: extE, x: extX }, get ac() { return ac; }, sky, say, set queue(q) { queue = q; }, hush() { quiet = true; } };
     requestAnimationFrame(loop);
   }
   const hot = window.claude && window.claude.hot;
