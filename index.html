@@ -201,7 +201,7 @@ textarea{font:16px/1.4 monospace;width:100%;height:64px;border:3px solid var(--i
       <details class="acc" id="codeBox"><summary>コードで控える</summary><div><p>ファイルを使えないときは、コードをメモなどに残せます。</p>
         <textarea id="code" aria-label="セーブデータのコード" placeholder="控えのコードをここに貼り付ける" spellcheck="false" autocomplete="off"></textarea>
         <div class="row"><button class="btn" id="bOut">コードを作ってコピー</button><button class="btn" id="bIn">コードから復元</button></div></div></details>
-      <details class="acc"><summary>最初からやり直す</summary><div><button class="btn" id="bReset"></button></div></details>
+      <details class="acc"><summary>データの削除</summary><div><p>進み具合をすべて消して、最初からやり直します。</p><button class="btn bad" id="bReset">データを削除する</button></div></details>
     </div>
     <div class="pn" data-pn="info" hidden><h3>更新情報</h3>
       <div class="news" id="news"></div>
@@ -237,10 +237,11 @@ textarea{font:16px/1.4 monospace;width:100%;height:64px;border:3px solid var(--i
 #menu>#bSet{position:absolute!important;right:10px;top:10px;width:50px;height:50px;padding:0;border:3px solid var(--ink);background:var(--paper);display:grid;place-items:center;z-index:1}#bSet canvas{width:32px;height:32px}
 .en #list button{white-space:normal;font-size:11px}.en #mGrid button{font-size:16px}.en #tray .tool{font-size:12px}.en .btn{white-space:normal;line-height:1.15}.en .lad span{font-size:11px}
 #helpS{max-width:560px}#hBody{overflow:auto;touch-action:pan-y}#hcv{width:100%;height:auto;image-rendering:auto;border-bottom:4px solid var(--ink)}#hTxt{padding:14px 18px 6px;min-height:150px}#hpT{font-size:24px;line-height:1.25;color:var(--ink);margin-bottom:6px}
-#dots{display:flex;justify-content:center}#dots button{width:30px;height:32px;border:0;background:none;padding:0;display:grid;place-items:center}#dots button::before{content:'';width:12px;height:12px;border:3px solid var(--ink);background:#fff}#dots button[aria-current=true]::before{background:var(--sun);width:16px;height:16px}
+#dots{display:flex;justify-content:center;padding:4px 14px}@media(max-width:560px){#dots{display:grid;grid-template-columns:repeat(7,36px)}}#dots button{width:30px;height:32px;border:0;background:none;padding:0;display:grid;place-items:center}#dots button::before{content:'';width:12px;height:12px;border:3px solid var(--ink);background:#fff}#dots button[aria-current=true]::before{background:var(--sun);width:16px;height:16px}
 #hNav{padding:4px 14px 14px}#hNav .btn{flex:1}#hpPrev:disabled{opacity:.4}
 @media(max-height:520px) and (min-aspect-ratio:11/10){#helpS{max-width:none}#hBody{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);align-items:center}#hcv{border:0}#hTxt{min-height:0}#hNav{padding-bottom:8px}}
 /* メインメニュー */
+#wipe{z-index:7}#wipe .sheet{max-width:460px;overflow:auto}#wipe .head{background:var(--red);padding:12px 16px}#wipe .in{overflow:visible}#wipeNow{border:3px solid var(--ink);background:#fff;padding:10px 12px}#wipe .row{flex-wrap:wrap}#wipe .row .btn{flex:1 1 150px;min-height:52px}.btn.bad{background:var(--red);color:#fff;box-shadow:inset 0 -4px 0 #8f221d}
 #menu{z-index:4;padding:max(68px,5vh) 18px 0;background:#a7dbe8;display:grid;grid-template:auto auto auto auto 1fr/minmax(0,440px);justify-content:center;place-items:stretch;gap:14px;align-content:start;overflow:auto}
 #mcv{position:fixed;left:0;top:0}#menu>:not(#mcv){position:relative}
 #hMenu{text-align:center;font-size:clamp(34px,min(10.4vw,9vh),58px);line-height:1.1;color:var(--sun);text-shadow:2px 0 var(--ink),-2px 0 var(--ink),0 2px var(--ink),0 -2px var(--ink),2px 2px var(--ink),-2px -2px var(--ink),2px -2px var(--ink),-2px 2px var(--ink),0 5px 0 var(--ink)}
@@ -271,6 +272,11 @@ textarea{font:16px/1.4 monospace;width:100%;height:64px;border:3px solid var(--i
 #tbtn .btn{min-width:220px;font-size:20px;min-height:54px}
 #tstat,#ver{color:var(--ink);background:var(--paper);padding:0 10px;font-size:14px}
 </style>
+<section class="modal" id="wipe" role="alertdialog" aria-modal="true" aria-labelledby="hWipe" aria-describedby="wipeMsg" hidden><div class="sheet">
+  <div class="head"><h2 id="hWipe">データを削除しますか？</h2></div>
+  <div class="in"><p id="wipeMsg">動物、図鑑、赤ちゃん、実績、置いた物など、今までの進み具合がすべて消えます。消したデータは、元に戻せません。</p><p id="wipeNow"></p><p>残しておきたいときは、先に「ファイルに保存」をしてください。</p>
+  <div class="row"><button class="btn" id="wipeNo">やめる</button><button class="btn bad" id="wipeYes">削除する</button></div></div>
+</div></section>
 <section class="modal" id="title" style="padding:0" aria-label="タイトル画面"><canvas id="tcv"></canvas>
   <h1 id="logo" style="position:relative"><span>てのひら</span><span>どうぶつ図鑑</span></h1><div></div>
   <div id="tbtn"><button class="btn main" id="bStart">はじめる</button><span id="tstat"></span><span id="ver"></span></div>
@@ -286,8 +292,9 @@ textarea{font:16px/1.4 monospace;width:100%;height:64px;border:3px solid var(--i
 <script>
 // ===== データ：動物・道具・条件・数値（種類を足すときはここに書く） =====
 const DATA = {
-  version: '3.5.0',
+  version: '3.5.1',
   updates: [
+    ['3.5.1', '2026-12-23', ['遊び方のページを表す四角が、せまい画面ではみ出しそうになるのを修正', '設定からデータを削除するとき、警告のパネルで確かめるように変更', 'データを削除したあとは、タイトル画面に戻るように変更']],
     ['3.5.0', '2026-12-23', ['20種類の動物を追加し、全部で220種類、22エリアに', '新しいエリア「ガラパゴス」「ニュージーランド」を追加（アマゾンのなつきゲージをためるとガラパゴスへ、オセアニアのゲージをためるとニュージーランドへ行ける）', 'オスのアメリカグンカンドリは、赤いのど袋をふくらませる。サリーライトフットクラブは、赤ちゃんのときは黒っぽい色', 'しぐさを6種類、実績を6個、2つのエリアの曲、すみかとエサを追加']],
     ['3.4.0', '2026-12-23', ['20種類の動物を追加し、全部で200種類、20エリアに', '新しいエリア「マングローブ」「深海」を追加（アマゾンのなつきゲージをためるとマングローブへ、南極のゲージをためると深海へ行ける）', 'ダイオウイカ、マッコウクジラ、リュウグウノツカイは、深海ではとても大きな姿で泳ぐ', 'しぐさを6種類、実績を6個、2つのエリアの曲、すみかとエサを追加']],
     ['3.3.0', '2026-12-23', ['20種類の動物を追加し、全部で180種類、18エリアに', '新しいエリア「マダガスカル」「地下の世界」を追加（アフリカの森のなつきゲージをためるとマダガスカルへ、砂漠のゲージをためると地下の世界へ行ける）', 'コウモリは、眠るときにさかさまでぶら下がる。シファカは、横っとびで進む', 'しぐさを6種類、実績を6個、2つのエリアの曲、すみかとエサを追加']],
@@ -2811,7 +2818,7 @@ const ENGLISH = {
     '大きくなったね': 'All Grown Up', '姿は、図鑑の「子」のページでいつでも変えられます。': 'You can change its look any time on the "Baby" page of the guide.', '大人の姿になる': 'Become an adult', '今の姿のまま': 'Stay as it is',
     '設定': 'Settings', '音': 'Sound', '言語・表示': 'Language', 'データ': 'Data', 'お知らせ': 'News', '音の大きさ': 'Volume', 'BGM': 'Music', '効果音': 'Sound effects', '言語 / Language': 'Language / 言語', 'セーブデータ': 'Save Data',
     '進み具合は、この端末のブラウザに自動で保存されます。消えたときや、別の端末で続けるときのために、ファイルに残せます。': 'Your progress is saved automatically in this browser. You can also keep it as a file, in case it is lost or you want to continue on another device.',
-    'ファイルに保存': 'Save to a file', 'ファイルから読み込む': 'Load from a file', 'このデータで遊ぶ': 'Play with this data', 'コードで控える': 'Save as a code', 'ファイルを使えないときは、コードをメモなどに残せます。': "If you can't use files, you can keep a code in a note.", 'コードを作ってコピー': 'Make and copy a code', 'コードから復元': 'Restore from a code', '最初からやり直す': 'Start over', '更新情報': 'What\'s New', 'これまでの更新': 'Earlier updates', '参考資料': 'References', '図鑑の説明に使った資料': 'Sources used for the guide',
+    'ファイルに保存': 'Save to a file', 'ファイルから読み込む': 'Load from a file', 'このデータで遊ぶ': 'Play with this data', 'コードで控える': 'Save as a code', 'ファイルを使えないときは、コードをメモなどに残せます。': "If you can't use files, you can keep a code in a note.", 'コードを作ってコピー': 'Make and copy a code', 'コードから復元': 'Restore from a code', 'データの削除': 'Erase data', '進み具合をすべて消して、最初からやり直します。': 'Erase all progress and start over from the beginning.', 'データを削除する': 'Erase data', 'データを削除しますか？': 'Erase your data?', '動物、図鑑、赤ちゃん、実績、置いた物など、今までの進み具合がすべて消えます。消したデータは、元に戻せません。': 'All your progress will be erased: animals, guide, babies, achievements, placed items and more. This cannot be undone.', '残しておきたいときは、先に「ファイルに保存」をしてください。': 'To keep it, choose "Save to a file" first.', 'やめる': 'Cancel', '削除する': 'Erase', '更新情報': 'What\'s New', 'これまでの更新': 'Earlier updates', '参考資料': 'References', '図鑑の説明に使った資料': 'Sources used for the guide',
     'まえへ': 'Previous', 'つぎへ': 'Next', 'てのひら': 'Palm-Sized', 'どうぶつ図鑑': 'Animal Guide', 'はじめる': 'Start', '図鑑 完成！': 'Guide complete!', 'みんなのところへ戻る': 'Back to everyone', 'あとにする': 'Later',
     'ホーム画面に追加': 'Add to Home Screen', 'BGM・環境音のファイル': 'Music and ambient sound files', 'ファイルを確かめる': 'Check files',
     'エリアの景色': 'View of the area', 'さがす': 'Search', '図鑑を検索': 'Search the guide', '検索を消す': 'Clear search', '段階でしぼりこむ': 'Filter by stage', '上の画面': 'Upper screen', '下の画面': 'Lower screen', 'エリア全体の地図。ふれた場所へ下の画面が動く': 'Map of the whole area. The lower screen moves to the spot you touch', '選んだ動物': 'Selected animal', '遊ぶ場所。動物をこするとなでる、長押しでつまみ上げる': 'Play area. Rub an animal to pet it, press and hold to pick it up', '道具': 'Tools',
@@ -2876,6 +2883,7 @@ const ENGLISH = {
     musicians: ['Town Musicians', 'A bird on the farm wants to ride on a long-eared back', 'The chicken rides the donkey, and they pretend to be a band.'], neighbors: ['Burrow Neighbours', 'When two kinds that live under the plains are together...', 'They say hello at the burrow door.'], partners: ['Hunting Partners', 'When a good runner and a good digger of the plains are together...', 'Which way today? They run across the plains together.'], turkeydance: ['Fan Dance', 'When there are two or more turkeys...', 'With tails spread wide, they turn right and left.']
   },
   updates: [
+    ['3.5.1', '2026-12-23', ['Fixed the page squares in How to Play, which were almost running off narrow screens', 'Erasing data from Settings now shows a warning panel first', 'After erasing data, the game returns to the title screen']],
     ['3.5.0', '2026-12-23', ["20 new animals and 2 new areas, the Galápagos and New Zealand, for 220 kinds and 22 areas", "Male frigatebirds puff up a red throat pouch, and baby Sally Lightfoot crabs are dark", "6 new moments, 6 new achievements, new music, homes and food"]],
     ['3.4.0', '2026-12-23', ["20 new animals and 2 new areas, the Mangroves and the Deep Sea, for 200 kinds and 20 areas", "The giant squid, sperm whale and oarfish look huge in the Deep Sea", "6 new moments, 6 new achievements, new music, homes and food"]],
     ['3.3.0', '2026-12-23', ["20 new animals and 2 new areas, Madagascar and the Underground World, for 180 kinds and 18 areas", "Bats hang upside down when they sleep, and sifakas hop sideways", "6 new moments, 6 new achievements, new music, homes and food"]],
@@ -6929,7 +6937,7 @@ const Music = (() => {
   cv.addEventListener('contextmenu', e => e.preventDefault());
   cv.addEventListener('wheel', e => { look = null; cam.x += e.deltaX / Z; cam.y += e.deltaY / Z; clampCam(); }, { passive: true });
   addEventListener('keydown', e => {
-    if (e.key === 'Escape') { closeAll(); closeTray(); $('card').hidden = true; if (recall) setRecall(false); }
+    if (e.key === 'Escape' && !$('wipe').hidden) $('wipeNo').click(); else if (e.key === 'Escape') { closeAll(); closeTray(); $('card').hidden = true; if (recall) setRecall(false); }
     const v = { ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16] }[e.key];
     if (v && !/TEXTAREA|INPUT/.test(e.target.tagName) && !openModal()) { look = null; cam.x += v[0]; cam.y += v[1]; clampCam(); }
   });
@@ -7294,8 +7302,8 @@ const Music = (() => {
     })); open('scenes'); $('scenes').querySelector('.in').scrollTop = 0;
   }
   // 設定
-  let resetArmed = 0, loaded = null, saver = null;
-  function setUi() { document.querySelectorAll('[data-cap]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cap === S.cap)); $('capNow').textContent = S.cap === 'all' ? _('エリアの動物が、全員出ます。動きが重くなることがあります。', 'Everyone in the area is out. The game may get slow.') : _(`1つのエリアで、${S.cap === 'auto' ? capAuto() : R.caps[S.cap]}匹まで出ます。`, `Up to ${S.cap === 'auto' ? capAuto() : R.caps[S.cap]} animals are out in an area.`); ['bgm', 'se'].forEach(k => { $('v_' + k).value = S.vol[k]; $('n_' + k).textContent = S.vol[k]; }); $('bReset').textContent = _('最初からやり直す', 'Start over'); resetArmed = 0; loaded = null; $('bUse').hidden = true; $('setMsg').textContent = ''; }
+  let loaded = null, saver = null;
+  function setUi() { document.querySelectorAll('[data-cap]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cap === S.cap)); $('capNow').textContent = S.cap === 'all' ? _('エリアの動物が、全員出ます。動きが重くなることがあります。', 'Everyone in the area is out. The game may get slow.') : _(`1つのエリアで、${S.cap === 'auto' ? capAuto() : R.caps[S.cap]}匹まで出ます。`, `Up to ${S.cap === 'auto' ? capAuto() : R.caps[S.cap]} animals are out in an area.`); ['bgm', 'se'].forEach(k => { $('v_' + k).value = S.vol[k]; $('n_' + k).textContent = S.vol[k]; }); loaded = null; $('bUse').hidden = true; $('setMsg').textContent = ''; }
   function openSet() { setUi(); $('code').value = ''; open('set'); setTab('sound'); }
   function setTab(k) { $('setTabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.st === k)); $('set').querySelectorAll('[data-pn]').forEach(p => { p.hidden = p.dataset.pn !== k; }); $('set').querySelector('.in').scrollTop = 0; }
   $('setTabs').querySelectorAll('button').forEach(b => b.onclick = () => { audio(); SND.pick(); setTab(b.dataset.st); });
@@ -7355,7 +7363,11 @@ const Music = (() => {
   $('bUse').onclick = () => { if (loaded) { swap(loaded); $('setMsg').textContent = _('読み込みました。', 'Loaded.'); } };
   $('bOut').onclick = async () => { const c = L.toCode(S); $('code').value = c; try { await navigator.clipboard.writeText(c); $('setMsg').textContent = _('コードをコピーしました。メモなどに貼り付けて残してください。', 'Code copied. Paste it into a note to keep it.'); } catch { $('code').select(); $('setMsg').textContent = _('コードを選びました。長押しでコピーして残してください。', 'Code selected. Press and hold to copy it.'); } };
   $('bIn').onclick = () => { const s = L.fromCode($('code').value); if (!s) { $('setMsg').textContent = _('コードを読み取れませんでした。最後まで貼り付いているか確認してください。', 'The code could not be read. Please check that all of it was pasted.'); return; } swap(s); $('setMsg').textContent = _('復元しました。', 'Restored.'); };
-  $('bReset').onclick = () => { if (!resetArmed) { setUi(); resetArmed = 1; $('bReset').textContent = _('本当に消してやり直す', 'Really erase and start over'); $('setMsg').textContent = _('今の進み具合が消えます。よければ、もう一度押してください。', 'Your current progress will be erased. If that is OK, press again.'); return; } swap(L.newState()); $('setMsg').textContent = _('最初からになりました。', 'Started over from the beginning.'); };
+  // データの削除：警告パネルで確かめてから消し、タイトル画面へ戻る
+  const closeWipe = () => { $('wipe').hidden = true; $('set').inert = false; $('bReset').focus({ preventScroll: true }); };
+  $('bReset').onclick = () => { audio(); const n = L.areas.reduce((q, a) => q + L.found(S, a), 0); $('wipeNow').textContent = _(`消えるデータ：図鑑 ${n}/${L.ids.length}種類、プレイ時間 ${playTime(S)}`, `Data to be erased: ${n}/${L.ids.length} kinds in the guide, ${playTime(S)} played`); $('wipe').hidden = false; $('set').inert = true; $('wipeNo').focus({ preventScroll: true }); };
+  $('wipeNo').onclick = () => { audio(); closeWipe(); };
+  $('wipeYes').onclick = () => { audio(); closeWipe(); swap(L.newState()); closeAll(); $('menu').hidden = true; $('intro').hidden = true; showTitle(); toast(_('データを削除しました。', 'Your data has been erased.')); };
   const note = ([v, d, l]) => `<p><b>Ver. ${v}</b>　${d}</p><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const fillNews = () => { $('news').innerHTML = note(D.updates[0]); $('newsOld').innerHTML = D.updates.slice(1).map(note).join(''); $('srcNum').textContent = _(`${SRC.length}件`, `${SRC.length}`); $('srcs').innerHTML = SRC.map(([n, u]) => `<a href="${u}">${EN ? new URL(u).hostname.replace(/^www\./, '') : n}</a>`).join(EN ? ', ' : '、'); };
   const SRC = [['リス：政府広報オンライン', 'https://www.gov-online.go.jp/hlj/ja/june_2025/june_2025-12.html'], ['シカ：環境省', 'https://www.env.go.jp/nature/choju/effort/effort5/effort5-r07/kanri/lecture3-1.pdf'], ['シカ：近畿地方環境事務所', 'https://kinki.env.go.jp/nature/odaigahara/DL/learn/re_Q2_1.pdf'], ['キツネ：ナゾロジー', 'https://nazology.kusuguru.co.jp/zukan/ikimono/kitsune'], ['クマ：札幌市', 'https://www.city.sapporo.jp/kurashi/animal/choju/kuma/seitai/'], ['フクロウ：サントリーの愛鳥活動', 'https://www.suntory.co.jp/eco/birds/encyclopedia/detail/1483.html'], ['フクロウ：ナゾロジー', 'https://nazology.kusuguru.co.jp/archives/167091'],
