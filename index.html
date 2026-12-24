@@ -292,8 +292,9 @@ textarea{font:16px/1.4 monospace;width:100%;height:64px;border:3px solid var(--i
 <script>
 // ===== データ：動物・道具・条件・数値（種類を足すときはここに書く） =====
 const DATA = {
-  version: '3.5.2',
+  version: '3.5.3',
   updates: [
+    ['3.5.3', '2026-12-24', ['エサやおもちゃを置くと、いちばん近くの動物が反応して、やって来るように', '動物が食べる物を全種類で見直し。ゾウがリンゴを、パンダがニンジンを食べるなど', '図鑑に「ほかに食べる物」を追加']],
     ['3.5.2', '2026-12-23', ['物の回収は「回収」を押している間だけに変更。収穫は、エサの絵をたたいたときだけに変更', '誕生の直前に、赤ちゃんが先にマップに出てしまう不具合を修正', '「なかま」から、好きな動物を何匹でもすみかで休ませられるように。動物の状態をアイコンで表示', 'スマホでセーブをファイルに保存できない問題を改善。保存できないときは、かわりにコードを作る', '図鑑で、出会ったあとも来たときの条件を読めるように', '食べなかったエサを「回収」でカバンに戻せるように', 'おもちゃ、エサ、植物、すみかを、長押しで持って動かしやすく。画面の端まで運ぶとマップが動く']],
     ['3.5.1', '2026-12-23', ['遊び方のページを表す四角が、せまい画面ではみ出しそうになるのを修正', '設定からデータを削除するとき、警告のパネルで確かめるように変更', 'データを削除したあとは、タイトル画面に戻るように変更']],
     ['3.5.0', '2026-12-23', ['20種類の動物を追加し、全部で220種類、22エリアに', '新しいエリア「ガラパゴス」「ニュージーランド」を追加（アマゾンのなつきゲージをためるとガラパゴスへ、オセアニアのゲージをためるとニュージーランドへ行ける）', 'オスのアメリカグンカンドリは、赤いのど袋をふくらませる。サリーライトフットクラブは、赤ちゃんのときは黒っぽい色', 'しぐさを6種類、実績を6個、2つのエリアの曲、すみかとエサを追加']],
@@ -699,14 +700,14 @@ const DATA = {
   // when: 条件の部品。season=季節（0春〜3冬）、snow=雪の日、rain=雨の日、items=置いた物の数, tame=なついた, friend=仲良し, night/day, none=置いていない物
   animals: {
     squirrel: {
-      home: 'treehole', name: 'リス', sexes: '', baby: '', area: 'forest', start: true, active: 'day', fav: 'walnut', eats: ['walnut', 'berry', 'apple'],
+      home: 'treehole', name: 'リス', sexes: '', baby: '', area: 'forest', start: true, active: 'day', fav: 'walnut', eats: ['walnut', 'berry', 'apple', 'acorn', 'sunseed', 'corn'],
       size: '体長 16〜22cm。しっぽも体と同じくらい長い',
       life: '木の上で暮らし、木の実や種を食べる。冬眠はせず、冬にそなえて食べ物をかくしておく。',
       cry: 'キュッ、キュッ',
       trivia: 'かくした木の実のありかを忘れることも多い。残った種が芽を出すので、知らないうちに森を育てている。'
     },
     deer: {
-      home: 'grassbed', name: 'シカ', sexes: '角があるのはオスだけ。メスには角がない。', baby: 'ふつう1回に1頭、5〜7月ごろに生まれる。子の毛にも白い斑点がある。', area: 'forest', active: 'day', fav: 'grass', eats: ['grass', 'walnut', 'apple'],
+      home: 'grassbed', name: 'シカ', sexes: '角があるのはオスだけ。メスには角がない。', baby: 'ふつう1回に1頭、5〜7月ごろに生まれる。子の毛にも白い斑点がある。', area: 'forest', active: 'day', fav: 'grass', eats: ['grass', 'apple', 'acorn', 'hay', 'carrot', 'corn', 'berry', 'kaki', 'sasa'],
       when: { items: { clover: 2 } },
       hint: 'やわらかな緑が、もう少しほしいな', hint2: 'クローバーは、1か所だけだと足りないみたい',
       size: '体長 90〜190cm（オス）。北にすむものほど大きい',
@@ -715,7 +716,7 @@ const DATA = {
       trivia: '角があるのはオスだけ。毎年春先に落ちて、新しく生えかわる。'
     },
     fox: {
-      home: 'burrow', name: 'キツネ', sexes: '', baby: '1回に3〜6頭ほど生まれる（北海道のキツネ）。', area: 'forest', active: 'night', fav: 'meat', eats: ['meat', 'berry', 'apple'], chases: 'squirrel',
+      home: 'burrow', name: 'キツネ', sexes: '', baby: '1回に3〜6頭ほど生まれる（北海道のキツネ）。', area: 'forest', active: 'night', fav: 'meat', eats: ['meat', 'berry', 'apple', 'insect', 'worm', 'kaki', 'fish'], chases: 'squirrel',
       when: { items: { bush: 1 }, tame: ['squirrel'] },
       hint: '赤い実と、しっぽの大きな子が気になる', hint2: 'ベリーの茂みを育てて、リスをなつかせてみよう',
       size: '体長 52〜76cm。しっぽは 26〜42cm',
@@ -724,7 +725,7 @@ const DATA = {
       trivia: '長いしっぽは、ジャンプするときに体のバランスをとるのに役立つ。'
     },
     bear: {
-      home: 'cave', name: 'クマ', sexes: 'ヒグマの体長は、オスが約2m、メスが約1.5m。', baby: '1月下旬〜2月上旬、冬眠している穴の中で生まれる。', area: 'forest', active: 'day', fav: 'apple', eats: ['apple', 'walnut', 'berry', 'meat', 'grass'],
+      home: 'cave', name: 'クマ', sexes: 'ヒグマの体長は、オスが約2m、メスが約1.5m。', baby: '1月下旬〜2月上旬、冬眠している穴の中で生まれる。', area: 'forest', active: 'day', fav: 'apple', eats: ['apple', 'walnut', 'berry', 'meat', 'grass', 'insect', 'acorn', 'kaki', 'fish', 'corn', 'carrot', 'yam', 'melon', 'banana', 'fig'],
       when: { items: { appletree: 2 }, friend: ['squirrel'] },
       hint: '甘い実と、木登り上手の友だちが好き', hint2: 'リンゴの木は2本。リスとは、いちばんの仲良しに',
       size: 'ヒグマのオスで体長 約2m、体重 150〜400kg',
@@ -733,7 +734,7 @@ const DATA = {
       trivia: 'ヒグマは日本でいちばん大きな陸の動物。冬眠している穴の中で、赤ちゃんを産む。'
     },
     owl: {
-      home: 'treehole', egg: true, name: 'フクロウ', sexes: 'フクロウのなかまの多くは、メスのほうが大きい。', baby: 'ふわふわの羽でおおわれている。エゾフクロウは、かえって1か月ほどで巣を出る。', area: 'forest', active: 'night', fav: 'meat', eats: ['meat'],
+      home: 'treehole', egg: true, name: 'フクロウ', sexes: 'フクロウのなかまの多くは、メスのほうが大きい。', baby: 'ふわふわの羽でおおわれている。エゾフクロウは、かえって1か月ほどで巣を出る。', area: 'forest', active: 'night', fav: 'meat', eats: ['meat', 'insect', 'worm'],
       when: { items: { oldtree: 1 }, none: ['lantern'], night: true },
       hint: 'まぶしいのは苦手。古い木で休みたい', hint2: '大木を育てて、夜にランタンを片づけてみよう',
       size: '全長 約50cm',
@@ -742,14 +743,14 @@ const DATA = {
       trivia: '首は左右にそれぞれ約270度も回る。左右の耳の高さがちがうので、音のする場所が正確にわかる。'
     },
     rabbit: {
-      home: 'grassbed', name: 'ウサギ', sexes: '', baby: 'ノウサギは、毛が生えそろって生まれる。目もすぐに見え、1時間後には走れるようになる。', area: 'savanna', start: true, active: 'night', fav: 'carrot', eats: ['carrot', 'grass'],
+      home: 'grassbed', name: 'ウサギ', sexes: '', baby: 'ノウサギは、毛が生えそろって生まれる。目もすぐに見え、1時間後には走れるようになる。', area: 'savanna', start: true, active: 'night', fav: 'carrot', eats: ['carrot', 'grass', 'hay', 'apple', 'berry'],
       size: 'ニホンノウサギで体長 45〜55cm、体重 約2.5kg',
       life: '草や木の葉のほか、かたい枝や木の皮も食べる。ノウサギは巣穴を作らず、昼は草むらなどにかくれている。',
       cry: 'ふだんは静か。危険を感じると「キーッ」',
       trivia: '長い耳は、音を集めるだけではない。血を外の空気で冷やして、体温を下げる働きもある。'
     },
     zebra: {
-      home: 'baobab', name: 'シマウマ', sexes: 'オスは、ふつうメスより1割ほど大きい。', baby: '生まれたときは、茶色と白のしま模様。大きくなるとこい色に変わる。', area: 'savanna', active: 'day', fav: 'grass', eats: ['grass', 'carrot'],
+      home: 'baobab', name: 'シマウマ', sexes: 'オスは、ふつうメスより1割ほど大きい。', baby: '生まれたときは、茶色と白のしま模様。大きくなるとこい色に変わる。', area: 'savanna', active: 'day', fav: 'grass', eats: ['grass', 'carrot', 'hay', 'apple'],
       when: { items: { water: 1, tallgrass: 2 } },
       hint: 'のどがかわいた。おなかもすいた', hint2: '水飲み場のほかに、草むらが2か所ほしいみたい',
       size: 'サバンナシマウマで体長 200〜240cm、体重 230〜270kg',
@@ -758,7 +759,7 @@ const DATA = {
       trivia: '白と黒のしま模様は、1頭ずつちがう。しまには、血を吸うアブがうまくとまれない。'
     },
     giraffe: {
-      home: 'baobab', name: 'キリン', sexes: '背の高さは、オスが約5m、メスが約4m。角はどちらにもある。', baby: '生まれたときから背の高さは約180cm。1時間ほどで立ち上がった記録がある。', area: 'savanna', active: 'day', fav: 'acaleaf', eats: ['acaleaf', 'grass'],
+      home: 'baobab', name: 'キリン', sexes: '背の高さは、オスが約5m、メスが約4m。角はどちらにもある。', baby: '生まれたときから背の高さは約180cm。1時間ほどで立ち上がった記録がある。', area: 'savanna', active: 'day', fav: 'acaleaf', eats: ['acaleaf', 'grass', 'hay', 'carrot', 'apple', 'fig'],
       when: { items: { acacia: 2 }, tame: ['zebra'] },
       hint: '高い所のごちそうと、しま模様の友だち', hint2: 'アカシアを2本育てて、シマウマをなつかせてみよう',
       size: '背の高さは、高いもので 5.7m。陸の動物でいちばん高い',
@@ -767,7 +768,7 @@ const DATA = {
       trivia: '首の骨の数は、人間と同じ7個。1個1個が、とても長い。'
     },
     elephant: {
-      home: 'baobab', name: 'ゾウ', sexes: 'アフリカゾウは、オスにもメスにも牙がある。', baby: 'お母さんのおなかの中に、約22か月もいる。', area: 'savanna', active: 'day', fav: 'banana', eats: ['banana', 'grass', 'acaleaf', 'carrot'],
+      home: 'baobab', name: 'ゾウ', sexes: 'アフリカゾウは、オスにもメスにも牙がある。', baby: 'お母さんのおなかの中に、約22か月もいる。', area: 'savanna', active: 'day', fav: 'banana', eats: ['banana', 'grass', 'acaleaf', 'carrot', 'apple', 'melon', 'hay', 'corn', 'fig', 'yam', 'sasa', 'kaki'],
       when: { items: { mud: 1, bananatree: 1 } },
       hint: 'どろんこになってから、おやつにしたい', hint2: '泥あび場を作って、バナナの木を育ててみよう',
       size: 'アフリカゾウで体の高さ 約3〜4m、体重 約6〜7.5トン',
@@ -785,14 +786,14 @@ const DATA = {
       trivia: 'ほえる声は、8km先まで届く。獲物が多いときは、1日に約20時間も休んでいる。'
     },
     capybara: {
-      home: 'mudbed', swim: true, name: 'カピバラ', sexes: 'オスは、鼻の上の「モリージョ」という、においを出す部分が大きくなる。', baby: '1週間ほどで草を食べ始める。群れのほかのメスからも乳をもらう。', area: 'waterside', start: true, active: 'day', fav: 'melon', eats: ['melon', 'grass'],
+      home: 'mudbed', swim: true, name: 'カピバラ', sexes: 'オスは、鼻の上の「モリージョ」という、においを出す部分が大きくなる。', baby: '1週間ほどで草を食べ始める。群れのほかのメスからも乳をもらう。', area: 'waterside', start: true, active: 'day', fav: 'melon', eats: ['melon', 'grass', 'pondweed', 'hay', 'corn', 'carrot', 'apple', 'yam', 'sasa'],
       size: '体の高さ 約50cm、体重 35〜65kg。世界最大のげっ歯類',
       life: '川や池のそばで、10頭ほどの群れでくらす。草や水草を、長くするどい前歯でかみ切って食べる。',
       cry: '（ゲーム内の音）キュルル',
       trivia: '目・耳・鼻が頭の上のほうにある。だから、体をほとんど水にしずめたまま、息をしてまわりを見られる。'
     },
     otter: {
-      home: 'bank', swim: true, name: 'カワウソ', sexes: '', baby: '1回に1〜6頭生まれる。コツメカワウソは、9週間ほどで泳げるようになる。', area: 'waterside', active: 'day', fav: 'fish', eats: ['fish'],
+      home: 'bank', swim: true, name: 'カワウソ', sexes: '', baby: '1回に1〜6頭生まれる。コツメカワウソは、9週間ほどで泳げるようになる。', area: 'waterside', active: 'day', fav: 'fish', eats: ['fish', 'shrimp', 'shell', 'insect', 'meat'],
       when: { food: 'fish', tame: ['capybara'] },
       hint: 'のんびり屋さんのとなりで、魚を食べたい', hint2: 'カピバラがなついたら、魚のエサを地面に置いてみよう',
       size: 'コツメカワウソは、カワウソの中でいちばん小さい',
@@ -801,7 +802,7 @@ const DATA = {
       trivia: '6〜8分ほども水にもぐれる。水の中では、耳と鼻の穴を閉じることができる。'
     },
     flamingo: {
-      home: 'reednest', swim: true, egg: true, name: 'フラミンゴ', sexes: 'お父さんもお母さんも、のどの奥から「フラミンゴミルク」を出してヒナを育てる。', baby: 'ヒナは灰色で、くちばしはまっすぐ。2〜3年かけてピンク色になる。', area: 'waterside', active: 'day', fav: 'shrimp', eats: ['shrimp'],
+      home: 'reednest', swim: true, egg: true, name: 'フラミンゴ', sexes: 'お父さんもお母さんも、のどの奥から「フラミンゴミルク」を出してヒナを育てる。', baby: 'ヒナは灰色で、くちばしはまっすぐ。2〜3年かけてピンク色になる。', area: 'waterside', active: 'day', fav: 'shrimp', eats: ['shrimp', 'krill', 'seaweed', 'insect'],
       when: { items: { shallows: 1 }, food: 'shrimp', day: true },
       hint: '明るい浅瀬で、小さな赤いごちそうを', hint2: '昼のうちに浅瀬を作って、小エビを置いてみよう',
       size: 'ヨーロッパフラミンゴで全長 約110cm',
@@ -810,7 +811,7 @@ const DATA = {
       trivia: '体の色は、食べ物にふくまれる色素のおかげ。片足で立つのは、足が冷えるのを防ぐためと考えられている。'
     },
     hippo: {
-      home: 'mudbed', swim: true, name: 'カバ', sexes: 'オスのほうがメスより大きい。', baby: '水の中で生まれる。生まれたときの体重は 27〜45kgほど。', area: 'waterside', active: 'night', fav: 'grass', eats: ['grass', 'melon'],
+      home: 'mudbed', swim: true, name: 'カバ', sexes: 'オスのほうがメスより大きい。', baby: '水の中で生まれる。生まれたときの体重は 27〜45kgほど。', area: 'waterside', active: 'night', fav: 'grass', eats: ['grass', 'melon', 'hay', 'apple', 'carrot', 'pondweed', 'corn', 'yam'],
       when: { items: { waterplant: 2 }, night: true },
       hint: '日がしずんだら、草を食べに行こう', hint2: '水草を2か所で育てて、夜を待ってみよう',
       size: '体長 3.5〜4m、体重 2〜3.5t',
@@ -828,14 +829,14 @@ const DATA = {
       trivia: '多くの種の母親は、子の声を聞くと巣をほり、口にくわえて水辺まで運ぶ。歯は、1か所で最大50回ほど生えかわる。'
     },
     penguin: {
-      home: 'icebed', swim: true, egg: true, name: 'ペンギン', sexes: 'コウテイペンギンは、お父さんだけがたまごを温める。100日以上も何も食べずに守る。', baby: 'ヒナは、灰色のふわふわした綿毛におおわれている。', area: 'snowfield', start: true, active: 'day', fav: 'shrimp', eats: ['shrimp', 'fish'],
+      home: 'icebed', swim: true, egg: true, name: 'ペンギン', sexes: 'コウテイペンギンは、お父さんだけがたまごを温める。100日以上も何も食べずに守る。', baby: 'ヒナは、灰色のふわふわした綿毛におおわれている。', area: 'snowfield', start: true, active: 'day', fav: 'shrimp', eats: ['shrimp', 'fish', 'krill', 'squid'],
       size: 'コウテイペンギンで体長 約112cm、体重 20〜40kg。世界最大のペンギン',
       life: '南極でくらす。たまごを足の上に乗せて温め、氷の上で子育てをする。',
       cry: '（ゲーム内の音）ガア、ガア',
       trivia: 'コウテイペンギンのいちばん深い潜水の記録は564m。いちばん長い潜水は32.2分。'
     },
     seal: {
-      home: 'icebed', swim: true, name: 'アザラシ', sexes: '', baby: 'ゴマフアザラシの赤ちゃんは真っ白な毛。2〜3週間で、親と同じまだら模様になる。', area: 'snowfield', active: 'day', fav: 'fish', eats: ['fish', 'shrimp'],
+      home: 'icebed', swim: true, name: 'アザラシ', sexes: '', baby: 'ゴマフアザラシの赤ちゃんは真っ白な毛。2〜3週間で、親と同じまだら模様になる。', area: 'snowfield', active: 'day', fav: 'fish', eats: ['fish', 'shrimp', 'squid', 'krill', 'shell'],
       when: { items: { icehole: 1 }, food: 'fish' },
       hint: '氷の下から、いいにおいがする', hint2: '氷の穴を作って、魚のエサを地面に置いてみよう',
       size: 'ゴマフアザラシで体長 1.2〜2m、体重 50〜70kg',
@@ -844,7 +845,7 @@ const DATA = {
       trivia: 'ひげは、水のふるえを感じ取るセンサー。光が届かない深い海でも、獲物の動きがわかる。'
     },
     reindeer: {
-      home: 'snowbed', name: 'トナカイ', sexes: '角はどちらにもある。オスは秋〜冬、メスは春〜夏に角が落ちる。', baby: '', area: 'snowfield', active: 'day', fav: 'lichen', eats: ['lichen', 'grass'],
+      home: 'snowbed', name: 'トナカイ', sexes: '角はどちらにもある。オスは秋〜冬、メスは春〜夏に角が落ちる。', baby: '', area: 'snowfield', active: 'day', fav: 'lichen', eats: ['lichen', 'grass', 'hay', 'berry', 'carrot', 'apple'],
       when: { items: { moss: 2 }, friend: ['deer'] },
       hint: '森にいる、角のある親せきは元気かな', hint2: 'コケを2か所で育てて、森のシカと仲良しになろう',
       size: '体長 170〜220cm、肩の高さ 120〜140cm',
@@ -853,7 +854,7 @@ const DATA = {
       trivia: 'シカのなかまでは珍しく、メスにも角が生える。大きくて平たいひづめのおかげで、雪の上も平気で歩ける。'
     },
     arcticfox: {
-      home: 'den', name: 'ホッキョクギツネ', sexes: 'オスのほうがメスより少し大きい。', baby: '', short: 'ホッキョク\nギツネ', area: 'snowfield', active: 'night', fav: 'meat', eats: ['meat', 'fish'],
+      home: 'den', name: 'ホッキョクギツネ', sexes: 'オスのほうがメスより少し大きい。', baby: '', short: 'ホッキョク\nギツネ', area: 'snowfield', active: 'night', fav: 'meat', eats: ['meat', 'fish', 'berry', 'insect', 'shell'],
       when: { friend: ['fox'] },
       hint: '森にいる、赤い毛の親せきを知ってる？', hint2: '雪の巣穴を作って、森のキツネと仲良しになろう',
       size: 'オスで体長 46〜68cm、しっぽ 25〜35cm',
@@ -862,7 +863,7 @@ const DATA = {
       trivia: 'マイナス70度ほどの寒さにも耐えられる。多くは夏に茶色や灰色、冬に真っ白と、毛の色が変わる。'
     },
     polarbear: {
-      home: 'den', name: 'ホッキョクグマ', sexes: '体重は、オスが 400〜600kg、メスが 200〜350kg。', baby: '生まれたときは 600〜700gほど。お母さんと比べて、とても小さい。', short: 'ホッキョク\nグマ', area: 'snowfield', active: 'night', fav: 'meat', eats: ['meat', 'fish'], chases: 'seal',
+      home: 'den', name: 'ホッキョクグマ', sexes: '体重は、オスが 400〜600kg、メスが 200〜350kg。', baby: '生まれたときは 600〜700gほど。お母さんと比べて、とても小さい。', short: 'ホッキョク\nグマ', area: 'snowfield', active: 'night', fav: 'meat', eats: ['meat', 'fish', 'berry', 'seaweed', 'apple'], chases: 'seal',
       when: { items: { floe: 1 }, friend: ['seal'], tame: ['bear'], night: true },
       hint: '広い氷と、森の大きな親せきの話が聞きたい', hint2: '流氷を置く。アザラシと仲良し、森のクマがなついた夜に',
       size: 'オスで体長 2〜2.5m、体重 400〜600kg',
@@ -872,7 +873,7 @@ const DATA = {
     },
     // ===== Ver. 2.0.0 で追加した30種類 =====
     wolf: {
-      home: 'burrow', name: 'オオカミ', sexes: '', baby: '両親を中心とした家族の群れの中で育つ。', area: 'forest', active: 'night', fav: 'meat', eats: ['meat', 'berry'], chases: 'deer',
+      home: 'burrow', name: 'オオカミ', sexes: '', baby: '両親を中心とした家族の群れの中で育つ。', area: 'forest', active: 'night', fav: 'meat', eats: ['meat', 'berry', 'fish'], chases: 'deer',
       when: { friend: ['fox'], night: true },
       hint: '赤い毛の子と仲がいいなら、遠ぼえを聞かせてあげる', hint2: 'キツネと仲良しになって、夜を待ってみよう',
       size: '体長 100〜160cm、体重 25〜50kgほど。野生のイヌのなかまで最大',
@@ -881,7 +882,7 @@ const DATA = {
       trivia: '遠ぼえには、仲間と連絡を取る、なわばりを知らせるなどの役目がある。日本にいた2つの亜種は絶滅した。'
     },
     raccoon: {
-      home: 'treehole', name: 'アライグマ', sexes: '', baby: '', area: 'forest', active: 'night', fav: 'shrimp', eats: ['shrimp', 'insect', 'berry', 'apple', 'walnut', 'meat'],
+      home: 'treehole', name: 'アライグマ', sexes: '', baby: '', area: 'forest', active: 'night', fav: 'shrimp', eats: ['shrimp', 'insect', 'berry', 'apple', 'walnut', 'meat', 'corn', 'fish', 'acorn', 'worm', 'shell', 'kaki', 'melon', 'fig', 'banana', 'sunseed', 'yam', 'carrot'],
       when: { items: { stump: 1, mushroom: 1 }, night: true },
       hint: '暗くなったら、切り株のまわりで食べ物をさがそう', hint2: '切り株を置き、キノコを育てて、夜を待とう',
       size: '体長 50〜65cm、体重 4〜9kg',
@@ -890,7 +891,7 @@ const DATA = {
       trivia: 'もともとの生まれは北アメリカと中央アメリカ。しっぽに5〜7本の黒いしまがあるので、タヌキと見分けられる。'
     },
     moose: {
-      home: 'grassbed', name: 'ヘラジカ', sexes: '大きくて平たい角があるのは、オスだけ。', baby: '1頭か2頭の子が、お母さんと一緒に行動する。', area: 'forest', active: 'day', fav: 'grass', eats: ['grass', 'apple'],
+      home: 'grassbed', name: 'ヘラジカ', sexes: '大きくて平たい角があるのは、オスだけ。', baby: '1頭か2頭の子が、お母さんと一緒に行動する。', area: 'forest', active: 'day', fav: 'grass', eats: ['grass', 'apple', 'pondweed', 'carrot', 'berry', 'lichen'],
       when: { items: { oldtree: 2 }, friend: ['deer'] },
       hint: '角のある親せきは、もっと小さいのかい？', hint2: 'シカと仲良しになって、大木を2本育てよう',
       size: 'アラスカのオスで体長 2.4〜3.1m、体重 380〜700kg。シカの中で最大',
@@ -899,7 +900,7 @@ const DATA = {
       trivia: '広いひづめが、雪やぬかるみで体が沈むのを防ぐ。オスの大きな角は、毎年冬に抜け落ちて生えかわる。'
     },
     hedgehog: {
-      home: 'grassbed', name: 'ハリネズミ', sexes: '', baby: 'とげは、生まれて数時間で立ち上がる。', area: 'forest', active: 'night', fav: 'insect', eats: ['insect', 'berry'],
+      home: 'grassbed', name: 'ハリネズミ', sexes: '', baby: 'とげは、生まれて数時間で立ち上がる。', area: 'forest', active: 'night', fav: 'insect', eats: ['insect', 'berry', 'worm', 'meat', 'apple'],
       when: { items: { flower: 1, mushroom: 2 }, night: true },
       hint: 'とげとげだけど、花とキノコが好きなんだ', hint2: '花畑1か所とキノコ2か所を育てて、夜を待とう',
       size: '体長 13〜30cm（ナミハリネズミ）',
@@ -908,7 +909,7 @@ const DATA = {
       trivia: '背中のとげは5,000本ほど。危ないときは、頭と足をしまって、とげの玉になる。名前と違って、モグラに近いなかま。'
     },
     lynx: {
-      home: 'cave', name: 'オオヤマネコ', short: 'オオ\nヤマネコ', sexes: 'オスのほうが大きい。体重はオスが20〜45kg、メスが18〜25kgほど。', baby: '', area: 'forest', active: 'day', fav: 'meat', eats: ['meat'],
+      home: 'cave', name: 'オオヤマネコ', short: 'オオ\nヤマネコ', sexes: 'オスのほうが大きい。体重はオスが20〜45kg、メスが18〜25kgほど。', baby: '', area: 'forest', active: 'day', fav: 'meat', eats: ['meat', 'fish'],
       when: { items: { oldtree: 2 }, tame: ['wolf'] },
       hint: '耳の先の毛がじまん。大きな木の上から見ているよ', hint2: '大木を2本育てて、オオカミをなつかせてみよう',
       size: 'ヨーロッパオオヤマネコで体長 94〜109cm、尾は 11〜24cm',
@@ -926,7 +927,7 @@ const DATA = {
       trivia: '陸の動物でいちばん足が速い。3秒かからずに時速96kmほどに達する。つめが完全には引っこまず、スパイクの役目をする。'
     },
     rhino: {
-      home: 'baobab', name: 'クロサイ', sexes: '', baby: 'お母さんは、角を使って子どもを危険から守る。', area: 'savanna', active: 'night', fav: 'acaleaf', eats: ['acaleaf', 'grass'],
+      home: 'baobab', name: 'クロサイ', sexes: '', baby: 'お母さんは、角を使って子どもを危険から守る。', area: 'savanna', active: 'night', fav: 'acaleaf', eats: ['acaleaf', 'grass', 'hay', 'carrot', 'apple', 'fig'],
       when: { items: { mud: 1, acacia: 1 }, tame: ['elephant'] },
       hint: '大きな友だちと、泥あびがしたい', hint2: '泥あび場とアカシアを用意して、ゾウをなつかせよう',
       size: '',
@@ -935,7 +936,7 @@ const DATA = {
       trivia: 'シロサイとの違いは、体の色ではなく口の形。角は骨ではなく、毛のような成分でできていて、一生のび続ける。'
     },
     meerkat: {
-      home: 'burrow', name: 'ミーアキャット', short: 'ミーア\nキャット', sexes: '', baby: '群れの仲間が子守をし、エサの取り方も教える。', area: 'savanna', active: 'day', fav: 'insect', eats: ['insect', 'meat', 'banana'],
+      home: 'burrow', name: 'ミーアキャット', short: 'ミーア\nキャット', sexes: '', baby: '群れの仲間が子守をし、エサの取り方も教える。', area: 'savanna', active: 'day', fav: 'insect', eats: ['insect', 'meat', 'banana', 'worm', 'melon'],
       when: { items: { mound: 2 }, day: true },
       hint: '高い所に立って、見はりをしなくちゃ', hint2: 'アリ塚を2つ置いて、昼に待ってみよう',
       size: '体長 25〜35cm、体重 0.6〜1kg',
@@ -944,7 +945,7 @@ const DATA = {
       trivia: '後ろ足で立つのは、まわりを見はるときや、おなかを日光で温めるとき。目のまわりの黒い毛が、まぶしさを防ぐ。'
     },
     ostrich: {
-      home: 'grassbed', egg: true, name: 'ダチョウ', sexes: 'オスは黒い羽、メスは灰色がかった茶色の羽。', baby: '卵は、オスと中心になるメスが温める。', area: 'savanna', active: 'day', fav: 'grass', eats: ['grass', 'insect', 'banana'],
+      home: 'grassbed', egg: true, name: 'ダチョウ', sexes: 'オスは黒い羽、メスは灰色がかった茶色の羽。', baby: '卵は、オスと中心になるメスが温める。', area: 'savanna', active: 'day', fav: 'grass', eats: ['grass', 'insect', 'banana', 'corn', 'carrot', 'apple', 'sunseed', 'hay', 'fig'],
       when: { items: { tallgrass: 2 }, tame: ['zebra'] },
       hint: 'しま模様の友だちと、かけっこしたいな', hint2: '草むらを2か所育てて、シマウマをなつかせよう',
       size: 'オスで背の高さ 2.1〜2.8m。世界最大の鳥',
@@ -962,7 +963,7 @@ const DATA = {
       trivia: '黒、茶、白のまだら模様は、1頭ずつ違う。'
     },
     beaver: {
-      home: 'lodge', swim: true, name: 'ビーバー', sexes: '', baby: '春に生まれる。体重は約450g。お父さんもお母さんも子育てをする。', area: 'waterside', active: 'night', fav: 'grass', eats: ['grass'],
+      home: 'lodge', swim: true, name: 'ビーバー', sexes: '', baby: '春に生まれる。体重は約450g。お父さんもお母さんも子育てをする。', area: 'waterside', active: 'night', fav: 'grass', eats: ['grass', 'pondweed', 'apple', 'carrot', 'yam', 'corn'],
       when: { items: { driftwood: 3 } },
       hint: '木を集めて、大きな家を作るんだ', hint2: '流木を3本置いてみよう',
       size: 'アメリカビーバーで体長 74〜90cm、体重 11〜32kg',
@@ -971,7 +972,7 @@ const DATA = {
       trivia: '15分ほど水にもぐれる。前歯は一生のび続け、鉄分をふくむのでオレンジ色をしている。'
     },
     shoebill: {
-      home: 'reednest', swim: true, egg: true, name: 'ハシビロコウ', sexes: '', baby: '', area: 'waterside', active: 'day', fav: 'fish', eats: ['fish'],
+      home: 'reednest', swim: true, egg: true, name: 'ハシビロコウ', sexes: '', baby: '', area: 'waterside', active: 'day', fav: 'fish', eats: ['fish', 'meat'],
       when: { items: { reeds: 2 }, tame: ['otter'] },
       hint: 'じっと待つのは得意。しげみのかげから見ているよ', hint2: 'アシを2か所育てて、カワウソをなつかせよう',
       size: '全長 約1.2m、つばさを広げると約2m',
@@ -980,7 +981,7 @@ const DATA = {
       trivia: '「動かない鳥」として有名。狩りのとき、数時間も動かないことがある。おじぎのようなしぐさで気持ちを伝える。'
     },
     swan: {
-      home: 'reednest', swim: true, egg: true, name: 'ハクチョウ', sexes: '', baby: '若い鳥は、全身が灰色。', area: 'waterside', active: 'day', fav: 'grass', eats: ['grass'],
+      home: 'reednest', swim: true, egg: true, name: 'ハクチョウ', sexes: '', baby: '若い鳥は、全身が灰色。', area: 'waterside', active: 'day', fav: 'grass', eats: ['grass', 'pondweed', 'corn', 'insect'],
       when: { items: { lotus: 2 }, season: 3 },
       hint: '寒くなったら、静かな水面に下りたいな', hint2: 'ハスを2か所育てて、冬を待とう',
       size: 'オオハクチョウで全長 約140cm',
@@ -989,7 +990,7 @@ const DATA = {
       trivia: 'よく似たコハクチョウとは、くちばしの黄色い部分の大きさで見分ける。大きいほうがオオハクチョウ。'
     },
     pelican: {
-      home: 'reednest', swim: true, egg: true, name: 'ペリカン', sexes: 'モモイロペリカンの体重は、オスが約10kg、メスが約7kg。', baby: '生まれたヒナは、親鳥の足もとで温められる。', area: 'waterside', active: 'day', fav: 'fish', eats: ['fish', 'shrimp'],
+      home: 'reednest', swim: true, egg: true, name: 'ペリカン', sexes: 'モモイロペリカンの体重は、オスが約10kg、メスが約7kg。', baby: '生まれたヒナは、親鳥の足もとで温められる。', area: 'waterside', active: 'day', fav: 'fish', eats: ['fish', 'shrimp', 'squid'],
       when: { items: { shallows: 1 }, friend: ['flamingo'] },
       hint: '桃色の友だちのとなりで、大きな口をあけたい', hint2: '浅瀬を作って、フラミンゴと仲良しになろう',
       size: 'モモイロペリカンで体長 約160cm、つばさを広げると約3m',
@@ -998,7 +999,7 @@ const DATA = {
       trivia: 'のどの袋は、魚をすくう網の役目をする。モモイロペリカンの袋には、水が15リットルも入るという。'
     },
     kingfisher: {
-      home: 'bank', egg: true, name: 'カワセミ', sexes: 'メスは、下のくちばしが赤い。', baby: '', area: 'waterside', active: 'day', fav: 'fish', eats: ['fish', 'shrimp'],
+      home: 'bank', egg: true, name: 'カワセミ', sexes: 'メスは、下のくちばしが赤い。', baby: '', area: 'waterside', active: 'day', fav: 'fish', eats: ['fish', 'shrimp', 'insect'],
       when: { items: { willow: 2 }, day: true },
       hint: '水の上にのびた枝があると、うれしいな', hint2: 'ヤナギを2本育てて、昼に待ってみよう',
       size: '全長 約17cm',
@@ -1007,7 +1008,7 @@ const DATA = {
       trivia: '青緑色にかがやく姿から、宝石にたとえられる。'
     },
     walrus: {
-      home: 'icebed', swim: true, name: 'セイウチ', sexes: '牙はどちらにもある。オスのほうが長く、1mになることもある。', baby: '1頭だけ生まれる。2年ほど、お母さんと一緒にすごす。', area: 'snowfield', active: 'day', fav: 'shell', eats: ['shell', 'shrimp', 'fish'],
+      home: 'icebed', swim: true, name: 'セイウチ', sexes: '牙はどちらにもある。オスのほうが長く、1mになることもある。', baby: '1頭だけ生まれる。2年ほど、お母さんと一緒にすごす。', area: 'snowfield', active: 'day', fav: 'shell', eats: ['shell', 'shrimp', 'fish', 'squid'],
       when: { items: { floe: 2 }, tame: ['seal'] },
       hint: '長いきばで、氷の上によいしょと上がるんだ', hint2: '流氷を2つ置いて、アザラシをなつかせよう',
       size: '体長 270〜360cm、体重 500〜1,200kg',
@@ -1016,7 +1017,7 @@ const DATA = {
       trivia: '牙は、上あごの犬歯がのびたもの。口のまわりのかたいひげで、海の底の貝をさがし当てる。'
     },
     snowyowl: {
-      home: 'snowbed', egg: true, name: 'シロフクロウ', short: 'シロ\nフクロウ', sexes: 'オスはほとんど真っ白。メスには黒っぽい模様があり、体もオスより大きい。', baby: '地面に作った巣で生まれる。', area: 'snowfield', active: 'day', fav: 'meat', eats: ['meat'],
+      home: 'snowbed', egg: true, name: 'シロフクロウ', short: 'シロ\nフクロウ', sexes: 'オスはほとんど真っ白。メスには黒っぽい模様があり、体もオスより大きい。', baby: '地面に作った巣で生まれる。', area: 'snowfield', active: 'day', fav: 'meat', eats: ['meat', 'fish'],
       when: { items: { firtree: 1 }, friend: ['owl'] },
       hint: '森の親せきは、夜だけ起きているらしいね', hint2: 'モミの木を育てて、森のフクロウと仲良しになろう',
       size: '全長 53〜66cm、つばさを広げると 142〜166cm',
@@ -1025,7 +1026,7 @@ const DATA = {
       trivia: 'フクロウのなかまでは珍しく、昼も活動する。冬には、北海道などに飛んでくることがある。'
     },
     arctichare: {
-      home: 'snowbed', name: 'ホッキョクウサギ', short: 'ホッキョク\nウサギ', sexes: '', baby: '', area: 'snowfield', active: 'day', fav: 'carrot', eats: ['carrot', 'grass', 'lichen'],
+      home: 'snowbed', name: 'ホッキョクウサギ', short: 'ホッキョク\nウサギ', sexes: '', baby: '', area: 'snowfield', active: 'day', fav: 'carrot', eats: ['carrot', 'grass', 'lichen', 'hay', 'berry'],
       when: { items: { moss: 2 }, friend: ['rabbit'] },
       hint: '草原の親せきに、白い服を見せたいな', hint2: 'コケを2か所育てて、草原のウサギと仲良しになろう',
       size: '',
@@ -1034,7 +1035,7 @@ const DATA = {
       trivia: '冬の毛は、雪にまぎれる白い色。耳の先だけが黒い。'
     },
     muskox: {
-      home: 'snowbed', name: 'ジャコウウシ', sexes: '角は、オスにもメスにもある。', baby: '危ないときは、大人たちが作る輪の中で守られる。', area: 'snowfield', active: 'day', fav: 'lichen', eats: ['lichen', 'grass'],
+      home: 'snowbed', name: 'ジャコウウシ', sexes: '角は、オスにもメスにもある。', baby: '危ないときは、大人たちが作る輪の中で守られる。', area: 'snowfield', active: 'day', fav: 'lichen', eats: ['lichen', 'grass', 'hay'],
       when: { items: { moss: 3 }, tame: ['reindeer'] },
       hint: '長い毛があれば、ふぶきもへっちゃら', hint2: 'コケを3か所育てて、トナカイをなつかせよう',
       size: '肩の高さ 約1.2〜1.5m、体重 230〜360kgほど',
@@ -1043,7 +1044,7 @@ const DATA = {
       trivia: '名前はウシだが、ヤギやヒツジに近い。長い毛の下の「キヴィアック」は、羊毛の8倍も暖かいといわれる。'
     },
     wolverine: {
-      home: 'den', name: 'クズリ', sexes: '', baby: '', area: 'snowfield', active: 'night', fav: 'meat', eats: ['meat', 'fish'],
+      home: 'den', name: 'クズリ', sexes: '', baby: '', area: 'snowfield', active: 'night', fav: 'meat', eats: ['meat', 'fish', 'berry'],
       when: { tame: ['arcticfox'], night: true },
       hint: '小さいけれど、力じまん。夜の雪原で会おう', hint2: 'ホッキョクギツネをなつかせて、夜を待とう',
       size: '',
@@ -1052,14 +1053,14 @@ const DATA = {
       trivia: 'イタチのなかまでは大きく、がっしりした体つきで、小さなクマのように見える。'
     },
     tanuki: {
-      home: 'burrow', name: 'タヌキ', sexes: '', baby: '', area: 'satoyama', start: true, active: 'night', fav: 'kaki', eats: ['kaki', 'insect', 'meat', 'acorn'],
+      home: 'burrow', name: 'タヌキ', sexes: '', baby: '', area: 'satoyama', start: true, active: 'night', fav: 'kaki', eats: ['kaki', 'insect', 'meat', 'acorn', 'fish', 'worm', 'berry', 'fig', 'yam', 'apple', 'corn', 'shrimp'],
       size: '体長 50〜80cm、尾は約18cm',
       life: '里山の森から町の中まで、広くくらす。昼は岩穴や木の穴などで休み、夜にミミズや虫、果実などを食べる。',
       cry: '（ゲーム内の音）キューン',
       trivia: 'アライグマに似ているが、イヌのなかま。決まった場所にふんをする「ためふん」の習性がある。'
     },
     macaque: {
-      home: 'cedar', name: 'ニホンザル', sexes: 'オスのほうが少し大きい。', baby: '春に、ふつう1頭生まれる。3〜4か月すると、親をまねて食べ物を覚える。', area: 'satoyama', active: 'day', fav: 'kaki', eats: ['kaki', 'acorn', 'insect'],
+      home: 'cedar', name: 'ニホンザル', sexes: 'オスのほうが少し大きい。', baby: '春に、ふつう1頭生まれる。3〜4か月すると、親をまねて食べ物を覚える。', area: 'satoyama', active: 'day', fav: 'kaki', eats: ['kaki', 'acorn', 'insect', 'grass', 'berry', 'walnut', 'apple', 'yam', 'fig', 'banana', 'carrot', 'corn', 'sunseed', 'seaweed', 'shell'],
       when: { items: { kakinoki: 2 }, day: true },
       hint: '赤く実ったあの木に、みんなで登りたい', hint2: '柿の木を2本育てて、昼に待ってみよう',
       size: '体長 47〜60cm、体重 6〜18kg',
@@ -1068,7 +1069,7 @@ const DATA = {
       trivia: '人間を除くと、世界でいちばん北にすむサルのなかま。長野県には、寒い冬に温泉に入る群れがいる。'
     },
     boar: {
-      home: 'grassbed', name: 'イノシシ', sexes: '', baby: '春に4〜5頭ほど生まれる。しま模様があり「うり坊」と呼ばれる。', area: 'satoyama', active: 'night', fav: 'acorn', eats: ['acorn', 'kaki', 'insect', 'grass'],
+      home: 'grassbed', name: 'イノシシ', sexes: '', baby: '春に4〜5頭ほど生まれる。しま模様があり「うり坊」と呼ばれる。', area: 'satoyama', active: 'night', fav: 'acorn', eats: ['acorn', 'kaki', 'insect', 'grass', 'worm', 'yam', 'corn', 'apple', 'fig', 'sasa', 'carrot', 'melon', 'meat', 'berry'],
       when: { items: { donguri: 1, mud: 1 } },
       hint: 'どろんこと、木の実があればごきげん', hint2: 'どんぐりの木を育てて、泥あび場を作ろう',
       size: '',
@@ -1077,7 +1078,7 @@ const DATA = {
       trivia: '1m以上も跳び上がれる。体は大きいが、警戒心が強く、おくびょう。'
     },
     badger: {
-      home: 'burrow', name: 'ニホンアナグマ', short: 'ニホン\nアナグマ', sexes: '', baby: '', area: 'satoyama', active: 'night', fav: 'insect', eats: ['insect', 'kaki', 'meat'],
+      home: 'burrow', name: 'ニホンアナグマ', short: 'ニホン\nアナグマ', sexes: '', baby: '', area: 'satoyama', active: 'night', fav: 'insect', eats: ['insect', 'kaki', 'meat', 'worm', 'acorn', 'berry', 'fig', 'yam', 'corn', 'apple'],
       when: { tame: ['tanuki'] },
       hint: '同じ穴を、だれかと使ってもいいかな', hint2: 'タヌキをなつかせてみよう',
       size: '体長 50〜60cmほど',
@@ -1086,7 +1087,7 @@ const DATA = {
       trivia: '「同じ穴のムジナ」のムジナは、アナグマのこと。アナグマがほった穴を、タヌキが使うことがある。'
     },
     musasabi: {
-      home: 'treehole', name: 'ムササビ', sexes: '', baby: '', area: 'satoyama', active: 'night', fav: 'acorn', eats: ['acorn', 'kaki', 'grass'],
+      home: 'treehole', name: 'ムササビ', sexes: '', baby: '', area: 'satoyama', active: 'night', fav: 'acorn', eats: ['acorn', 'kaki', 'grass', 'walnut', 'berry', 'fig', 'apple'],
       when: { items: { oldtree: 2 }, night: true },
       hint: '大きな木から木へ、ふわりと飛びたい', hint2: '大木を2本育てて、夜を待とう',
       size: '体長 27〜48cm、尾は 28〜41cm、体重 700〜1,300g',
@@ -1095,7 +1096,7 @@ const DATA = {
       trivia: '前足と後ろ足の間の膜を広げて、木から木へ飛ぶ。160mも飛んだ記録がある。'
     },
     marten: {
-      home: 'treehole', name: 'ホンドテン', sexes: '', baby: '', area: 'satoyama', active: 'night', fav: 'kaki', eats: ['kaki', 'insect', 'meat'],
+      home: 'treehole', name: 'ホンドテン', sexes: '', baby: '', area: 'satoyama', active: 'night', fav: 'kaki', eats: ['kaki', 'insect', 'meat', 'berry', 'fig', 'apple', 'fish'],
       when: { items: { kakinoki: 1 }, tame: ['musasabi'] },
       hint: 'あまい実は、木の上で食べるのがいちばん', hint2: '柿の木を育てて、ムササビをなつかせよう',
       size: '',
@@ -1104,7 +1105,7 @@ const DATA = {
       trivia: '冬の毛は、あざやかな黄色になるものが多い。夏は、暗い茶色に変わる。'
     },
     leopardcat: {
-      home: 'grassbed', name: 'ツシマヤマネコ', short: 'ツシマ\nヤマネコ', sexes: '', baby: '1回に1〜3頭生まれ、半年ほどで親と別れる。', area: 'satoyama', active: 'night', fav: 'meat', eats: ['meat', 'insect'],
+      home: 'grassbed', name: 'ツシマヤマネコ', short: 'ツシマ\nヤマネコ', sexes: '', baby: '1回に1〜3頭生まれ、半年ほどで親と別れる。', area: 'satoyama', active: 'night', fav: 'meat', eats: ['meat', 'insect', 'fish'],
       when: { items: { bamboo: 1, tallgrass: 2 }, night: true },
       hint: '小さな島の、ひみつの森から来たよ', hint2: '竹やぶ1か所と草むら2か所を育てて、夜を待とう',
       size: '体長 50〜60cm、体重 3〜5kg',
@@ -1113,7 +1114,7 @@ const DATA = {
       trivia: '生息数は100頭ほどとされ、絶滅が心配されている。耳の裏の白い点と、額のしま模様が目じるし。'
     },
     stork: {
-      home: 'nesttower', egg: true, name: 'コウノトリ', sexes: 'オスのほうが少し大きいが、見ただけではわからない。', baby: '', area: 'satoyama', active: 'day', fav: 'fish', eats: ['fish', 'insect'],
+      home: 'nesttower', egg: true, name: 'コウノトリ', sexes: 'オスのほうが少し大きいが、見ただけではわからない。', baby: '', area: 'satoyama', active: 'day', fav: 'fish', eats: ['fish', 'insect', 'shrimp', 'worm', 'meat'],
       when: { items: { paddy: 2 }, day: true },
       hint: '水をはった田んぼに、ごちそうがいっぱい', hint2: '田んぼを2つ作って、昼に待ってみよう',
       size: '',
@@ -1122,7 +1123,7 @@ const DATA = {
       trivia: '日本の野生からは一度いなくなった。人が育てた鳥を自然に帰す活動で、また空を飛ぶようになった。'
     },
     dormouse: {
-      home: 'treehole', name: 'ヤマネ', sexes: '', baby: '', area: 'satoyama', active: 'night', fav: 'insect', eats: ['insect', 'kaki', 'acorn'],
+      home: 'treehole', name: 'ヤマネ', sexes: '', baby: '', area: 'satoyama', active: 'night', fav: 'insect', eats: ['insect', 'kaki', 'acorn', 'nectar', 'berry', 'fig', 'apple', 'sunseed'],
       when: { items: { flower: 1, oldtree: 1 }, night: true },
       hint: '小さな手で、枝をさかさに走れるんだ', hint2: '花畑と大木を育てて、夜を待とう',
       size: '体長 6.5〜8cm、尾は約5cm',
@@ -1131,7 +1132,7 @@ const DATA = {
       trivia: '背中に1本、黒い線がある。小さな曲がったつめのおかげで、枝に逆さまにつかまったまま速く走れる。'
     },
     pheasant: {
-      home: 'grassbed', egg: true, name: 'キジ', sexes: 'オスは緑や青のはでな羽と赤い顔。メスは地味な茶色で、体も小さい。', baby: 'メスだけで育てる。', area: 'satoyama', active: 'day', fav: 'grass', eats: ['grass', 'insect', 'acorn'],
+      home: 'grassbed', egg: true, name: 'キジ', sexes: 'オスは緑や青のはでな羽と赤い顔。メスは地味な茶色で、体も小さい。', baby: 'メスだけで育てる。', area: 'satoyama', active: 'day', fav: 'grass', eats: ['grass', 'insect', 'acorn', 'worm', 'berry', 'corn', 'sunseed', 'kaki'],
       when: { items: { tallgrass: 2 }, day: true },
       hint: '朝いちばんに、ケーンと鳴くよ', hint2: '草むらを2か所育てて、昼に待ってみよう',
       size: '全長 オス約80cm、メス約60cm',
@@ -1140,14 +1141,14 @@ const DATA = {
       trivia: '日本の国鳥。昔話「桃太郎」のお供としても知られる。'
     },
     fennec: {
-      home: 'sandburrow', name: 'フェネック', sexes: 'オスのほうが、わずかに大きい。', baby: '生まれて間もない子の毛は、大人より白く、綿毛のようにやわらかい。', area: 'desert', start: true, active: 'night', fav: 'insect', eats: ['insect', 'meat', 'cactusfruit'],
+      home: 'sandburrow', name: 'フェネック', sexes: 'オスのほうが、わずかに大きい。', baby: '生まれて間もない子の毛は、大人より白く、綿毛のようにやわらかい。', area: 'desert', start: true, active: 'night', fav: 'insect', eats: ['insect', 'meat', 'cactusfruit', 'fig', 'worm', 'melon'],
       size: '体長 34〜40cm、体重 0.8〜1.9kg。耳は 9〜10cm',
       life: 'サハラ砂漠などにすむ。昼は砂にほった巣穴で家族と眠り、すずしい夜に虫や小さな動物を探す。',
       cry: '（ゲーム内の音）キュウン',
       trivia: 'イヌのなかまでは、いちばん小さい。大きな耳は体の熱を逃がし、砂の下の獲物の音も聞き取る。'
     },
     dromedary: {
-      home: 'palm', name: 'ヒトコブラクダ', short: 'ヒトコブ\nラクダ', sexes: '', baby: '目をあけて生まれ、数時間で走れるようになる。', area: 'desert', active: 'day', fav: 'cactusfruit', eats: ['cactusfruit', 'grass'],
+      home: 'palm', name: 'ヒトコブラクダ', short: 'ヒトコブ\nラクダ', sexes: '', baby: '目をあけて生まれ、数時間で走れるようになる。', area: 'desert', active: 'day', fav: 'cactusfruit', eats: ['cactusfruit', 'grass', 'hay', 'carrot', 'acaleaf', 'apple', 'corn'],
       when: { items: { oasis: 1 }, day: true },
       hint: '長い旅のとちゅうで、水場があると助かるよ', hint2: 'オアシスを作って、昼に待ってみよう',
       size: '体長 約3m、体重 360〜690kg',
@@ -1156,7 +1157,7 @@ const DATA = {
       trivia: 'こぶの中身は水ではなく脂肪。食べ物が少ないときに使う、栄養のたくわえになる。'
     },
     bactrian: {
-      home: 'palm', name: 'フタコブラクダ', short: 'フタコブ\nラクダ', sexes: 'オスのほうが、かなり大きい。', baby: '', area: 'desert', active: 'day', fav: 'cactusfruit', eats: ['cactusfruit', 'grass'],
+      home: 'palm', name: 'フタコブラクダ', short: 'フタコブ\nラクダ', sexes: 'オスのほうが、かなり大きい。', baby: '', area: 'desert', active: 'day', fav: 'cactusfruit', eats: ['cactusfruit', 'grass', 'hay', 'carrot', 'apple', 'corn'],
       when: { items: { oasis: 1 }, friend: ['dromedary'], season: 3 },
       hint: 'こぶが1つの親せきに、寒い砂漠の話をしよう', hint2: 'ヒトコブラクダと仲良しになって、冬を待とう',
       size: '体長 約3m、肩の高さ 約2m、体重 450〜690kg',
@@ -1165,7 +1166,7 @@ const DATA = {
       trivia: '砂あらしのときは、鼻の穴をぴったり閉じる。野生のものはとても少なく、絶滅が心配されている。'
     },
     jerboa: {
-      home: 'sandburrow', name: 'トビネズミ', sexes: '', baby: '', area: 'desert', active: 'night', fav: 'grass', eats: ['grass', 'insect'],
+      home: 'sandburrow', name: 'トビネズミ', sexes: '', baby: '', area: 'desert', active: 'night', fav: 'grass', eats: ['grass', 'insect', 'sunseed'],
       when: { items: { dune: 2 }, night: true },
       hint: '後ろ足だけで、ぴょんぴょんぴょん！', hint2: '砂山を2つ置いて、夜を待とう',
       size: '',
@@ -1183,7 +1184,7 @@ const DATA = {
       trivia: '足のうらに長い毛が生えている。熱い砂から足を守り、砂にしずみにくくする。'
     },
     oryx: {
-      home: 'palm', name: 'アラビアオリックス', short: 'アラビア\nオリックス', sexes: 'まっすぐな長い角は、オスにもメスにもある。', baby: '子の毛は茶色い。', area: 'desert', active: 'day', fav: 'grass', eats: ['grass', 'cactusfruit'],
+      home: 'palm', name: 'アラビアオリックス', short: 'アラビア\nオリックス', sexes: 'まっすぐな長い角は、オスにもメスにもある。', baby: '子の毛は茶色い。', area: 'desert', active: 'day', fav: 'grass', eats: ['grass', 'cactusfruit', 'hay', 'acaleaf', 'melon', 'carrot'],
       when: { items: { drygrass: 2 }, tame: ['dromedary'] },
       hint: 'まっすぐな角が目じるし。遠くから雨のにおいがする', hint2: 'かれ草を2か所育てて、ヒトコブラクダをなつかせよう',
       size: '',
@@ -1192,7 +1193,7 @@ const DATA = {
       trivia: '1972年に野生のものが絶滅した。動物園などで増やし、1982年から砂漠に帰す活動が続いている。'
     },
     tortoise: {
-      home: 'sandburrow', egg: true, name: 'ケヅメリクガメ', short: 'ケヅメ\nリクガメ', sexes: 'オスのほうが大きくなる。', baby: '1度に15〜30個ほど、ピンポン玉くらいの白い卵を産む。', area: 'desert', active: 'day', fav: 'cactusfruit', eats: ['cactusfruit', 'grass'],
+      home: 'sandburrow', egg: true, name: 'ケヅメリクガメ', short: 'ケヅメ\nリクガメ', sexes: 'オスのほうが大きくなる。', baby: '1度に15〜30個ほど、ピンポン玉くらいの白い卵を産む。', area: 'desert', active: 'day', fav: 'cactusfruit', eats: ['cactusfruit', 'grass', 'hay', 'carrot'],
       when: { items: { cactus: 2 } },
       hint: 'ゆっくり歩いて、ごちそうにたどり着くよ', hint2: 'サボテンを2か所育ててみよう',
       size: '甲羅の長さ 最大で約80cm、体重 最大で約80kg',
@@ -1201,7 +1202,7 @@ const DATA = {
       trivia: 'リクガメでは、世界で3番目に大きくなる種類。後ろ足の近くに、けづめのような突起がある。'
     },
     roadrunner: {
-      home: 'palm', egg: true, name: 'オオミチバシリ', short: 'オオミチ\nバシリ', sexes: '', baby: '', area: 'desert', active: 'day', fav: 'insect', eats: ['insect', 'meat', 'cactusfruit'],
+      home: 'palm', egg: true, name: 'オオミチバシリ', short: 'オオミチ\nバシリ', sexes: '', baby: '', area: 'desert', active: 'day', fav: 'insect', eats: ['insect', 'meat', 'cactusfruit', 'worm'],
       when: { items: { cactus: 1, outcrop: 1 }, day: true },
       hint: '飛ぶより走るほうが好きなんだ', hint2: 'サボテンを育て、岩かげを置いて、昼に待とう',
       size: '全長 56〜61cm。半分ほどは尾',
@@ -1210,7 +1211,7 @@ const DATA = {
       trivia: 'カッコウのなかま。時速30kmほどで走る。長い尾は、急に曲がったり止まったりするときに役立つ。'
     },
     armadillolizard: {
-      home: 'rockden', name: 'アルマジロトカゲ', short: 'アルマジロ\nトカゲ', sexes: 'オスのほうが大きくなる。', baby: '卵ではなく、親と同じ姿の子を1〜2匹産む。', area: 'desert', active: 'day', fav: 'insect', eats: ['insect'],
+      home: 'rockden', name: 'アルマジロトカゲ', short: 'アルマジロ\nトカゲ', sexes: 'オスのほうが大きくなる。', baby: '卵ではなく、親と同じ姿の子を1〜2匹産む。', area: 'desert', active: 'day', fav: 'insect', eats: ['insect', 'worm'],
       when: { items: { outcrop: 2 }, day: true },
       hint: 'びっくりすると、しっぽをくわえて丸くなるよ', hint2: '岩かげを2つ置いて、昼に待ってみよう',
       size: '全長 約20cm',
@@ -1219,7 +1220,7 @@ const DATA = {
       trivia: '逃げ場がないと、自分の尾をくわえて輪になる。とげのある背中を外に向け、やわらかいおなかを守る。'
     },
     pronghorn: {
-      home: 'palm', name: 'プロングホーン', short: 'プロング\nホーン', sexes: 'オスの角は大きく、枝分かれする。メスの角は短いか、ないこともある。', baby: 'ふつうは双子で生まれる。', area: 'desert', active: 'day', fav: 'grass', eats: ['grass', 'cactusfruit'],
+      home: 'palm', name: 'プロングホーン', short: 'プロング\nホーン', sexes: 'オスの角は大きく、枝分かれする。メスの角は短いか、ないこともある。', baby: 'ふつうは双子で生まれる。', area: 'desert', active: 'day', fav: 'grass', eats: ['grass', 'cactusfruit', 'hay'],
       when: { items: { drygrass: 3 }, day: true },
       hint: '走りくらべなら、だれにも負けない', hint2: 'かれ草を3か所育てて、昼に待ってみよう',
       size: '体長 128〜149cm、体重 40〜59kg',
@@ -1237,7 +1238,7 @@ const DATA = {
       trivia: '太くて長い尾は、がけでつり合いをとるほか、マフラーのように体に巻いて寒さを防ぐ。'
     },
     redpanda: {
-      home: 'bamboobed', name: 'レッサーパンダ', short: 'レッサー\nパンダ', sexes: '', baby: '', area: 'alpine', active: 'day', fav: 'sasa', eats: ['sasa', 'berry'],
+      home: 'bamboobed', name: 'レッサーパンダ', short: 'レッサー\nパンダ', sexes: '', baby: '', area: 'alpine', active: 'day', fav: 'sasa', eats: ['sasa', 'berry', 'apple', 'grass', 'kaki', 'acorn', 'fig'],
       when: { items: { bamboo: 2 } },
       hint: '竹のしげみから、しましまのしっぽが見えるかな', hint2: '竹やぶを2か所育ててみよう',
       size: '体長 50〜64cm、尾は 28〜59cm',
@@ -1246,7 +1247,7 @@ const DATA = {
       trivia: '立ち上がって両手を上げるのは、体を大きく見せて相手をおどかすため。足のうらにも毛がある。'
     },
     panda: {
-      home: 'bamboobed', name: 'ジャイアントパンダ', short: 'ジャイアント\nパンダ', sexes: 'メスは、オスより1〜2割ほど小さい。', baby: '生まれたときは90〜130gほど。母親の約800分の1しかない。', area: 'alpine', active: 'day', fav: 'sasa', eats: ['sasa', 'apple'],
+      home: 'bamboobed', name: 'ジャイアントパンダ', short: 'ジャイアント\nパンダ', sexes: 'メスは、オスより1〜2割ほど小さい。', baby: '生まれたときは90〜130gほど。母親の約800分の1しかない。', area: 'alpine', active: 'day', fav: 'sasa', eats: ['sasa', 'apple', 'carrot', 'yam', 'grass', 'corn'],
       when: { items: { bamboo: 4 }, friend: ['redpanda'] },
       hint: '小さな友だちの、とっておきの竹を分けてほしい', hint2: '竹やぶを4か所育てて、レッサーパンダと仲良しになろう',
       size: '体長 1.2〜1.9m、体重 100〜115kgほど',
@@ -1262,7 +1263,7 @@ const DATA = {
       trivia: '夏はまだら模様、冬は真っ白な羽に変わる。このゲームでも、冬になると白くなる。'
     },
     serow: {
-      home: 'ledge', name: 'ニホンカモシカ', short: 'ニホン\nカモシカ', sexes: '短い角は、オスにもメスにもある。', baby: '', area: 'alpine', active: 'day', fav: 'sasa', eats: ['sasa', 'grass', 'berry'],
+      home: 'ledge', name: 'ニホンカモシカ', short: 'ニホン\nカモシカ', sexes: '短い角は、オスにもメスにもある。', baby: '', area: 'alpine', active: 'day', fav: 'sasa', eats: ['sasa', 'grass', 'berry', 'apple', 'acorn', 'hay', 'carrot'],
       when: { items: { cliff: 1, lowpine: 2 } },
       hint: '急ながけでも、へっちゃらで立っていられるよ', hint2: '岩だなを置いて、ハイマツを2か所育てよう',
       size: '',
@@ -1271,7 +1272,7 @@ const DATA = {
       trivia: '名前に「シカ」とつくが、ウシのなかま。シカとちがい、角は生えかわらない。'
     },
     stoat: {
-      home: 'rockden', name: 'オコジョ', sexes: '', baby: '', area: 'alpine', active: 'day', fav: 'meat', eats: ['meat', 'insect'],
+      home: 'rockden', name: 'オコジョ', sexes: '', baby: '', area: 'alpine', active: 'day', fav: 'meat', eats: ['meat', 'insect', 'berry', 'worm', 'fish'],
       when: { items: { cliff: 1 }, tame: ['ptarmigan'] },
       hint: '冬になると、まっ白な服に着がえるんだ', hint2: '岩だなを置いて、ライチョウをなつかせよう',
       size: '',
@@ -1280,7 +1281,7 @@ const DATA = {
       trivia: '夏は茶色、冬は真っ白な毛になる。尾の先だけは一年中黒い。このゲームでも、冬になると白くなる。'
     },
     takin: {
-      home: 'ledge', name: 'ゴールデンターキン', short: 'ゴールデン\nターキン', sexes: 'オスのほうが大きい。', baby: '', area: 'alpine', active: 'day', fav: 'grass', eats: ['grass', 'sasa'],
+      home: 'ledge', name: 'ゴールデンターキン', short: 'ゴールデン\nターキン', sexes: 'オスのほうが大きい。', baby: '', area: 'alpine', active: 'day', fav: 'grass', eats: ['grass', 'sasa', 'hay', 'apple', 'carrot', 'yam'],
       when: { items: { saltrock: 1 }, tame: ['panda'] },
       hint: '金色の毛が、朝日に光るよ', hint2: '塩なめ岩を置いて、ジャイアントパンダをなつかせよう',
       size: 'ターキンのなかまで、体重 150〜400kg',
@@ -1289,7 +1290,7 @@ const DATA = {
       trivia: 'ウシにもヤギにも見える顔つき。ウシ科の動物で、カモシカに近いなかまとされる。'
     },
     vicuna: {
-      home: 'grassbed', name: 'ビクーニャ', sexes: '', baby: '朝のうちに生まれることが多い。日があるうちに毛がかわき、夜の寒さにそなえられる。', area: 'alpine', active: 'day', fav: 'grass', eats: ['grass', 'berry'],
+      home: 'grassbed', name: 'ビクーニャ', sexes: '', baby: '朝のうちに生まれることが多い。日があるうちに毛がかわき、夜の寒さにそなえられる。', area: 'alpine', active: 'day', fav: 'grass', eats: ['grass', 'hay', 'carrot'],
       when: { items: { alpgrass: 2 }, day: true },
       hint: 'ふわふわの毛で、空に近い草原を走るよ', hint2: '高山の草を2か所育てて、昼に待ってみよう',
       size: '肩の高さ 約90cm、体重 35〜65kg',
@@ -1307,7 +1308,7 @@ const DATA = {
       trivia: '風に乗るのが上手で、1度も羽ばたかずに170km以上飛んだ記録がある。'
     },
     pika: {
-      home: 'rockden', name: 'ナキウサギ', sexes: '', baby: '', area: 'alpine', active: 'day', fav: 'grass', eats: ['grass', 'berry'],
+      home: 'rockden', name: 'ナキウサギ', sexes: '', baby: '', area: 'alpine', active: 'day', fav: 'grass', eats: ['grass', 'berry', 'hay', 'lichen'],
       when: { items: { cliff: 1, alpgrass: 1 } },
       hint: '冬にそなえて、草をほして集めているんだ', hint2: '岩だなを置いて、高山の草を育てよう',
       size: 'エゾナキウサギで体長 10〜15cm、体重 約120g',
@@ -1316,7 +1317,7 @@ const DATA = {
       trivia: '冬眠はしない。秋のうちに草や葉を岩のすき間にためておき、雪の下でそれを食べて冬をこす。'
     },
     tapir: {
-      home: 'fernbed', name: 'マレーバク', sexes: '', baby: '子は茶色に白いしまと点の模様。半年から1年ほどで、親と同じ白黒になる。', area: 'jungle', start: true, active: 'night', fav: 'banana', eats: ['banana', 'fig', 'grass'],
+      home: 'fernbed', name: 'マレーバク', sexes: '', baby: '子は茶色に白いしまと点の模様。半年から1年ほどで、親と同じ白黒になる。', area: 'jungle', start: true, active: 'night', fav: 'banana', eats: ['banana', 'fig', 'grass', 'apple', 'melon', 'carrot', 'yam', 'hay', 'pondweed', 'corn'],
       size: '体長 1.8〜2.5m、体重 250〜320kgほど',
       life: '東南アジアの水辺の森にすみ、1頭か親子でくらす。おもに夜に、木の葉や草などを食べる。泳ぎも得意。',
       cry: '（ゲーム内の音）ピィーッ',
@@ -1332,7 +1333,7 @@ const DATA = {
       trivia: 'ネコのなかまでは最大級。ネコには珍しく水が好きで、泳いで川をわたることもある。'
     },
     orangutan: {
-      home: 'leafnest', name: 'オランウータン', short: 'オラン\nウータン', sexes: '強いオスには、ほおに大きな出っぱり（フランジ）ができる。メスはひとまわり小さい。', baby: '子は、目や口のまわりがピンク色。', area: 'jungle', active: 'day', fav: 'banana', eats: ['banana', 'fig', 'grass'],
+      home: 'leafnest', name: 'オランウータン', short: 'オラン\nウータン', sexes: '強いオスには、ほおに大きな出っぱり（フランジ）ができる。メスはひとまわり小さい。', baby: '子は、目や口のまわりがピンク色。', area: 'jungle', active: 'day', fav: 'banana', eats: ['banana', 'fig', 'grass', 'apple', 'insect', 'nectar', 'walnut', 'melon', 'corn', 'carrot', 'yam', 'berry', 'kaki'],
       when: { items: { talltree: 2, fruittree: 1 } },
       hint: '高い木のてっぺんに、葉っぱのベッドを作るんだ', hint2: '高い木を2本と、果物の木を育ててみよう',
       size: 'オスで体長 約97cm、体重 60〜90kg。メスは約78cm、40〜50kg',
@@ -1341,7 +1342,7 @@ const DATA = {
       trivia: '名前はマレー語で「森の人」という意味。枝を折り重ねてベッドを作り、屋根をつけることもある。'
     },
     chimpanzee: {
-      home: 'leafnest', name: 'チンパンジー', short: 'チンパン\nジー', sexes: '', baby: '', area: 'jungle', active: 'day', fav: 'banana', eats: ['banana', 'fig', 'insect'],
+      home: 'leafnest', name: 'チンパンジー', short: 'チンパン\nジー', sexes: '', baby: '', area: 'jungle', active: 'day', fav: 'banana', eats: ['banana', 'fig', 'insect', 'apple', 'grass', 'meat', 'walnut', 'nectar', 'melon', 'yam', 'berry', 'carrot', 'corn', 'kaki'],
       when: { items: { fruittree: 2, mound: 1 } },
       hint: '枝を使って、虫をつるのが得意だよ', hint2: '果物の木を2本育てて、アリ塚を置こう',
       size: '',
@@ -1350,7 +1351,7 @@ const DATA = {
       trivia: '今生きている動物の中で、ボノボとともに人にいちばん近い。枝を道具にして、シロアリをつり上げて食べる。'
     },
     gorilla: {
-      home: 'leafnest', name: 'ゴリラ', sexes: 'オスはメスよりずっと大きい。大人になると背中の毛が銀色になり、シルバーバックと呼ばれる。', baby: '', area: 'jungle', active: 'day', fav: 'grass', eats: ['grass', 'banana', 'fig'],
+      home: 'leafnest', name: 'ゴリラ', sexes: 'オスはメスよりずっと大きい。大人になると背中の毛が銀色になり、シルバーバックと呼ばれる。', baby: '', area: 'jungle', active: 'day', fav: 'grass', eats: ['grass', 'banana', 'fig', 'insect', 'apple', 'sasa', 'carrot', 'yam', 'berry', 'corn', 'melon'],
       when: { items: { fern: 3 }, tame: ['chimpanzee'] },
       hint: '力は強いけど、静かに葉っぱを食べたい', hint2: 'シダを3か所育てて、チンパンジーをなつかせよう',
       size: 'オスは立つと1.4〜1.8m、体重 136〜227kg',
@@ -1359,7 +1360,7 @@ const DATA = {
       trivia: 'サルのなかまでは、いちばん大きい。胸をたたく「ドラミング」で、争わずに強さを伝える。'
     },
     okapi: {
-      home: 'fernbed', name: 'オカピ', sexes: '短い角があるのはオスだけ。体は、メスのほうが少し大きい。', baby: '生まれて30分ほどで立ち始める。', area: 'jungle', active: 'day', fav: 'acaleaf', eats: ['acaleaf', 'grass', 'fig'],
+      home: 'fernbed', name: 'オカピ', sexes: '短い角があるのはオスだけ。体は、メスのほうが少し大きい。', baby: '生まれて30分ほどで立ち始める。', area: 'jungle', active: 'day', fav: 'acaleaf', eats: ['acaleaf', 'grass', 'fig', 'carrot', 'apple', 'banana', 'hay', 'yam'],
       when: { items: { fern: 2 }, friend: ['giraffe'] },
       hint: '首の長い親せきは、草原で元気かな', hint2: 'シダを2か所育てて、草原のキリンと仲良しになろう',
       size: '体長 2〜2.5m、体重 200〜250kg',
@@ -1368,7 +1369,7 @@ const DATA = {
       trivia: '足のしま模様はシマウマに似ているが、キリンのなかま。舌の長さは30〜40cmもある。'
     },
     binturong: {
-      home: 'branchbed', name: 'ビントロング', short: 'ビント\nロング', sexes: 'メスのほうが、2割ほど大きい。', baby: '', area: 'jungle', active: 'night', fav: 'fig', eats: ['fig', 'banana', 'insect', 'meat'],
+      home: 'branchbed', name: 'ビントロング', short: 'ビント\nロング', sexes: 'メスのほうが、2割ほど大きい。', baby: '', area: 'jungle', active: 'night', fav: 'fig', eats: ['fig', 'banana', 'insect', 'meat', 'apple', 'melon', 'berry', 'fish'],
       when: { items: { vine: 1, fruittree: 1 }, night: true },
       hint: 'しっぽで枝をつかむよ。夜の木の上で会おう', hint2: 'つると果物の木を育てて、夜を待とう',
       size: '体長 60〜97cm、尾は 55〜90cm、体重 9〜20kgほど',
@@ -1377,7 +1378,7 @@ const DATA = {
       trivia: '体から、ポップコーンのような香ばしいにおいがする。「クマネコ」とも呼ばれるが、クマでもネコでもない。'
     },
     hornbill: {
-      home: 'treehole', egg: true, name: 'サイチョウ', sexes: 'オスの目は赤く、メスの目は白い。頭の出っぱりは、オスのほうが大きい。', baby: 'メスは木の穴にこもって卵を温め、オスがすき間から食べ物を運ぶ。', area: 'jungle', active: 'day', fav: 'fig', eats: ['fig', 'insect'],
+      home: 'treehole', egg: true, name: 'サイチョウ', sexes: 'オスの目は赤く、メスの目は白い。頭の出っぱりは、オスのほうが大きい。', baby: 'メスは木の穴にこもって卵を温め、オスがすき間から食べ物を運ぶ。', area: 'jungle', active: 'day', fav: 'fig', eats: ['fig', 'insect', 'berry', 'banana', 'apple', 'meat'],
       when: { items: { talltree: 2 }, day: true },
       hint: '高い木の穴に、だいじな巣があるんだ', hint2: '高い木を2本育てて、昼に待ってみよう',
       size: 'オスで全長 95〜105cm、体重 2.6〜3.4kg',
@@ -1386,7 +1387,7 @@ const DATA = {
       trivia: '頭の上の出っぱりは「カスク」という。運んだ果物の種がふんと一緒に落ち、森に新しい木が育つ。'
     },
     proboscis: {
-      home: 'branchbed', name: 'テングザル', sexes: 'オスの鼻は、大きくたれ下がる。メスの鼻は小さく、体重もオスの半分ほど。', baby: '生まれたばかりの子は、毛が黒っぽく、顔が青い。', area: 'jungle', active: 'day', fav: 'grass', eats: ['grass', 'fig'],
+      home: 'branchbed', name: 'テングザル', sexes: 'オスの鼻は、大きくたれ下がる。メスの鼻は小さく、体重もオスの半分ほど。', baby: '生まれたばかりの子は、毛が黒っぽく、顔が青い。', area: 'jungle', active: 'day', fav: 'grass', eats: ['grass', 'fig', 'insect'],
       when: { items: { water: 1 }, tame: ['orangutan'] },
       hint: '大きな鼻は、もてるしるしなのさ', hint2: '水飲み場を作って、オランウータンをなつかせよう',
       size: 'オスで体長 66〜76cm、体重 16〜22kg。メスは53〜62cm、7〜12kg',
@@ -1404,7 +1405,7 @@ const DATA = {
       trivia: 'ネコのなかまでは、口がいちばん大きく開く。長い尾でつり合いをとりながら、木を登りおりする。'
     },
     squirrelmonkey: {
-      home: 'branchbed', name: 'リスザル', sexes: 'オスのほうが、少し大きくなる。', baby: '母親の背中にしがみついて運ばれる。', area: 'amazon', start: true, active: 'day', fav: 'banana', eats: ['banana', 'fig', 'insect', 'walnut'],
+      home: 'branchbed', name: 'リスザル', sexes: 'オスのほうが、少し大きくなる。', baby: '母親の背中にしがみついて運ばれる。', area: 'amazon', start: true, active: 'day', fav: 'banana', eats: ['banana', 'fig', 'insect', 'walnut', 'nectar', 'apple', 'berry', 'melon'],
       size: '体長 27〜37cm、尾は 36〜45cm、体重 0.5〜1.1kg',
       life: '南アメリカ北部の森の木の上で、30頭ほどの群れを作ってくらす。果物や木の実、虫などを食べる。',
       cry: '（ゲーム内の音）ピィ、キュルル',
@@ -1420,7 +1421,7 @@ const DATA = {
       trivia: '南北アメリカで、いちばん大きいネコのなかま。カメの甲羅をかみくだくほど、あごの力が強い。泳ぎも得意。'
     },
     sloth: {
-      home: 'branchbed', name: 'ナマケモノ', sexes: '', baby: '母親のおなかにしがみついて育つ。', area: 'amazon', active: 'night', fav: 'grass', eats: ['grass', 'fig', 'banana'],
+      home: 'branchbed', name: 'ナマケモノ', sexes: '', baby: '母親のおなかにしがみついて育つ。', area: 'amazon', active: 'night', fav: 'grass', eats: ['grass', 'fig', 'banana', 'carrot', 'yam'],
       when: { items: { talltree: 2 } },
       hint: 'ゆっくり、ゆっくり。葉っぱのそばがいい', hint2: '高い木を2本育ててみよう',
       size: 'フタユビナマケモノで体長 58〜70cm、体重 4〜8kg',
@@ -1429,7 +1430,7 @@ const DATA = {
       trivia: '力を使わずに生きるため、動きがとてもゆっくり。でも泳ぎは得意で、地上より水の中のほうが速い。'
     },
     anteater: {
-      home: 'grassbed', name: 'オオアリクイ', short: 'オオ\nアリクイ', sexes: 'オスのほうが、少し重い。', baby: 'ふつう1頭だけ生まれ、母親の背中に乗って運ばれる。', area: 'amazon', active: 'day', fav: 'insect', eats: ['insect', 'fig'],
+      home: 'grassbed', name: 'オオアリクイ', short: 'オオ\nアリクイ', sexes: 'オスのほうが、少し重い。', baby: 'ふつう1頭だけ生まれ、母親の背中に乗って運ばれる。', area: 'amazon', active: 'day', fav: 'insect', eats: ['insect', 'fig', 'worm'],
       when: { items: { mound: 3 } },
       hint: '長い舌の出番だ。土の山がたくさんほしい', hint2: 'アリ塚を3つ置いてみよう',
       size: '体長 100〜120cm、尾は 70〜90cm、体重 20〜40kg',
@@ -1438,7 +1439,7 @@ const DATA = {
       trivia: '歯が1本もない。約60cmの舌を、1分間に150回も出し入れして、1日に3万匹ものアリを食べる。'
     },
     toucan: {
-      home: 'treehole', egg: true, name: 'オオハシ', sexes: 'オスのほうが、くちばしが長い。', baby: 'ヒナのくちばしは短い。巣の中で6〜8週間すごすうちに、大きく育つ。', area: 'amazon', active: 'day', fav: 'fig', eats: ['fig', 'banana', 'insect'],
+      home: 'treehole', egg: true, name: 'オオハシ', sexes: 'オスのほうが、くちばしが長い。', baby: 'ヒナのくちばしは短い。巣の中で6〜8週間すごすうちに、大きく育つ。', area: 'amazon', active: 'day', fav: 'fig', eats: ['fig', 'banana', 'insect', 'berry', 'melon', 'apple', 'meat'],
       when: { items: { fruittree: 2 }, day: true },
       hint: '大きなくちばしで、とどかない実も取れるよ', hint2: '果物の木を2本育てて、昼に待ってみよう',
       size: 'オニオオハシで全長 55〜61cm、くちばしは 14〜23cm',
@@ -1447,7 +1448,7 @@ const DATA = {
       trivia: '大きなくちばしは、見た目よりずっと軽い。血の流れを調節して体の熱を逃がす、冷房の役目もある。'
     },
     macaw: {
-      home: 'treehole', egg: true, name: 'コンゴウインコ', short: 'コンゴウ\nインコ', sexes: '', baby: '', area: 'amazon', active: 'day', fav: 'walnut', eats: ['walnut', 'fig', 'banana'],
+      home: 'treehole', egg: true, name: 'コンゴウインコ', short: 'コンゴウ\nインコ', sexes: '', baby: '', area: 'amazon', active: 'day', fav: 'walnut', eats: ['walnut', 'fig', 'banana', 'sunseed', 'corn', 'apple', 'berry', 'nectar', 'melon', 'acorn'],
       when: { items: { talltree: 1 }, tame: ['toucan'] },
       hint: 'くちばしの大きな友だちと、おしゃべりしたい', hint2: '高い木を育てて、オオハシをなつかせよう',
       size: 'いちばん大きな種類で、全長 約1m',
@@ -1456,7 +1457,7 @@ const DATA = {
       trivia: '黒くて強いくちばしは、かたい木の実もわれる。種をあちこちへ運び、森を育てる手伝いをしている。'
     },
     armadillo: {
-      home: 'burrow', name: 'アルマジロ', sexes: 'ココノオビアルマジロは、オスのほうが少し重い。', baby: '', area: 'amazon', active: 'night', fav: 'insect', eats: ['insect', 'fig'],
+      home: 'burrow', name: 'アルマジロ', sexes: 'ココノオビアルマジロは、オスのほうが少し重い。', baby: '', area: 'amazon', active: 'night', fav: 'insect', eats: ['insect', 'fig', 'worm', 'meat', 'yam', 'banana'],
       when: { items: { mushroom: 1 }, night: true },
       hint: 'よろいを着て、夜の地面をほりほり', hint2: '土の巣穴を作り、キノコを育てて、夜を待とう',
       size: 'ココノオビアルマジロで体長 38〜58cm、体重 3.6〜7.7kg',
@@ -1474,7 +1475,7 @@ const DATA = {
       trivia: 'はでな色は「毒があるから食べないで」という合図。人に育てられたものは、毒を持たないとされる。'
     },
     kinkajou: {
-      home: 'branchbed', name: 'キンカジュー', short: 'キンカ\nジュー', sexes: 'メスは、オスより小さいことが多い。', baby: 'ふつう1頭、まれに2頭生まれる。', area: 'amazon', active: 'night', fav: 'nectar', eats: ['nectar', 'fig', 'banana', 'insect'],
+      home: 'branchbed', name: 'キンカジュー', short: 'キンカ\nジュー', sexes: 'メスは、オスより小さいことが多い。', baby: 'ふつう1頭、まれに2頭生まれる。', area: 'amazon', active: 'night', fav: 'nectar', eats: ['nectar', 'fig', 'banana', 'insect', 'berry', 'melon', 'apple', 'grass'],
       when: { items: { vine: 1, flower: 1 }, night: true },
       hint: 'あまい蜜のためなら、さかさにだってなるよ', hint2: 'つると花畑を育てて、夜を待とう',
       size: '体長 43〜56cm、尾は 40〜56cm、体重 1.4〜3.2kg',
@@ -1492,7 +1493,7 @@ const DATA = {
       trivia: '足の指の間に水かきがあり、水にもぐることもできる。生きた姿より先に、化石で見つかった動物。'
     },
     kangaroo: {
-      home: 'gumshade', name: 'カンガルー', sexes: 'アカカンガルーのオスは赤茶色で大きく、メスは灰色で小さい。', baby: '生まれたときは1円玉ほどの大きさ。自分で母親の袋までのぼり、その中で育つ。', area: 'oceania', start: true, active: 'day', fav: 'grass', eats: ['grass', 'eucaleaf'],
+      home: 'gumshade', name: 'カンガルー', sexes: 'アカカンガルーのオスは赤茶色で大きく、メスは灰色で小さい。', baby: '生まれたときは1円玉ほどの大きさ。自分で母親の袋までのぼり、その中で育つ。', area: 'oceania', start: true, active: 'day', fav: 'grass', eats: ['grass', 'eucaleaf', 'hay', 'carrot', 'apple', 'yam', 'corn'],
       size: 'アカカンガルーのオスで立った高さ 1.3〜1.6m、体重 55〜90kg。メスは 18〜40kg',
       life: 'オーストラリアのかわいた草原などで、10頭以下の群れを作り、草の芽や葉を食べる。',
       cry: '（ゲーム内の音）クッ、クッ',
@@ -1508,7 +1509,7 @@ const DATA = {
       trivia: '葉には栄養が少ないので、1日に18時間以上も眠って力をためる。人のように、1頭ずつちがう指紋がある。'
     },
     wombat: {
-      home: 'burrow', name: 'ウォンバット', short: 'ウォン\nバット', sexes: '', baby: '母親の袋は後ろ向き。穴をほっても、子に土がかからない。', area: 'oceania', active: 'night', fav: 'carrot', eats: ['carrot', 'grass'],
+      home: 'burrow', name: 'ウォンバット', short: 'ウォン\nバット', sexes: '', baby: '母親の袋は後ろ向き。穴をほっても、子に土がかからない。', area: 'oceania', active: 'night', fav: 'carrot', eats: ['carrot', 'grass', 'hay', 'corn', 'yam'],
       when: { items: { drygrass: 1 }, night: true },
       hint: 'ころころしているけど、穴ほりは世界一さ', hint2: '土の巣穴を作り、かれ草を育てて、夜を待とう',
       size: '',
@@ -1517,7 +1518,7 @@ const DATA = {
       trivia: 'フンがサイコロのように四角い。転がりにくいので、なわばりの目印に役立つと考えられている。'
     },
     platypus: {
-      home: 'creekden', swim: true, egg: true, name: 'カモノハシ', sexes: 'オスのほうが大きく、後ろ足に毒を出すツメがある。', baby: '卵からかえり、母親のおなかからしみ出す乳をなめて育つ。', area: 'oceania', active: 'night', fav: 'shrimp', eats: ['shrimp', 'insect'],
+      home: 'creekden', swim: true, egg: true, name: 'カモノハシ', sexes: 'オスのほうが大きく、後ろ足に毒を出すツメがある。', baby: '卵からかえり、母親のおなかからしみ出す乳をなめて育つ。', area: 'oceania', active: 'night', fav: 'shrimp', eats: ['shrimp', 'insect', 'worm', 'shell'],
       when: { items: { creek: 1 }, night: true },
       hint: 'くちばしがあって、卵も産む。さて、だれでしょう？', hint2: '小川を作って、夜を待とう',
       size: '全長 37〜63cm、体重 0.6〜3kg',
@@ -1526,7 +1527,7 @@ const DATA = {
       trivia: '泳ぐときは目を閉じている。くちばしで、エサの動物が出すかすかな電気を感じ取って見つける。'
     },
     devil: {
-      home: 'hollowlog', name: 'タスマニアデビル', short: 'タスマニア\nデビル', sexes: '', baby: '生まれた子は、母親の袋で4か月ほど育つ。', area: 'oceania', active: 'night', fav: 'meat', eats: ['meat', 'insect'], chases: 'quokka',
+      home: 'hollowlog', name: 'タスマニアデビル', short: 'タスマニア\nデビル', sexes: '', baby: '生まれた子は、母親の袋で4か月ほど育つ。', area: 'oceania', active: 'night', fav: 'meat', eats: ['meat', 'insect', 'fish', 'worm'], chases: 'quokka',
       when: { items: { redrock: 1 }, tame: ['wombat'], night: true },
       hint: '夜中に大声でさけぶけど、こわくないよ', hint2: '赤い岩を置き、ウォンバットをなつかせて、夜を待とう',
       size: '体長 50〜60cm、体重 4〜12kg',
@@ -1535,7 +1536,7 @@ const DATA = {
       trivia: '夜にひびく気味の悪い声から「デビル（悪魔）」と名づけられた。骨までかみくだく、強いあごを持つ。'
     },
     quokka: {
-      home: 'grassbed', name: 'クオッカ', sexes: '', baby: '', area: 'oceania', active: 'night', fav: 'grass', eats: ['grass', 'eucaleaf'],
+      home: 'grassbed', name: 'クオッカ', sexes: '', baby: '', area: 'oceania', active: 'night', fav: 'grass', eats: ['grass', 'eucaleaf', 'acaleaf', 'hay', 'berry'],
       when: { items: { wattle: 2 } },
       hint: 'いつも笑っているねって、よく言われるんだ', hint2: 'ワトルの木を2本育ててみよう',
       size: '体長 40〜50cm、体重 2.7〜4.5kg',
@@ -1544,7 +1545,7 @@ const DATA = {
       trivia: '口の端が上がって笑ったように見えるので、「世界一幸せな動物」と呼ばれる。尾に脂肪をためられる。'
     },
     echidna: {
-      home: 'hollowlog', egg: true, name: 'ハリモグラ', sexes: '', baby: '卵は母親のおなかの袋で、10日ほどでかえる。とげが育つと、袋の外へ出る。', area: 'oceania', active: 'day', fav: 'insect', eats: ['insect'],
+      home: 'hollowlog', egg: true, name: 'ハリモグラ', sexes: '', baby: '卵は母親のおなかの袋で、10日ほどでかえる。とげが育つと、袋の外へ出る。', area: 'oceania', active: 'day', fav: 'insect', eats: ['insect', 'worm'],
       when: { items: { mound: 2 }, tame: ['platypus'] },
       hint: '卵を産む友だちは、ほかにもいるかな', hint2: 'アリ塚を2つ置いて、カモノハシをなつかせよう',
       size: '体長 30〜45cm、体重 2〜7kg',
@@ -1553,7 +1554,7 @@ const DATA = {
       trivia: '卵を産むほ乳類は、カモノハシとハリモグラのなかまだけ。とげは毛が変化したもの。'
     },
     emu: {
-      home: 'gumshade', egg: true, name: 'エミュー', sexes: 'メスのほうが少し大きい。', baby: 'こい緑色の卵を、オスが2か月ほど温める。ヒナはしま模様で、父親と一緒にくらす。', area: 'oceania', active: 'day', fav: 'grass', eats: ['grass', 'insect', 'eucaleaf'],
+      home: 'gumshade', egg: true, name: 'エミュー', sexes: 'メスのほうが少し大きい。', baby: 'こい緑色の卵を、オスが2か月ほど温める。ヒナはしま模様で、父親と一緒にくらす。', area: 'oceania', active: 'day', fav: 'grass', eats: ['grass', 'insect', 'eucaleaf', 'corn', 'berry', 'acaleaf', 'sunseed', 'apple'],
       when: { items: { drygrass: 2 }, friend: ['kangaroo'] },
       hint: 'はねる友だちと、どこまでも歩いて行きたい', hint2: 'かれ草を2か所育てて、カンガルーと仲良しになろう',
       size: '高さ 1.5〜1.9m、体重 30〜60kg',
@@ -1562,7 +1563,7 @@ const DATA = {
       trivia: 'ダチョウの次に大きな鳥。空は飛べないが、時速48kmで走れる。のどの声は2km先まで届くという。'
     },
     kookaburra: {
-      home: 'treehole', egg: true, name: 'ワライカワセミ', short: 'ワライ\nカワセミ', sexes: '', baby: '家族や群れのみんなで、卵を温めたり、ヒナにエサを運んだりする。', area: 'oceania', active: 'day', fav: 'insect', eats: ['insect', 'meat'],
+      home: 'treehole', egg: true, name: 'ワライカワセミ', short: 'ワライ\nカワセミ', sexes: '', baby: '家族や群れのみんなで、卵を温めたり、ヒナにエサを運んだりする。', area: 'oceania', active: 'day', fav: 'insect', eats: ['insect', 'meat', 'worm', 'fish', 'shrimp'],
       when: { items: { euca: 1 }, day: true },
       hint: '朝になったら、みんなで大笑いしよう', hint2: 'ユーカリの木を育てて、昼に待ってみよう',
       size: '',
@@ -1571,7 +1572,7 @@ const DATA = {
       trivia: '世界最大級のカワセミ。人の笑い声のような声は、群れのなわばりを知らせる合図。'
     },
     sugarglider: {
-      home: 'treehole', name: 'フクロモモンガ', short: 'フクロ\nモモンガ', sexes: '', baby: '母親の袋の中で育つ。', area: 'oceania', active: 'night', fav: 'nectar', eats: ['nectar', 'insect'],
+      home: 'treehole', name: 'フクロモモンガ', short: 'フクロ\nモモンガ', sexes: '', baby: '母親の袋の中で育つ。', area: 'oceania', active: 'night', fav: 'nectar', eats: ['nectar', 'insect', 'berry', 'apple', 'banana', 'melon', 'fig'],
       when: { items: { euca: 2, flower: 1 }, night: true },
       hint: 'あまい花のにおいがしたら、夜空をすべって行くよ', hint2: 'ユーカリの木を2本と花畑を育てて、夜を待とう',
       size: '',
@@ -1580,14 +1581,14 @@ const DATA = {
       trivia: '足の間の膜を広げて、木から木へすべるように飛ぶ。モモンガに似ているが、カンガルーと同じ袋を持つなかま。'
     },
     dolphin: {
-      home: 'openwater', swim: true, aqua: true, name: 'イルカ', sexes: '', baby: '泳ぎながら、母親のミルクを飲む。生まれて半年ほどで、魚も食べ始める。', area: 'sea', start: true, active: 'day', fav: 'fish', eats: ['fish', 'shrimp'],
+      home: 'openwater', swim: true, aqua: true, name: 'イルカ', sexes: '', baby: '泳ぎながら、母親のミルクを飲む。生まれて半年ほどで、魚も食べ始める。', area: 'sea', start: true, active: 'day', fav: 'fish', eats: ['fish', 'shrimp', 'squid'],
       size: 'バンドウイルカで体長 約2〜4m',
       life: '世界の海で群れを作り、魚やイカなどを食べる。音を出して、はね返る音でまわりのようすを知る。',
       cry: '（ゲーム内の音）キュイ、カカカッ',
       trivia: '泳ぎながら眠れる。片目を閉じて、脳を半分ずつ休ませている。'
     },
     orca: {
-      home: 'openwater', swim: true, aqua: true, name: 'シャチ', sexes: 'オスの背びれは高さ約1.8m。メスの背びれは、その半分ほどで、後ろに曲がっている。', baby: '1度に1頭生まれ、母親を中心にした家族の中で育つ。', area: 'sea', active: 'day', fav: 'fish', eats: ['fish', 'meat'], chases: 'sealion',
+      home: 'openwater', swim: true, aqua: true, name: 'シャチ', sexes: 'オスの背びれは高さ約1.8m。メスの背びれは、その半分ほどで、後ろに曲がっている。', baby: '1度に1頭生まれ、母親を中心にした家族の中で育つ。', area: 'sea', active: 'day', fav: 'fish', eats: ['fish', 'meat', 'squid'], chases: 'sealion',
       when: { items: { searock: 1 }, friend: ['dolphin'] },
       hint: '白と黒の大きな体で、友だちの友だちに会いに来た', hint2: '沖の岩を置いて、イルカと仲良しになろう',
       size: 'オスは体長 6〜8m、体重 6トン以上。メスは 5〜7m、3〜4トン',
@@ -1596,7 +1597,7 @@ const DATA = {
       trivia: 'イルカと同じハクジラのなかま。群れごとに、鳴き声の「方言」がある。時速55kmで泳いだ記録もある。'
     },
     seaotter: {
-      home: 'kelpbed', swim: true, name: 'ラッコ', sexes: 'オスのほうが大きい。', baby: '体長 約56cm、体重 約2kgで生まれる。', area: 'sea', active: 'day', fav: 'shell', eats: ['shell', 'shrimp', 'fish'],
+      home: 'kelpbed', swim: true, name: 'ラッコ', sexes: 'オスのほうが大きい。', baby: '体長 約56cm、体重 約2kgで生まれる。', area: 'sea', active: 'day', fav: 'shell', eats: ['shell', 'shrimp', 'fish', 'squid'],
       when: { items: { kelp: 2 }, food: 'shell' },
       hint: 'おなかの上で、こんこん割って食べるんだ', hint2: '海藻の森を2つ育てて、貝を置いてみよう',
       size: '体長 100〜140cm、体重 15〜45kg',
@@ -1605,7 +1606,7 @@ const DATA = {
       trivia: '海藻を体に巻きつけて、流されないようにして眠る。わきの下の皮ふのたるみに、お気に入りの石をしまう。'
     },
     sealion: {
-      home: 'searockbed', swim: true, name: 'アシカ', sexes: 'カリフォルニアアシカのオスは、こい茶色で大きく、額が盛り上がる。メスは色がうすい。', baby: '6〜7月ごろに1頭生まれる。母親は、においと鳴き声で自分の子を見分ける。', area: 'sea', active: 'day', fav: 'fish', eats: ['fish', 'shrimp'],
+      home: 'searockbed', swim: true, name: 'アシカ', sexes: 'カリフォルニアアシカのオスは、こい茶色で大きく、額が盛り上がる。メスは色がうすい。', baby: '6〜7月ごろに1頭生まれる。母親は、においと鳴き声で自分の子を見分ける。', area: 'sea', active: 'day', fav: 'fish', eats: ['fish', 'shrimp', 'squid', 'krill'],
       when: { items: { searock: 2 }, food: 'fish' },
       hint: '岩の上で日なたぼっこ。おなかがすいたら海へどぼん', hint2: '沖の岩を2つ置いて、魚を置いてみよう',
       size: 'オスは体長 2.2〜2.5m、体重 250〜350kg。メスは 1.8〜2.1m、80〜110kg',
@@ -1614,7 +1615,7 @@ const DATA = {
       trivia: '小さな耳たぶがあるところが、アザラシとのちがい。後ろ足を前に向けて、陸の上を歩くこともできる。'
     },
     seaturtle: {
-      home: 'coralshade', swim: true, egg: true, name: 'ウミガメ', sexes: '砂浜に上がるのは、卵を産むメスだけ。', baby: '砂の中でかえり、水面にうつる月や星の明かりをたよりに、海へ向かう。', area: 'sea', active: 'day', fav: 'seaweed', eats: ['seaweed', 'shrimp'],
+      home: 'coralshade', swim: true, egg: true, name: 'ウミガメ', sexes: '砂浜に上がるのは、卵を産むメスだけ。', baby: '砂の中でかえり、水面にうつる月や星の明かりをたよりに、海へ向かう。', area: 'sea', active: 'day', fav: 'seaweed', eats: ['seaweed', 'shrimp', 'pondweed', 'squid'],
       when: { items: { seagrass: 2, beach: 1 } },
       hint: '砂浜で生まれて、広い海を旅してきたよ', hint2: '海草の原を2つ育てて、砂浜を置いてみよう',
       size: '',
@@ -1623,7 +1624,7 @@ const DATA = {
       trivia: 'アオウミガメは、1年に2500km以上も旅をすることがある。それでも、卵を産むときは同じ砂浜へ戻ってくる。'
     },
     whaleshark: {
-      home: 'openwater', swim: true, aqua: true, name: 'ジンベエザメ', short: 'ジンベエ\nザメ', sexes: '', baby: '母親のおなかの中で卵からかえり、60cmほどで生まれる。一度に300匹ほど産んだ記録がある。', area: 'sea', active: 'day', fav: 'krill', eats: ['krill', 'shrimp', 'seaweed'],
+      home: 'openwater', swim: true, aqua: true, name: 'ジンベエザメ', short: 'ジンベエ\nザメ', sexes: '', baby: '母親のおなかの中で卵からかえり、60cmほどで生まれる。一度に300匹ほど産んだ記録がある。', area: 'sea', active: 'day', fav: 'krill', eats: ['krill', 'shrimp', 'seaweed', 'fish'],
       when: { items: { coral: 3 }, tame: ['dolphin'] },
       hint: '世界一大きな魚だけど、ごはんはとっても小さいんだ', hint2: 'サンゴ礁を3つ育てて、イルカをなつかせよう',
       size: '体長 10〜12m、体重 約12トン',
@@ -1641,7 +1642,7 @@ const DATA = {
       trivia: 'おなかの模様は1匹ずつちがい、見分ける手がかりになる。尾に毒のとげはない。'
     },
     humpback: {
-      home: 'openwater', swim: true, aqua: true, name: 'ザトウクジラ', short: 'ザトウ\nクジラ', sexes: '長い「歌」を歌うのはオス。', baby: 'あたたかい海で生まれ、母親のそばで育つ。', area: 'sea', active: 'day', fav: 'krill', eats: ['krill', 'fish'],
+      home: 'openwater', swim: true, aqua: true, name: 'ザトウクジラ', short: 'ザトウ\nクジラ', sexes: '長い「歌」を歌うのはオス。', baby: 'あたたかい海で生まれ、母親のそばで育つ。', area: 'sea', active: 'day', fav: 'krill', eats: ['krill', 'fish', 'shrimp'],
       when: { tame: ['orca'], friend: ['whaleshark'], season: 3 },
       hint: '冬になると、歌いながらあたたかい海へ行くんだ', hint2: 'シャチをなつかせ、ジンベエザメと仲良しになって、冬を待とう',
       size: '体長 約15m、体重 約40トン。胸びれは約5m',
@@ -1650,7 +1651,7 @@ const DATA = {
       trivia: '海から大きく飛び出す「ブリーチング」で知られるが、なぜするのかは、まだはっきりわかっていない。'
     },
     octopus: {
-      home: 'rockhole', swim: true, aqua: true, egg: true, name: 'タコ', sexes: 'メスは岩穴などで、卵がかえるまで何も食べずに守る。', baby: 'マダコの卵は、1か月ほどでかえる。', area: 'sea', active: 'night', fav: 'shell', eats: ['shell', 'shrimp'],
+      home: 'rockhole', swim: true, aqua: true, egg: true, name: 'タコ', sexes: 'メスは岩穴などで、卵がかえるまで何も食べずに守る。', baby: 'マダコの卵は、1か月ほどでかえる。', area: 'sea', active: 'night', fav: 'shell', eats: ['shell', 'shrimp', 'fish'],
       when: { items: { wreck: 1 }, night: true },
       hint: 'どこにいるか、わかるかな？　色を変えてかくれているよ', hint2: '岩の穴を用意し、沈んだ船を置いて、夜を待とう',
       size: 'マダコで体長 約60cm、体重 約3.5kg',
@@ -1668,14 +1669,14 @@ const DATA = {
       trivia: '毒のあるイソギンチャクの中にいても平気なので、敵から身を守れる。3本の白い帯が目印。'
     },
     adelie: {
-      home: 'pebblenest', swim: true, egg: true, name: 'アデリーペンギン', short: 'アデリー\nペンギン', sexes: '卵は、メスとオスが交代で温める。', baby: 'ふつう2個の卵を産む。ヒナは2か月ほどで、約100gから約3kgにまで育つ。', area: 'antarctic', start: true, active: 'day', fav: 'krill', eats: ['krill', 'fish', 'shrimp'],
+      home: 'pebblenest', swim: true, egg: true, name: 'アデリーペンギン', short: 'アデリー\nペンギン', sexes: '卵は、メスとオスが交代で温める。', baby: 'ふつう2個の卵を産む。ヒナは2か月ほどで、約100gから約3kgにまで育つ。', area: 'antarctic', start: true, active: 'day', fav: 'krill', eats: ['krill', 'fish', 'shrimp', 'squid'],
       size: '体長 約70cm、体重 3.7〜4kg',
       life: '南極大陸の海岸や、まわりの島にすむ。オキアミや魚を食べ、180mの深さまでもぐる。',
       cry: '（ゲーム内の音）グワッ、グワッ',
       trivia: '小石を積んで巣を作る。よそ見をしている仲間の巣から、小石をこっそり持っていくこともある。'
     },
     chinstrap: {
-      home: 'pebblenest', swim: true, egg: true, name: 'ヒゲペンギン', short: 'ヒゲ\nペンギン', sexes: '', baby: '', area: 'antarctic', active: 'day', fav: 'krill', eats: ['krill', 'shrimp', 'fish'],
+      home: 'pebblenest', swim: true, egg: true, name: 'ヒゲペンギン', short: 'ヒゲ\nペンギン', sexes: '', baby: '', area: 'antarctic', active: 'day', fav: 'krill', eats: ['krill', 'shrimp', 'fish', 'squid'],
       when: { items: { pebbles: 1 }, tame: ['adelie'] },
       hint: 'あごのひもみたいな線、にあうでしょ', hint2: '小石の山を置いて、アデリーペンギンをなつかせよう',
       size: '体長 約70cm、体重 4〜6kg',
@@ -1684,7 +1685,7 @@ const DATA = {
       trivia: '巣にいるときは、平均4秒ほどの短い眠りを、1日に1万回以上もくり返す。'
     },
     gentoo: {
-      home: 'pebblenest', swim: true, egg: true, name: 'ジェンツーペンギン', short: 'ジェンツー\nペンギン', sexes: '', baby: '', area: 'antarctic', active: 'day', fav: 'fish', eats: ['fish', 'krill', 'shrimp'],
+      home: 'pebblenest', swim: true, egg: true, name: 'ジェンツーペンギン', short: 'ジェンツー\nペンギン', sexes: '', baby: '', area: 'antarctic', active: 'day', fav: 'fish', eats: ['fish', 'krill', 'shrimp', 'squid'],
       when: { items: { pebbles: 2 } },
       hint: '泳ぎの速さなら、ペンギンでいちばんさ', hint2: '小石の山を2つ置いてみよう',
       size: '体長 約75cm、体重 5〜5.5kg',
@@ -1693,7 +1694,7 @@ const DATA = {
       trivia: 'ペンギンの中でいちばん速く、時速36kmで泳ぐ。頭の白い帯と、オレンジ色のくちばしが目印。'
     },
     rockhopper: {
-      home: 'rocknook', swim: true, egg: true, name: 'イワトビペンギン', short: 'イワトビ\nペンギン', sexes: '卵は、オスとメスが交代で温める。', baby: '草や枝などで作った巣に、2個の卵を産む。', area: 'antarctic', active: 'day', fav: 'shrimp', eats: ['shrimp', 'krill', 'fish'],
+      home: 'rocknook', swim: true, egg: true, name: 'イワトビペンギン', short: 'イワトビ\nペンギン', sexes: '卵は、オスとメスが交代で温める。', baby: '草や枝などで作った巣に、2個の卵を産む。', area: 'antarctic', active: 'day', fav: 'shrimp', eats: ['shrimp', 'krill', 'fish', 'squid'],
       when: { items: { crag: 2 }, day: true },
       hint: '岩から岩へ、ぴょんぴょん行くよ', hint2: '岩場を2つ置いて、昼に待ってみよう',
       size: 'キタイワトビペンギンで体長 55〜65cm、体重 3.5〜4kg',
@@ -1702,7 +1703,7 @@ const DATA = {
       trivia: '両足をそろえて、岩の上をはねて進む。目の上の黄色い飾り羽と、赤い目が目印。'
     },
     kingpenguin: {
-      home: 'stonebeach', swim: true, egg: true, name: 'オウサマペンギン', short: 'オウサマ\nペンギン', sexes: '', baby: 'ヒナは、ふわふわの綿羽で、とても大きく見える。', area: 'antarctic', active: 'day', fav: 'fish', eats: ['fish', 'shrimp'],
+      home: 'stonebeach', swim: true, egg: true, name: 'オウサマペンギン', short: 'オウサマ\nペンギン', sexes: '', baby: 'ヒナは、ふわふわの綿羽で、とても大きく見える。', area: 'antarctic', active: 'day', fav: 'fish', eats: ['fish', 'shrimp', 'squid'],
       when: { items: { crag: 1 }, friend: ['penguin'] },
       hint: '雪原にいる、いちばん大きな親せきは元気かな', hint2: '岩場を置いて、雪原のペンギンと仲良しになろう',
       size: '体長 70〜100cm、体重 9〜14kg',
@@ -1711,7 +1712,7 @@ const DATA = {
       trivia: 'コウテイペンギンの次に大きい。巣は作らず、卵を足の上に乗せて運ぶ。'
     },
     weddell: {
-      home: 'icebed', swim: true, name: 'ウェッデルアザラシ', short: 'ウェッデル\nアザラシ', sexes: 'メスのほうが、少し大きいことが多い。', baby: '体長 約1.5m、体重 約29kgで生まれ、5〜6週間、母親とすごす。', area: 'antarctic', active: 'day', fav: 'fish', eats: ['fish', 'shrimp', 'krill'],
+      home: 'icebed', swim: true, name: 'ウェッデルアザラシ', short: 'ウェッデル\nアザラシ', sexes: 'メスのほうが、少し大きいことが多い。', baby: '体長 約1.5m、体重 約29kgで生まれ、5〜6週間、母親とすごす。', area: 'antarctic', active: 'day', fav: 'fish', eats: ['fish', 'shrimp', 'krill', 'squid'],
       when: { items: { icehole: 2 }, tame: ['seal'] },
       hint: '歯で氷をけずって、息をする穴を守っているんだ', hint2: '氷の穴を2つ置いて、雪原のアザラシをなつかせよう',
       size: '体長 2.5〜3.5m、体重 400〜600kg',
@@ -1720,7 +1721,7 @@ const DATA = {
       trivia: 'ほ乳類の中で、いちばん南にすむ。600mより深くもぐり、80分ほど息を止めていられる。'
     },
     leopardseal: {
-      home: 'icebed', swim: true, name: 'ヒョウアザラシ', short: 'ヒョウ\nアザラシ', sexes: 'メスのほうが大きい。', baby: '氷の上で1頭だけ生まれる。体長 約1.2m、体重 約30kg。', area: 'antarctic', active: 'day', fav: 'meat', eats: ['meat', 'fish', 'krill'], chases: 'adelie',
+      home: 'icebed', swim: true, name: 'ヒョウアザラシ', short: 'ヒョウ\nアザラシ', sexes: 'メスのほうが大きい。', baby: '氷の上で1頭だけ生まれる。体長 約1.2m、体重 約30kg。', area: 'antarctic', active: 'day', fav: 'meat', eats: ['meat', 'fish', 'krill', 'squid', 'shrimp'], chases: 'adelie',
       when: { items: { floe: 2 }, tame: ['weddell'] },
       hint: 'するどい歯のわりに、小さなオキアミもよく食べるよ', hint2: '流氷を2つ置いて、ウェッデルアザラシをなつかせよう',
       size: '体長 2.4〜3.5m、体重 200〜590kg',
@@ -1729,7 +1730,7 @@ const DATA = {
       trivia: '奥歯をかみ合わせると、ざるのようになる。海水だけを外へ出して、オキアミをこし取れる。'
     },
     elephantseal: {
-      home: 'stonebeach', swim: true, name: 'ゾウアザラシ', short: 'ゾウ\nアザラシ', sexes: 'ミナミゾウアザラシのオスは、大きな鼻を持つ。メスはずっと小さく、鼻も短い。', baby: '約40kgで生まれ、24日ほどで乳ばなれするころには、約120kgになる。', area: 'antarctic', active: 'day', fav: 'fish', eats: ['fish', 'shrimp'],
+      home: 'stonebeach', swim: true, name: 'ゾウアザラシ', short: 'ゾウ\nアザラシ', sexes: 'ミナミゾウアザラシのオスは、大きな鼻を持つ。メスはずっと小さく、鼻も短い。', baby: '約40kgで生まれ、24日ほどで乳ばなれするころには、約120kgになる。', area: 'antarctic', active: 'day', fav: 'fish', eats: ['fish', 'shrimp', 'squid'],
       when: { items: { crag: 2 }, friend: ['sealion'] },
       hint: '鼻をふくらませて、大きな声でごあいさつ', hint2: '岩場を2つ置いて、海のアシカと仲良しになろう',
       size: 'オスは体長 4.5〜6m、体重 1.5〜4トン。メスは 約3m、600〜800kg',
@@ -1738,7 +1739,7 @@ const DATA = {
       trivia: '世界でいちばん大きなアザラシ。約2000mの深さまでもぐり、2時間も息を止めた記録がある。'
     },
     skua: {
-      home: 'tussock', egg: true, name: 'トウゾクカモメ', short: 'トウゾク\nカモメ', sexes: '', baby: '11〜12月に2個の卵を産む。ヒナは2か月ほどで飛べるようになる。', area: 'antarctic', active: 'day', fav: 'fish', eats: ['fish', 'meat', 'krill'],
+      home: 'tussock', egg: true, name: 'トウゾクカモメ', short: 'トウゾク\nカモメ', sexes: '', baby: '11〜12月に2個の卵を産む。ヒナは2か月ほどで飛べるようになる。', area: 'antarctic', active: 'day', fav: 'fish', eats: ['fish', 'meat', 'krill', 'squid'],
       when: { items: { pebbles: 1 }, tame: ['adelie', 'chinstrap', 'gentoo'] },
       hint: 'なにかおいしいもの、落ちていないかな？', hint2: '小石の山を置いて、アデリー、ヒゲ、ジェンツーの3種類のペンギンをなつかせよう',
       size: 'ナンキョクオオトウゾクカモメで体長 51〜58cm、つばさを広げると 1.3〜1.5m',
@@ -1747,7 +1748,7 @@ const DATA = {
       trivia: '南極の子育てが終わると、遠く北半球まで飛んで冬をこす。'
     },
     albatross: {
-      home: 'tussock', egg: true, name: 'ワタリアホウドリ', short: 'ワタリ\nアホウドリ', sexes: 'オスのほうが、2割ほど重い。', baby: '2年に1度、1羽だけ育てる。ヒナは、9か月ほど親からエサをもらう。', area: 'antarctic', active: 'day', fav: 'fish', eats: ['fish', 'shrimp', 'krill'],
+      home: 'tussock', egg: true, name: 'ワタリアホウドリ', short: 'ワタリ\nアホウドリ', sexes: 'オスのほうが、2割ほど重い。', baby: '2年に1度、1羽だけ育てる。ヒナは、9か月ほど親からエサをもらう。', area: 'antarctic', active: 'day', fav: 'fish', eats: ['fish', 'shrimp', 'krill', 'squid'],
       when: { items: { windhill: 1 }, day: true },
       hint: 'つばさを広げると、鳥の中でいちばん長いんだ', hint2: '風の丘を置いて、昼に待ってみよう',
       size: '体長 107〜135cm、体重 6〜12kg。つばさを広げると 約3m、最大で約3.5m',
@@ -1756,14 +1757,14 @@ const DATA = {
       trivia: '風に乗り、ほとんど羽ばたかずに飛ぶ。同じ相手と一生つれそい、60年以上生きるものもいる。'
     },
     sheep: {
-      home: 'barn', name: 'ヒツジ', sexes: '品種によって、角のあるものと、ないものがいる。', baby: 'おなかの中で約5か月育ち、約4kgで生まれる。双子も多い。', area: 'farm', start: true, active: 'day', fav: 'grass', eats: ['grass', 'hay'],
+      home: 'barn', name: 'ヒツジ', sexes: '品種によって、角のあるものと、ないものがいる。', baby: 'おなかの中で約5か月育ち、約4kgで生まれる。双子も多い。', area: 'farm', start: true, active: 'day', fav: 'grass', eats: ['grass', 'hay', 'carrot', 'corn', 'apple', 'yam'],
       size: '足から肩まで 0.6〜1.2m、体重は品種によって 約23〜180kg',
       life: '世界じゅうで飼われ、毛やミルクで人のくらしを支えてきた。草を食べ、群れでいると落ち着く。',
       cry: 'メェー',
       trivia: 'ひとみが横に長く、頭を動かさなくても広い範囲を見わたせる。'
     },
     horse: {
-      home: 'barn', name: 'ウマ', sexes: '', baby: 'おなかの中で約11か月育ち、1頭生まれる。まもなく立ち上がり、走れるようになる。', area: 'farm', active: 'day', fav: 'carrot', eats: ['carrot', 'grass', 'hay', 'apple'],
+      home: 'barn', name: 'ウマ', sexes: '', baby: 'おなかの中で約11か月育ち、1頭生まれる。まもなく立ち上がり、走れるようになる。', area: 'farm', active: 'day', fav: 'carrot', eats: ['carrot', 'grass', 'hay', 'apple', 'corn', 'melon'],
       when: { items: { trough: 1 }, tame: ['sheep'] },
       hint: '干し草の入ったおけがあると、走ってくるよ', hint2: 'ヒツジと仲を深めて、飼い葉おけを置いてみよう',
       size: '体高 142〜163cm、体重 380〜550kg。もっと大きな品種もいる',
@@ -1772,7 +1773,7 @@ const DATA = {
       trivia: '足の先は、中指1本だけが残って、大きなひづめになったもの。'
     },
     cow: {
-      home: 'barn', name: 'ウシ', sexes: 'ミルクを出すのは、赤ちゃんを産んだメス。', baby: 'おなかの中で約10か月育ち、約40kgで生まれる。', area: 'farm', active: 'day', fav: 'hay', eats: ['hay', 'grass', 'corn'],
+      home: 'barn', name: 'ウシ', sexes: 'ミルクを出すのは、赤ちゃんを産んだメス。', baby: 'おなかの中で約10か月育ち、約40kgで生まれる。', area: 'farm', active: 'day', fav: 'hay', eats: ['hay', 'grass', 'corn', 'carrot', 'apple', 'yam', 'sasa'],
       when: { items: { pasture: 2, water: 1 } },
       hint: '草をたくさん食べたあとは、水もたくさん飲むんだ', hint2: '牧草を2か所育てて、水飲み場を置いてみよう',
       size: 'エアシャーという品種のメスで 体高 約130cm、体重 約550kg',
@@ -1781,7 +1782,7 @@ const DATA = {
       trivia: '胃が4つある。草を時間をかけて消化するための、特別なしくみ。'
     },
     pig: {
-      home: 'strawbed', name: 'ブタ', sexes: '', baby: 'おなかの中で約114日育つ。一度に12匹ほど、1.2〜1.5kgで生まれる。', area: 'farm', active: 'day', fav: 'apple', eats: ['apple', 'corn', 'carrot', 'grass'],
+      home: 'strawbed', name: 'ブタ', sexes: '', baby: 'おなかの中で約114日育つ。一度に12匹ほど、1.2〜1.5kgで生まれる。', area: 'farm', active: 'day', fav: 'apple', eats: ['apple', 'corn', 'carrot', 'grass', 'yam', 'melon', 'acorn', 'banana', 'worm', 'hay', 'insect', 'walnut', 'fish', 'berry', 'kaki', 'fig'],
       when: { items: { mud: 1, appletree: 1 } },
       hint: '体を冷やすには、どろんこがいちばん', hint2: '泥あび場を置いて、リンゴの木を育ててみよう',
       size: '大人の体重は 約140〜300kg',
@@ -1790,7 +1791,7 @@ const DATA = {
       trivia: '祖先はイノシシ。においを感じるしくみが、とてもよく発達している。'
     },
     goat: {
-      home: 'strawbed', name: 'ヤギ', sexes: 'オスの角は、メスより大きくなることが多い。', baby: 'おなかの中で約150日育ち、2頭生まれることが多い。生まれてすぐに立ち上がる。', area: 'farm', active: 'day', fav: 'grass', eats: ['grass', 'hay', 'corn'],
+      home: 'strawbed', name: 'ヤギ', sexes: 'オスの角は、メスより大きくなることが多い。', baby: 'おなかの中で約150日育ち、2頭生まれることが多い。生まれてすぐに立ち上がる。', area: 'farm', active: 'day', fav: 'grass', eats: ['grass', 'hay', 'corn', 'carrot', 'apple', 'sasa', 'acaleaf', 'yam', 'banana'],
       when: { items: { haystack: 2 }, friend: ['sheep'] },
       hint: '高い所が好き。つみわらの上は、ながめがいいな', hint2: 'つみわらを2つ置いて、ヒツジと仲良しになろう',
       size: '肩までの高さ 46〜107cm、体重は品種によって 9〜113kg',
@@ -1799,7 +1800,7 @@ const DATA = {
       trivia: 'ひとみが長方形。まわりを、ほとんどぐるりと見わたせる。'
     },
     chicken: {
-      home: 'coop', egg: true, name: 'ニワトリ', sexes: 'オスは、とさかが大きく、長い尾羽を持つ。', baby: 'たまごは、約21日であたためられて、かえる。', area: 'farm', active: 'day', fav: 'corn', eats: ['corn', 'insect', 'grass'],
+      home: 'coop', egg: true, name: 'ニワトリ', sexes: 'オスは、とさかが大きく、長い尾羽を持つ。', baby: 'たまごは、約21日であたためられて、かえる。', area: 'farm', active: 'day', fav: 'corn', eats: ['corn', 'insect', 'grass', 'worm', 'sunseed', 'berry', 'melon'],
       when: { items: { perch: 1 }, food: 'corn', day: true },
       hint: '朝いちばんに鳴くよ。黄色いつぶが大好き', hint2: 'とまり木を置いて、昼に、トウモロコシを地面に置いてみよう',
       size: 'オスのほうが大きい。大きさは品種によって、さまざま',
@@ -1808,7 +1809,7 @@ const DATA = {
       trivia: '祖先は、アジアの森にすむセキショクヤケイ。朝は、順位の高いオスから順番に鳴く。'
     },
     duck: {
-      home: 'coop', swim: true, egg: true, name: 'アヒル', sexes: '', baby: 'たまごから、ふわふわの黄色い羽で生まれる。', area: 'farm', active: 'day', fav: 'pondweed', eats: ['pondweed', 'corn', 'insect', 'grass'],
+      home: 'coop', swim: true, egg: true, name: 'アヒル', sexes: '', baby: 'たまごから、ふわふわの黄色い羽で生まれる。', area: 'farm', active: 'day', fav: 'pondweed', eats: ['pondweed', 'corn', 'insect', 'grass', 'worm', 'fish', 'shrimp'],
       when: { items: { pond: 1 }, tame: ['chicken'] },
       hint: 'にわとりさんのとなりに、池はあるかい？', hint2: 'ニワトリと仲を深めて、小さな池を作ってみよう',
       size: '大きさは品種によって、さまざま',
@@ -1817,7 +1818,7 @@ const DATA = {
       trivia: 'マガモを、人が飼いならした鳥。約3000年前には飼われていたといわれる。'
     },
     donkey: {
-      home: 'barn', name: 'ロバ', sexes: '', baby: 'ふわふわの毛で生まれる。', area: 'farm', active: 'day', fav: 'hay', eats: ['hay', 'grass', 'carrot'],
+      home: 'barn', name: 'ロバ', sexes: '', baby: 'ふわふわの毛で生まれる。', area: 'farm', active: 'day', fav: 'hay', eats: ['hay', 'grass', 'carrot', 'apple', 'corn', 'banana'],
       when: { items: { cart: 1 }, tame: ['horse'] },
       hint: '耳の長い親せきさ。荷車を引くのは得意だよ', hint2: 'ウマと仲を深めて、荷車を置いてみよう',
       size: '体長 1.5〜2.3m、体重 100〜200kg',
@@ -1826,7 +1827,7 @@ const DATA = {
       trivia: '約5000年前から人と働き、荷物を運んできた。'
     },
     alpaca: {
-      home: 'barn', name: 'アルパカ', sexes: '', baby: 'おなかの中で約335日育ち、1頭生まれる。体重は 4.5〜7.7kg。', area: 'farm', active: 'day', fav: 'grass', eats: ['grass', 'hay'],
+      home: 'barn', name: 'アルパカ', sexes: '', baby: 'おなかの中で約335日育ち、1頭生まれる。体重は 4.5〜7.7kg。', area: 'farm', active: 'day', fav: 'grass', eats: ['grass', 'hay', 'carrot', 'apple'],
       when: { items: { fence: 2 }, friend: ['sheep', 'goat'] },
       hint: 'ふわふわの毛くらべ、ヒツジには負けないよ', hint2: 'さくを2つ置いて、ヒツジとヤギの両方と仲良しになろう',
       size: '肩までの高さ 81〜99cm、体重 45〜86kg',
@@ -1835,7 +1836,7 @@ const DATA = {
       trivia: '気に入らないことがあると、つばをはくことがある。'
     },
     collie: {
-      home: 'doghouse', short: 'ボーダー\nコリー', name: 'ボーダーコリー', sexes: 'オスのほうが、少し大きい。', baby: 'イヌは、おなかの中で約63日育ち、一度に6匹ほど生まれる。', area: 'farm', active: 'day', fav: 'meat', eats: ['meat'],
+      home: 'doghouse', short: 'ボーダー\nコリー', name: 'ボーダーコリー', sexes: 'オスのほうが、少し大きい。', baby: 'イヌは、おなかの中で約63日育ち、一度に6匹ほど生まれる。', area: 'farm', active: 'day', fav: 'meat', eats: ['meat', 'apple', 'carrot', 'fish', 'yam', 'melon', 'banana'],
       when: { items: { doghouse: 1 }, tame: ['sheep', 'duck'] },
       hint: 'ヒツジたちを集めるのが、ぼくの仕事！', hint2: '犬小屋を置いて、ヒツジとアヒルの両方と仲を深めよう',
       size: '体高 46〜56cm、体重 約13〜25kg',
@@ -1844,14 +1845,14 @@ const DATA = {
       trivia: 'じっと見つめる強い目つきで、ほえずにヒツジを動かせる。'
     },
     prairiedog: {
-      home: 'burrow', short: 'プレーリー\nドッグ', name: 'プレーリードッグ', sexes: 'オスのほうが、少し大きい。', baby: '1〜6匹ほど、目が見えず毛もない姿で生まれる。約6週間で、初めて巣穴の外へ出る。', area: 'prairie', start: true, active: 'day', fav: 'grass', eats: ['grass', 'corn'],
+      home: 'burrow', short: 'プレーリー\nドッグ', name: 'プレーリードッグ', sexes: 'オスのほうが、少し大きい。', baby: '1〜6匹ほど、目が見えず毛もない姿で生まれる。約6週間で、初めて巣穴の外へ出る。', area: 'prairie', start: true, active: 'day', fav: 'grass', eats: ['grass', 'corn', 'hay', 'sunseed', 'carrot', 'insect'],
       size: 'オグロプレーリードッグで 全長 35〜43cm、体重 0.9〜1.4kg',
       life: '草や種を食べる。地面の下に、たくさんの部屋やトンネルのある巣穴をほり、大きな群れでくらす。',
       cry: 'キャン、キャン',
       trivia: '家族とは、歯をふれ合わせてあいさつする。キスをしているように見える。'
     },
     bison: {
-      home: 'grassbed', short: 'アメリカ\nバイソン', name: 'アメリカバイソン', sexes: 'オスのほうが、ずっと大きい。角はどちらにもある。', baby: '赤茶色の毛で生まれる。体重は 13〜32kg。', area: 'prairie', active: 'day', fav: 'grass', eats: ['grass', 'corn'],
+      home: 'grassbed', short: 'アメリカ\nバイソン', name: 'アメリカバイソン', sexes: 'オスのほうが、ずっと大きい。角はどちらにもある。', baby: '赤茶色の毛で生まれる。体重は 13〜32kg。', area: 'prairie', active: 'day', fav: 'grass', eats: ['grass', 'corn', 'hay', 'carrot', 'apple'],
       when: { items: { tallgrass: 3, wallow: 1 } },
       hint: '砂の上でごろごろすると、気持ちがいいんだ', hint2: '草むらを3か所育てて、砂あび場を作ってみよう',
       size: 'オスは 高さ 約1.8m、体重 約900kg。メスは 高さ 1.2〜1.5m、体重 約450kg',
@@ -1860,7 +1861,7 @@ const DATA = {
       trivia: '北アメリカでいちばん大きな陸の動物。大きな体でも、時速約60kmで走れる。'
     },
     coyote: {
-      home: 'grassbed', chases: 'prairiedog', name: 'コヨーテ', sexes: 'オスのほうが大きい。', baby: 'おなかの中で約63日育ち、平均6匹ほど生まれる。お父さんも子育てをする。', area: 'prairie', active: 'night', fav: 'meat', eats: ['meat', 'berry', 'insect'],
+      home: 'grassbed', chases: 'prairiedog', name: 'コヨーテ', sexes: 'オスのほうが大きい。', baby: 'おなかの中で約63日育ち、平均6匹ほど生まれる。お父さんも子育てをする。', area: 'prairie', active: 'night', fav: 'meat', eats: ['meat', 'berry', 'insect', 'apple', 'fish', 'melon', 'fig', 'worm'],
       when: { items: { rock: 1 }, tame: ['prairiedog'], night: true },
       hint: '夜の草原で歌うのが好き。地面の下のあの子は元気？', hint2: 'プレーリードッグと仲を深めて、大きな岩を置き、夜に待ってみよう',
       size: '体長 75〜100cm、体重 7〜21kg',
@@ -1869,7 +1870,7 @@ const DATA = {
       trivia: '足が速く、時速約64kmで走れる。遠ぼえで、はなれた仲間に居場所を知らせる。'
     },
     amebadger: {
-      home: 'burrow', short: 'アメリカ\nアナグマ', name: 'アメリカアナグマ', sexes: 'オスのほうが、4分の1ほど大きい。', baby: '巣穴の中で生まれ、お母さんに育てられる。', area: 'prairie', active: 'night', fav: 'meat', eats: ['meat', 'insect'],
+      home: 'burrow', short: 'アメリカ\nアナグマ', name: 'アメリカアナグマ', sexes: 'オスのほうが、4分の1ほど大きい。', baby: '巣穴の中で生まれ、お母さんに育てられる。', area: 'prairie', active: 'night', fav: 'meat', eats: ['meat', 'insect', 'corn', 'worm'],
       when: { items: { dirtmound: 2 }, friend: ['coyote'] },
       hint: '歌の上手な相棒と、いっしょに狩りをすることがあるよ', hint2: 'コヨーテと仲良しになって、土の山を2つ作ってみよう',
       size: '体長 約60〜90cm、体重 約3.6〜11kg',
@@ -1887,7 +1888,7 @@ const DATA = {
       trivia: '一度は絶滅したと思われていた。人が育てて野生に帰す活動が、今も続いている。'
     },
     burrowowl: {
-      home: 'burrow', egg: true, short: 'アナホリ\nフクロウ', name: 'アナホリフクロウ', sexes: 'オスとメスは、ほぼ同じ大きさ。', baby: 'たまごは 2〜12個。地面の下の巣穴で育つ。', area: 'prairie', active: 'night', fav: 'insect', eats: ['insect', 'meat'],
+      home: 'burrow', egg: true, short: 'アナホリ\nフクロウ', name: 'アナホリフクロウ', sexes: 'オスとメスは、ほぼ同じ大きさ。', baby: 'たまごは 2〜12個。地面の下の巣穴で育つ。', area: 'prairie', active: 'night', fav: 'insect', eats: ['insect', 'meat', 'worm'],
       when: { items: { burrow: 1, post: 1 } },
       hint: 'フクロウなのに、地面の下に住んでいるんだ', hint2: '土の巣穴を用意して、とまる杭を立ててみよう',
       size: '体長 19〜25cm、体重 約150g。つばさを広げると 約55cm',
@@ -1896,7 +1897,7 @@ const DATA = {
       trivia: '巣穴の入口に動物のフンをしいて、集まってきた虫を食べる。'
     },
     skunk: {
-      home: 'burrow', name: 'シマスカンク', sexes: 'オスのほうが、少し大きい。', baby: '白と黒のもようは、生まれたときからうっすら見える。', area: 'prairie', active: 'night', fav: 'insect', eats: ['insect', 'berry', 'meat'],
+      home: 'burrow', name: 'シマスカンク', sexes: 'オスのほうが、少し大きい。', baby: '白と黒のもようは、生まれたときからうっすら見える。', area: 'prairie', active: 'night', fav: 'insect', eats: ['insect', 'berry', 'meat', 'worm', 'corn', 'apple', 'walnut'],
       when: { items: { bush: 2 }, night: true },
       hint: 'しっぽを上げたら、ちょっと離れてね', hint2: 'ベリーの茂みを2か所育てて、夜に待ってみよう',
       size: '全長 46〜81cm、体重 0.7〜6.3kg',
@@ -1905,7 +1906,7 @@ const DATA = {
       trivia: 'くさい液を、約3.7m先までとばせる。その前に、足ふみをしたり、しっぽを上げたりして知らせる。'
     },
     turkey: {
-      home: 'grassbed', egg: true, short: 'シチメン\nチョウ', name: 'シチメンチョウ', sexes: 'オスは 6.8〜11kg、メスは 3.6〜5.4kg。尾羽を大きく広げるのはオス。', baby: 'ヒナは、かえって24時間以内に歩いて、自分でエサを食べる。', area: 'prairie', active: 'day', fav: 'acorn', eats: ['acorn', 'insect', 'corn', 'grass', 'berry'],
+      home: 'grassbed', egg: true, short: 'シチメン\nチョウ', name: 'シチメンチョウ', sexes: 'オスは 6.8〜11kg、メスは 3.6〜5.4kg。尾羽を大きく広げるのはオス。', baby: 'ヒナは、かえって24時間以内に歩いて、自分でエサを食べる。', area: 'prairie', active: 'day', fav: 'acorn', eats: ['acorn', 'insect', 'corn', 'grass', 'berry', 'sunseed', 'apple', 'fig', 'worm'],
       when: { items: { donguri: 1, tallgrass: 2 } },
       hint: '羽をおうぎのように広げて見せてあげる', hint2: 'どんぐりの木を1本と、草むらを2か所育ててみよう',
       size: '全長 1.1〜1.2m。つばさを広げると 1.3〜1.4m',
@@ -1932,14 +1933,14 @@ const DATA = {
       trivia: '巣は、毎年枝を足して大きくなる。重さが約2トンもある巣が見つかっている。'
     },
     hamster: {
-      home: 'burrow', name: 'ジャンガリアンハムスター', short: 'ジャンガリアン\nハムスター', sexes: '', baby: 'とても小さな姿で生まれる。毛が生えそろうまで、巣の中で育つ。', area: 'steppe', start: true, active: 'night', fav: 'sunseed', eats: ['sunseed', 'grass', 'insect'],
+      home: 'burrow', name: 'ジャンガリアンハムスター', short: 'ジャンガリアン\nハムスター', sexes: '', baby: 'とても小さな姿で生まれる。毛が生えそろうまで、巣の中で育つ。', area: 'steppe', start: true, active: 'night', fav: 'sunseed', eats: ['sunseed', 'grass', 'insect', 'carrot', 'corn', 'walnut', 'berry', 'apple', 'worm', 'hay'],
       size: '手のひらにのるほどの大きさ',
       life: '中央アジアの草原で、地面に巣穴をほってくらす。種などを集めて、巣にためておく。',
       cry: 'チチッ',
       trivia: 'ほおの内側に袋があり、たくさんの種を入れて運べる。'
     },
     tarbagan: {
-      home: 'burrow', name: 'タルバガン', sexes: '', baby: '春に生まれ、家族といっしょの巣穴で育つ。', area: 'steppe', active: 'day', fav: 'grass', eats: ['grass', 'sunseed'],
+      home: 'burrow', name: 'タルバガン', sexes: '', baby: '春に生まれ、家族といっしょの巣穴で育つ。', area: 'steppe', active: 'day', fav: 'grass', eats: ['grass', 'sunseed', 'hay', 'carrot', 'corn'],
       when: { items: { burrow: 1, tallgrass: 2 } },
       hint: 'おなかの丸いマーモットさ。草を食べて冬にそなえるよ', hint2: '土の巣穴を用意して、草むらを2か所育ててみよう',
       size: '体長 最大 約60cm、体重 最大 約8kg',
@@ -1957,7 +1958,7 @@ const DATA = {
       trivia: '「マヌル」は、モンゴルの言葉で「小さなヤマネコ」という意味。'
     },
     takhi: {
-      home: 'grassbed', name: 'モウコノウマ', sexes: '', baby: 'おなかの中で約11か月育ち、1頭生まれる。体重は約30kg。', area: 'steppe', active: 'day', fav: 'grass', eats: ['grass'],
+      home: 'grassbed', name: 'モウコノウマ', sexes: '', baby: 'おなかの中で約11か月育ち、1頭生まれる。体重は約30kg。', area: 'steppe', active: 'day', fav: 'grass', eats: ['grass', 'hay', 'carrot', 'apple'],
       when: { items: { tallgrass: 3, water: 1 } },
       hint: '人を乗せたことのない、野生の馬なんだ', hint2: '草むらを3か所育てて、水飲み場を置いてみよう',
       size: '体重 200〜300kg',
@@ -1966,7 +1967,7 @@ const DATA = {
       trivia: '野生では一度いなくなったが、動物園で育てた馬を1992年から放し、草原に戻すことができた。'
     },
     saiga: {
-      home: 'grassbed', name: 'サイガ', sexes: '角があるのはオスだけ。', baby: '春に、草原でいっせいに生まれる。', area: 'steppe', active: 'day', fav: 'grass', eats: ['grass'],
+      home: 'grassbed', name: 'サイガ', sexes: '角があるのはオスだけ。', baby: '春に、草原でいっせいに生まれる。', area: 'steppe', active: 'day', fav: 'grass', eats: ['grass', 'hay', 'lichen'],
       when: { items: { tallgrass: 2 }, tame: ['takhi'] },
       hint: '大きな鼻で、ほこりをよけているのさ', hint2: 'モウコノウマと仲を深めて、草むらを2か所育ててみよう',
       size: '体長 108〜146cm、肩までの高さ 60〜80cm、体重 21〜51kg',
@@ -1975,7 +1976,7 @@ const DATA = {
       trivia: 'たれ下がった大きな鼻は、空気の中のほこりを取りのぞくのに役立つと考えられている。'
     },
     corsac: {
-      home: 'burrow', chases: 'hamster', name: 'コサックギツネ', short: 'コサック\nギツネ', sexes: '', baby: '巣穴の中で生まれ、両親に育てられる。', area: 'steppe', active: 'night', fav: 'meat', eats: ['meat', 'insect'],
+      home: 'burrow', chases: 'hamster', name: 'コサックギツネ', short: 'コサック\nギツネ', sexes: '', baby: '巣穴の中で生まれ、両親に育てられる。', area: 'steppe', active: 'night', fav: 'meat', eats: ['meat', 'insect', 'berry', 'worm'],
       when: { items: { burrow: 2 }, friend: ['hamster'], night: true },
       hint: 'あいつのほおぶくろには、何が入っているんだろう？', hint2: '土の巣穴を2つ用意し、ジャンガリアンハムスターと仲良しになって、夜に待ってみよう',
       life: '中央アジアの草原で、夜にネズミや虫などをつかまえる。ほかの動物がほった巣穴を使うことが多い。',
@@ -1983,7 +1984,7 @@ const DATA = {
       trivia: 'アカギツネより小さく、色がうすい。'
     },
     kulan: {
-      home: 'grassbed', name: 'クーラン', sexes: '', baby: '1頭生まれ、すぐに立って歩けるようになる。', area: 'steppe', active: 'day', fav: 'grass', eats: ['grass'],
+      home: 'grassbed', name: 'クーラン', sexes: '', baby: '1頭生まれ、すぐに立って歩けるようになる。', area: 'steppe', active: 'day', fav: 'grass', eats: ['grass', 'hay', 'carrot', 'apple'],
       when: { items: { saltrock: 1 }, friend: ['takhi'] },
       hint: '足の速さなら、馬にも負けないつもり', hint2: 'モウコノウマと仲良しになって、塩なめ岩を置いてみよう',
       life: 'モンゴルなどのかわいた草原や砂漠で、群れでくらす。モウコノロバとも呼ばれる。',
@@ -1991,7 +1992,7 @@ const DATA = {
       trivia: 'ロバに近いなかま。馬のように速く走れる。'
     },
     demoiselle: {
-      home: 'grassbed', egg: true, name: 'アネハヅル', sexes: '', baby: 'たまごはふつう2個。約1か月あたためられて、かえる。', area: 'steppe', active: 'day', fav: 'sunseed', eats: ['sunseed', 'insect', 'grass'],
+      home: 'grassbed', egg: true, name: 'アネハヅル', sexes: '', baby: 'たまごはふつう2個。約1か月あたためられて、かえる。', area: 'steppe', active: 'day', fav: 'sunseed', eats: ['sunseed', 'insect', 'grass', 'corn', 'berry', 'worm'],
       when: { items: { pond: 1, flower: 1 } },
       hint: 'いちばん小さなツルだけど、旅の道のりは長いんだ', hint2: '小さな池を作って、花畑を育ててみよう',
       size: '高さ 約90cm、体重 2〜3kg。つばさを広げると 約150〜170cm',
@@ -2000,7 +2001,7 @@ const DATA = {
       trivia: 'ツルのなかまで、いちばん小さい。'
     },
     bustard: {
-      home: 'grassbed', egg: true, name: 'ノガン', sexes: 'オスは平均 約12kg、メスは 約4kg。オスのほうが、ずっと大きい。', baby: 'ヒナは、かえってすぐにお母さんについて歩く。', area: 'steppe', active: 'day', fav: 'insect', eats: ['insect', 'grass', 'sunseed'],
+      home: 'grassbed', egg: true, name: 'ノガン', sexes: 'オスは平均 約12kg、メスは 約4kg。オスのほうが、ずっと大きい。', baby: 'ヒナは、かえってすぐにお母さんについて歩く。', area: 'steppe', active: 'day', fav: 'insect', eats: ['insect', 'grass', 'sunseed', 'corn', 'berry', 'worm', 'meat'],
       when: { items: { tallgrass: 4 } },
       hint: 'とっても重いけど、ちゃんと飛べるんだよ', hint2: '草むらを4か所育ててみよう',
       life: '広い草原を、ゆっくり歩きながら草や虫を食べる。',
@@ -2016,13 +2017,13 @@ const DATA = {
       trivia: 'とても目がよく、空の高い所から、地上の小さな動物を見つける。'
     },
     galago: {
-      home: 'treehole', name: 'ショウガラゴ', sexes: '', baby: '昼は巣や木の枝にかくされ、夜はお母さんと出かける。', area: 'congo', start: true, active: 'night', fav: 'insect', eats: ['insect', 'fig', 'berry'],
+      home: 'treehole', name: 'ショウガラゴ', sexes: '', baby: '昼は巣や木の枝にかくされ、夜はお母さんと出かける。', area: 'congo', start: true, active: 'night', fav: 'insect', eats: ['insect', 'fig', 'berry', 'nectar', 'banana', 'worm'],
       life: 'アフリカの森や林の木の上で、夜に虫や木のしるをさがす。昼は木のうろなどで眠る。',
       cry: '（ゲーム内の音）アー、アー',
       trivia: '大きくジャンプして、木から木へ飛びうつる。'
     },
     mandrill: {
-      home: 'leafnest', name: 'マンドリル', sexes: 'オスは 18〜33kg、メスは 11〜13kg。オスのほうが、顔の色があざやか。', baby: '黒っぽい毛と、ピンク色の顔で生まれる。すぐにお母さんのおなかにしがみつく。', area: 'congo', active: 'day', fav: 'fig', eats: ['fig', 'berry', 'insect', 'banana'],
+      home: 'leafnest', name: 'マンドリル', sexes: 'オスは 18〜33kg、メスは 11〜13kg。オスのほうが、顔の色があざやか。', baby: '黒っぽい毛と、ピンク色の顔で生まれる。すぐにお母さんのおなかにしがみつく。', area: 'congo', active: 'day', fav: 'fig', eats: ['fig', 'berry', 'insect', 'banana', 'grass', 'meat', 'walnut', 'apple', 'yam', 'carrot', 'corn', 'melon', 'worm'],
       when: { items: { figtree: 2 } },
       hint: '森でいちばん、はでな顔だと言われるよ', hint2: 'イチジクの木を2本育ててみよう',
       size: '大きなオスで体重 約33kg',
@@ -2031,7 +2032,7 @@ const DATA = {
       trivia: 'サル（類人猿をのぞく）の中で、いちばん大きい。'
     },
     bongo: {
-      home: 'fernbed', name: 'ボンゴ', sexes: 'オスにもメスにも角がある。', baby: '生まれてからしばらくは、草のかげにかくれている。1か月で高さ約60cmになる。', area: 'congo', active: 'night', fav: 'grass', eats: ['grass', 'fig'],
+      home: 'fernbed', name: 'ボンゴ', sexes: 'オスにもメスにも角がある。', baby: '生まれてからしばらくは、草のかげにかくれている。1か月で高さ約60cmになる。', area: 'congo', active: 'night', fav: 'grass', eats: ['grass', 'fig', 'hay', 'carrot', 'apple', 'acaleaf'],
       when: { items: { bamboo: 2, saltrock: 1 } },
       hint: 'しま模様が、竹のかげにとけこむんだ', hint2: '竹やぶを2か所育てて、塩なめ岩を置いてみよう',
       size: 'お母さんの体重は 約230kg',
@@ -2040,7 +2041,7 @@ const DATA = {
       trivia: 'オレンジ色の体に、白いしま。森の中では、木もれ日にまぎれて見つけにくい。'
     },
     pygmyhippo: {
-      home: 'fernbed', swim: true, name: 'コビトカバ', sexes: '', baby: '体重 3.4〜6.4kgで生まれる。5か月ほどで、生まれたときの約10倍になる。', area: 'congo', active: 'night', fav: 'grass', eats: ['grass', 'fig'],
+      home: 'fernbed', swim: true, name: 'コビトカバ', sexes: '', baby: '体重 3.4〜6.4kgで生まれる。5か月ほどで、生まれたときの約10倍になる。', area: 'congo', active: 'night', fav: 'grass', eats: ['grass', 'fig', 'pondweed', 'hay', 'apple', 'carrot', 'yam', 'melon'],
       when: { items: { swamp: 1, fern: 2 }, night: true },
       hint: '大きな親せきより、森でこっそりが好きなんだ', hint2: '森の沼を作って、シダを2か所育て、夜に待ってみよう',
       size: '体長 1.5〜1.75m、肩までの高さ 75〜100cm、体重 160〜270kg',
@@ -2049,7 +2050,7 @@ const DATA = {
       trivia: '体重は、カバの10分の1ほどしかない。'
     },
     greyparrot: {
-      home: 'treehole', egg: true, name: 'ヨウム', sexes: '', baby: '木の穴の中で、たまごからかえる。', area: 'congo', active: 'day', fav: 'berry', eats: ['berry', 'fig', 'banana'],
+      home: 'treehole', egg: true, name: 'ヨウム', sexes: '', baby: '木の穴の中で、たまごからかえる。', area: 'congo', active: 'day', fav: 'berry', eats: ['berry', 'fig', 'banana', 'sunseed', 'corn', 'walnut', 'apple', 'carrot', 'nectar'],
       when: { items: { talltree: 2 } },
       hint: 'お話を覚えるのが得意さ。何かしゃべってみて', hint2: '高い木を2本育ててみよう',
       size: '体長 約33cm',
@@ -2066,7 +2067,7 @@ const DATA = {
       trivia: '力が強く、とった獲物を木の上に運ぶことがある。'
     },
     bonobo: {
-      home: 'leafnest', name: 'ボノボ', sexes: 'オスは平均 約39kg、メスは 約31kg。群れでは、メスのほうが強い。', baby: 'お母さんにだかれて育ち、何年もいっしょにすごす。', area: 'congo', active: 'day', fav: 'fig', eats: ['fig', 'banana', 'grass'],
+      home: 'leafnest', name: 'ボノボ', sexes: 'オスは平均 約39kg、メスは 約31kg。群れでは、メスのほうが強い。', baby: 'お母さんにだかれて育ち、何年もいっしょにすごす。', area: 'congo', active: 'day', fav: 'fig', eats: ['fig', 'banana', 'grass', 'apple', 'berry', 'insect', 'nectar', 'yam', 'walnut', 'melon', 'corn', 'carrot', 'fish', 'worm', 'meat'],
       when: { items: { figtree: 1, vine: 2 }, friend: ['mandrill'] },
       hint: 'けんかより、なかよくするほうが好きだな', hint2: 'マンドリルと仲良しになって、イチジクの木を1本、つるを2か所育ててみよう',
       size: '体長 70〜80cm',
@@ -2075,7 +2076,7 @@ const DATA = {
       trivia: 'チンパンジーに近いなかまだが、群れはおだやかで、争いが少ない。'
     },
     colobus: {
-      home: 'branchbed', name: 'アビシニアコロブス', short: 'アビシニア\nコロブス', sexes: '', baby: '全身まっ白で生まれる。体重は約450g。半年ほどで、親と同じ黒と白になる。', area: 'congo', active: 'day', fav: 'grass', eats: ['grass', 'fig', 'berry'],
+      home: 'branchbed', name: 'アビシニアコロブス', short: 'アビシニア\nコロブス', sexes: '', baby: '全身まっ白で生まれる。体重は約450g。半年ほどで、親と同じ黒と白になる。', area: 'congo', active: 'day', fav: 'grass', eats: ['grass', 'fig', 'berry', 'acaleaf', 'carrot'],
       when: { items: { talltree: 3 } },
       hint: '白いマントをなびかせて、枝から枝へ', hint2: '高い木を3本育ててみよう',
       life: 'アフリカの森の木の上で、群れでくらす。おもに葉を食べる。',
@@ -2083,7 +2084,7 @@ const DATA = {
       trivia: '目立つ白い赤ちゃんは、お母さんのほかの仲間も、かわるがわる世話をする。'
     },
     goliathfrog: {
-      home: 'frogpool', egg: true, swim: true, name: 'ゴライアスガエル', short: 'ゴライアス\nガエル', sexes: '', baby: 'おたまじゃくしは、ふつうのカエルと同じくらいの大きさ。そのまま大きくなり続ける。', area: 'congo', active: 'night', fav: 'insect', eats: ['insect'],
+      home: 'frogpool', egg: true, swim: true, name: 'ゴライアスガエル', short: 'ゴライアス\nガエル', sexes: '', baby: 'おたまじゃくしは、ふつうのカエルと同じくらいの大きさ。そのまま大きくなり続ける。', area: 'congo', active: 'night', fav: 'insect', eats: ['insect', 'shrimp', 'worm'],
       when: { items: { streamrock: 2 }, rain: true },
       hint: '世界一大きなカエルは、流れの速い川がお気に入り', hint2: '川の岩を2つ置いて、雨の日を待ってみよう',
       size: '体長 約30cm、体重 約3kg',
@@ -2092,7 +2093,7 @@ const DATA = {
       trivia: '世界でいちばん大きなカエル。'
     },
     turaco: {
-      home: 'branchbed', egg: true, name: 'カンムリエボシドリ', short: 'カンムリ\nエボシドリ', sexes: '', baby: '枝を集めた巣の中で、たまごからかえる。', area: 'congo', active: 'day', fav: 'fig', eats: ['fig', 'berry', 'grass'],
+      home: 'branchbed', egg: true, name: 'カンムリエボシドリ', short: 'カンムリ\nエボシドリ', sexes: '', baby: '枝を集めた巣の中で、たまごからかえる。', area: 'congo', active: 'day', fav: 'fig', eats: ['fig', 'berry', 'grass', 'banana', 'apple', 'melon'],
       when: { items: { figtree: 2 }, tame: ['greyparrot'] },
       hint: '青い冠の大きな鳥さ。灰色のおしゃべりさんと知り合いだよ', hint2: 'ヨウムと仲を深めて、イチジクの木を2本育ててみよう',
       size: '体長 70〜76cm、体重 0.8〜1.2kg',
@@ -2101,14 +2102,14 @@ const DATA = {
       trivia: 'エボシドリのなかまで、いちばん大きい。'
     },
     ringtail: {
-      home: 'baobab', name: 'ワオキツネザル', sexes: '', baby: '生まれるとすぐ、お母さんのおなかにしがみつく。少し育つと、背中に乗る。', area: 'madagascar', start: true, active: 'day', fav: 'fig', eats: ['fig', 'grass', 'nectar'],
+      home: 'baobab', name: 'ワオキツネザル', sexes: '', baby: '生まれるとすぐ、お母さんのおなかにしがみつく。少し育つと、背中に乗る。', area: 'madagascar', start: true, active: 'day', fav: 'fig', eats: ['fig', 'grass', 'nectar', 'banana', 'apple', 'melon', 'insect', 'cactusfruit', 'carrot', 'yam', 'berry'],
       size: '体長 39〜46cm、しっぽ 56〜63cm',
       life: 'マダガスカルの南の、かわいた林や岩場で、群れでくらす。果物や葉などを食べる。',
       cry: '（ゲーム内の音）ミャーオ',
       trivia: 'しっぽには、白い帯と黒い帯が13本ほどずつある。先は黒い。'
     },
     sifaka: {
-      home: 'spinyshade', name: 'ベローシファカ', short: 'ベロー\nシファカ', sexes: '', baby: '1頭生まれ、はじめはおなか、次は背中につかまって育つ。', area: 'madagascar', active: 'day', fav: 'grass', eats: ['grass', 'fig'],
+      home: 'spinyshade', name: 'ベローシファカ', short: 'ベロー\nシファカ', sexes: '', baby: '1頭生まれ、はじめはおなか、次は背中につかまって育つ。', area: 'madagascar', active: 'day', fav: 'grass', eats: ['grass', 'fig', 'nectar', 'acaleaf'],
       when: { items: { spinytree: 2 }, tame: ['ringtail'] },
       hint: '地面では、横っとびで進むんだ。おどってるみたい？', hint2: 'とげの木を2本育てて、ワオキツネザルと仲を深めよう',
       life: 'マダガスカルの南と西の林で、小さな群れでくらす。葉や花、果物を食べる。',
@@ -2116,7 +2117,7 @@ const DATA = {
       trivia: '地面におりると、立ったまま、うでを広げて横っとびで進む。'
     },
     ayeaye: {
-      home: 'leafnest', name: 'アイアイ', sexes: '', baby: '木の上の、葉や枝で作った丸い巣の中で育つ。', area: 'madagascar', active: 'night', fav: 'insect', eats: ['insect', 'fig', 'nectar'],
+      home: 'leafnest', name: 'アイアイ', sexes: '', baby: '木の上の、葉や枝で作った丸い巣の中で育つ。', area: 'madagascar', active: 'night', fav: 'insect', eats: ['insect', 'fig', 'nectar', 'walnut', 'berry', 'worm', 'corn', 'banana', 'yam'],
       when: { items: { grublog: 2 }, night: true },
       hint: '長い指で、丸太をトントン。中に虫がいるかな？', hint2: '虫のいる丸太を2つ用意して、夜に待ってみよう',
       life: 'マダガスカルの森の木の上で、1頭でくらす。夜に、木の中の虫や木の実などを食べる。',
@@ -2124,7 +2125,7 @@ const DATA = {
       trivia: '細長い中指で木をたたき、音で虫のいる所をさがす。'
     },
     indri: {
-      home: 'leafnest', name: 'インドリ', sexes: '', baby: '数年に一度、1頭だけ生まれる。', area: 'madagascar', active: 'day', fav: 'grass', eats: ['grass', 'fig'],
+      home: 'leafnest', name: 'インドリ', sexes: '', baby: '数年に一度、1頭だけ生まれる。', area: 'madagascar', active: 'day', fav: 'grass', eats: ['grass', 'fig', 'nectar', 'berry'],
       when: { items: { talltree: 3 }, tame: ['sifaka'] },
       hint: '家族みんなで、遠くまでひびく歌を歌うよ', hint2: '高い木を3本育てて、ベローシファカと仲を深めよう',
       life: 'マダガスカル東部の、雨の多い森の高い木の上で、家族でくらす。葉や果物を食べる。',
@@ -2140,7 +2141,7 @@ const DATA = {
       trivia: 'マダガスカルの肉食動物で、いちばん大きい。'
     },
     chameleon: {
-      home: 'leafnest', egg: true, name: 'パンサーカメレオン', short: 'パンサー\nカメレオン', sexes: 'オスはあざやかな色、メスはオレンジ色やピンク色がかった、ひかえめな色。', baby: '土の中のたまごからかえる。はじめは、茶色っぽい地味な色。', area: 'madagascar', active: 'day', fav: 'insect', eats: ['insect'],
+      home: 'leafnest', egg: true, name: 'パンサーカメレオン', short: 'パンサー\nカメレオン', sexes: 'オスはあざやかな色、メスはオレンジ色やピンク色がかった、ひかえめな色。', baby: '土の中のたまごからかえる。はじめは、茶色っぽい地味な色。', area: 'madagascar', active: 'day', fav: 'insect', eats: ['insect', 'worm'],
       when: { items: { travelpalm: 2 }, rain: true },
       hint: '気分しだいで、色が変わるよ', hint2: '旅人の木を2本育てて、雨の日を待ってみよう',
       life: 'マダガスカルの北や東の、暖かくしめった林にすむ。木の枝をゆっくり歩き、虫をつかまえる。',
@@ -2156,7 +2157,7 @@ const DATA = {
       trivia: '体は枯れ葉にそっくり。しっぽは、虫に食われた葉のような形をしている。'
     },
     radiated: {
-      home: 'spinyshade', egg: true, name: 'ホウシャガメ', sexes: '', baby: '地面にほった穴のたまごから、数か月かけてかえる。', area: 'madagascar', active: 'day', fav: 'cactusfruit', eats: ['cactusfruit', 'grass', 'fig'],
+      home: 'spinyshade', egg: true, name: 'ホウシャガメ', sexes: '', baby: '地面にほった穴のたまごから、数か月かけてかえる。', area: 'madagascar', active: 'day', fav: 'cactusfruit', eats: ['cactusfruit', 'grass', 'fig', 'carrot'],
       when: { items: { cactus: 2 } },
       hint: 'こうらの星もようは、暗い森より日なたが好き', hint2: 'サボテンを2つ育ててみよう',
       life: 'マダガスカル南部の、かわいた林にすむ。草や果物、サボテンなどを食べる。',
@@ -2173,7 +2174,7 @@ const DATA = {
       trivia: '背中の特別なとげをこすり合わせて音を出し、仲間に合図する。'
     },
     mouselemur: {
-      home: 'treehole', name: 'ハイイロネズミキツネザル', short: 'ハイイロネズミ\nキツネザル', sexes: '', baby: '木のうろの中で、2〜3匹生まれる。', area: 'madagascar', active: 'night', fav: 'nectar', eats: ['nectar', 'insect', 'fig'],
+      home: 'treehole', name: 'ハイイロネズミキツネザル', short: 'ハイイロネズミ\nキツネザル', sexes: '', baby: '木のうろの中で、2〜3匹生まれる。', area: 'madagascar', active: 'night', fav: 'nectar', eats: ['nectar', 'insect', 'fig', 'berry', 'banana'],
       when: { items: { flametree: 2, treehole: 1 }, night: true },
       hint: '手のひらにのるほど小さい、サルのなかまさ', hint2: 'ホウオウボクを2本育て、木のうろを用意して、夜に待ってみよう',
       life: 'マダガスカルの林にすむ。夜に、虫や果物、花の蜜などを食べ、昼は木のうろで眠る。',
@@ -2187,7 +2188,7 @@ const DATA = {
       trivia: '大きな前足で、泳ぐように土をほる。'
     },
     molerat: {
-      home: 'chamber', name: 'ハダカデバネズミ', short: 'ハダカ\nデバネズミ', sexes: '子どもを産むのは、体の大きな女王1匹だけ。', baby: '女王から生まれ、群れのみんなに世話をされて育つ。生まれたときは、1円玉3枚分より軽い。', area: 'underground', active: 'both', fav: 'yam', eats: ['yam'],
+      home: 'chamber', name: 'ハダカデバネズミ', short: 'ハダカ\nデバネズミ', sexes: '子どもを産むのは、体の大きな女王1匹だけ。', baby: '女王から生まれ、群れのみんなに世話をされて育つ。生まれたときは、1円玉3枚分より軽い。', area: 'underground', active: 'both', fav: 'yam', eats: ['yam', 'carrot'],
       when: { items: { chamber: 2 }, food: 'yam' },
       hint: '女王さまのいる、大家族でくらしているよ', hint2: '地下の部屋を2つ用意して、イモを置いてみよう',
       size: '体長 約7.5cm、体重 28〜42g',
@@ -2196,7 +2197,7 @@ const DATA = {
       trivia: '1匹の女王を中心に、20〜300匹の群れでくらす。'
     },
     starmole: {
-      home: 'cavepool', swim: true, name: 'ホシバナモグラ', short: 'ホシバナ\nモグラ', sexes: '', baby: '春に、地下の巣で何匹か生まれる。鼻の星は、はじめはたたまれている。', area: 'underground', active: 'both', fav: 'worm', eats: ['worm', 'insect', 'shrimp'],
+      home: 'cavepool', swim: true, name: 'ホシバナモグラ', short: 'ホシバナ\nモグラ', sexes: '', baby: '春に、地下の巣で何匹か生まれる。鼻の星は、はじめはたたまれている。', area: 'underground', active: 'both', fav: 'worm', eats: ['worm', 'insect', 'shrimp', 'fish'],
       when: { items: { puddle: 1 }, tame: ['mole'] },
       hint: '鼻の先に、ピンクの星がついているんだ', hint2: '地下の水たまりを作って、アズマモグラと仲を深めよう',
       life: '北アメリカの東の、しめった土地にすむ。トンネルをほり、泳いで水の中の虫もつかまえる。',
@@ -2212,7 +2213,7 @@ const DATA = {
       trivia: '人には聞こえない高い音を鼻から出し、はね返る音で、虫や物の場所を知る。'
     },
     olm: {
-      home: 'cavepool', egg: true, swim: true, aqua: true, floor: true, name: 'ホライモリ', sexes: '', baby: '水の中のたまごからかえる。お母さんが、たまごを守ることがある。', area: 'underground', active: 'both', fav: 'shrimp', eats: ['shrimp', 'worm'],
+      home: 'cavepool', egg: true, swim: true, aqua: true, floor: true, name: 'ホライモリ', sexes: '', baby: '水の中のたまごからかえる。お母さんが、たまごを守ることがある。', area: 'underground', active: 'both', fav: 'shrimp', eats: ['shrimp', 'worm', 'insect'],
       when: { items: { cavepool: 1 }, food: 'shrimp' },
       hint: '暗い水の中では、目がなくてもへいきだよ', hint2: '地下の湖のほとりを作って、小エビを置いてみよう',
       life: 'ヨーロッパの、ほら穴の水の中で一生をすごす。小さなエビや貝などを食べる。',
@@ -2220,7 +2221,7 @@ const DATA = {
       trivia: '目はほとんど見えない。においや、水のゆれを感じて、エサをさがす。'
     },
     blindfish: {
-      home: 'cavepool', egg: true, swim: true, aqua: true, name: 'ブラインドケーブフィッシュ', short: 'ブラインド\nケーブフィッシュ', sexes: '', baby: 'たまごからかえったばかりのときは、小さな目がある。育つと、皮ふの下にかくれる。', area: 'underground', active: 'both', fav: 'shrimp', eats: ['shrimp', 'worm', 'insect'],
+      home: 'cavepool', egg: true, swim: true, aqua: true, name: 'ブラインドケーブフィッシュ', short: 'ブラインド\nケーブフィッシュ', sexes: '', baby: 'たまごからかえったばかりのときは、小さな目がある。育つと、皮ふの下にかくれる。', area: 'underground', active: 'both', fav: 'shrimp', eats: ['shrimp', 'worm', 'insect', 'krill'],
       when: { items: { cavepool: 1 }, friend: ['olm'] },
       hint: '目はなくても、ぶつからずに泳げるんだ', hint2: '地下の湖のほとりを作って、ホライモリと仲良しになろう',
       life: 'メキシコの、ほら穴の水の中にすむ。流れてくる小さな食べ物を食べる。',
@@ -2228,7 +2229,7 @@ const DATA = {
       trivia: '目は見えないが、体の横で水の流れを感じて、物をよけて泳ぐ。'
     },
     oilbird: {
-      home: 'ledge', egg: true, name: 'アブラヨタカ', sexes: '', baby: 'ほら穴の岩だなの巣で育つ。とても太って、一時は親より重くなる。', area: 'underground', active: 'night', fav: 'fig', eats: ['fig'],
+      home: 'ledge', egg: true, name: 'アブラヨタカ', sexes: '', baby: 'ほら穴の岩だなの巣で育つ。とても太って、一時は親より重くなる。', area: 'underground', active: 'night', fav: 'fig', eats: ['fig', 'berry'],
       when: { items: { cliff: 2 }, tame: ['horsebat'], night: true },
       hint: '鳥なのに、音のはね返りで飛ぶんだ。コウモリみたいでしょ', hint2: '岩だなを2つ置いて、キクガシラコウモリと仲を深め、夜に待ってみよう',
       life: '南アメリカ北部のほら穴でくらす。夜に外へ出て、果物を食べる。',
@@ -2236,7 +2237,7 @@ const DATA = {
       trivia: '「カチカチ」という音を出し、そのはね返りで、暗いほら穴の中を飛ぶ。'
     },
     aardvark: {
-      home: 'burrow', name: 'ツチブタ', sexes: '', baby: '1頭生まれる。毛がなく、体重は約2kg。生まれた日から、つめで土をほる。', area: 'underground', active: 'night', fav: 'insect', eats: ['insect'],
+      home: 'burrow', name: 'ツチブタ', sexes: '', baby: '1頭生まれる。毛がなく、体重は約2kg。生まれた日から、つめで土をほる。', area: 'underground', active: 'night', fav: 'insect', eats: ['insect', 'melon'],
       when: { items: { mound: 2 }, night: true },
       hint: '耳はウサギ、鼻はブタ。穴ほりは名人級', hint2: 'アリ塚を2つ置いて、夜に待ってみよう',
       size: '頭と体 約110〜135cm、体重 約50〜80kg',
@@ -2261,7 +2262,7 @@ const DATA = {
       trivia: 'おなかをすかせた仲間に、自分の食べた物を分けることがある。'
     },
     mudskipper: {
-      home: 'mudhole', swim: true, name: 'トビハゼ', sexes: '', baby: 'どろの中の巣穴で、お父さんがたまごを守る。', area: 'mangrove', start: true, active: 'day', fav: 'shrimp', eats: ['shrimp', 'seaweed'],
+      home: 'mudhole', swim: true, name: 'トビハゼ', sexes: '', baby: 'どろの中の巣穴で、お父さんがたまごを守る。', area: 'mangrove', start: true, active: 'day', fav: 'shrimp', eats: ['shrimp', 'seaweed', 'worm', 'insect', 'fish'],
       life: '川と海がまじる所の、どろの浜でくらす。引き潮のときに、小さなエビやカニなどを食べる。',
       cry: '（ゲーム内の音）ピチャッ',
       trivia: '魚なのに、胸のひれを使って、どろの上を歩いたりはねたりする。'
@@ -2275,7 +2276,7 @@ const DATA = {
       trivia: 'オスは、大きなはさみをふって、メスに合図をする。'
     },
     horseshoecrab: {
-      home: 'mudhole', egg: true, swim: true, name: 'カブトガニ', sexes: '', baby: '夏に、砂浜に産まれたたまごからかえる。何度も脱皮して、10年以上かけておとなになる。', area: 'mangrove', active: 'night', fav: 'shell', eats: ['shell', 'shrimp', 'seaweed'],
+      home: 'mudhole', egg: true, swim: true, name: 'カブトガニ', sexes: '', baby: '夏に、砂浜に産まれたたまごからかえる。何度も脱皮して、10年以上かけておとなになる。', area: 'mangrove', active: 'night', fav: 'shell', eats: ['shell', 'shrimp', 'seaweed', 'worm', 'fish', 'squid'],
       when: { items: { beach: 1 }, food: 'shell', night: true },
       hint: '大昔から、姿がほとんど変わっていないのさ', hint2: '砂浜を作って貝を置き、夜に待ってみよう',
       life: 'あたたかく浅い海の、砂やどろの底でくらす。貝やゴカイなどを食べる。',
@@ -2283,7 +2284,7 @@ const DATA = {
       trivia: '恐竜よりも前の時代から、ほとんど姿が変わらず、「生きている化石」と呼ばれる。'
     },
     smallotter: {
-      home: 'mangroveroot', swim: true, name: 'コツメカワウソ', short: 'コツメ\nカワウソ', sexes: '', baby: '目が開かない小さな姿で生まれ、家族みんなで世話をする。', area: 'mangrove', active: 'day', fav: 'shell', eats: ['shell', 'fish', 'shrimp'],
+      home: 'mangroveroot', swim: true, name: 'コツメカワウソ', short: 'コツメ\nカワウソ', sexes: '', baby: '目が開かない小さな姿で生まれ、家族みんなで世話をする。', area: 'mangrove', active: 'day', fav: 'shell', eats: ['shell', 'fish', 'shrimp', 'insect', 'meat', 'worm'],
       when: { items: { shallows: 2 }, tame: ['fiddler'] },
       hint: '器用な手で、貝やカニをつかまえるよ', hint2: '浅瀬を2つ用意して、シオマネキと仲を深めよう',
       size: '体重 約2〜5kg',
@@ -2292,7 +2293,7 @@ const DATA = {
       trivia: 'カワウソの中で、いちばん小さい。'
     },
     fishingcat: {
-      home: 'reednest', swim: true, name: 'スナドリネコ', sexes: '', baby: 'しげみなどの巣で生まれ、お母さんに狩りを教わる。', area: 'mangrove', active: 'night', fav: 'fish', eats: ['fish', 'shrimp'],
+      home: 'reednest', swim: true, name: 'スナドリネコ', sexes: '', baby: 'しげみなどの巣で生まれ、お母さんに狩りを教わる。', area: 'mangrove', active: 'night', fav: 'fish', eats: ['fish', 'shrimp', 'meat', 'shell', 'insect'],
       when: { items: { reeds: 2 }, food: 'fish', night: true },
       hint: 'ネコなのに、魚とりが得意。水もへいきさ', hint2: 'アシを2か所育てて魚を置き、夜に待ってみよう',
       life: '南や東南アジアの、川や沼、マングローブの近くでくらす。夜に魚などをつかまえる。',
@@ -2300,7 +2301,7 @@ const DATA = {
       trivia: '水の中に前足を入れたり、飛びこんだりして、魚をつかまえる。'
     },
     crabmacaque: {
-      home: 'leafnest', swim: true, name: 'カニクイザル', sexes: '', baby: '黒っぽい毛で生まれ、お母さんのおなかにしがみつく。', area: 'mangrove', active: 'day', fav: 'banana', eats: ['banana', 'shell', 'shrimp'],
+      home: 'leafnest', swim: true, name: 'カニクイザル', sexes: '', baby: '黒っぽい毛で生まれ、お母さんのおなかにしがみつく。', area: 'mangrove', active: 'day', fav: 'banana', eats: ['banana', 'shell', 'shrimp', 'fig', 'insect', 'fish', 'apple', 'corn', 'berry', 'grass', 'yam', 'walnut', 'melon', 'seaweed'],
       when: { items: { mangrove: 3 } },
       hint: '名前はカニクイだけど、果物が大好き！', hint2: 'マングローブの木を3本育ててみよう',
       life: '東南アジアの海辺や川の近くの森で、群れでくらす。果物や葉のほか、カニなども食べる。',
@@ -2308,7 +2309,7 @@ const DATA = {
       trivia: '泳ぎが上手で、水に飛びこむこともある。'
     },
     monitor: {
-      home: 'mudhole', swim: true, egg: true, name: 'ミズオオトカゲ', short: 'ミズ\nオオトカゲ', sexes: '', baby: '土の中やアリ塚などに産まれたたまごからかえる。体の黄色い模様が、おとなよりはっきりしている。', area: 'mangrove', active: 'day', fav: 'fish', eats: ['fish', 'shell', 'shrimp'],
+      home: 'mudhole', swim: true, egg: true, name: 'ミズオオトカゲ', short: 'ミズ\nオオトカゲ', sexes: '', baby: '土の中やアリ塚などに産まれたたまごからかえる。体の黄色い模様が、おとなよりはっきりしている。', area: 'mangrove', active: 'day', fav: 'fish', eats: ['fish', 'shell', 'shrimp', 'meat', 'insect'],
       when: { items: { driftwood: 1 }, tame: ['crabmacaque'] },
       hint: '舌をぺろり。においで、何でもわかるんだ', hint2: '流木を置いて、カニクイザルと仲を深めよう',
       life: '東南アジアなどの、川や海の近くにすむ。魚やカニなど、いろいろな物を食べる。',
@@ -2316,7 +2317,7 @@ const DATA = {
       trivia: '長い尾を左右にふって、上手に泳ぐ。'
     },
     manatee: {
-      home: 'inlet', swim: true, aqua: true, name: 'アメリカマナティー', short: 'アメリカ\nマナティー', sexes: '', baby: '水の中で1頭生まれ、お母さんのわきの下からお乳を飲む。', area: 'mangrove', active: 'day', fav: 'pondweed', eats: ['pondweed', 'seaweed'],
+      home: 'inlet', swim: true, aqua: true, name: 'アメリカマナティー', short: 'アメリカ\nマナティー', sexes: '', baby: '水の中で1頭生まれ、お母さんのわきの下からお乳を飲む。', area: 'mangrove', active: 'day', fav: 'pondweed', eats: ['pondweed', 'seaweed', 'grass', 'carrot', 'apple'],
       when: { items: { waterplant: 2, inlet: 1 } },
       hint: 'ゆっくり、もぐもぐ。草を食べるのが仕事だよ', hint2: '深い入り江を作って、水草を2か所育ててみよう',
       size: 'フロリダマナティー：体長 約2.4〜4m、体重 約400〜540kg',
@@ -2325,7 +2326,7 @@ const DATA = {
       trivia: '海にすむほ乳類で、草を食べるのは、マナティーとジュゴンのなかまだけ。'
     },
     iriomotecat: {
-      home: 'mangroveroot', swim: true, name: 'イリオモテヤマネコ', short: 'イリオモテ\nヤマネコ', sexes: '', baby: '木のうろなどで生まれ、お母さんに育てられる。', area: 'mangrove', active: 'night', fav: 'shrimp', eats: ['shrimp', 'fish'],
+      home: 'mangroveroot', swim: true, name: 'イリオモテヤマネコ', short: 'イリオモテ\nヤマネコ', sexes: '', baby: '木のうろなどで生まれ、お母さんに育てられる。', area: 'mangrove', active: 'night', fav: 'shrimp', eats: ['shrimp', 'fish', 'meat', 'insect'],
       when: { items: { mangrove: 2, reeds: 1 }, night: true },
       hint: '西表島だけにすむ、まぼろしのネコと呼ばれているよ', hint2: 'マングローブの木を2本とアシを育てて、夜に待ってみよう',
       life: '沖縄県の西表島だけにすむ。川や沼の近くで、カエル、鳥、エビなど、いろいろな物を食べる。',
@@ -2333,7 +2334,7 @@ const DATA = {
       trivia: '国の特別天然記念物。数は、およそ100頭といわれる。'
     },
     spoonbill: {
-      home: 'reednest', egg: true, name: 'クロツラヘラサギ', short: 'クロツラ\nヘラサギ', sexes: '', baby: '小さな島の岩場などの巣で、たまごからかえる。はじめは、くちばしがまだ平たくない。', area: 'mangrove', active: 'day', fav: 'shrimp', eats: ['shrimp', 'fish'],
+      home: 'reednest', egg: true, name: 'クロツラヘラサギ', short: 'クロツラ\nヘラサギ', sexes: '', baby: '小さな島の岩場などの巣で、たまごからかえる。はじめは、くちばしがまだ平たくない。', area: 'mangrove', active: 'day', fav: 'shrimp', eats: ['shrimp', 'fish', 'shell', 'insect'],
       when: { items: { mudflat: 1 }, food: 'shrimp', season: 3 },
       hint: 'しゃもじのくちばしを、水の中でふりふり', hint2: '冬に、どろの浜を用意して、小エビを置いてみよう',
       life: '東アジアの海辺にすむ。日本には、おもに冬をこすためにやって来る。',
@@ -2347,7 +2348,7 @@ const DATA = {
       trivia: '耳のように見えるのは、泳ぐためのひれ。'
     },
     isopod: {
-      home: 'sandhollow', egg: true, swim: true, aqua: true, floor: true, name: 'ダイオウグソクムシ', short: 'ダイオウ\nグソクムシ', sexes: '', baby: 'お母さんのおなかの袋の中で育ち、親と同じような形で出てくる。', area: 'deepsea', active: 'both', fav: 'fish', eats: ['fish', 'shrimp', 'squid'],
+      home: 'sandhollow', egg: true, swim: true, aqua: true, floor: true, name: 'ダイオウグソクムシ', short: 'ダイオウ\nグソクムシ', sexes: '', baby: 'お母さんのおなかの袋の中で育ち、親と同じような形で出てくる。', area: 'deepsea', active: 'both', fav: 'fish', eats: ['fish', 'shrimp', 'squid', 'meat'],
       when: { items: { deepsand: 2 } },
       hint: 'おなかがすいても、のんびり待てるんだ', hint2: '深海の砂地を2つ用意してみよう',
       size: '体長 約50cmになるものもいる',
@@ -2356,7 +2357,7 @@ const DATA = {
       trivia: 'ダンゴムシに近いなかまで、その中でいちばん大きい。'
     },
     spidercrab: {
-      home: 'rockcrack', egg: true, swim: true, aqua: true, floor: true, name: 'タカアシガニ', sexes: '', baby: '小さなたまごからかえり、はじめは海の中をただよってくらす。', area: 'deepsea', active: 'both', fav: 'shell', eats: ['shell', 'fish', 'shrimp'],
+      home: 'rockcrack', egg: true, swim: true, aqua: true, floor: true, name: 'タカアシガニ', sexes: '', baby: '小さなたまごからかえり、はじめは海の中をただよってくらす。', area: 'deepsea', active: 'both', fav: 'shell', eats: ['shell', 'fish', 'shrimp', 'seaweed', 'squid'],
       when: { items: { deeprock: 2 }, food: 'shell' },
       hint: '足の長さなら、だれにも負けないよ', hint2: '海底の岩を2つ置いて、貝を置いてみよう',
       size: '足を広げると、最大 約3.8m',
@@ -2397,7 +2398,7 @@ const DATA = {
       trivia: '赤いひだのようなエラが、えりまきのように見える。'
     },
     oarfish: {
-      home: 'darkwater', egg: true, swim: true, aqua: true, name: 'リュウグウノツカイ', short: 'リュウグウ\nノツカイ', sexes: '', baby: '海をただようたまごからかえる。小さいころから、長いひれがある。', area: 'deepsea', active: 'day', fav: 'krill', eats: ['krill', 'shrimp'],
+      home: 'darkwater', egg: true, swim: true, aqua: true, name: 'リュウグウノツカイ', short: 'リュウグウ\nノツカイ', sexes: '', baby: '海をただようたまごからかえる。小さいころから、長いひれがある。', area: 'deepsea', active: 'day', fav: 'krill', eats: ['krill', 'shrimp', 'squid'],
       when: { items: { deeprock: 3 }, tame: ['spidercrab'] },
       hint: '赤いかざりをなびかせて、すうっと泳ぐよ', hint2: '海底の岩を3つ置いて、タカアシガニと仲を深めよう',
       size: '最大 約11m',
@@ -2422,7 +2423,7 @@ const DATA = {
       trivia: '歯のあるクジラの中で、いちばん大きい。'
     },
     gtortoise: {
-      home: 'cactusshade', egg: true, name: 'ガラパゴスゾウガメ', short: 'ガラパゴス\nゾウガメ', sexes: '', baby: '地面の穴に産まれたたまごから、4か月ほどでかえる。子ガメは、はじめから自分の力で生きる。', area: 'galapagos', start: true, active: 'day', fav: 'cactusfruit', eats: ['cactusfruit', 'grass'],
+      home: 'cactusshade', egg: true, name: 'ガラパゴスゾウガメ', short: 'ガラパゴス\nゾウガメ', sexes: '', baby: '地面の穴に産まれたたまごから、4か月ほどでかえる。子ガメは、はじめから自分の力で生きる。', area: 'galapagos', start: true, active: 'day', fav: 'cactusfruit', eats: ['cactusfruit', 'grass', 'carrot', 'hay'],
       size: 'オス 平均 約272〜317kg、メス 約136〜181kg',
       life: 'ガラパゴス諸島だけにすむ。草やサボテン、果物などを食べる。',
       cry: '（ゲーム内の音）ズゥー',
@@ -2437,7 +2438,7 @@ const DATA = {
       trivia: '海にもぐって食べ物をとる、世界でただひとつのトカゲ。'
     },
     booby: {
-      home: 'cliffnest', egg: true, name: 'アオアシカツオドリ', short: 'アオアシ\nカツオドリ', sexes: '', baby: '地面の浅いくぼみの巣でかえる。親は、大きな足のひれでたまごを温める。', area: 'galapagos', active: 'day', fav: 'fish', eats: ['fish'],
+      home: 'cliffnest', egg: true, name: 'アオアシカツオドリ', short: 'アオアシ\nカツオドリ', sexes: '', baby: '地面の浅いくぼみの巣でかえる。親は、大きな足のひれでたまごを温める。', area: 'galapagos', active: 'day', fav: 'fish', eats: ['fish', 'squid'],
       when: { items: { seacliff: 1 }, food: 'fish' },
       hint: '青い足を見て！　右、左、右、左', hint2: '海がけを作って、魚を置いてみよう',
       size: '体長 約81〜86cm',
@@ -2446,7 +2447,7 @@ const DATA = {
       trivia: '足の青い色は、食べた魚などにふくまれる成分の色。'
     },
     galapenguin: {
-      home: 'lavacave', egg: true, swim: true, name: 'ガラパゴスペンギン', short: 'ガラパゴス\nペンギン', sexes: '', baby: '溶岩のすき間などの、日かげの巣でかえる。', area: 'galapagos', active: 'day', fav: 'fish', eats: ['fish'],
+      home: 'lavacave', egg: true, swim: true, name: 'ガラパゴスペンギン', short: 'ガラパゴス\nペンギン', sexes: '', baby: '溶岩のすき間などの、日かげの巣でかえる。', area: 'galapagos', active: 'day', fav: 'fish', eats: ['fish', 'krill', 'shrimp'],
       when: { items: { lavacave: 1, coolsea: 2 } },
       hint: 'ペンギンだけど、暑い島にすんでいるよ', hint2: '溶岩のほら穴を用意して、涼しい海を2つ作ってみよう',
       life: 'ガラパゴス諸島の海岸にすむ。冷たい海の流れが来るので、暑い所でもくらせる。小さな魚を食べる。',
@@ -2454,7 +2455,7 @@ const DATA = {
       trivia: '赤道より北にもすんでいる、ただひとつのペンギン。'
     },
     landiguana: {
-      home: 'cactusshade', egg: true, name: 'ガラパゴスリクイグアナ', short: 'ガラパゴス\nリクイグアナ', sexes: '', baby: '土の中のたまごから、数か月かけてかえる。', area: 'galapagos', active: 'day', fav: 'cactusfruit', eats: ['cactusfruit', 'grass'],
+      home: 'cactusshade', egg: true, name: 'ガラパゴスリクイグアナ', short: 'ガラパゴス\nリクイグアナ', sexes: '', baby: '土の中のたまごから、数か月かけてかえる。', area: 'galapagos', active: 'day', fav: 'cactusfruit', eats: ['cactusfruit', 'grass', 'insect'],
       when: { items: { treecactus: 2 }, tame: ['marineiguana'] },
       hint: 'もぐるより、サボテンの下で待つほうが好き', hint2: 'ウチワサボテンを2本育てて、ウミイグアナと仲を深めよう',
       life: 'ガラパゴス諸島の、かわいた陸にすむ。ウチワサボテンの葉や実を食べる。',
@@ -2462,7 +2463,7 @@ const DATA = {
       trivia: '食べ物の多くはサボテン。水分も、サボテンからとる。'
     },
     finch: {
-      home: 'cactusshade', egg: true, name: 'ダーウィンフィンチ', short: 'ダーウィン\nフィンチ', sexes: '多くの種類で、オスは黒っぽく、メスは茶色っぽい。', baby: 'サボテンや木に作った、丸い巣の中でかえる。', area: 'galapagos', active: 'day', fav: 'sunseed', eats: ['sunseed', 'insect', 'cactusfruit'],
+      home: 'cactusshade', egg: true, name: 'ダーウィンフィンチ', short: 'ダーウィン\nフィンチ', sexes: '多くの種類で、オスは黒っぽく、メスは茶色っぽい。', baby: 'サボテンや木に作った、丸い巣の中でかえる。', area: 'galapagos', active: 'day', fav: 'sunseed', eats: ['sunseed', 'insect', 'cactusfruit', 'berry', 'nectar', 'worm'],
       when: { items: { treecactus: 1 }, food: 'sunseed', friend: ['landiguana'] },
       hint: 'イグアナさんのおそうじ係だよ', hint2: 'ウチワサボテンを育ててヒマワリの種を置き、リクイグアナと仲良しになろう',
       life: 'ガラパゴス諸島などにすむ小鳥のなかま。種や虫、サボテンなどを食べる。',
@@ -2470,7 +2471,7 @@ const DATA = {
       trivia: '食べ物に合わせて、くちばしの形が種類ごとにちがう。'
     },
     cormorant: {
-      home: 'lavacave', egg: true, swim: true, name: 'ガラパゴスコバネウ', short: 'ガラパゴス\nコバネウ', sexes: '', baby: '海藻などで作った巣でかえる。', area: 'galapagos', active: 'day', fav: 'fish', eats: ['fish', 'seaweed'],
+      home: 'lavacave', egg: true, swim: true, name: 'ガラパゴスコバネウ', short: 'ガラパゴス\nコバネウ', sexes: '', baby: '海藻などで作った巣でかえる。', area: 'galapagos', active: 'day', fav: 'fish', eats: ['fish', 'squid'],
       when: { items: { lavarock: 1, seaweedrock: 2 } },
       hint: '飛ぶのはやめて、もぐる名人になったんだ', hint2: '溶岩の岩を置いて、海藻の岩を2つ育ててみよう',
       size: '体長 最大 約1m',
@@ -2479,7 +2480,7 @@ const DATA = {
       trivia: 'ウのなかまで、ただひとつ飛べない鳥。'
     },
     frigatebird: {
-      home: 'cliffnest', egg: true, name: 'アメリカグンカンドリ', short: 'アメリカ\nグンカンドリ', sexes: 'オスののどには、赤い袋がある。メスは胸が白い。', baby: '低い木の上の巣で、1羽かえる。長い間、親に育てられる。', area: 'galapagos', active: 'day', fav: 'fish', eats: ['fish'],
+      home: 'cliffnest', egg: true, name: 'アメリカグンカンドリ', short: 'アメリカ\nグンカンドリ', sexes: 'オスののどには、赤い袋がある。メスは胸が白い。', baby: '低い木の上の巣で、1羽かえる。長い間、親に育てられる。', area: 'galapagos', active: 'day', fav: 'fish', eats: ['fish', 'squid'],
       when: { items: { scalesia: 2 }, tame: ['booby'] },
       hint: '赤いふうせん、ふくらませるね', hint2: 'スカレシアの木を2本育てて、アオアシカツオドリと仲を深めよう',
       life: '暖かい海の島でくらす。空を長く飛びつづけ、海の上のほうにいる魚などをとる。',
@@ -2487,7 +2488,7 @@ const DATA = {
       trivia: 'オスは、赤いのどの袋を風船のようにふくらませて、メスをさそう。'
     },
     gsealion: {
-      home: 'sandbed', swim: true, name: 'ガラパゴスアシカ', short: 'ガラパゴス\nアシカ', sexes: 'オスは体が大きく、おでこが出っぱっている。', baby: '陸で1頭生まれる。お母さんは、声とにおいで自分の子を見分ける。', area: 'galapagos', active: 'day', fav: 'fish', eats: ['fish'],
+      home: 'sandbed', swim: true, name: 'ガラパゴスアシカ', short: 'ガラパゴス\nアシカ', sexes: 'オスは体が大きく、おでこが出っぱっている。', baby: '陸で1頭生まれる。お母さんは、声とにおいで自分の子を見分ける。', area: 'galapagos', active: 'day', fav: 'fish', eats: ['fish', 'squid'],
       when: { items: { whitebeach: 2 }, food: 'fish' },
       hint: 'ベンチがあったら、お昼寝しちゃうかも', hint2: '白い砂浜を2つ作って、魚を置いてみよう',
       life: 'ガラパゴス諸島の砂浜や岩場に、たくさん集まってくらす。魚やイカなどを食べる。',
@@ -2509,7 +2510,7 @@ const DATA = {
       trivia: '鼻のあながくちばしの先にあり、においで土の中のエサを見つける。'
     },
     kakapo: {
-      home: 'fernbed', egg: true, name: 'カカポ', sexes: '', baby: '地面の巣でかえる。お母さんだけが、たまごとヒナの世話をする。', area: 'newzealand', active: 'night', fav: 'berry', eats: ['berry', 'grass'],
+      home: 'fernbed', egg: true, name: 'カカポ', sexes: '', baby: '地面の巣でかえる。お母さんだけが、たまごとヒナの世話をする。', area: 'newzealand', active: 'night', fav: 'berry', eats: ['berry', 'grass', 'apple', 'walnut', 'yam'],
       when: { items: { fern: 2 }, tame: ['kiwi'], night: true },
       hint: '飛べないオウムの、夜のおさんぽ', hint2: 'シダを2か所育て、キーウィと仲を深めて、夜に待ってみよう',
       size: 'オス 平均 約2kg（最大 約4kg）、メス 平均 約1.5kg',
@@ -2518,7 +2519,7 @@ const DATA = {
       trivia: '世界でいちばん重いオウムで、ただひとつ飛べないオウム。'
     },
     kea: {
-      home: 'ledge', egg: true, name: 'ケア', sexes: '', baby: '岩のすき間などの巣でかえる。', area: 'newzealand', active: 'day', fav: 'berry', eats: ['berry', 'insect', 'nectar'],
+      home: 'ledge', egg: true, name: 'ケア', sexes: '', baby: '岩のすき間などの巣でかえる。', area: 'newzealand', active: 'day', fav: 'berry', eats: ['berry', 'insect', 'nectar', 'carrot', 'walnut', 'meat', 'worm', 'apple'],
       when: { items: { cliff: 1, ball: 1 } },
       hint: 'いたずら大好き！　おもしろい物はどこ？', hint2: '岩だなとボールを置いてみよう',
       life: 'ニュージーランド南島の、高い山にすむオウム。果物や葉、虫など、いろいろな物を食べる。',
@@ -2526,7 +2527,7 @@ const DATA = {
       trivia: '人や新しい物に興味しんしんで、くちばしで何でも調べる。'
     },
     takahe: {
-      home: 'tussock', egg: true, name: 'タカヘ', sexes: '', baby: '草むらの巣でかえる。ヒナは黒い綿毛におおわれている。', area: 'newzealand', active: 'day', fav: 'grass', eats: ['grass', 'insect'],
+      home: 'tussock', egg: true, name: 'タカヘ', sexes: '', baby: '草むらの巣でかえる。ヒナは黒い綿毛におおわれている。', area: 'newzealand', active: 'day', fav: 'grass', eats: ['grass', 'insect', 'carrot'],
       when: { items: { tallgrass: 3 } },
       hint: '青い羽と赤いくちばし。いなくなったと思われていたんだ', hint2: '草むらを3か所育ててみよう',
       life: 'ニュージーランドの、山の草地などにすむ。草の、やわらかい根もとをおもに食べる。',
@@ -2543,7 +2544,7 @@ const DATA = {
       trivia: 'トカゲとはちがう、恐竜の時代から続くグループの、ただひとつの生き残り。'
     },
     littlepenguin: {
-      home: 'nestbox', egg: true, swim: true, name: 'コガタペンギン', short: 'コガタ\nペンギン', sexes: '', baby: '巣穴や巣箱の中でかえり、親が魚を運んでくる。', area: 'newzealand', active: 'both', fav: 'fish', eats: ['fish'],
+      home: 'nestbox', egg: true, swim: true, name: 'コガタペンギン', short: 'コガタ\nペンギン', sexes: '', baby: '巣穴や巣箱の中でかえり、親が魚を運んでくる。', area: 'newzealand', active: 'both', fav: 'fish', eats: ['fish', 'squid', 'krill'],
       when: { items: { nestbox: 1 }, food: 'fish', night: true },
       hint: '世界でいちばん小さなペンギン。夜におうちへ帰るよ', hint2: '海岸の巣箱を用意して魚を置き、夜に待ってみよう',
       life: 'ニュージーランドとオーストラリアの海岸にすむ。昼は海で小さな魚などをとり、暗くなると巣にもどる。',
@@ -2551,7 +2552,7 @@ const DATA = {
       trivia: '世界でいちばん小さなペンギン。'
     },
     tui: {
-      home: 'treehole', egg: true, name: 'エリマキミツスイ', short: 'エリマキ\nミツスイ', sexes: '', baby: '木の枝の巣でかえり、おもに虫をもらって育つ。', area: 'newzealand', active: 'day', fav: 'nectar', eats: ['nectar', 'berry', 'insect'],
+      home: 'treehole', egg: true, name: 'エリマキミツスイ', short: 'エリマキ\nミツスイ', sexes: '', baby: '木の枝の巣でかえり、おもに虫をもらって育つ。', area: 'newzealand', active: 'day', fav: 'nectar', eats: ['nectar', 'berry', 'insect', 'fig'],
       when: { items: { kowhai: 2 } },
       hint: 'のどの白いかざりがおしゃれでしょ。歌もどうぞ', hint2: 'コーファイの花の木を2本育ててみよう',
       life: 'ニュージーランドの森や町の木にすむ。花の蜜や果物、虫などを食べる。',
@@ -2559,7 +2560,7 @@ const DATA = {
       trivia: '鈴のような音や「カチッ」という音をまぜて、ふくざつな歌を歌う。'
     },
     weta: {
-      home: 'treehole', egg: true, name: 'ジャイアントウェタ', short: 'ジャイアント\nウェタ', sexes: '', baby: '土の中のたまごからかえる。何度も脱皮して、大きくなる。', area: 'newzealand', active: 'night', fav: 'carrot', eats: ['carrot', 'grass', 'berry'],
+      home: 'treehole', egg: true, name: 'ジャイアントウェタ', short: 'ジャイアント\nウェタ', sexes: '', baby: '土の中のたまごからかえる。何度も脱皮して、大きくなる。', area: 'newzealand', active: 'night', fav: 'carrot', eats: ['carrot', 'grass', 'berry', 'apple', 'insect'],
       when: { items: { treehole: 1, fern: 1 }, night: true },
       hint: '見た目はこわいけど、とってもおだやかな虫だよ', hint2: '木のうろを用意してシダを育て、夜に待ってみよう',
       life: 'ニュージーランドの島の森などにすむ、大きな虫。夜に葉などを食べる。',
@@ -2575,7 +2576,7 @@ const DATA = {
       trivia: 'つばさをたたみ、前足のように使って、地面をすばやく歩く。'
     },
     oystercatcher: {
-      home: 'tussock', egg: true, name: 'セグロミヤコドリ', short: 'セグロ\nミヤコドリ', sexes: '', baby: '地面のくぼみの巣でかえる。すぐに歩けるようになり、草や石にまぎれてかくれる。', area: 'newzealand', active: 'day', fav: 'shell', eats: ['shell', 'worm'],
+      home: 'tussock', egg: true, name: 'セグロミヤコドリ', short: 'セグロ\nミヤコドリ', sexes: '', baby: '地面のくぼみの巣でかえる。すぐに歩けるようになり、草や石にまぎれてかくれる。', area: 'newzealand', active: 'day', fav: 'shell', eats: ['shell', 'worm', 'shrimp', 'insect'],
       when: { items: { beach: 1 }, food: 'shell' },
       hint: '長いオレンジのくちばしで、貝をこじ開けるよ', hint2: '砂浜を作って、貝を置いてみよう',
       life: 'ニュージーランドの海岸や川原にすむ。貝やミミズなどを食べる。',
@@ -2884,6 +2885,7 @@ const ENGLISH = {
     musicians: ['Town Musicians', 'A bird on the farm wants to ride on a long-eared back', 'The chicken rides the donkey, and they pretend to be a band.'], neighbors: ['Burrow Neighbours', 'When two kinds that live under the plains are together...', 'They say hello at the burrow door.'], partners: ['Hunting Partners', 'When a good runner and a good digger of the plains are together...', 'Which way today? They run across the plains together.'], turkeydance: ['Fan Dance', 'When there are two or more turkeys...', 'With tails spread wide, they turn right and left.']
   },
   updates: [
+    ['3.5.3', '2026-12-24', ['When you put down food or a toy, the nearest animal reacts and comes over', 'Reviewed what every animal eats. Elephants now eat apples, pandas eat carrots, and more', 'The guide now lists what else each animal eats']],
     ['3.5.2', '2026-12-23', ['Things are put away only while "Put away" is on. Harvest by tapping the food picture', 'Fixed a baby appearing on the map just before it was born', 'In Friends, you can let any number of animals rest at home. Moods are now shown with icons', 'Improved saving to a file on phones. If it can\'t be saved, a save code is made instead', 'The guide keeps showing what an animal needed to visit, even after you meet it', 'Uneaten food can be returned to the bag with "Put away"', 'Easier to press and hold toys, food, plants and homes to move them. Carry to the edge to scroll the map']],
     ['3.5.1', '2026-12-23', ['Fixed the page squares in How to Play, which were almost running off narrow screens', 'Erasing data from Settings now shows a warning panel first', 'After erasing data, the game returns to the title screen']],
     ['3.5.0', '2026-12-23', ["20 new animals and 2 new areas, the Galápagos and New Zealand, for 220 kinds and 22 areas", "Male frigatebirds puff up a red throat pouch, and baby Sally Lightfoot crabs are dark", "6 new moments, 6 new achievements, new music, homes and food"]],
@@ -6469,11 +6471,16 @@ const Music = (() => {
     if (dist(a, { x, y }) < 6) { a.x = x; a.y = y; return rest(a, 'sleep', t); }
     go(a, x, y, 'move', () => rest(a, 'sleep', t));
   }
+  // エサやおもちゃに反応できる動物のうち、いちばん近い1匹。眠っている動物も起きて来る
+  const eats = (a, kind) => D.animals[a.id].eats.includes(kind);
+  const canCome = a => !a.lift && !a.sc && !['held', 'petted', 'scene'].includes(a.st) && a.act !== 'eat' && !(a.play && (a.after || a.done)) && !(nest && nest.id === a.id && a.v !== 'b') && !foods.some(f => f.by === a.key);
+  const nearest = (p, ok = () => true) => Object.values(actors).filter(a => canCome(a) && ok(a)).sort((a, b) => dist(a, p) - dist(b, p))[0];
+  function callFood(f) {
+    const a = nearest(f, b => eats(b, f.kind)); if (!a) return;
+    free(a); a.bye = 0; f.by = a.key; say(a, 'bang'); go(a, f.x + (f.x < a.x ? 13 : -13), f.y, 'run', () => eat(a, f));
+  }
   function think(a) {
     if (a.bye) return rest(a, 'walk', 9);
-    // 近くのエサ
-    const near = foods.filter(f => !f.by && D.animals[a.id].eats.includes(f.kind)).sort((p, q) => dist(p, a) - dist(q, a))[0];
-    if (near) { near.by = a.key; return go(a, near.x + (near.x < a.x ? 13 : -13), near.y, dist(near, a) > 110 ? 'run' : 'move', () => eat(a, near)); }
     const r = Math.random(), mum = formOf(a.key) < 2 && (actors[a.id + ':f'] || actors[a.id]);
     if (mum) {   // 赤ちゃんは、親のそばにいる
       const d = dist(a, mum), side = mum.x > W / 2 ? -1 : 1;
@@ -6672,6 +6679,7 @@ const Music = (() => {
 
   function step(dt) {
     L.advance(S, dt, Object.keys(actors)); crowd(dt); if (nest) stepNest(dt);
+    foods.forEach(f => { const a = actors[f.by]; if (f.by && f.by !== 'hand' && !(a && a.after)) f.by = null; if (!f.by) callFood(f); });   // 来る途中でやめたら、次に近い動物が来る
     foods = foods.filter(f => { if ((f.t += dt) < R.foodSec || f.by) return true; if (L.bagAdd(S, f.kind, 1)) return false; f.t = 0; return true; });   // 食べられなかったエサは、カバンにもどる
     for (const a of Object.values(actors)) {
       a.ft += dt; a.bt -= dt;
@@ -6689,7 +6697,6 @@ const Music = (() => {
         else { a.x += dx / d * v; a.y += dy / d * v / (BOT - TOP); a.dir = Math.abs(dx) > Math.abs(dy) * .8 ? (dx < 0 ? 1 : 2) : dy > 0 ? 0 : 3; }
       } else {
         a.t -= dt;
-        if (a.st === 'idle' && a.t > 1 && foods.some(f => !f.by && D.animals[a.id].eats.includes(f.kind))) a.t = Math.min(a.t, .4);
         if (a.act === 'sleep' && !swims(a) && inWater(a.x, sy(a.y))) { goSleep(a, Math.max(a.t, 6)); continue; }
         if (a.act === 'sleep' && awake(a) && a.t > 2) a.t = 2;
         if (a.t <= 0) { const f = a.done; a.done = null; f ? f() : think(a); }
@@ -6893,7 +6900,7 @@ const Music = (() => {
   const claim = f => { const a = actors[f.by]; f.by = 'hand'; if (a) { free(a); if (a.st === 'move') rest(a, 'walk', 1); } };
   // 実った物の上に出る、エサの絵の吹き出し
   const hitCrop = (px, py) => { const x = px / Z + cam.x, y = py / Z + cam.y; return here().filter(i => { const t = sy(i.y) - Math.min(itemSize(i).sh, 44) - 5; return L.ripe(S, i) && Math.abs(i.x - x) < 12 && y > t - 23 && y < t + 3; }).sort((p, q) => q.y - p.y)[0]; };
-  const free = a => { a.after = a.done = null; a.food = null; foods.forEach(f => { if (f.by === a.key) f.by = null; }); };
+  const free = a => { a.play = false; a.after = a.done = null; a.food = null; foods.forEach(f => { if (f.by === a.key) f.by = null; }); };
   const bars = k => { $('bar').hidden = k !== 'bar'; $('recall').hidden = k !== 'recall'; $('dropz').hidden = k !== 'dropz'; };
   function hold() {
     if (!drag || drag.mode !== 'wait') return;
@@ -7009,7 +7016,7 @@ const Music = (() => {
       if (foods.length >= R.maxFood) { toast(_('エサは5個まで。食べ終わるのを待つか、「回収」でカバンに戻そう', 'Up to 5 foods at a time. Wait until they are eaten, or use "Put away"')); return; }
       const f = { kind, x: p.x, y: p.y, t: 0, by: null }; L.bagUse(S, kind); foods.push(f); SND.put(); hud(); if (tab) fillTray(tab);
       if (a) give(a, f);
-      else Object.values(actors).forEach(b => { if (b.act === 'sleep' && dist(b, f) < 60 && D.animals[b.id].eats.includes(kind)) b.t = Math.min(b.t, .5); });
+      else callFood(f);
       return;
     }
     const it = L.place(S, kind, p.x, p.y);
@@ -7027,11 +7034,9 @@ const Music = (() => {
   // おもちゃを置くか動かすと、近くの動物が遊びに来る
   function invite(it) {
     if (!D.items[it.kind].toy) return;
-    const now = S.t; if (it.used && now - it.used < 20) return;
-    const a = Object.values(actors).filter(b => (b.st === 'idle' || b.st === 'move') && !nest && !b.sc).sort((p, q) => dist(p, it) - dist(q, it))[0];
-    if (!a) return;
-    it.used = now; free(a); say(a, 'bang');
-    go(a, it.x + (it.x < a.x ? 12 : -12), it.y, 'run', () => { rest(a, 'joy', 2.4); a.done = () => { bonded(a, L.play(S, a.key)); rest(a, 'walk', 1.5); }; });
+    const now = S.t, again = it.used && now - it.used < 20, a = nearest(it); if (!a) return;   // すぐ動かし直したときも来るが、なつき度は増えない
+    free(a); a.bye = 0; a.play = true; say(a, 'bang'); if (!again) it.used = now;
+    go(a, it.x + (it.x < a.x ? 12 : -12), it.y, 'run', () => { rest(a, 'joy', 2.4); a.done = () => { a.play = false; again ? say(a, 'note', 2) : bonded(a, L.play(S, a.key)); rest(a, 'walk', 1.5); }; });
   }
 
   // ===== 物の札とお知らせ =====
@@ -7158,7 +7163,7 @@ const Music = (() => {
       const ck = (ok, x) => `<li class="${ok ? 'ok' : ''}">${ok ? '✓' : '・'} ${x}</li>`, M = { fav: () => _(`「${D.foods[A.fav].name}」を収穫したことがある`, `Have harvested: ${D.foods[A.fav].name}`), kinds: q => _(`植物や物を${q.need}種類置く（${q.have}/${q.need}）`, `Place ${q.need} kinds of plants or objects (${q.have}/${q.need})`), tame: q => _(`このエリアの動物を${q.need}種類なつかせる（${q.have}/${q.need}）`, `Tame ${q.need} kinds of animals in this area (${q.have}/${q.need})`) };
       t += '<dl>' + L.hints(S, cur).map((x, i) => row(i ? _('もう少しヒント', 'Another hint') : _('ヒント', 'Hint'), EN ? '“' + x + '”' : '「' + x + '」')).join('') + row(_('来るために必要なこと', 'What it needs to visit'), '<ul class="ck">' + ck(L.hasHome(S, cur), _(`すみか「${D.items[A.home].name}」を置く`, `Place its home: ${D.items[A.home].name}`)) + L.more(S, cur).map(q => ck(q.ok, M[q.k](q))).join('') + ck(false, _('ヒントの条件', 'What the hint says')) + '</ul>') + '</dl>';
     }
-    if (s) t += '<dl>' + row(_('すみか（ゲーム内）', 'Home (in the game)'), D.items[A.home].name) + row(_('好物（ゲーム内）', 'Favourite food (in the game)'), D.foods[A.fav].name) + (st >= 2 && !A.size ? '' : un(2, _('大きさ', 'Size'), A.size, _('なつくと読める', 'Tame it to read this'))) + un(2, _('暮らし', 'Life'), A.life, _('なつくと読める', 'Tame it to read this')) + un(2, _('鳴き声', 'Sound'), A.cry, _('なつくと読める', 'Tame it to read this')) + un(3, _('オスとメス', 'Male and female'), A.sexes || _('ゲームでは、見分けやすいように、メスの色を少し明るくしています。', 'In the game, females are a little brighter so you can tell them apart.'), _('メスを発見すると読める', 'Find the female to read this')) + un(3, _('豆知識', 'Fun fact'), A.trivia, _('メスを発見すると読める', 'Find the female to read this')) + un(4, _('赤ちゃん', 'Baby'), A.baby, _('赤ちゃんを迎えると読める', 'Welcome a baby to read this')) + un(4, _('もっと豆知識', 'Another fun fact'), A.t2, _('赤ちゃんを迎えると読める', 'Welcome a baby to read this')) + un(5, _('とっておきの豆知識', 'Special fun fact'), A.t3, _('赤ちゃんを大人まで育てると読める', 'Raise the baby to an adult to read this')) + '</dl>';
+    if (s) t += '<dl>' + row(_('すみか（ゲーム内）', 'Home (in the game)'), D.items[A.home].name) + row(_('好物（ゲーム内）', 'Favourite food (in the game)'), D.foods[A.fav].name) + (A.eats.length > 1 ? row(_('ほかに食べる物（ゲーム内）', 'Also eats (in the game)'), A.eats.filter(k => k !== A.fav).map(k => D.foods[k].name).join(_('、', ', '))) : '') + (st >= 2 && !A.size ? '' : un(2, _('大きさ', 'Size'), A.size, _('なつくと読める', 'Tame it to read this'))) + un(2, _('暮らし', 'Life'), A.life, _('なつくと読める', 'Tame it to read this')) + un(2, _('鳴き声', 'Sound'), A.cry, _('なつくと読める', 'Tame it to read this')) + un(3, _('オスとメス', 'Male and female'), A.sexes || _('ゲームでは、見分けやすいように、メスの色を少し明るくしています。', 'In the game, females are a little brighter so you can tell them apart.'), _('メスを発見すると読める', 'Find the female to read this')) + un(3, _('豆知識', 'Fun fact'), A.trivia, _('メスを発見すると読める', 'Find the female to read this')) + un(4, _('赤ちゃん', 'Baby'), A.baby, _('赤ちゃんを迎えると読める', 'Welcome a baby to read this')) + un(4, _('もっと豆知識', 'Another fun fact'), A.t2, _('赤ちゃんを迎えると読める', 'Welcome a baby to read this')) + un(5, _('とっておきの豆知識', 'Special fun fact'), A.t3, _('赤ちゃんを大人まで育てると読める', 'Raise the baby to an adult to read this')) + '</dl>';
     if (s && !A.start) t += `<dl id="was">${row(_('来たときの条件', 'What it needed to visit'), `<ul class="ck">${metList(cur).map(x => `<li>・ ${x}</li>`).join('')}</ul>`)}</dl>`;
     else if (s) t += `<dl id="was">${row(_('来たときの条件', 'What it needed to visit'), _(`${D.areas[A.area].name}へ行くと出会える`, `Go to: ${D.areas[A.area].name}`))}</dl>`;
     if (st > 0 && st < 5) t += _('<p class="lock">次の段階へ：', '<p class="lock">Next stage: ') + (st === 1 ? _('なつき度を40にする', 'reach friendship 40') : st === 2 ? _(`すみか（${D.items[A.home].name}）があると、なついてから数分後にメスがやって来る`, `with its home (${D.items[A.home].name}) set up, a female visits a few minutes after it becomes tame`) : st === 3 ? _('オスもメスもなつき度を100にして、赤ちゃんを迎える', 'raise both male and female to friendship 100 and welcome a baby') : _('赤ちゃんの成長度を100にする', "raise the baby's growth to 100")) + '</p>';
