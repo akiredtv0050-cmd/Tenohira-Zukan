@@ -108,6 +108,10 @@ canvas{image-rendering:pixelated;display:block}
 #page{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:14px 16px 24px;display:grid;gap:10px;align-content:start}#page>*{width:100%;max-width:760px;margin:0 auto}
 @media(min-width:700px) and (max-aspect-ratio:11/10){#book{grid-template-rows:auto auto 290px auto minmax(0,1fr)}#list{grid-template-columns:repeat(7,minmax(0,1fr))}#list button{height:92px;font-size:14px}#list canvas{width:56px;height:56px}#page{padding:22px 28px;font-size:18px}}
 @media(min-aspect-ratio:11/10){#book{grid-template:auto auto minmax(0,1fr) auto/clamp(280px,38vw,430px) minmax(0,1fr)}#bFold{grid-column:1;border-bottom:0;border-top:4px solid var(--ink);border-right:4px solid var(--ink)}#book.wide #bBar,#book.wide #listBox,#book.wide #bFold{grid-column:1/-1;border-right:0;border-bottom:0}#book.wide #list{grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}#book .head{grid-column:1/-1}#bBar{border-right:4px solid var(--ink)}#listBox{grid-column:1;border-bottom:0;border-right:4px solid var(--ink)}#page{grid-column:2;grid-row:2/5}#list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#faces{display:grid;gap:8px}#faces h3,#facem h3{margin:0;font-size:19px;line-height:1.3;color:var(--ink)}#faces .src{margin:0}.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.fgrid button{position:relative;border:3px solid var(--ink);background:#fff;padding:0;display:grid;grid-template-rows:auto 1fr;font-size:14px;line-height:1.2;text-align:center;min-width:0}.fgrid button>span:nth-child(2){padding:5px 2px;align-self:center;word-break:auto-phrase;text-wrap:balance}.fgrid b{position:absolute;left:0;top:0;background:var(--sun);border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);font-weight:400;font-size:13px;padding:0 5px}.fp{display:block;aspect-ratio:1;background:#a9cb7b;border-bottom:3px solid var(--ink);overflow:hidden}.fp>*,#fvPic>*{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:480px) and (max-aspect-ratio:11/10){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid button{font-size:16px}}
+#facem{z-index:6}#facem .head h2{font-size:20px;line-height:1.25;min-width:0}#fvN{margin-left:auto;margin-right:10px}#fvPic{height:min(340px,46vh);background:#a9cb7b;border:3px solid var(--ink);overflow:hidden}#fvD{margin:2px 0 0}#facem .row{flex-wrap:nowrap}#facem .row .btn{padding-left:4px;padding-right:4px;min-width:0}
+@media(max-height:480px){#facem .in{grid-template-columns:auto minmax(0,1fr);align-items:center}#facem #fvPic{height:calc(100vh - 130px);width:calc(100vh - 130px);grid-row:1/3}}
 #pic{display:flex;gap:14px;align-items:center}
 #pic canvas{width:128px;height:128px;background:#a9cb7b;border:3px solid var(--ink);flex:none}
 #page dl{margin:0 auto;display:grid;gap:6px}#page dt{color:var(--leaf);font-size:14px;line-height:1.3}#page dd{margin:0}
@@ -138,6 +142,11 @@ textarea{font:16px/1.4 monospace;width:100%;height:64px;border:3px solid var(--i
   <button id="bFold" aria-controls="page"></button>
   <article id="page"></article>
 </section>
+<section class="modal" id="facem" role="dialog" aria-modal="true" aria-labelledby="hFv" hidden><div class="sheet" style="max-width:480px">
+  <div class="head"><h2 id="hFv"></h2><span id="fvN"></span><button class="btn" id="fvClose">とじる</button></div>
+  <div class="in"><div id="fvPic" role="img"></div><div><h3 id="fvT"></h3><p id="fvD"></p></div>
+  <div class="row"><button class="btn" id="fvPrev" style="flex:1">まえへ</button><button class="btn main" id="fvNext" style="flex:1">つぎへ</button></div></div>
+</div></section>
 <section class="modal full" id="map" role="dialog" aria-modal="true" aria-labelledby="hMap" hidden>
   <div class="head"><h2 id="hMap">世界地図</h2><button class="btn" data-close>とじる</button></div>
   <div id="mapBox"><div id="mapFit"><canvas id="wmap" width="800" height="430" role="img" aria-label="森、草原、水辺、雪原、里山、牧場、大平原、砂漠、高山、ジャングル、アマゾン、オセアニア、海、南極、ステップ、アフリカの森、マダガスカル、地下の世界、マングローブ、深海、ガラパゴス、ニュージーランド、ひろばのある世界地図"></canvas><div id="pins"></div></div></div><p id="mapPan" hidden>2本の指でひろげると、大きくなります</p><div id="mapZoom"><button class="btn" id="zIn" aria-label="地図を大きくする">＋</button><button class="btn" id="zOut" aria-label="地図を小さくする">－</button></div>
@@ -333,7 +342,7 @@ textarea{font:16px/1.4 monospace;width:100%;height:64px;border:3px solid var(--i
 <script>
 // ===== データ：動物・道具・条件・数値（種類を足すときはここに書く） =====
 const DATA = {
-  version: '3.6.1',
+  version: '3.6.2',
   // 遊び方の分け方。pages の名前は main.js の HELP_ID と同じ
   help: [
     { id: 'touch', name: '動物とふれあう', en: 'Being with animals', pages: ['pet', 'look', 'mood', 'carry'] },
@@ -342,6 +351,7 @@ const DATA = {
     { id: 'family', name: '家族とひろば', en: 'Families and the Plaza', pages: ['family', 'name', 'plaza'] },
     { id: 'daily', name: '毎日の楽しみ', en: 'Daily fun', pages: ['wish', 'gift', 'photo'] }],
   updates: [
+    ['3.6.2', '2026-12-26', ['図鑑に「気持ちごとの姿」を追加。4つの気持ちの画像を、大人と、赤ちゃん・子どもに分けて見られる。たたくと大きくなる']],
     ['3.6.1', '2026-12-26', ['動物の顔の画像を、自分の画像に差し替えられるように（大人と、赤ちゃん・子どもで、気持ちごとに4枚ずつ。GitHub に置いた版だけ）', '動物の後ろの背景と、マップ全体の背景も、エリアごとに差し替えられるように', '地図を開くときと、エリアを移るときの重さを軽くした', '遊び方は、初めての場面で1枚ずつ出るように。メニューの「遊び方」は、5つの分野に分けた']],
     ['3.6.0', '2026-12-26', ['「今日のおねがい」を追加。動物からのお願いが毎日3つ届き、かなえるとおくりものがもらえる。休んだ日があっても、お願いはなくならない', '「おくりもの」を追加。動物ごとに1つ、全部で220種類。仲良しの動物が、ときどき持って来る。気に入った物は棚にかざれる', '「写真とアルバム」を追加。下の画面のカメラで撮って、60枚まで残せる。24のお題つき', 'なついた動物と赤ちゃんに、名前をつけられるように', 'ひろばの「模様替え」を追加。地面、さく、かざり、明かりを選べる。お願いやおくりもの、写真のお題を進めると種類が増える', '実績を11個追加', 'ファイルに保存すると、アルバムの写真も一緒に残るように']],
     ['3.5.4', '2026-12-25', ['図鑑の説明を隠して、動物の一覧を画面いっぱいに広げられるように']],
@@ -2963,6 +2973,7 @@ const ENGLISH = {
     musicians: ['Town Musicians', 'A bird on the farm wants to ride on a long-eared back', 'The chicken rides the donkey, and they pretend to be a band.'], neighbors: ['Burrow Neighbours', 'When two kinds that live under the plains are together...', 'They say hello at the burrow door.'], partners: ['Hunting Partners', 'When a good runner and a good digger of the plains are together...', 'Which way today? They run across the plains together.'], turkeydance: ['Fan Dance', 'When there are two or more turkeys...', 'With tails spread wide, they turn right and left.']
   },
   updates: [
+    ['3.6.2', '2026-12-26', ['The guide now shows how each animal looks in its four moods, for adults and for babies and young. Tap a picture to enlarge it']],
     ['3.6.1', '2026-12-26', ['You can now replace the animal face pictures with your own (four moods each for adults and for babies and young; only in the version on your own website)', 'You can also replace the background behind the animal and the whole map for each area', 'Opening the map and moving between areas is much lighter', 'How to Play now appears one page at a time when you first need it, and the menu version is sorted into five topics']],
     ['3.6.0', '2026-12-26', ['Today\'s Wishes: animals make three wishes a day, and you get a present for each one you grant. Wishes wait for you if you take a day off', 'Presents: one for each animal, 220 in all. Best friends sometimes bring you one. Put your favourites on the shelf', 'Photos and album: take photos with the camera on the lower screen and keep up to 60, with 24 themes', 'You can name tame animals and babies', 'Redecorate the Plaza: choose the ground, fence, centrepiece and lights. Wishes, presents and photo themes unlock more', '11 new achievements', 'Saving to a file now includes your album']],
     ['3.5.4', '2026-12-25', ['You can now hide the details in the guide to see many more animals at once']],
@@ -6434,6 +6445,30 @@ const Music = (() => {
   }
   // 動物の顔：大人（オスとメス）と、赤ちゃん・子どもで、フォルダを分ける
   function facePic(key) { const r = L.rec(S, key), dir = L.kind(key) === 'b' && r.form < 2 ? 'face_child' : 'face_adult', at = f => `${dir}/${L.sp(key)}/${f}`, now = pic(at(L.feeling(r))); if (now !== undefined) ['happy', 'calm', 'hungry', 'lonely'].forEach(f => pic(at(f))); return now; }
+  // 図鑑の「気持ちごとの姿」。画像があれば画像、なければ内蔵の絵に、気持ちのアイコンをそえる
+  const FEELS = ['happy', 'calm', 'hungry', 'lonely']; let faceTab = '', faceBig = -1, faceV = -1, faceFrom = null;
+  const FEEL_WHY = () => ({ happy: _('なでたり、エサをあげたりして、よく世話をしているとき。', 'When you pet it and feed it often.'), calm: _('いつもの、おだやかな気持ち。', 'Its usual, peaceful mood.'), hungry: _(`おなかがすいたとき。好物は「${D.foods[D.animals[cur].fav].name}」。`, `When it is hungry. Favourite food: ${D.foods[D.animals[cur].fav].name}.`), lonely: _('しばらく世話をしていないとき。なでてあげよう。', 'When you have left it alone for a while. Try petting it.') });
+  const facePath = f => `face_${faceTab}/${cur}/${f}`;
+  function faceEl(f) {
+    const i = pic(facePath(f)); if (i) { const q = document.createElement('img'); q.src = i.src; q.alt = ''; return q; }
+    const kid = faceTab === 'child', sp = Sprites.get(kid ? cur + (S.animals[cur].baby.form ? ':c' : ':b') : bookV === 'f' || bookV === 'b' && S.animals[cur].baby.sex === 'f' ? cur + ':f' : cur, f === 'happy' ? 'joy' : 'walk', 0, 0), ic = emo(cur, f), c = document.createElement('canvas'), n = Math.max(sp.width, sp.height) + 8, g = (c.width = c.height = n, c.getContext('2d'));
+    g.drawImage(sp, (n - sp.width) / 2 | 0, n - sp.height); g.drawImage(ic, n - ic.width - 1, 1); return c;
+  }
+  function fillFaces() {
+    const box = $('faces'); if (!box) return; faceV = imgV; const a = S.animals[cur], kidOk = a.baby.found; if (faceTab === 'child' && !kidOk) faceTab = 'adult';
+    const r = L.rec(S, cur + (bookV === 'm' ? '' : ':' + bookV)), mine = bookV === 'b' && r.form < 2 ? 'child' : 'adult', had = document.activeElement && box.contains(document.activeElement) ? document.activeElement.dataset : null, FN = FEEL();
+    const tab = (k, t, ok) => { const b = el2('button', '', t); b.dataset.ft = k; b.disabled = !ok; b.setAttribute('aria-pressed', faceTab === k); b.onclick = () => { audio(); SND.pick(); faceTab = k; fillFaces(); }; return b; };
+    const back = backOf(D.animals[cur].area, D.animals[cur].area === 'sea' ? '#7fc6dc' : SC[D.animals[cur].area] && SC[D.animals[cur].area].pic || '');
+    box.replaceChildren(el2('h3', '', _('気持ちごとの姿', 'How it looks in each mood')), el2('div', 'fam', tab('adult', _('大人', 'Adult'), true), tab('child', _('赤ちゃん・子ども', 'Baby and young'), kidOk)), ...(kidOk ? [] : [el2('p', 'src', _('赤ちゃんを迎えると、赤ちゃん・子どもの姿も見られます。', 'Welcome a baby to see the baby and young pictures too.'))]),
+      el2('div', 'fgrid', ...FEELS.map((f, i) => { const p = el2('span', 'fp', faceEl(f)); p.style.background = back; const now = mine === faceTab && L.feeling(r) === f, b = el2('button', '', p, el2('span', '', FN[f]), ...(now ? [el2('b', '', _('いま', 'Now'))] : [])); b.dataset.face = f; b.setAttribute('aria-label', _(`${FN[f]}${now ? '（いま）' : ''}。大きく見る`, `${FN[f]}${now ? ' (now)' : ''}. View larger`)); b.onclick = () => { audio(); SND.pick(); faceFrom = f; showFace(i); }; return b; })));
+    if (had) { const q = box.querySelector(had.ft ? `[data-ft=${had.ft}]` : `[data-face=${had.face}]`); if (q) q.focus({ preventScroll: true }); }
+    if (faceBig >= 0) showFace(faceBig);
+  }
+  function showFace(i) {
+    const f = FEELS[i], q = $('fvPic'), was = faceBig; faceBig = i; $('hFv').textContent = `${D.animals[cur].name}${_('（', ' (')}${faceTab === 'child' ? _('赤ちゃん・子ども', 'baby and young') : _('大人', 'adult')}${_('）', ')')}`; q.replaceChildren(faceEl(f)); q.style.background = $('faces').querySelector('.fp').style.background; q.setAttribute('aria-label', FEEL()[f]);
+    $('fvT').textContent = FEEL()[f]; $('fvD').textContent = FEEL_WHY()[f]; $('fvN').textContent = `${i + 1}/4`; $('facem').hidden = false; if (was < 0) $('fvNext').focus({ preventScroll: true });
+  }
+  function closeFace() { faceBig = -1; $('facem').hidden = true; const b = $('faces') && $('faces').querySelector(`[data-face=${faceFrom}]`); if (b) b.focus({ preventScroll: true }); }
   const placePic = area => seasonPic('place', area, season());
   // 動物の後ろの背景。画像があれば、枠いっぱいに広げる
   const backOf = (area, plain1) => { const i = IMG && placePic(area); return i ? `url("${i.src}") center/cover no-repeat` : plain1; };
@@ -7231,7 +7266,7 @@ const Music = (() => {
   cv.addEventListener('contextmenu', e => e.preventDefault());
   cv.addEventListener('wheel', e => { look = null; cam.x += e.deltaX / Z; cam.y += e.deltaY / Z; clampCam(); }, { passive: true });
   addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !$('wipe').hidden) $('wipeNo').click(); else if (e.key === 'Escape' && tipId) closeTip(); else if (e.key === 'Escape') { closeAll(); closeTray(); $('card').hidden = true; if (recall) setRecall(false); if (photo) setPhoto(false); if (!$('namem').hidden) closeName(); }
+    if (e.key === 'Escape' && !$('wipe').hidden) $('wipeNo').click(); else if (e.key === 'Escape' && tipId) closeTip(); else if (e.key === 'Escape' && faceBig >= 0) closeFace(); else if (e.key === 'Escape') { closeAll(); closeTray(); $('card').hidden = true; if (recall) setRecall(false); if (photo) setPhoto(false); if (!$('namem').hidden) closeName(); }
     const v = { ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16] }[e.key];
     if (v && !/TEXTAREA|INPUT/.test(e.target.tagName) && !openModal()) { look = null; cam.x += v[0]; cam.y += v[1]; clampCam(); }
   });
@@ -7363,6 +7398,7 @@ const Music = (() => {
     const c = $('list').querySelector('[aria-current=true]'), l = $('listBox'); if (!c) return;
     if (c.offsetTop < l.scrollTop || c.offsetTop + c.offsetHeight > l.scrollTop + l.clientHeight) l.scrollTop = Math.max(0, c.offsetTop - l.clientHeight / 2 + c.offsetHeight / 2);
   }
+  $('fvClose').onclick = () => { audio(); closeFace(); }; $('fvPrev').onclick = () => { audio(); SND.pick(); showFace((faceBig + 3) % 4); }; $('fvNext').onclick = () => { audio(); SND.pick(); showFace((faceBig + 1) % 4); };
   $('bFold').onclick = () => { audio(); SND.pick(); setFold(!$('book').classList.contains('wide'), true); };
   function filterBook() {
     const q = plain($('bFind').value), ids = bookIds(q); $('bClear').hidden = !$('bFind').value; $('listBox').scrollTop = 0;
@@ -7414,6 +7450,7 @@ const Music = (() => {
     else t += `<p>${lk ? _('まだ行けないエリアの動物', "Lives in an area you can't visit yet") : _('まだ出会っていない', 'Not met yet')}</p>`;
     t += `</div></div><div class="lad" role="img" aria-label="${BST()[st]}">${[1, 2, 3, 4, 5].map(n => `<span class="${n <= st ? 'on' : ''}${n === st ? ' now' : ''}"><canvas data-bd="${n}"></canvas>${BST()[n]}</span>`).join('')}</div>`;
     if (s && bookV === 'b') t += _(`<div class="row"><span>見た目</span><div class="fam" style="flex:1">${FORM().map((n, i) => `<button data-form="${i}" aria-pressed="${va.form === i}"${i > L.maxForm(va) ? ' disabled' : ''}>${n}</button>`).join('')}</div></div><p class="lock">なでたりエサをあげたりすると育ちます。成長度50で子ども、100で大人の姿を選べます。</p>`, `<div class="row"><span>Look</span><div class="fam" style="flex:1">${FORM().map((n, i) => `<button data-form="${i}" aria-pressed="${va.form === i}"${i > L.maxForm(va) ? ' disabled' : ''}>${n}</button>`).join('')}</div></div><p class="lock">It grows when you pet and feed it. You can choose the young form at growth 50 and the adult form at 100.</p>`);
+    if (s) t += '<section id="faces"></section>';
     if (!s && lk) t += _('<p class="lock">新しい場所が開くと、ここにヒントが出ます。</p>', '<p class="lock">Hints will appear here when a new place opens.</p>');
     else if (!s && A.start) t += _(`<p class="lock">${D.areas[A.area].name}へ行くと出会えます。</p>`, `<p class="lock">You can meet it by going to: ${D.areas[A.area].name}</p>`);
     else if (!s) {
@@ -7428,6 +7465,7 @@ const Music = (() => {
     if (s === 2) t += _('<p class="lock">なつき度が100になると、すべての動きが見られます。</p>', '<p class="lock">At friendship 100 you can see all its moves.</p>');
     if (s === 3) t += '<div class="acts">' + [['walk', SWIM.includes(cur) ? _('泳ぐ', 'Swim') : _('歩く', 'Walk')], ['run', SWIM.includes(cur) ? _('速く泳ぐ', 'Swim fast') : cur === 'octopus' || cur === 'seaotter' ? _('泳ぐ', 'Swim') : Sprites.flies(cur) ? _('飛ぶ', 'Fly') : _('走る', 'Run')], ['cry', _('鳴く', 'Call')], ['eat', _('食べる', 'Eat')], ['sleep', _('眠る', 'Sleep')], ['joy', _('喜ぶ', 'Happy')], ['held', _('つままれる', 'Held')]].map(([k, n]) => `<button class="btn${k === showAct ? ' main' : ''}" data-act="${k}">${n}</button>`).join('') + '</div>';
     $('page').innerHTML = t; { const k = A.area === 'sea' ? '#7fc6dc' : SC[A.area] && SC[A.area].pic; if (s) $('page').querySelector('#pic canvas').style.background = backOf(A.area, k || ''); }
+    faceTab = bookV === 'b' && va.form < 2 ? 'child' : 'adult'; fillFaces();
     $('page').querySelectorAll('[data-bd]').forEach(c => put(c, Sprites.badge(+c.dataset.bd)));
     if ($('bNm')) $('bNm').onclick = () => { audio(); openName(cur + (bookV === 'm' ? '' : ':' + bookV)); };
     if ($('bCry')) $('bCry').onclick = () => { audio(); cry(cur + (bookV === 'm' ? '' : ':' + bookV)); };
@@ -7436,7 +7474,7 @@ const Music = (() => {
     $('page').querySelectorAll('[data-act]').forEach(b => b.onclick = () => { showAct = b.dataset.act; $('page').querySelectorAll('[data-act]').forEach(q => q.classList.toggle('main', q === b)); });
   }
   function bookPic(t) {
-    if ($('book').hidden) return; const c = $('pic') && $('pic').querySelector('canvas'); if (!c) return; if (IMG && L.rec(S, cur).found && imgs['place/' + D.animals[cur].area] !== null) { const b = backOf(D.animals[cur].area, ''); if (b && c.dataset.b !== b) { c.dataset.b = b; c.style.background = b; } }
+    if ($('book').hidden) return; if (IMG && faceV !== imgV) fillFaces(); const c = $('pic') && $('pic').querySelector('canvas'); if (!c) return; if (IMG && L.rec(S, cur).found && imgs['place/' + D.animals[cur].area] !== null) { const b = backOf(D.animals[cur].area, ''); if (b && c.dataset.b !== b) { c.dataset.b = b; c.style.background = b; } }
     const s = L.stage(S.animals[cur]), f = calm ? 0 : (t / 170 | 0) % 4;
     put(c, s ? Sprites.get(skin(cur + (bookV === 'm' ? '' : ':' + bookV)), showAct, showAct === 'walk' || showAct === 'run' || showAct === 'cry' ? 1 : 0, f) : areaKnown(D.animals[cur].area) ? Sprites.silhouette(cur) : Sprites.icon('lock'));
   }
