@@ -73,14 +73,15 @@ canvas{image-rendering:pixelated;display:block}
 <main id="game">
   <section id="up" aria-label="上の画面">
     <div class="tools"><button class="btn" id="bBook">図鑑 <span id="num"></span></button><button class="btn" id="bMap">地図</button><button class="btn" id="bRest">ひとやすみ</button><button class="btn" id="bMenu">メニュー</button></div>
-    <div class="mid"><div id="mapv"><div id="sign"></div><canvas id="mini" width="360" height="260" role="img" aria-label="エリア全体の地図。ふれた場所へ下の画面が動く"></canvas><button class="btn" id="bPals">なかま</button></div>
-    <div id="detail" hidden><div id="dPicBox"><canvas id="dPic" width="32" height="32" role="img" aria-label="選んだ動物"></canvas></div><div id="dInfo"><div class="dr"><span id="dName"></span><span id="dSex"></span></div><div class="dr"><canvas id="dIcon"></canvas><span id="dFeel"></span></div><div><span id="dStage"></span>　<span id="dLab"></span> <span id="dNum"></span></div><div class="meter"><i id="dBar"></i></div><button class="btn main" id="bPair" hidden>赤ちゃんを迎える</button></div></div></div>
+    <div class="mid"><div id="mapv"><div id="sign"></div><canvas id="mini" width="360" height="260" role="img" aria-label="エリア全体の地図。ふれた場所へ下の画面が動く"></canvas><button class="btn" id="bWish">おねがい</button><button class="btn" id="bPals">なかま</button></div>
+    <div id="detail" hidden><div id="dPicBox"><canvas id="dPic" width="32" height="32" role="img" aria-label="選んだ動物"></canvas></div><div id="dInfo"><div class="dr"><span id="dName"></span><span id="dSex"></span><button class="btn" id="bName" aria-label="名前をつける" hidden></button></div><div class="dr"><canvas id="dIcon"></canvas><span id="dFeel"></span></div><div><span id="dStage"></span>　<span id="dLab"></span> <span id="dNum"></span></div><div class="meter"><i id="dBar"></i></div><button class="btn main" id="bPair" hidden>赤ちゃんを迎える</button></div></div></div>
   </section>
   <button id="hinge"><span id="gTxt"></span></button>
   <section id="low" aria-label="下の画面">
-    <div id="stage"><canvas id="scene" role="application" aria-label="遊ぶ場所。動物をこするとなでる、長押しでつまみ上げる"></canvas><div id="card" hidden></div><div id="toast" role="status" hidden></div><div id="achv" role="status" hidden><canvas id="achI"></canvas><span>実績達成！<b id="achvT"></b></span></div></div>
+    <div id="stage"><canvas id="scene" role="application" aria-label="遊ぶ場所。動物をこするとなでる、長押しでつまみ上げる"></canvas><div id="card" hidden></div><button id="bCam" aria-label="写真を撮る"></button><button id="bDeco" hidden><span>模様替え</span></button><div id="flash" hidden></div><div id="print" hidden></div><div id="toast" role="status" hidden></div><div id="achv" role="status" hidden><canvas id="achI"></canvas><span>実績達成！<b id="achvT"></b></span></div></div>
     <nav class="bar" id="bar" aria-label="道具"><button class="btn" data-tab="food" id="tabFood" aria-expanded="false">カバン</button><button class="btn" data-tab="plant" aria-expanded="false">植物・物</button><button class="btn" data-tab="home" aria-expanded="false">すみか</button><button class="btn" data-tab="toy" aria-expanded="false">おもちゃ</button><button class="btn" id="bRecall">回収</button></nav>
     <div class="bar" id="recall" hidden><span>回収する物をたたいてね</span><button class="btn" id="bRecallEnd">終わる</button></div>
+    <div class="bar" id="shootb" hidden><span id="shotN"></span><button class="btn main" id="bShot">撮る</button><button class="btn" id="bShotEnd">終わる</button></div>
     <div class="bar" id="dropz" hidden>置きたい場所で指をはなすと、動かせます</div>
     <div id="tray" hidden></div>
   </section>
@@ -91,7 +92,8 @@ canvas{image-rendering:pixelated;display:block}
 .head{display:flex;align-items:center;gap:12px;background:var(--leaf);color:#fff8e4;padding:6px 6px 6px 16px}.head h2{flex:1}
 .in{padding:12px 14px;overflow:auto;display:grid;gap:12px;touch-action:pan-y}
 /* 図鑑：専用の画面。一覧と説明の大きさは、中身が変わっても変わらない */
-#book{padding:0;background:var(--paper);place-items:stretch;grid-template:auto auto 178px minmax(0,1fr)/minmax(0,1fr)}
+#book{padding:0;background:var(--paper);place-items:stretch;grid-template:auto auto 178px auto minmax(0,1fr)/minmax(0,1fr)}
+#bFold{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;border:0;border-bottom:4px solid var(--ink);background:var(--sun);color:var(--ink);font-size:16px;padding:0 10px}#book.wide{grid-template-rows:auto auto minmax(0,1fr) auto}#book.wide #page{display:none}#book.wide #listBox{border-bottom:4px solid var(--ink)}#book.wide #bFold{border-bottom:0}
 #bBar{display:grid;grid-template-columns:160px minmax(0,1fr);gap:8px;padding:8px 10px;background:var(--leaf)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .sel{position:relative;display:block}.sel::after{content:'▼';position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;pointer-events:none}
@@ -103,8 +105,8 @@ canvas{image-rendering:pixelated;display:block}
 #list button[aria-current=true]{border-color:var(--ink);background:#fff;box-shadow:inset 0 0 0 2px var(--sun)}
 #list .long{letter-spacing:-1.4px}#pic h2{word-break:keep-all;overflow-wrap:anywhere}#pic h2.long{font-size:21px;letter-spacing:-.5px}#list canvas{width:44px;height:44px}#noHit{padding:14px 4px}#againRow{padding-top:10px}
 #page{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:14px 16px 24px;display:grid;gap:10px;align-content:start}#page>*{width:100%;max-width:760px;margin:0 auto}
-@media(min-width:700px) and (max-aspect-ratio:11/10){#book{grid-template-rows:auto auto 290px minmax(0,1fr)}#list{grid-template-columns:repeat(7,minmax(0,1fr))}#list button{height:92px;font-size:14px}#list canvas{width:56px;height:56px}#page{padding:22px 28px;font-size:18px}}
-@media(min-aspect-ratio:11/10){#book{grid-template:auto auto minmax(0,1fr)/clamp(280px,38vw,430px) minmax(0,1fr)}#book .head{grid-column:1/-1}#bBar{border-right:4px solid var(--ink)}#listBox{grid-column:1;border-bottom:0;border-right:4px solid var(--ink)}#page{grid-column:2;grid-row:2/4}#list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:700px) and (max-aspect-ratio:11/10){#book{grid-template-rows:auto auto 290px auto minmax(0,1fr)}#list{grid-template-columns:repeat(7,minmax(0,1fr))}#list button{height:92px;font-size:14px}#list canvas{width:56px;height:56px}#page{padding:22px 28px;font-size:18px}}
+@media(min-aspect-ratio:11/10){#book{grid-template:auto auto minmax(0,1fr) auto/clamp(280px,38vw,430px) minmax(0,1fr)}#bFold{grid-column:1;border-bottom:0;border-top:4px solid var(--ink);border-right:4px solid var(--ink)}#book.wide #bBar,#book.wide #listBox,#book.wide #bFold{grid-column:1/-1;border-right:0;border-bottom:0}#book.wide #list{grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}#book .head{grid-column:1/-1}#bBar{border-right:4px solid var(--ink)}#listBox{grid-column:1;border-bottom:0;border-right:4px solid var(--ink)}#page{grid-column:2;grid-row:2/5}#list{grid-template-columns:repeat(4,minmax(0,1fr))}}
 #pic{display:flex;gap:14px;align-items:center}
 #pic canvas{width:128px;height:128px;background:#a9cb7b;border:3px solid var(--ink);flex:none}
 #page dl{margin:0 auto;display:grid;gap:6px}#page dt{color:var(--leaf);font-size:14px;line-height:1.3}#page dd{margin:0}
@@ -132,6 +134,7 @@ textarea{font:16px/1.4 monospace;width:100%;height:64px;border:3px solid var(--i
   <div class="head"><h2 id="hBook">図鑑</h2><button class="btn" data-close>とじる</button></div>
   <div id="bBar"><label class="sel"><span class="vh">エリア</span><select id="bArea"></select></label><div class="find"><input id="bFind" type="search" placeholder="さがす" aria-label="図鑑を検索" autocomplete="off" spellcheck="false" enterkeyhint="search"><button id="bClear" aria-label="検索を消す" hidden>×</button></div><div id="bSt" role="group" aria-label="段階でしぼりこむ"></div></div>
   <div id="listBox"><div id="list"></div><p id="noHit" role="status" hidden></p><div class="row" id="againRow"><span id="famNum"></span><button class="btn main" id="bAgain" hidden>図鑑完成のお祝い</button><button class="btn main" id="bAgain2" hidden>家族のお祝い</button></div></div>
+  <button id="bFold" aria-controls="page"></button>
   <article id="page"></article>
 </section>
 <section class="modal full" id="map" role="dialog" aria-modal="true" aria-labelledby="hMap" hidden>
@@ -153,7 +156,7 @@ textarea{font:16px/1.4 monospace;width:100%;height:64px;border:3px solid var(--i
   <h2 id="hMenu">メインメニュー</h2>
   <div id="mStat"><span><canvas id="iTime"></canvas>プレイ時間 <b id="mTime"></b></span><span><canvas id="iDay"></canvas><b id="mDay"></b></span></div>
   <button id="mGo"></button>
-  <div id="mGrid"><button id="bBook2"><span>図鑑</span><small></small></button><button id="bScenes"><span>しぐさ集</span><small></small></button><button id="bAch"><span>実績</span><small></small></button><button id="bBag"><span>カバン</span><small></small></button><button id="bHelp"><span>遊び方</span></button><button id="bTitle"><span>タイトルへ</span></button></div>
+  <div id="mGrid"><button id="bBook2"><span>図鑑</span><small></small></button><button id="bWish2"><span>おねがい</span><small></small></button><button id="bGift2"><span>おくりもの</span><small></small></button><button id="bAlb2"><span>アルバム</span><small></small></button><button id="bScenes"><span>しぐさ集</span><small></small></button><button id="bAch"><span>実績</span><small></small></button><button id="bBag"><span>カバン</span><small></small></button><button id="bHelp"><span>遊び方</span></button><button id="bTitle"><span>タイトルへ</span></button></div>
 </section>
 <section class="modal" id="bagm" role="dialog" aria-modal="true" aria-labelledby="hBag" hidden><div class="sheet" style="max-width:560px">
   <div class="head"><h2 id="hBag">カバン</h2><span id="bagLv"></span><button class="btn" data-close>とじる</button></div>
@@ -237,7 +240,7 @@ textarea{font:16px/1.4 monospace;width:100%;height:64px;border:3px solid var(--i
 #menu>#bSet{position:absolute!important;right:10px;top:10px;width:50px;height:50px;padding:0;border:3px solid var(--ink);background:var(--paper);display:grid;place-items:center;z-index:1}#bSet canvas{width:32px;height:32px}
 .en #list button{white-space:normal;font-size:11px}.en #mGrid button{font-size:16px}.en #tray .tool{font-size:12px}.en .btn{white-space:normal;line-height:1.15}.en .lad span{font-size:11px}
 #helpS{max-width:560px}#hBody{overflow:auto;touch-action:pan-y}#hcv{width:100%;height:auto;image-rendering:auto;border-bottom:4px solid var(--ink)}#hTxt{padding:14px 18px 6px;min-height:150px}#hpT{font-size:24px;line-height:1.25;color:var(--ink);margin-bottom:6px}
-#dots{display:flex;justify-content:center;padding:4px 14px}@media(max-width:560px){#dots{display:grid;grid-template-columns:repeat(7,36px)}}#dots button{width:30px;height:32px;border:0;background:none;padding:0;display:grid;place-items:center}#dots button::before{content:'';width:12px;height:12px;border:3px solid var(--ink);background:#fff}#dots button[aria-current=true]::before{background:var(--sun);width:16px;height:16px}
+#dots{display:flex;justify-content:center;padding:4px 14px}@media(max-width:560px){#dots{display:grid;grid-template-columns:repeat(9,minmax(0,34px))}#dots button{width:100%!important;height:28px!important}}@media(max-width:560px) and (max-height:660px){#hcv{height:150px!important;width:100%;object-fit:contain;background:var(--leaf)}}#dots button{width:30px;height:32px;border:0;background:none;padding:0;display:grid;place-items:center}#dots button::before{content:'';width:12px;height:12px;border:3px solid var(--ink);background:#fff}#dots button[aria-current=true]::before{background:var(--sun);width:16px;height:16px}
 #hNav{padding:4px 14px 14px}#hNav .btn{flex:1}#hpPrev:disabled{opacity:.4}
 @media(max-height:520px) and (min-aspect-ratio:11/10){#helpS{max-width:none}#hBody{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);align-items:center}#hcv{border:0}#hTxt{min-height:0}#hNav{padding-bottom:8px}}
 /* メインメニュー */
@@ -272,6 +275,41 @@ textarea{font:16px/1.4 monospace;width:100%;height:64px;border:3px solid var(--i
 #tbtn .btn{min-width:220px;font-size:20px;min-height:54px}
 #tstat,#ver{color:var(--ink);background:var(--paper);padding:0 10px;font-size:14px}
 </style>
+<style>
+#wishm .in,#giftm .in,#albm .in,#decom .in,#namem .in{grid-auto-rows:max-content}.wrap{flex-wrap:wrap}#bPals,#bWish{grid-area:2/2}#bWish{align-self:start;min-height:52px;min-width:50px;padding:3px;font-size:12px;line-height:1.2;display:grid;justify-items:center;align-content:center;gap:2px}#bWish canvas{width:24px;height:24px}#bWish.ready,#bWish2.ready{background:var(--sun)!important}
+#bCam,#bDeco{position:absolute;bottom:8px;min-height:48px;background:var(--paper);border:3px solid var(--ink);display:flex;align-items:center;gap:6px;padding:4px 9px;box-shadow:inset 0 -4px 0 var(--paper2)}#bCam{right:8px}#bDeco{left:8px}#bCam canvas{width:34px;height:26px}#bDeco canvas{width:26px;height:26px}#low:has(#tray:not([hidden])) :is(#bCam,#bDeco){display:none}
+#shootb .btn{min-width:84px}#bShot{font-size:18px}#shotN{font-size:14px;white-space:nowrap}#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}#flash.go{animation:fl .35s}@keyframes fl{0%{opacity:.9}100%{opacity:0}}#print{position:absolute;right:10px;bottom:10px;background:#fff;border:3px solid var(--ink);padding:5px 5px 14px;pointer-events:none;opacity:0}#print canvas{width:112px;display:block}#print.go{animation:pr 2s}@keyframes pr{0%{opacity:0;transform:translateY(24px) rotate(5deg)}15%,80%{opacity:1;transform:rotate(3deg)}100%{opacity:0;transform:rotate(3deg)}}
+#gotg{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);z-index:8;background:var(--sun);border:4px solid var(--ink);padding:12px 20px;display:flex;gap:14px;align-items:center;pointer-events:none;width:max-content;max-width:92%;font-size:15px;line-height:1.35}#gotg canvas{width:76px;height:76px;flex:none}#gotg b{display:block;font-weight:400;font-size:21px}
+#wishList{display:grid;gap:8px}.wcard{display:grid;grid-template-columns:72px minmax(0,1fr) 44px;gap:10px;align-items:center;border:3px solid var(--ink);background:#fff;padding:8px 10px}.wcard.done{background:#fff0b8}.wcard.got{background:var(--paper2)}.wpic canvas{width:72px;height:72px;background:#a9cb7b;border:2px solid var(--ink)}.wgift canvas{width:42px;height:42px}.wmid{display:grid;gap:4px;line-height:1.4}.wmid b{font-weight:400;font-size:17px}.wmid small{font-size:13px;color:var(--mute)}.wbar{display:flex;gap:8px;align-items:center;font-size:14px}.wbar .meter{flex:1}.wok{color:var(--leaf)}.btn.small{min-height:44px;font-size:13px;padding:2px 8px;justify-self:start;white-space:normal}.btn:disabled{opacity:.5;cursor:default}
+#shelf{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0 2px;background:#a2743f;border:4px solid #5b3a1c;padding:6px 6px 0}#shelf button{aspect-ratio:1;border:0;border-bottom:7px solid #6b4626;background:#8a5e34;padding:3px;display:grid;place-items:center}#shelf canvas{width:100%;max-width:64px;height:auto}@media(max-width:560px){#shelf{grid-template-columns:repeat(4,minmax(0,1fr))}#shelf button{aspect-ratio:1.5}#shelf canvas{width:auto;height:100%;max-height:48px}}
+#gdet{display:flex;gap:14px;align-items:center;border:3px solid var(--ink);background:#fff;padding:10px 12px;min-height:118px}#gdet>canvas{width:76px;height:76px;flex:none}#gdet>div{display:grid;gap:4px;line-height:1.4;justify-items:start}#gdet b{font-weight:400;font-size:19px}#giftList{display:grid;gap:6px}.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:4px}.gg button{position:relative;height:56px;border:2px solid var(--ink);background:#fff;padding:0;display:grid;place-items:center}.gg button.off{background:var(--paper2);border-color:#a08c62}.gg button[aria-current=true]{box-shadow:inset 0 0 0 3px var(--sun)}.gg canvas{width:38px;height:38px}.gg i{position:absolute;right:2px;bottom:0;font-style:normal;font-size:12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.pics button{border:2px solid var(--ink);background:#fff;padding:6px 6px 4px;display:grid;gap:3px;font-size:13px}.pics img,.big img{width:100%;display:block;image-rendering:pixelated}.big{border:4px solid var(--ink);background:#fff;padding:8px;width:100%;max-width:560px;margin:0 auto}#albBox{display:grid;gap:10px}#albBox .row .btn{flex:1 1 130px}.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}.shots .sc>canvas{width:39px;height:39px;object-fit:contain;flex:none}
+#nmPic{width:112px;height:112px;background:#a9cb7b;border:3px solid var(--ink);flex:none}#nmIn{font:20px DotGothic16,"Hiragino Sans",monospace;width:100%;height:52px;border:3px solid var(--ink);background:#fff;color:var(--ink);padding:0 10px;user-select:text;-webkit-user-select:text;border-radius:0}#namem{z-index:6}.nm{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.nm .btn{min-height:36px;padding:0 10px;font-size:14px}#bName{min-height:34px!important;padding:2px 6px!important}#bName canvas{width:22px;height:22px;display:block}
+#dcv{max-width:100%;width:min(520px,70vh);margin:0 auto;display:block;border:3px solid var(--ink);image-rendering:pixelated}#decoList{display:grid;gap:8px}.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}.dg button{min-height:50px;border:2px solid var(--ink);background:#fff;padding:4px 8px;display:flex;gap:8px;align-items:center;justify-content:center;font-size:15px;line-height:1.3}.dg button[aria-pressed=true]{background:var(--sun);box-shadow:inset 0 0 0 2px var(--ink)}.dg button:disabled{background:var(--paper2);color:var(--mute);cursor:default}.dg small{display:block;font-size:12px}.dg canvas{width:22px;height:22px;flex:none}
+@media(max-height:720px) and (max-aspect-ratio:11/10){#mGrid{gap:8px}#mGrid button{min-height:86px;padding:6px 2px;gap:2px;font-size:15px}#mGrid canvas{width:38px;height:38px}}@media(min-aspect-ratio:11/10) and (max-height:520px){#mGrid{gap:8px}#mGrid button{min-height:76px;padding:4px 2px;font-size:15px}#mGrid canvas{width:32px;height:32px}}
+</style>
+<section class="modal" id="wishm" role="dialog" aria-modal="true" aria-labelledby="hWish" hidden><div class="sheet" style="max-width:640px">
+  <div class="head"><h2 id="hWish">今日のおねがい</h2><button class="btn" data-close>とじる</button></div>
+  <div class="in"><p id="wishMsg"></p><div id="wishList"></div></div>
+</div></section>
+<section class="modal" id="giftm" role="dialog" aria-modal="true" aria-labelledby="hGift" hidden><div class="sheet">
+  <div class="head"><h2 id="hGift">おくりもの</h2><span id="giftNum"></span><button class="btn" data-close>とじる</button></div>
+  <div class="in"><div id="shelf" role="group" aria-label="かざり棚"></div><div id="gdet" role="status"></div><div id="giftList"></div></div>
+</div></section>
+<section class="modal" id="albm" role="dialog" aria-modal="true" aria-labelledby="hAlb" hidden><div class="sheet">
+  <div class="head"><h2 id="hAlb">アルバム</h2><span id="albNum"></span><button class="btn" data-close>とじる</button></div>
+  <div class="in"><div class="fam"><button data-alb="pic">写真</button><button data-alb="shot">お題</button></div><div id="albBox"></div></div>
+</div></section>
+<section class="modal" id="decom" role="dialog" aria-modal="true" aria-labelledby="hDeco" hidden><div class="sheet">
+  <div class="head"><h2 id="hDeco">ひろばの模様替え</h2><button class="btn" data-close>とじる</button></div>
+  <div class="in"><canvas id="dcv" width="280" height="190" role="img" aria-label="今のひろばの見本"></canvas><div id="decoList"></div></div>
+</div></section>
+<section class="modal" id="namem" role="dialog" aria-modal="true" aria-labelledby="hName" hidden><div class="sheet" style="max-width:460px">
+  <div class="head" style="padding:12px 16px"><h2 id="hName">名前をつける</h2></div>
+  <div class="in"><div class="row"><canvas id="nmPic"></canvas><div style="flex:1;display:grid;gap:8px"><p id="nmWho"></p><input id="nmIn" type="text" aria-label="名前（8文字まで）" placeholder="名前（8文字まで）" autocomplete="off" spellcheck="false" enterkeyhint="done"><button class="btn" id="nmRnd">おまかせで決める</button></div></div>
+  <div class="row wrap"><button class="btn main" id="nmOk" style="flex:1 1 130px">決定</button><button class="btn" id="nmNo" style="flex:1 1 130px">やめる</button><button class="btn" id="nmClear" style="flex:1 1 130px" hidden>名前をはずす</button></div></div>
+</div></section>
+<div id="gotg" role="status" hidden></div>
 <section class="modal" id="wipe" role="alertdialog" aria-modal="true" aria-labelledby="hWipe" aria-describedby="wipeMsg" hidden><div class="sheet">
   <div class="head"><h2 id="hWipe">データを削除しますか？</h2></div>
   <div class="in"><p id="wipeMsg">動物、図鑑、赤ちゃん、実績、置いた物など、今までの進み具合がすべて消えます。消したデータは、元に戻せません。</p><p id="wipeNow"></p><p>残しておきたいときは、先に「ファイルに保存」をしてください。</p>
@@ -292,8 +330,10 @@ textarea{font:16px/1.4 monospace;width:100%;height:64px;border:3px solid var(--i
 <script>
 // ===== データ：動物・道具・条件・数値（種類を足すときはここに書く） =====
 const DATA = {
-  version: '3.5.3',
+  version: '3.6.0',
   updates: [
+    ['3.6.0', '2026-12-26', ['「今日のおねがい」を追加。動物からのお願いが毎日3つ届き、かなえるとおくりものがもらえる。休んだ日があっても、お願いはなくならない', '「おくりもの」を追加。動物ごとに1つ、全部で220種類。仲良しの動物が、ときどき持って来る。気に入った物は棚にかざれる', '「写真とアルバム」を追加。下の画面のカメラで撮って、60枚まで残せる。24のお題つき', 'なついた動物と赤ちゃんに、名前をつけられるように', 'ひろばの「模様替え」を追加。地面、さく、かざり、明かりを選べる。お願いやおくりもの、写真のお題を進めると種類が増える', '実績を11個追加', 'ファイルに保存すると、アルバムの写真も一緒に残るように']],
+    ['3.5.4', '2026-12-25', ['図鑑の説明を隠して、動物の一覧を画面いっぱいに広げられるように']],
     ['3.5.3', '2026-12-24', ['エサやおもちゃを置くと、いちばん近くの動物が反応して、やって来るように', '動物が食べる物を全種類で見直し。ゾウがリンゴを、パンダがニンジンを食べるなど', '図鑑に「ほかに食べる物」を追加']],
     ['3.5.2', '2026-12-23', ['物の回収は「回収」を押している間だけに変更。収穫は、エサの絵をたたいたときだけに変更', '誕生の直前に、赤ちゃんが先にマップに出てしまう不具合を修正', '「なかま」から、好きな動物を何匹でもすみかで休ませられるように。動物の状態をアイコンで表示', 'スマホでセーブをファイルに保存できない問題を改善。保存できないときは、かわりにコードを作る', '図鑑で、出会ったあとも来たときの条件を読めるように', '食べなかったエサを「回収」でカバンに戻せるように', 'おもちゃ、エサ、植物、すみかを、長押しで持って動かしやすく。画面の端まで運ぶとマップが動く']],
     ['3.5.1', '2026-12-23', ['遊び方のページを表す四角が、せまい画面ではみ出しそうになるのを修正', '設定からデータを削除するとき、警告のパネルで確かめるように変更', 'データを削除したあとは、タイトル画面に戻るように変更']],
@@ -331,8 +371,33 @@ const DATA = {
     ['full1', '金のしるし', '1種類の動物を網羅する（図鑑の印を最後まで進める）', 'full', 1], ['full10', 'かがやく図鑑', '10種類の動物を網羅する', 'full', 10], ['full50', '宝石の図鑑', '50種類の動物を網羅する', 'full', 50], ['full120', '伝説の図鑑', '120種類の動物を網羅する', 'full', 120], ['full140', '永遠の図鑑', '140種類の動物を網羅する', 'full', 140], ['full160', '夜空の図鑑', '160種類の動物を網羅する', 'full', 160], ['full180', '地底まで図鑑', '180種類の動物を網羅する', 'full', 180], ['full200', '200種の大図鑑', '200種類の動物を網羅する', 'full', 200], ['full220', '島じまの大図鑑', '220種類すべての動物を網羅する', 'full', 220],
     ['make10', '畑の見習い', 'エサを10個収穫する', 'make', 10], ['make100', '畑の名人', 'エサを100個収穫する', 'make', 100], ['make500', '実りの王さま', 'エサを500個収穫する', 'make', 500], ['bag3', '荷物はまかせて', 'カバンをリュックサックにする', 'bag', 3], ['bag5', '旅のしたく', 'カバンを旅のトランクにする', 'bag', 5],
     ['pet100', 'なでなで名人', '動物を100回なでる', 'pet', 100], ['feed50', 'ごはん係', 'エサを50回あげる', 'feed', 50], ['fav20', '好物を知る人', '好物を20回あげる', 'fav', 20], ['toy20', '遊び相手', 'おもちゃで20回遊ぶ', 'toy', 20], ['place30', '庭づくり', '植物や物を30個置く', 'place', 30], ['home5', '大家さん', 'すみかを5種類用意する', 'homes', 5], ['home12', '町づくり名人', 'すみかを12種類用意する', 'homes', 12], ['home20', '動物の町の町長', 'すみかを20種類用意する', 'homes', 20], ['home26', 'すみかの大工さん', 'すみかを26種類用意する', 'homes', 26], ['home36', 'すみかの名匠', 'すみかを36種類用意する', 'homes', 36], ['home41', 'すみかの王さま', 'すみかを41種類用意する', 'homes', 41],
+    ['wish1', 'はじめてのおねがい', 'おねがいをかなえて、おくりものを受けとる', 'wish', 1], ['wish15', 'たのまれ上手', 'おねがいを15回かなえる', 'wish', 15], ['wish50', 'みんなの願いごと', 'おねがいを50回かなえる', 'wish', 50], ['gift10', '宝物の棚', 'おくりものを10種類集める', 'gifts', 10], ['gift50', '宝物コレクター', 'おくりものを50種類集める', 'gifts', 50], ['gift150', '宝物の博物館', 'おくりものを150種類集める', 'gifts', 150], ['photo1', 'はい、チーズ', '写真を撮る', 'photo', 1], ['shot8', 'お題カメラマン', '写真のお題を8つ達成する', 'shots', 8], ['shot24', '動物写真家', '写真のお題をすべて達成する', 'shots', 24], ['name1', '名づけ親', '動物に名前をつける', 'names', 1], ['name10', '名前がいっぱい', '10匹に名前をつける', 'names', 10],
     ['rainbow', 'にじの下で', 'にじを見つけて、タップする', 'rainbow', 1], ['year', '季節をひとめぐり', '12日間すごす', 'days', 12], ['hour', 'のんびり一時間', '1時間遊ぶ', 'hours', 1]
-  ].map(([id, name, text, m, n]) => ({ id, name, text, m, n, tier: 'met80 met100 met120 friend80 friend100 friend120 baby50 baby80 baby100 baby120 sc30 sc40 area10 area12 home26 home36 make500 bag5 full50 full120 met140 friend140 baby140 sc46 area14 full140 home41 met160 friend160 baby160 full160 area16 sc52 met180 friend180 baby180 full180 area18 sc58 met200 friend200 baby200 full200 area20 sc64 met220 friend220 baby220 full220 area22 sc70'.split(' ').includes(id) ? 3 : 'met20 met35 met50 friend20 friend50 baby10 baby20 sc12 sc20 area5 area8 home12 home20 make100 bag3 full10 fav20 year plaza5'.split(' ').includes(id) ? 2 : 1 })),   // tier：1 ブロンズ、2 シルバー、3 ゴールド
+  ].map(([id, name, text, m, n]) => ({ id, name, text, m, n, tier: 'met80 met100 met120 friend80 friend100 friend120 baby50 baby80 baby100 baby120 sc30 sc40 area10 area12 home26 home36 make500 bag5 full50 full120 met140 friend140 baby140 sc46 area14 full140 home41 met160 friend160 baby160 full160 area16 sc52 met180 friend180 baby180 full180 area18 sc58 met200 friend200 baby200 full200 area20 sc64 met220 friend220 baby220 full220 area22 sc70 wish50 gift150 shot24'.split(' ').includes(id) ? 3 : 'met20 met35 met50 friend20 friend50 baby10 baby20 sc12 sc20 area5 area8 home12 home20 make100 bag3 full10 fav20 year plaza5 wish15 gift50 shot8 name10'.split(' ').includes(id) ? 2 : 1 })),   // tier：1 ブロンズ、2 シルバー、3 ゴールド
+  // ===== おくりもの（Ver. 3.6.0）：動物ごとに1つ。形はすむ場所と鳥かどうか、色は順番で決まる =====
+  gifts: {
+    kinds: { feather: ['羽根', 'feather'], leaf: ['葉っぱ', 'leaf'], acorn: ['どんぐり', 'acorn'], pinecone: ['松ぼっくり', 'pine cone'], mushroom: ['キノコ', 'mushroom'], twig: ['小枝', 'twig'], stone: ['小石', 'pebble'], seed: ['種', 'seed'], flower: ['花', 'flower'], fluff: ['ふわふわの毛玉', 'fluff ball'], shell: ['貝がら', 'seashell'], driftwood: ['流木', 'driftwood'], ice: ['氷のかけら', 'ice shard'], crystal: ['水晶', 'crystal'], rose: ['砂漠のバラ', 'desert rose'], pearl: ['真珠', 'pearl'], star: ['ヒトデのかざり', 'starfish charm'], glass: ['シーグラス', 'sea glass'], coral: ['サンゴのかけら', 'coral piece'], bell: ['すず', 'bell'], fossil: ['化石', 'fossil'] },
+    tones: [['赤い', 'Red', '#d64a42', '#f59a8c', '#9a2c2c'], ['青い', 'Blue', '#4a86d0', '#9cc8f2', '#2c5594'], ['金色の', 'Golden', '#e8b53a', '#ffe79a', '#a87420'], ['白い', 'White', '#eef0ea', '#ffffff', '#b4bab4'], ['緑の', 'Green', '#5fa54c', '#a9d888', '#38703a'], ['むらさきの', 'Purple', '#9470c8', '#cdb4ee', '#604494'], ['もも色の', 'Pink', '#ee8fb2', '#ffd0e0', '#b85880']],
+    birds: 'owl flamingo ostrich shoebill swan pelican kingfisher penguin snowyowl stork pheasant roadrunner ptarmigan condor hornbill toucan macaw emu kookaburra adelie chinstrap gentoo rockhopper kingpenguin skua albatross chicken duck burrowowl turkey eagle demoiselle bustard goldeneagle greyparrot turaco oilbird spoonbill booby galapenguin finch cormorant frigatebird kiwi kakapo kea takahe littlepenguin tui oystercatcher'.split(' '),
+    areas: { forest: ['leaf', 'acorn', 'pinecone', 'mushroom', 'twig'], savanna: ['stone', 'flower', 'twig', 'fluff'], waterside: ['shell', 'stone', 'driftwood', 'flower'], snowfield: ['ice', 'fluff', 'stone'], satoyama: ['acorn', 'leaf', 'flower', 'mushroom', 'fluff'], farm: ['bell', 'fluff', 'flower'], prairie: ['stone', 'flower', 'fluff', 'twig'], desert: ['rose', 'crystal', 'stone'], alpine: ['flower', 'crystal', 'fluff', 'pinecone'], jungle: ['flower', 'seed', 'leaf'], amazon: ['seed', 'leaf', 'flower', 'driftwood'], oceania: ['stone', 'flower', 'leaf', 'fluff'], sea: ['shell', 'pearl', 'star', 'glass', 'coral'], antarctic: ['ice', 'stone', 'shell'], steppe: ['fluff', 'flower', 'stone'], congo: ['seed', 'leaf', 'flower', 'fluff'], madagascar: ['flower', 'seed', 'leaf'], underground: ['crystal', 'fossil', 'stone'], mangrove: ['shell', 'driftwood', 'seed', 'star'], deepsea: ['pearl', 'glass', 'star', 'crystal'], galapagos: ['shell', 'coral', 'stone', 'glass'], newzealand: ['leaf', 'stone', 'flower', 'shell'] }
+  },
+  // ===== 写真のお題 =====
+  shots: [
+    ['one', 'はじめの1枚', 'My First Photo', '動物を1匹、写真に入れる', 'Get one animal in the photo'], ['two', 'ふたりで', 'The Two of Us', 'ちがう種類の動物を2匹入れる', 'Two different kinds of animals'], ['five', 'にぎやか集合写真', 'Group Photo', '5匹以上を1枚に入れる', 'Five or more animals'],
+    ['pair', 'なかよし夫婦', 'Happy Couple', '同じ種類のオスとメスを入れる', 'A male and female of the same kind'], ['family', '家族写真', 'Family Photo', '同じ種類のオス、メス、赤ちゃんを入れる', 'Male, female and baby of the same kind'], ['baby', 'ちいさな主役', 'Little Star', '赤ちゃんを入れる', 'A baby animal'],
+    ['sleep', 'おやすみ', 'Sweet Dreams', '眠っている動物を撮る', 'A sleeping animal'], ['eat', 'いただきます', 'Bon Appetit', '食べているところを撮る', 'An animal eating'], ['joy', 'いい笑顔', 'Big Smile', '喜んでいるところを撮る', 'A happy animal'], ['run', '全速力', 'Full Speed', '走っているところを撮る', 'An animal running'], ['swim', '水あそび', 'Splash', '水の中にいる動物を撮る', 'An animal in the water'], ['scene', '決定的瞬間', 'The Perfect Moment', '特別なしぐさの最中を撮る', 'During a special moment'],
+    ['night', '夜の写真', 'After Dark', '夜に動物を撮る', 'An animal at night'], ['rain', '雨の日', 'Rainy Day', '雨の日に動物を撮る', 'An animal in the rain'], ['snow', '雪の日', 'Snowy Day', '雪がふる日に動物を撮る', 'An animal in the snow'], ['rainbow', 'にじの空', 'Rainbow Sky', '空のにじを撮る', 'The rainbow in the sky'],
+    ['spring', '春の1枚', 'Spring', '春に動物を撮る', 'An animal in spring'], ['summer', '夏の1枚', 'Summer', '夏に動物を撮る', 'An animal in summer'], ['autumn', '秋の1枚', 'Autumn', '秋に動物を撮る', 'An animal in autumn'], ['winter', '冬の1枚', 'Winter', '冬に動物を撮る', 'An animal in winter'],
+    ['home', 'わが家の前で', 'Home Sweet Home', '動物と、その子のすみかを一緒に入れる', 'An animal with its home'], ['flowers', '花といっしょに', 'With Flowers', '花だんと動物を入れる', 'An animal with a flower bed'], ['named', '大切な友だち', 'Dear Friend', '名前をつけた動物を撮る', 'An animal you named'], ['plaza', 'ひろばの思い出', 'Plaza Memories', 'ひろばで、ちがう種類の動物を3匹入れる', 'Three kinds of animals at the Plaza']
+  ].map(([id, name, en, text, tx]) => ({ id, name, en, text, tx })),
+  photoMax: 60, shelfMax: 8, wishNum: 3, wishSwap: 3, giftSec: 100, nameMax: 8,
+  // ===== ひろばの模様替え。need は [数えるもの, 数]。なければ最初から選べる =====
+  deco: {
+    ground: [['mix', 'いつもの地面', 'Original'], ['lawn', 'しばふ', 'Lawn'], ['sand', '砂はま', 'Beach sand', ['wish', 1]], ['flower', '花畑', 'Flower field', ['gifts', 5]], ['stone', '石だたみ', 'Cobblestones', ['wish', 6]], ['brick', 'レンガ', 'Brick', ['shots', 4]], ['sakura', '桜の花びら', 'Cherry petals', ['wish', 15]], ['snow', '雪の広場', 'Snow', ['gifts', 20]], ['star', '星空タイル', 'Starry tiles', ['shots', 12]]],
+    fence: [['wood', '木のさく', 'Wooden fence'], ['none', 'なし', 'None'], ['white', '白いさく', 'White fence', ['wish', 3]], ['hedge', '生けがき', 'Hedge', ['gifts', 10]], ['bamboo', '竹がき', 'Bamboo fence', ['shots', 6]], ['wall', 'レンガのかべ', 'Brick wall', ['wish', 20]]],
+    center: [['none', 'なし', 'None'], ['fountain', 'ふん水', 'Fountain', ['wish', 2]], ['arch', '花のアーチ', 'Flower arch', ['gifts', 15]], ['clock', '時計台', 'Clock tower', ['shots', 8]], ['bigtree', 'かざりの大きな木', 'Decorated tree', ['wish', 25]], ['balloon', '気球', 'Balloon', ['gifts', 40]]],
+    light: [['none', 'なし', 'None'], ['flags', '旗かざり', 'Bunting', ['wish', 4]], ['bulbs', '電球', 'String lights', ['shots', 3]], ['lantern', 'ちょうちん', 'Paper lanterns', ['gifts', 25]]]
+  },
   // 動物どうしの特別なしぐさ（ゲームの中だけの場面）。a と b の動物が同じ場所にいると起きる
   scenes: [
     { id: 'capyseat', name: 'カピバラのいす', type: 'ride', a: ['capybara'], b: ['otter', 'squirrel', 'rabbit', 'penguin'], hint: 'カワウソは、のんびりした背中が気になるみたい', text: 'カピバラの背中に、小さな動物がちょこんと乗る。' },
@@ -2815,6 +2880,7 @@ const ENGLISH = {
     '画面に出る動物の数': 'Animals on screen', 'おまかせ': 'Auto', '少なめ': 'Fewer', 'ふつう': 'Normal', '全員': 'Everyone', 'なかま': 'Friends', '動物が多いエリアでは、決めた数だけが画面に出て、交代で遊びに来ます。ほかの動物はすみかで休み、機嫌は下がりません。': 'In busy areas, only this many animals are out at once and they take turns. The others rest at home, and their mood does not drop.', '「おまかせ」は、動きが重くなると自動で数をへらします。': '"Auto" lowers the number by itself when the game gets slow.', '休んでいる動物をたたくと、呼び出せます。出ている動物をたたくと、いる場所へ移動します。': 'Tap a resting animal to call it out. Tap one that is out to go to it.',
     '図鑑': 'Guide', '地図': 'Map', 'ひとやすみ': 'Rest', 'メニュー': 'Menu', '赤ちゃんを迎える': 'Welcome a baby', '実績達成！': 'Achievement!', 'カバン': 'Bag', '植物・物': 'Plants', 'すみか': 'Homes', 'おもちゃ': 'Toys', '回収': 'Put away',
     '回収する物をたたいてね': 'Tap things to put away', '終わる': 'Done', '置きたい場所で指をはなすと、動かせます': 'Release where you want it to move it', '共有して保存': 'Save by sharing', 'とじる': 'Close', 'エリア': 'Area', '図鑑完成のお祝い': 'Guide party', '家族のお祝い': 'Family party', '世界地図': 'World Map', '2本の指でひろげると、大きくなります': 'Pinch with two fingers to zoom',
+    'おねがい': 'Wishes', '今日のおねがい': "Today's Wishes", 'おくりもの': 'Presents', 'アルバム': 'Album', 'かざり棚': 'Display shelf', '写真': 'Photos', 'お題': 'Themes', 'ひろばの模様替え': 'Decorate the Plaza', '今のひろばの見本': 'Preview of your Plaza', '名前をつける': 'Give a Name', '名前（8文字まで）': 'Name (up to 8 letters)', 'おまかせで決める': 'Pick one for me', 'やめる': 'Cancel', '名前をはずす': 'Remove the name', '写真を撮る': 'Take a photo', '模様替え': 'Decorate', '撮る': 'Shoot',
     '新しい家族': 'A New Family', 'まだにする': 'Not yet', 'ひろばに招く': 'Invite to the Plaza', '決定': 'Done', 'なついた動物と赤ちゃんを、10匹まで招けます。招いている間は、もとのエリアを留守にします。': 'You can invite up to 10 tame animals and babies. While invited, they are away from their own area.',
     'メインメニュー': 'Main Menu', 'プレイ時間': 'Play time', 'しぐさ集': 'Moments', '実績': 'Trophies', '遊び方': 'How to Play', 'タイトルへ': 'Title', 'カバンを大きくする': 'Get a bigger bag', '動物どうしが同じ場所にいると、ときどき特別なしぐさを見せます。ゲームの中だけの場面です。': 'When animals are together, they sometimes share a special moment. These scenes happen only in the game.',
     '大きくなったね': 'All Grown Up', '姿は、図鑑の「子」のページでいつでも変えられます。': 'You can change its look any time on the "Baby" page of the guide.', '大人の姿になる': 'Become an adult', '今の姿のまま': 'Stay as it is',
@@ -2871,6 +2937,7 @@ const ENGLISH = {
     full1: ['Golden Badge', 'Complete one animal (reach the last badge in the guide)'], full10: ['Shining Guide', 'Complete 10 kinds of animals'], full50: ['Jewelled Guide', 'Complete 50 kinds of animals'], full120: ['Guide of Legends', 'Complete 120 kinds of animals'], full140: ['Eternal Guide', 'Complete 140 kinds of animals'], full160: ["Guide of the Night Sky", "Complete 160 kinds of animals"], full180: ["Guide to the Depths", "Complete 180 kinds of animals"], full200: ["The Great Guide of 200", "Complete 200 kinds of animals"], full220: ["Great Guide of the Islands", "Complete all 220 kinds of animals"],
     make10: ['Farm Beginner', 'Harvest 10 foods'], make100: ['Farm Ace', 'Harvest 100 foods'], make500: ['Harvest King', 'Harvest 500 foods'], bag3: ['I\'ll Carry That', 'Upgrade your bag to the Backpack'], bag5: ['Ready to Travel', 'Upgrade your bag to the Travel Trunk'],
     pet100: ['Petting Pro', 'Pet animals 100 times'], feed50: ['Mealtime Helper', 'Give food 50 times'], fav20: ['Knows Their Favourites', 'Give a favourite food 20 times'], toy20: ['Playmate', 'Play with toys 20 times'], place30: ['Gardener', 'Place 30 plants or objects'], home5: ['Landlord', 'Have 5 kinds of homes'], home12: ['Town Builder', 'Have 12 kinds of homes'], home20: ['Mayor of Animal Town', 'Have 20 kinds of homes'], home26: ['Home Carpenter', 'Have 26 kinds of homes'], home36: ['Master Home Builder', 'Have 36 kinds of homes'], home41: ['King of Homes', 'Have 41 kinds of homes'],
+    wish1: ['A First Wish', 'Grant a wish and receive a present'], wish15: ['Happy to Help', 'Grant 15 wishes'], wish50: ['Everyone\'s Wishes', 'Grant 50 wishes'], gift10: ['Treasure Shelf', 'Collect 10 kinds of presents'], gift50: ['Treasure Collector', 'Collect 50 kinds of presents'], gift150: ['Treasure Museum', 'Collect 150 kinds of presents'], photo1: ['Say Cheese', 'Take a photo'], shot8: ['Theme Photographer', 'Complete 8 photo themes'], shot24: ['Animal Photographer', 'Complete every photo theme'], name1: ['What\'s in a Name', 'Give an animal a name'], name10: ['So Many Names', 'Name 10 animals'],
     rainbow: ['Under the Rainbow', 'Find a rainbow and tap it'], year: ['Around the Seasons', 'Spend 12 days'], hour: ['A Relaxing Hour', 'Play for one hour']
   },
   scenes: {
@@ -2885,6 +2952,8 @@ const ENGLISH = {
     musicians: ['Town Musicians', 'A bird on the farm wants to ride on a long-eared back', 'The chicken rides the donkey, and they pretend to be a band.'], neighbors: ['Burrow Neighbours', 'When two kinds that live under the plains are together...', 'They say hello at the burrow door.'], partners: ['Hunting Partners', 'When a good runner and a good digger of the plains are together...', 'Which way today? They run across the plains together.'], turkeydance: ['Fan Dance', 'When there are two or more turkeys...', 'With tails spread wide, they turn right and left.']
   },
   updates: [
+    ['3.6.0', '2026-12-26', ['Today\'s Wishes: animals make three wishes a day, and you get a present for each one you grant. Wishes wait for you if you take a day off', 'Presents: one for each animal, 220 in all. Best friends sometimes bring you one. Put your favourites on the shelf', 'Photos and album: take photos with the camera on the lower screen and keep up to 60, with 24 themes', 'You can name tame animals and babies', 'Redecorate the Plaza: choose the ground, fence, centrepiece and lights. Wishes, presents and photo themes unlock more', '11 new achievements', 'Saving to a file now includes your album']],
+    ['3.5.4', '2026-12-25', ['You can now hide the details in the guide to see many more animals at once']],
     ['3.5.3', '2026-12-24', ['When you put down food or a toy, the nearest animal reacts and comes over', 'Reviewed what every animal eats. Elephants now eat apples, pandas eat carrots, and more', 'The guide now lists what else each animal eats']],
     ['3.5.2', '2026-12-23', ['Things are put away only while "Put away" is on. Harvest by tapping the food picture', 'Fixed a baby appearing on the map just before it was born', 'In Friends, you can let any number of animals rest at home. Moods are now shown with icons', 'Improved saving to a file on phones. If it can\'t be saved, a save code is made instead', 'The guide keeps showing what an animal needed to visit, even after you meet it', 'Uneaten food can be returned to the bag with "Put away"', 'Easier to press and hold toys, food, plants and homes to move them. Carry to the edge to scroll the map']],
     ['3.5.1', '2026-12-23', ['Fixed the page squares in How to Play, which were almost running off narrow screens', 'Erasing data from Settings now shows a warning panel first', 'After erasing data, the game returns to the title screen']],
@@ -2917,7 +2986,7 @@ const Logic = (D => {
   const present = (s, area = s.area) => ids.flatMap(family).filter(k => rec(s, k).found && home(s, k) === area);
 
   function newState() {
-    const s = { v: 1, t: 60, nextId: 2, animals: {}, area: 'forest', openDay: { forest: 0 }, items: [{ id: 1, kind: 'lantern', area: 'forest', x: 292, y: .35, born: 0 }], plaza: [], vol: { bgm: 50, se: 70 }, scenes: {}, done: {}, play: 0, bag: {}, bagLv: 0, made: {}, cap: 'auto', pins: [], rest: [], stat: { make: 0, pet: 0, feed: 0, fav: 0, toy: 0, place: 0, rainbow: 0 }, ach: {}, seen: {} };
+    const s = { v: 1, t: 60, nextId: 2, animals: {}, area: 'forest', openDay: { forest: 0 }, items: [{ id: 1, kind: 'lantern', area: 'forest', x: 292, y: .35, born: 0 }], plaza: [], vol: { bgm: 50, se: 70 }, scenes: {}, done: {}, play: 0, bag: {}, bagLv: 0, made: {}, cap: 'auto', pins: [], rest: [], stat: { make: 0, pet: 0, feed: 0, fav: 0, toy: 0, place: 0, rainbow: 0, wish: 0, photo: 0 }, ach: {}, seen: {}, wish: { day: '', swap: 0, list: [] }, gifts: {}, shelf: [], shots: {}, names: {}, deco: { ground: 'mix', fence: 'wood', center: 'none', light: 'none' } };
     ids.forEach(id => { s.animals[id] = fresh(); }); s.animals.squirrel.found = true;
     return s;
   }
@@ -2983,7 +3052,7 @@ const Logic = (D => {
   // エリアを移る。初めて行くと、最初の動物に出会える
   function visit(s, area) {
     if ((area !== 'plaza' && !D.areas[area]) || !unlocked(s, area)) return false;
-    s.area = area; s.seen[area] = true;
+    s.area = area; s.seen[area] = true; tell(s, { k: 'go', area });
     if (area === 'plaza') return true;
     if (s.openDay[area] === undefined) s.openDay[area] = dayOf(s);
     idsIn(area).forEach(id => { if (D.animals[id].start) s.animals[id].found = true; });
@@ -3005,7 +3074,7 @@ const Logic = (D => {
   // 収穫までの残り秒数。収穫できない物は -1
   const cropLeft = (s, i) => !cropOf(i) ? -1 : i.crop ? Math.max(0, i.pk + R.plotSec - s.play) : growth(s, i) < 1 ? R.pickSec : i.pk === undefined ? 0 : Math.max(0, i.pk + R.pickSec - s.play);
   const ripe = (s, i) => cropLeft(s, i) === 0;
-  function harvest(s, i) { if (!ripe(s, i)) return null; const food = cropOf(i), n = bagAdd(s, food, i.crop ? R.plotGet : R.pickGet); if (n) { i.pk = s.play; s.stat.make += n; s.made[food] = (s.made[food] || 0) + n; } return { food, n }; }
+  function harvest(s, i) { if (!ripe(s, i)) return null; const food = cropOf(i), n = bagAdd(s, food, i.crop ? R.plotGet : R.pickGet); if (n) { i.pk = s.play; s.stat.make += n; s.made[food] = (s.made[food] || 0) + n; tell(s, { k: 'crop', food, n }); } return { food, n }; }
   // 来る条件の追加分：好物を収穫したことがある、物の種類、同じエリアでなついた動物の数
   const kindsIn = (s, area) => new Set(here(s, area).filter(i => !isPlot(i) && !D.items[i.kind].toy).map(i => i.kind)).size;
   function more(s, id) {
@@ -3078,12 +3147,12 @@ const Logic = (D => {
     if (after >= 2 && kind(id) === 'm' && a.mateAt < 0) a.mateAt = s.play + R.mateSec;
     return { add, capped: a.gain >= R.dailyCap && a.f < R.friend, up: after > before ? after : 0 };
   }
-  const pet = (s, id) => { s.stat.pet++; rec(s, id).mood = clamp(rec(s, id).mood + 40, 0, 100); return bond(s, id, R.pet); };
-  const play = (s, id) => { s.stat.toy++; rec(s, id).mood = clamp(rec(s, id).mood + 40, 0, 100); return bond(s, id, R.toy); };
+  const pet = (s, id) => { s.stat.pet++; tell(s, { k: 'pet', id: sp(id), ...petted(s) }); rec(s, id).mood = clamp(rec(s, id).mood + 40, 0, 100); return bond(s, id, R.pet); };
+  const play = (s, id) => { s.stat.toy++; tell(s, { k: 'toy' }); rec(s, id).mood = clamp(rec(s, id).mood + 40, 0, 100); return bond(s, id, R.toy); };
   function feed(s, id, food) {
     const A = D.animals[sp(id)];
     if (!A.eats.includes(food)) return null;
-    rec(s, id).mood = 100; s.stat.feed++; if (food === A.fav) s.stat.fav++;
+    rec(s, id).mood = 100; s.stat.feed++; if (food === A.fav) s.stat.fav++; tell(s, { k: 'feed', id: sp(id), food, fav: food === A.fav });
     return Object.assign(bond(s, id, food === A.fav ? R.favorite : R.food), { fav: food === A.fav });
   }
   // つまみ上げ。回数が多いと嫌がる（なつき度は下がらない）
@@ -3098,7 +3167,7 @@ const Logic = (D => {
   function place(s, kind, x, y) {
     if (!D.items[kind] || D.items[kind].plot || here(s).filter(i => !isPlot(i)).length >= (s.area === 'plaza' ? D.plaza.maxItems : R.maxItems)) return null;
     const it = { id: s.nextId++, kind, area: s.area, x, y, born: s.t };
-    s.items.push(it); s.stat.place++;
+    s.items.push(it); s.stat.place++; if (!D.items[kind].toy) tell(s, { k: 'place' });
     return it;
   }
   const remove = (s, id) => { s.items = s.items.filter(i => i.id !== id); };
@@ -3117,8 +3186,59 @@ const Logic = (D => {
     if (a.m === 'homes') return a.n <= new Set(areas.filter(q => unlocked(s, q)).flatMap(q => D.areas[q].homes)).size;
     return true;
   }
+  // ===== おねがい・おくりもの・写真のお題・名前・模様替え（Ver. 3.6.0） =====
+  // おくりもの：{ kind, tone }。同じエリアの動物どうしは、形と色の組み合わせが重ならない
+  const GIFT = {}; areas.forEach((ar, n) => { const used = new Set(), l = D.gifts.areas[ar]; idsIn(ar).forEach((id, i) => { const kind = D.gifts.birds.includes(id) ? 'feather' : l[i % l.length]; let tone = (i * 3 + n * 2) % 7; while (used.has(kind + tone)) tone = (tone + 1) % 7; used.add(kind + tone); GIFT[id] = { kind, tone }; }); });
+  const giftOf = id => GIFT[id], giftKinds = s => Object.keys(s.gifts).length;
+  function giveGift(s, id) { const first = !s.gifts[id]; s.gifts[id] = Math.min(99, (s.gifts[id] || 0) + 1); return first; }
+  function shelve(s, id) { if (s.shelf.includes(id)) { s.shelf = s.shelf.filter(k => k !== id); return true; } if (!s.gifts[id] || s.shelf.length >= D.shelfMax) return false; s.shelf.push(id); return true; }
+  // おねがい。k は種類、who は頼んでいる動物、goal は回数
+  const WISH = { feed: 1, pet: 5, night: 3, wet: 3, toy: 3, crop: 6, fav: 3, place: 3, go: 1, snap: 1, duo: 1, nap: 1 };
+  const openAreas = s => areas.filter(a => s.openDay[a] !== undefined);
+  // 手に入れられるエサ：行ったことのあるエリアで作れる物
+  const canMake = s => new Set(openAreas(s).flatMap(a => D.areas[a].foods));
+  function makeWish(s, list, rnd = Math.random) {
+    const pick = l => l[rnd() * l.length | 0], met = ids.filter(id => s.animals[id].found && s.openDay[D.animals[id].area] !== undefined), have = canMake(s);
+    const rest1 = met.filter(id => !list.some(w => w.who === id)), pool = rest1.length ? rest1 : met, want = pool.filter(id => !s.gifts[id]), who = pick(want.length ? want : pool);
+    const eat = D.animals[who].eats.filter(f => have.has(f)), sea = a => ['sea', 'deepsea', 'underground'].includes(a), go = [...openAreas(s), 'plaza'].filter(a => a !== s.area), wet = openAreas(s).some(a => !sea(a) && WET[a][season(s)] >= .15);
+    const ks = Object.keys(WISH).filter(k => !list.some(w => w.k === k) && (k !== 'feed' || eat.length) && (k !== 'go' || go.length > 1) && (k !== 'duo' || met.length > 1) && (k !== 'wet' || wet)), k = pick(ks.length ? ks : ['pet']), w = { k, who, n: 0, goal: WISH[k] };
+    if (k === 'feed') w.x = eat.includes(D.animals[who].fav) && rnd() < .6 ? D.animals[who].fav : pick(eat);
+    if (k === 'crop') w.x = pick([...have]); if (k === 'go') w.x = pick(go);
+    return w;
+  }
+  const wishDone = w => w.n >= w.goal;
+  // 新しい日になったら、かなえた分だけ入れかえる。まだの物は、そのまま残る（休んでも損をしない）
+  function wishDay(s, day, rnd) {
+    if (s.wish.day === day) return false;
+    s.wish = { day, swap: D.wishSwap, list: s.wish.list.filter(w => !w.got) }; while (s.wish.list.length < D.wishNum) s.wish.list.push(makeWish(s, s.wish.list, rnd)); return true;
+  }
+  function wishSwap(s, i, rnd) { const w = s.wish.list[i]; if (!w || w.got || wishDone(w) || s.wish.swap < 1) return false; s.wish.swap--; const l = s.wish.list.filter(q => q !== w); s.wish.list[i] = makeWish(s, [...l, { k: w.k, who: w.who }], rnd); return true; }
+  function wishGet(s, i) { const w = s.wish.list[i]; if (!w || w.got || !wishDone(w)) return null; w.got = true; s.stat.wish++; return { id: w.who, first: giveGift(s, w.who) }; }
+  // したことを、おねがいに伝える
+  const HIT = {
+    feed: (w, e) => e.k === 'feed' && e.id === w.who && e.food === w.x, pet: (w, e) => e.k === 'pet' && e.id === w.who, night: (w, e) => e.k === 'pet' && e.id === w.who && e.night, wet: (w, e) => e.k === 'pet' && e.wet, toy: (w, e) => e.k === 'toy',
+    crop: (w, e) => e.k === 'crop' && e.food === w.x, fav: (w, e) => e.k === 'feed' && e.fav, place: (w, e) => e.k === 'place', go: (w, e) => e.k === 'go' && e.area === w.x, snap: (w, e) => e.k === 'photo' && e.who.some(a => sp(a.key) === w.who), duo: (w, e) => e.k === 'photo' && new Set(e.who.map(a => sp(a.key))).size > 1, nap: (w, e) => e.k === 'photo' && e.who.some(a => a.act === 'sleep')
+  };
+  function tell(s, e) { s.wish.list.forEach(w => { if (!w.got && !wishDone(w) && HIT[w.k](w, e)) w.n = Math.min(w.goal, w.n + (e.n || 1)); }); }
+  const petted = s => { const w = weather(s); return { night: isNight(s), wet: w === 'rain' || w === 'snow' }; };
+  // 写真のお題。m：{ who: [{ key, act, st, wet }], items: [置いた物の種類], rainbow, scene }
+  function shotHits(s, m) {
+    const w = m.who, k = new Set(w.map(a => sp(a.key))), any = f => w.some(f), n = w.length, we = weather(s), se = season(s), has = key => any(a => a.key === key);
+    return { one: n > 0, two: k.size > 1, five: n > 4, pair: [...k].some(i => has(i) && has(i + ':f')), family: [...k].some(i => family(i).every(has)), baby: any(a => kind(a.key) === 'b' && rec(s, a.key).form === 0), sleep: any(a => a.act === 'sleep'), eat: any(a => a.act === 'eat'), joy: any(a => a.act === 'joy'), run: any(a => a.act === 'run'), swim: any(a => a.wet), scene: !!m.scene, night: n > 0 && isNight(s), rain: n > 0 && we === 'rain', snow: n > 0 && we === 'snow', rainbow: !!m.rainbow, spring: n > 0 && se === 0, summer: n > 0 && se === 1, autumn: n > 0 && se === 2, winter: n > 0 && se === 3, home: any(a => m.items.includes(D.animals[sp(a.key)].home)), flowers: n > 0 && m.items.includes('flower'), named: any(a => s.names[a.key]), plaza: s.area === 'plaza' && k.size > 2 };
+  }
+  // 写真を撮ったことを記録する。新しく達成したお題を返す
+  function shoot(s, m) { s.stat.photo++; tell(s, { k: 'photo', who: m.who }); const h = shotHits(s, m), got = D.shots.filter(q => h[q.id] && !s.shots[q.id]); got.forEach(q => { s.shots[q.id] = true; }); return got; }
+  // 名前：なついた動物と、赤ちゃんにつけられる。画面の文に入れるので、記号は取りのぞく
+  const cleanName = t => [...String(t).normalize('NFC').replace(/[<>&"'`\\\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, '').replace(/\s+/g, ' ').trim()].slice(0, D.nameMax).join('').trim();
+  const canName = (s, key) => canInvite(s, key);
+  function setName(s, key, t) { if (!canName(s, key)) return false; const n = cleanName(t); if (n) s.names[key] = n; else delete s.names[key]; return true; }
+  // 模様替え
+  const decoOpen = (s, o) => !o[3] || (o[3][0] === 'wish' ? s.stat.wish : o[3][0] === 'gifts' ? giftKinds(s) : Object.keys(s.shots).length) >= o[3][1];
+  const decoList = s => Object.entries(D.deco).flatMap(([g, l]) => l.filter(o => o[3] && decoOpen(s, o)).map(o => g + ':' + o[0]));
+  function setDeco(s, g, id) { const o = (D.deco[g] || []).find(q => q[0] === id); if (!o || !decoOpen(s, o)) return false; s.deco[g] = id; return true; }
+
   // 実績：今の数を数えて、新しく達成したものを返す
-  const metrics = s => ({ ...s.stat, found: ids.filter(i => s.animals[i].found).length, tamed: ids.filter(i => stage(s.animals[i]) >= 2).length, friends: ids.filter(i => stage(s.animals[i]) === 3).length, babies: babies(s), grown: ids.filter(i => s.animals[i].baby.found && s.animals[i].baby.f >= R.friend).length, scenes: sceneNum(s), areas: areas.filter(a => s.openDay[a] !== undefined).length, homes: new Set(s.items.filter(i => D.items[i.kind].home).map(i => i.kind)).size, guests: s.plaza.length, days: dayOf(s), hours: s.play / 3600, bag: s.bagLv + 1, full: ids.filter(i => bookStage(s, i) === 5).length });
+  const metrics = s => ({ ...s.stat, gifts: giftKinds(s), shots: Object.keys(s.shots).length, names: Object.keys(s.names).length, found: ids.filter(i => s.animals[i].found).length, tamed: ids.filter(i => stage(s.animals[i]) >= 2).length, friends: ids.filter(i => stage(s.animals[i]) === 3).length, babies: babies(s), grown: ids.filter(i => s.animals[i].baby.found && s.animals[i].baby.f >= R.friend).length, scenes: sceneNum(s), areas: areas.filter(a => s.openDay[a] !== undefined).length, homes: new Set(s.items.filter(i => D.items[i.kind].home).map(i => i.kind)).size, guests: s.plaza.length, days: dayOf(s), hours: s.play / 3600, bag: s.bagLv + 1, full: ids.filter(i => bookStage(s, i) === 5).length });
   function newAch(s) { const m = metrics(s), got = D.achievements.filter(a => !s.ach[a.id] && m[a.m] >= a.n); got.forEach(a => { s.ach[a.id] = true; }); return got; }
 
   // 保存。壊れた値は安全な範囲に直し、直せなければ null
@@ -3145,6 +3265,13 @@ const Logic = (D => {
     s.bagLv = Math.round(num(o.bagLv, 0, D.bags.length - 1, 0)); [['bag', bagOf(s).each], ['made', 1e9]].forEach(([k, top]) => { if (o[k] && typeof o[k] === 'object') Object.keys(D.foods).forEach(f => { const n = Math.floor(num(o[k][f], 0, top, 0)); if (n) s[k][f] = n; }); });
     s.cap = Object.hasOwn(R.caps, o.cap || '') ? o.cap : 'auto'; [...new Set(Array.isArray(o.pins) ? o.pins : [])].forEach(k => { if (typeof k === 'string' && Object.hasOwn(D.animals, sp(k)) && [sp(k), sp(k) + ':f', sp(k) + ':b'].includes(k) && rec(s, k).found) pin(s, k); }); [...new Set(Array.isArray(o.rest) ? o.rest : [])].forEach(k => { if (typeof k === 'string' && Object.hasOwn(D.animals, sp(k)) && family(sp(k)).includes(k) && rec(s, k).found && !s.pins.includes(k)) s.rest.push(k); });
     s.play = num(o.play, 0, 1e9, 0); Object.keys(s.stat).forEach(k => { s.stat[k] = Math.floor(num(o.stat && o.stat[k], 0, 1e9, 0)); });
+    // 3.6.0 で増えた記録。古いセーブにはないので、なければ空のまま
+    const obj = q => q && typeof q === 'object' ? q : {};
+    ids.forEach(id => { const n = Math.floor(num(obj(o.gifts)[id], 0, 99, 0)); if (n) s.gifts[id] = n; if (obj(o.names)) family(id).forEach(k => { const t = obj(o.names)[k]; if (typeof t === 'string' && canName(s, k) && cleanName(t)) s.names[k] = cleanName(t); }); });
+    [...new Set(Array.isArray(o.shelf) ? o.shelf : [])].forEach(id => { if (typeof id === 'string' && s.gifts[id] && ids.includes(id)) shelve(s, id); });
+    D.shots.forEach(q => { if (obj(o.shots)[q.id] === true) s.shots[q.id] = true; }); Object.keys(D.deco).forEach(g => setDeco(s, g, obj(o.deco)[g]));
+    { const w = obj(o.wish), ok = q => q && Object.hasOwn(WISH, q.k || '') && ids.includes(q.who) && s.animals[q.who].found && (q.k === 'feed' || q.k === 'crop' ? Object.hasOwn(D.foods, q.x || '') : q.k !== 'go' || q.x === 'plaza' || Object.hasOwn(D.areas, q.x || ''));
+      if (typeof w.day === 'string' && /^\d{4}-\d\d-\d\d$/.test(w.day) && Array.isArray(w.list)) { const l = w.list.filter(ok).slice(0, D.wishNum).map(q => ({ k: q.k, who: q.who, n: Math.floor(num(q.n, 0, WISH[q.k], 0)), goal: WISH[q.k], ...(q.x ? { x: q.x } : {}), ...(q.got === true ? { got: true } : {}) })); if (l.length === D.wishNum) s.wish = { day: w.day, swap: Math.floor(num(w.swap, 0, D.wishSwap, 0)), list: l }; } }
     // 動物が増えたら、達成の記録はもう一度集め直す
     areas.forEach(a => { if (friends(s, a) < idsIn(a).length) delete s.done[a]; }); if (!complete(s)) delete s.done.all; if (babies(s) < ids.length) delete s.done.babies;
     D.achievements.forEach(a => { if (o.ach && typeof o.ach === 'object' && o.ach[a.id] === true) s.ach[a.id] = true; });
@@ -3156,14 +3283,14 @@ const Logic = (D => {
   }
   const sum = str => { let h = 7; for (const c of str) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h.toString(36); };
   // まだ出会っていない動物は省いて、短くする（読み込むときに補われる）
-  const toCode = s => { const b = btoa(JSON.stringify({ ...s, animals: Object.fromEntries(Object.entries(s.animals).filter(([, a]) => a.found)) })); return 'MORI1.' + sum(b) + '.' + b; };
+  const toCode = s => { const b = btoa(JSON.stringify({ ...s, animals: Object.fromEntries(Object.entries(s.animals).filter(([, a]) => a.found)) }).replace(/[^\x20-\x7e]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'))); return 'MORI1.' + sum(b) + '.' + b; };
   function fromCode(code) {
     const m = /^MORI1\.([0-9a-z]+)\.([A-Za-z0-9+/=]+)$/.exec(String(code).replace(/\s+/g, ''));
     if (!m || sum(m[2]) !== m[1]) return null;
     try { return normalize(JSON.parse(atob(m[2]))); } catch { return null; }
   }
   const complete = s => ids.every(id => stage(s.animals[id]) === 3);
-  return { roster, callOrder, pinned, pin, restSet, isPlot, bagOf, bagKinds, bagAdd, bagUse, bagReady, bagUp, tameNum, plots, plotKind, plant, cropOf, cropLeft, ripe, harvest, more, bookStage, sceneKnown, achKnown, points, nextArea, nextAreas, hasHome, metrics, newAch, season, weather, weatherAt, maxForm, setForm, findScene, sceneNum, sp, kind, rec, family, home, present, canBaby, birth, babies, canInvite, invite, complete, ids, areas, W, idsIn, here, tamed, unlocked, visit, feeling, newState, dayOf, isNight, clock, advance, rest, growth, count, stage, lonely, meets, arrivals, hints, pet, play, feed, lift, place, remove, found, friends, normalize, toCode, fromCode };
+  return { giftOf, giftKinds, giveGift, shelve, wishDay, wishSwap, wishGet, wishDone, tell, shotHits, shoot, cleanName, canName, setName, decoOpen, decoList, setDeco, roster, callOrder, pinned, pin, restSet, isPlot, bagOf, bagKinds, bagAdd, bagUse, bagReady, bagUp, tameNum, plots, plotKind, plant, cropOf, cropLeft, ripe, harvest, more, bookStage, sceneKnown, achKnown, points, nextArea, nextAreas, hasHome, metrics, newAch, season, weather, weatherAt, maxForm, setForm, findScene, sceneNum, sp, kind, rec, family, home, present, canBaby, birth, babies, canInvite, invite, complete, ids, areas, W, idsIn, here, tamed, unlocked, visit, feeling, newState, dayOf, isNight, clock, advance, rest, growth, count, stage, lonely, meets, arrivals, hints, pet, play, feed, lift, place, remove, found, friends, normalize, toCode, fromCode };
 })(typeof DATA !== 'undefined' ? DATA : require('./data.js'));
 // ===== エリアの景色・地図・動物の速さと鳴き声（Ver. 3.2.0 から足したエリアは、ここにまとめて書く） =====
 // G 地面の色、far 遠くの景色、near 地面の飾り、edge 端のしげみ、season 季節の色の差しかえ（なければ一年中同じ）、water 水の形、waterC 水の色
@@ -5380,6 +5507,12 @@ const Sprites = (() => {
   const IP = { o: '#2c2214', g: '#4f8a3a', G: '#76b24c', d: '#2f5f33', D: '#204528', t: '#7a5230', T: '#a2743f', q: '#553619', r: '#d13b3b', R: '#f28a7a', w: '#fffdf6', e: '#e8f2f8', E: '#bdd6e6', K: '#4b6682', a: '#8fd0e6', A: '#5aa9cf', z: '#8b5e3c', Z: '#6d4529', u: '#b7b2a6', U: '#8f897c', i: '#d9b65a', y: '#f6c945', Y: '#ffe9a0', b: '#4d74c4', c: '#d8772c', k: '#23170f', m: '#b9502d', n: '#e39a4a', B: '#7b3f78', x: '#5c2c5a', v: '#c9bda5' };
   const tree = (w, h, trunk, blobs, extra) => { const g = grid(w, h); part(g, t => trunk(t)); part(g, t => blobs.forEach(b => oval(t, ...b))); if (extra) extra(g); return g; };
   const ITEM = {
+    // ===== ひろばのかざり（Ver. 3.6.0） =====
+    dfountain: () => { const g = grid(58, 46); part(g, t => { oval(t, 28, 37, 27, 7, 'u'); }); oval(g, 28, 35, 24, 5, 'A'); oval(g, 28, 35, 20, 3.4, 'a'); part(g, t => { rect(t, 25, 18, 7, 18, 'U'); rect(t, 26, 18, 2, 18, 'u'); oval(t, 28, 18, 13, 3, 'u'); }); oval(g, 28, 17, 10, 1.6, 'a'); [-1, 1].forEach(k => { for (let i = 0; i < 12; i++) { const x = 28 + k * i, y = Math.round(6 + (i - 5) * (i - 5) * .22 - 4); put(g, x, y + 3, 'a'); put(g, x, y + 4, 'w'); } for (let j = 0; j < 14; j++) { put(g, 28 + k * 12, 19 + j, j % 3 ? 'a' : 'w'); put(g, 28 + k * 7, 20 + j, j % 3 === 1 ? 'w' : 'a'); } }); rect(g, 28, 3, 1, 14, 'w'); return g; },
+    darch: () => { const g = grid(62, 54); part(g, t => { for (let a = 0; a <= 60; a++) { const q = Math.PI * (1 + a / 60), x = 30.5 + Math.cos(q) * 25, y = 28 + Math.sin(q) * 23; oval(t, x, y, 3, 3, 'g'); } rect(t, 3, 28, 6, 25, 'g'); rect(t, 53, 28, 6, 25, 'g'); }); for (let i = 0; i < 46; i++) { const q = i / 45, a = q < .28 ? [6, 52 - q / .28 * 24] : q > .72 ? [56, 28 + (q - .72) / .28 * 24] : [30.5 + Math.cos(Math.PI * (1 + (q - .28) / .44)) * 25, 28 + Math.sin(Math.PI * (1 + (q - .28) / .44)) * 23], x = Math.round(a[0] + (i * 7 % 5) - 2), y = Math.round(a[1] + (i * 5 % 5) - 2); rect(g, x, y, 2, 2, i % 3 === 0 ? 'G' : ['R', 'w', 'y', 'r'][i % 4]); if (i % 3) put(g, x, y, 'Y'); } return g; },
+    dclock: () => { const g = grid(30, 66); part(g, t => { rect(t, 7, 22, 16, 42, 'm'); rect(t, 5, 60, 20, 5, 'u'); }); for (let y = 24; y < 60; y += 4) for (let x = 7 + (y % 8 ? 2 : 0); x < 22; x += 5) rect(g, x, y, 1, 2, 'c'); part(g, t => rect(t, 5, 12, 20, 16, 'v')); part(g, t => { for (let j = 0; j < 9; j++) rect(t, 15 - j - 1, 3 + j, j * 2 + 2, 1, 'b'); rect(t, 14, 0, 2, 4, 'y'); }); oval(g, 14.5, 19.5, 6, 6, 'o'); oval(g, 14.5, 19.5, 5, 5, 'w'); rect(g, 14, 16, 1, 4, 'k'); rect(g, 14, 19, 4, 1, 'r'); part(g, t => rect(t, 12, 50, 6, 10, 'q')); return g; },
+    dbigtree: () => { const g = grid(50, 66); part(g, t => rect(t, 22, 54, 6, 11, 't')); part(g, t => { [[8, 12], [20, 16], [33, 20], [45, 23]].forEach(([y, w], n) => { for (let j = 0; j < 14; j++) { const k = Math.round((n * 3 + 2 + j * (w - n * 3) / 14)); rect(t, 25 - k, y + j - 3, k * 2, 1, j > 10 ? 'd' : 'g'); } }); }); for (let i = 0; i < 24; i++) { const y = 14 + i * 1.75 | 0, k = 4 + i * .68, x = Math.round(25 + Math.sin(i * 2.4) * k); if (at(g, x, y) && at(g, x, y) !== 'o') { rect(g, x, y, 2, 2, ['r', 'y', 'b', 'w'][i % 4]); } } ['....yy....', '....yy....', 'yyyyyyyyyy', '.yyyYYyyy.', '..yyyyyy..', '.yyy..yyy.'].forEach((q, j) => [...q].forEach((c, i) => { if (c !== '.') put(g, 20 + i, j, c); })); return g; },
+    dballoon: () => { const g = grid(48, 72); part(g, t => { oval(t, 23.5, 23, 21, 22, 'r'); for (let j = 0; j < 10; j++) rect(t, 13 + j, 42 + j, 22 - j * 2, 1, 'r'); }); for (let y = 0; y < 52; y++) for (let x = 0; x < 48; x++) if (at(g, x, y) === 'r') { const w = Math.sqrt(Math.max(0, 1 - ((y - 23) / 23) ** 2)) * 21 || 6, q = (x - 23.5) / w; if (Math.abs(q) > .28 && Math.abs(q) < .66) put(g, x, y, 'y'); else if (Math.abs(q) <= .28) put(g, x, y, 'w'); } line(g, 17, 50, 18, 60, 1, 'q'); line(g, 30, 50, 29, 60, 1, 'q'); part(g, t => rect(t, 17, 60, 14, 10, 'T')); rect(g, 17, 60, 14, 2, 'z'); for (let y = 64; y < 70; y += 2) for (let x = 18 + y % 4 / 2; x < 30; x += 3) put(g, x, y, 'z'); return g; },
     // ===== ステップ・アフリカの森 =====
     sunflower: () => { const g = grid(42, 40); [[9, 14, 5], [21, 8, 6], [33, 15, 5]].forEach(([x, y, r]) => { part(g, t => rect(t, x, y, 2, 38 - y, 'g')); part(g, t => { oval(t, x - 4, y + 15, 4, 2, 'G'); oval(t, x + 6, y + 19, 4, 2, 'g'); }); part(g, t => { for (let k = 0; k < 10; k++) { const q = k / 10 * Math.PI * 2; oval(t, x + .5 + Math.cos(q) * r * .8, y + Math.sin(q) * r * .8, 2, 2, 'y'); } }); oval(g, x + .5, y, r * .55, r * .55, 't'); put(g, x, y - 1, 'q'); put(g, x + 1, y + 1, 'q'); }); return g; },
     ger: () => { const g = grid(62, 46); part(g, t => { rect(t, 6, 22, 50, 22, 'w'); }); part(g, t => { for (let j = 0; j < 16; j++) rect(t, 31 - 6 - j * 1.35, 8 + j, 12 + j * 2.7, 1, 'e'); }); part(g, t => rect(t, 26, 5, 10, 4, 'T')); rect(g, 7, 27, 48, 2, 'm'); rect(g, 7, 37, 48, 1, 'v'); for (let i = 0; i < 6; i++) rect(g, 10 + i * 9, 27, 3, 2, 'y'); part(g, t => rect(t, 25, 26, 12, 18, 'm')); rect(g, 27, 28, 8, 14, 'n'); rect(g, 30, 28, 2, 14, 'm'); [15, 47].forEach(x => rect(g, x, 11 + 4, 1, 7, 'v')); return g; },
@@ -5621,7 +5754,40 @@ const Sprites = (() => {
     () => { const g = grid(25, 25); part(g, t => { rect(t, 5, 15, 5, 9, 'v'); rect(t, 15, 15, 5, 9, 'v'); for (let a = 0; a < 12; a++) oval(t, 12 + Math.cos(a * Math.PI / 6) * 9, 11.5 + Math.sin(a * Math.PI / 6) * 9, 2, 2, a % 2 ? 'p' : 'y'); oval(t, 12, 11.5, 8.4, 8.4, 'y'); }); oval(g, 12, 11.5, 7, 7, 'P'); part(g, t => oval(t, 12, 12, 3.6, 4.6, 'w')); [[10, 10], [13, 12], [11, 14]].forEach(([x, y]) => put(g, x, y, 'p')); heartAt(g, 9, 2, 'r', 'R'); return g; },
     () => { const g = grid(25, 25); for (let a = 0; a < 16; a++) line(g, 12, 13, Math.round(12 + Math.cos(a * Math.PI / 8) * 12), Math.round(13 + Math.sin(a * Math.PI / 8) * (a % 2 ? 9 : 11)), 1, a % 2 ? 'c' : 'y'); part(g, t => { rect(t, 5, 16, 5, 8, 'r'); rect(t, 15, 16, 5, 8, 'r'); oval(t, 12, 13, 8.6, 8.6, 'y'); }); oval(g, 12, 13, 7.2, 7.2, 'Y'); paw(g, 12, 14, 'c'); part(g, t => { rect(t, 6, 3, 13, 4, 'y'); [[6, 0], [12, -1], [17, 0]].forEach(([x, y]) => rect(t, x, y + 1, 2, 3, 'y')); }); put(g, 9, 5, 'r'); put(g, 12, 4, 'b'); put(g, 15, 5, 'r'); [[4, 9], [20, 9], [12, 21]].forEach(([x, y]) => { put(g, x, y, 'w'); put(g, x - 1, y, 'w'); put(g, x + 1, y, 'w'); put(g, x, y - 1, 'w'); put(g, x, y + 1, 'w'); }); return g; }];
   const badge = n => cache['b' + n] || (cache['b' + n] = canvas(BADGE[n](), EP));
+  // おくりものの絵。a 主な色、l 明るい色、d 暗い色（色は7通り）
+  const GP = { o: '#3a2a16', n: '#8a5a33', N: '#c08a4c', w: '#ffffff', g: '#5b8f3c', y: '#f6c945', k: '#2f2416' };
+  const GIFTS = {
+    feather: g => { part(g, t => { for (let i = 0; i < 13; i++) { const w = i < 2 ? 1 : i < 9 ? 3 : 2; rect(t, 15 - i - (w >> 1), 1 + i, w + 1, 2, 'a'); } }); line(g, 14, 2, 2, 16, 1, 'd'); [[12, 3], [9, 6], [6, 9]].forEach(([x, y]) => put(g, x, y, 'l')); line(g, 4, 14, 1, 17, 1, 'n'); },
+    leaf: g => { part(g, t => { oval(t, 9, 8, 6, 5, 'a'); rect(t, 14, 3, 2, 3, 'a'); }); line(g, 4, 11, 14, 4, 1, 'd'); [[7, 5], [10, 4]].forEach(([x, y]) => put(g, x, y, 'l')); line(g, 1, 15, 4, 11, 1, 'n'); [[7, 11], [11, 9]].forEach(([x, y]) => put(g, x, y, 'd')); },
+    acorn: g => { part(g, t => { oval(t, 9, 11, 5, 5.4, 'a'); }); part(g, t => { oval(t, 9, 6, 6.4, 3, 'n'); rect(t, 8, 1, 2, 3, 'n'); }); [[5, 6], [8, 5], [11, 6], [13, 7]].forEach(([x, y]) => put(g, x, y, 'N')); rect(g, 6, 10, 1, 4, 'l'); rect(g, 12, 11, 1, 3, 'd'); },
+    pinecone: g => { part(g, t => { oval(t, 9, 9.5, 5.5, 7, 'a'); }); for (let y = 4; y < 17; y += 3) for (let x = 5 + (y % 2 ? 2 : 0); x < 14; x += 4) if (at(g, x, y) === 'a') { rect(g, x, y, 2, 1, 'd'); put(g, x, y - 1, 'l'); } rect(g, 8, 1, 2, 2, 'n'); },
+    mushroom: g => { part(g, t => rect(t, 7, 9, 5, 7, 'w')); part(g, t => { oval(t, 9, 7, 7.4, 5, 'a'); }); rect(g, 3, 11, 13, 1, 'd'); [[5, 6], [10, 4], [12, 8], [8, 8]].forEach(([x, y]) => rect(g, x, y, 2, 2, 'w')); },
+    twig: g => { part(g, t => { line(t, 2, 15, 15, 3, 2, 'n'); line(t, 8, 9, 6, 3, 1, 'n'); line(t, 11, 7, 15, 10, 1, 'n'); }); [[5, 2], [15, 11], [14, 2]].forEach(([x, y]) => part(g, t => oval(t, x, y, 2, 1.6, 'a'))); line(g, 4, 13, 12, 6, 1, 'N'); },
+    stone: g => { part(g, t => { oval(t, 9, 11, 7, 4.6, 'a'); oval(t, 7, 9, 4, 3, 'a'); }); oval(g, 6, 8.5, 2, 1, 'l'); rect(g, 6, 15, 7, 1, 'd'); rect(g, 13, 12, 2, 2, 'd'); },
+    seed: g => { [[6, 6], [12, 9], [6, 13]].forEach(([x, y]) => { part(g, t => oval(t, x, y, 2.6, 3.2, 'a')); rect(g, x - 1, y - 2, 1, 2, 'l'); rect(g, x + 1, y + 1, 1, 2, 'd'); }); },
+    flower: g => { line(g, 9, 9, 8, 17, 1, 'g'); part(g, t => oval(t, 11, 15, 2.4, 1.2, 'g')); part(g, t => [[9, 2.5], [4.5, 5.5], [13.5, 5.5], [6, 10], [12, 10]].forEach(([x, y]) => oval(t, x, y, 2.7, 2.7, 'a'))); [[9, 1], [4, 5], [13, 5]].forEach(([x, y]) => put(g, x, y, 'l')); oval(g, 9, 6.6, 1.9, 1.9, 'y'); },
+    fluff: g => { part(g, t => { oval(t, 9, 9, 6, 6, 'a'); for (let i = 0; i < 12; i++) oval(t, 9 + Math.cos(i * .5236) * 6.4, 9 + Math.sin(i * .5236) * 6.4, 1.2, 1.2, 'a'); }); oval(g, 7, 7, 2.6, 2, 'l'); [[12, 11], [9, 13], [13, 8], [6, 12]].forEach(([x, y]) => rect(g, x, y, 2, 1, 'd')); },
+    shell: g => { part(g, t => { for (let j = 0; j < 12; j++) { const w = Math.round(Math.sin((j + 2) / 14 * Math.PI) * 7); rect(t, 9 - w, 2 + j, w * 2 + 1, 1, 'a'); } rect(t, 6, 14, 7, 2, 'a'); }); [[9, 3, 9, 14], [5, 4, 8, 14], [13, 4, 10, 14], [2, 8, 7, 14], [16, 8, 11, 14]].forEach(q => line(g, ...q, 1, 'd')); [[7, 4], [11, 4], [4, 7]].forEach(([x, y]) => rect(g, x, y, 1, 3, 'l')); },
+    driftwood: g => { part(g, t => { line(t, 2, 12, 15, 8, 3, 'N'); line(t, 6, 10, 3, 5, 2, 'N'); line(t, 12, 8, 15, 3, 2, 'N'); }); line(g, 4, 13, 14, 10, 1, 'n'); line(g, 4, 11, 14, 8, 1, 'w'); part(g, t => rect(t, 8, 8, 3, 6, 'a')); rect(g, 8, 9, 1, 4, 'l'); },
+    ice: g => { part(g, t => { for (let j = 0; j < 14; j++) rect(t, 5 + (j > 8 ? j - 8 : 0), 2 + j, 8 - (j > 8 ? (j - 8) * 1.3 | 0 : j < 2 ? 3 - j : 0), 1, 'a'); }); line(g, 7, 4, 7, 11, 1, 'w'); line(g, 10, 4, 11, 10, 1, 'l'); rect(g, 11, 6, 1, 6, 'd'); put(g, 8, 4, 'w'); },
+    crystal: g => { part(g, t => { for (let j = 0; j < 15; j++) { const w = j < 4 ? j : 3; rect(t, 9 - w, 1 + j, w * 2 + 1, 1, 'a'); } for (let j = 0; j < 9; j++) { const w = Math.min(j, 2); rect(t, 3 - w + 1, 7 + j, w * 2 + 1, 1, 'a'); rect(t, 14 - w, 6 + j, w * 2 + 1, 1, 'a'); } }); rect(g, 7, 5, 1, 9, 'l'); rect(g, 11, 5, 1, 10, 'd'); rect(g, 3, 10, 1, 5, 'l'); rect(g, 15, 9, 1, 5, 'd'); put(g, 9, 2, 'w'); },
+    rose: g => { part(g, t => { [[9, 12, 7, 3.4], [5, 8, 4, 2.6], [13, 8, 4, 2.6], [9, 5, 4.4, 2.8]].forEach(([a, b, c, d]) => oval(t, a, b, c, d, 'a')); }); [[3, 12, 14, 13], [2, 8, 8, 9], [11, 8, 16, 7], [6, 5, 12, 5]].forEach(q => line(g, ...q, 1, 'd')); [[5, 10], [4, 6], [12, 6], [8, 3]].forEach(([x, y]) => rect(g, x, y, 3, 1, 'l')); },
+    pearl: g => { part(g, t => oval(t, 9, 13, 7.4, 3.4, 'N')); [4, 7, 11, 14].forEach(x => rect(g, x, 13, 1, 3, 'n')); part(g, t => oval(t, 9, 8, 4.6, 4.6, 'a')); oval(g, 7.5, 6.5, 1.4, 1.4, 'w'); rect(g, 10, 11, 2, 1, 'd'); put(g, 12, 9, 'd'); },
+    star: g => { part(g, t => { for (let i = 0; i < 5; i++) { const q = -Math.PI / 2 + i * Math.PI * .4; for (let k = 0; k < 8; k++) oval(t, 9 + Math.cos(q) * k, 9 + Math.sin(q) * k, 2.4 - k * .2, 2.4 - k * .2, 'a'); } }); for (let i = 0; i < 5; i++) { const q = -Math.PI / 2 + i * Math.PI * .4; [2, 4, 6].forEach(k => put(g, Math.round(9 + Math.cos(q) * k), Math.round(9 + Math.sin(q) * k), 'l')); } put(g, 9, 9, 'd'); },
+    glass: g => { part(g, t => { oval(t, 6, 10, 4.4, 4, 'a'); oval(t, 12, 8, 4, 4.6, 'a'); }); oval(g, 5, 9, 1.6, 1, 'l'); oval(g, 12, 6, 1, 1.4, 'w'); rect(g, 9, 5, 1, 7, 'd'); rect(g, 4, 13, 4, 1, 'd'); },
+    coral: g => { part(g, t => { line(t, 8, 16, 8, 6, 2, 'a'); line(t, 8, 11, 3, 7, 2, 'a'); line(t, 3, 7, 3, 3, 2, 'a'); line(t, 9, 9, 13, 6, 2, 'a'); line(t, 13, 6, 14, 2, 2, 'a'); line(t, 8, 6, 7, 1, 2, 'a'); rect(t, 5, 16, 8, 1, 'd'); }); [[3, 3], [7, 2], [14, 2], [8, 8], [8, 13]].forEach(([x, y]) => rect(g, x, y, 1, 2, 'l')); },
+    bell: g => { part(g, t => { oval(t, 9, 10, 6, 5.6, 'a'); rect(t, 7, 1, 5, 4, 'd'); }); rect(g, 8, 2, 3, 2, 'l'); rect(g, 3, 10, 13, 1, 'd'); rect(g, 9, 12, 1, 4, 'k'); oval(g, 9, 12, 1.2, 1.2, 'k'); oval(g, 6, 7, 1.4, 1.4, 'l'); },
+    fossil: g => { part(g, t => oval(t, 9, 9, 7.4, 7, 'N')); let px = 9, py = 9; for (let i = 0; i < 60; i++) { const q = i * .24, k = i * .1, x = Math.round(9 + Math.cos(q) * k), y = Math.round(9 + Math.sin(q) * k); put(g, x, y, i % 5 ? 'a' : 'd'); px = x; py = y; } put(g, 5, 4, 'w'); }
+  };
+  const gift = (k, tone, c) => cache['g' + k + tone] || (cache['g' + k + tone] = (() => { const g = grid(19, 19); GIFTS[k](g); return canvas(g, { ...GP, a: c[0], l: c[1], d: c[2] }); })());
+  const giftShade = (k, c) => cache['G' + k] || (cache['G' + k] = (() => { const g = grid(19, 19); GIFTS[k](g); return canvas(g.map(q => q && 'x').reduce((t, q, i) => { t[i] = q; return t; }, grid(19, 19)), { x: '#b9a883' }); })());
   const ICON = {
+    camera: () => { const g = grid(17, 13); part(g, t => { rect(t, 1, 3, 15, 9, 'd'); rect(t, 5, 1, 6, 2, 'd'); }); rect(g, 1, 6, 15, 3, 'k'); oval(g, 8, 7, 3.4, 3.4, 'w'); oval(g, 8, 7, 2.4, 2.4, 'b'); put(g, 7, 6, 'w'); rect(g, 13, 4, 2, 1, 'y'); return g; },
+    gift: () => { const g = grid(13, 13); part(g, t => { rect(t, 1, 4, 11, 3, 'r'); rect(t, 2, 7, 9, 5, 'q'); }); rect(g, 6, 4, 1, 8, 'y'); part(g, t => { oval(t, 4, 2.4, 2, 1.2, 'y'); oval(t, 8, 2.4, 2, 1.2, 'y'); }); rect(g, 5, 4, 3, 1, 'y'); return g; },
+    wish: () => { const g = grid(13, 13); part(g, t => rect(t, 1, 3, 11, 8, 'w')); line(g, 1, 3, 6, 7, 1, 'u'); line(g, 11, 3, 6, 7, 1, 'u'); stamp(g, 4, 5, ['rr.rr', 'rrrrr', '.rrr.', '..r..']); return g; },
+    album: () => { const g = grid(13, 13); part(g, t => { rect(t, 1, 1, 11, 11, 'b'); }); rect(g, 1, 1, 2, 11, 'v'); rect(g, 4, 3, 7, 6, 'w'); rect(g, 5, 4, 5, 3, 'B'); rect(g, 5, 6, 5, 2, 'g'); put(g, 8, 4, 'y'); return g; },
+    brush: () => { const g = grid(13, 13); part(g, t => { line(t, 5, 7, 10, 1, 2, 'N'); }); part(g, t => { oval(t, 3.6, 9, 2.4, 2.4, 'v'); rect(t, 1, 10, 2, 2, 'v'); }); return g; },
+    tag: () => { const g = grid(13, 13); part(g, t => { rect(t, 1, 4, 9, 6, 'y'); rect(t, 10, 5, 1, 4, 'y'); rect(t, 11, 6, 1, 2, 'y'); }); put(g, 10, 7, 'k'); rect(g, 3, 6, 5, 1, 'k'); rect(g, 3, 8, 4, 1, 'k'); return g; },
     house: () => { const g = grid(13, 13); part(g, t => rect(t, 3, 6, 7, 6, 'Y')); part(g, t => { for (let j = 0; j < 5; j++) rect(t, 6 - j, 1 + j, 1 + j * 2, 1, 'r'); }); rect(g, 5, 8, 3, 4, 'n'); return g; },
     bed: () => { const g = grid(13, 13); part(g, t => { rect(t, 1, 4, 2, 8, 'n'); rect(t, 1, 9, 11, 2, 'n'); rect(t, 10, 8, 2, 4, 'n'); }); part(g, t => rect(t, 3, 6, 8, 3, 'v')); rect(g, 3, 6, 3, 2, 'w'); stamp(g, 8, 0, ['kkkk', '..k.', '.k..', 'kkkk']); return g; },
     happy: () => face('y', g => { [[3, 5], [4, 4], [5, 5], [7, 5], [8, 4], [9, 5]].forEach(([x, y]) => put(g, x, y, 'k')); rect(g, 4, 7, 5, 1, 'k'); rect(g, 5, 8, 3, 1, 'r'); }),
@@ -5678,7 +5844,7 @@ const Sprites = (() => {
   const flies = id => id === 'flamingo' || S[id].type === 'bird' || !!S[id].wings || !!S[id].glide || !!(S[id].bird && !S[id].bird.runs);
   // 足の裏から頭のてっぺんまでの高さと、体の幅（横向き・立ち姿）
   const dims = {}; function dim(id, act = 'walk') { const k = id + act; if (dims[k]) return dims[k]; const g = frame(id, act, 1, 0); let top = 32, a = 32, b = 0; g.forEach((c, i) => { if (c) { top = Math.min(top, i / 32 | 0); a = Math.min(a, i % 32); b = Math.max(b, i % 32); } }); return dims[k] = { h: 30 - top, w: b - a + 1 }; }
-  return { F, big, coat, flies, dim, get, silhouette, item, hand, icon, badge, ICONS: Object.keys(ICON), POSES: Object.keys(POSE), ITEMS: Object.keys(ITEM) };
+  return { F, big, coat, flies, dim, get, silhouette, item, hand, icon, badge, gift, giftShade, GIFTS: Object.keys(GIFTS), ICONS: Object.keys(ICON), POSES: Object.keys(POSE), ITEMS: Object.keys(ITEM) };
 })();
 </script>
 <script>
@@ -5928,7 +6094,7 @@ const Music = (() => {
   const areaName = ar => ar === 'plaza' ? D.plaza.name : D.areas[ar].name;
   const rc = a => L.rec(S, a.key), MARK = () => ({ m: '♂', f: '♀', b: _('子', 'Baby') });
   // 呼び名。相手がいるときだけ、オス・メスを付ける
-  const nameOf = key => { const n = D.animals[L.sp(key)].name, v = L.kind(key); return v === 'b' ? n + [_('の赤ちゃん', ' (baby)'), _('の子ども', ' (young)'), _('の子', ' (child)')][L.rec(S, key).form] : S.animals[L.sp(key)].mate.found ? n + (v === 'f' ? _('のメス', ' (female)') : _('のオス', ' (male)')) : n; };
+  const nameOf = key => { const n = D.animals[L.sp(key)].name, v = L.kind(key); if (S.names[key]) return S.names[key]; return v === 'b' ? n + [_('の赤ちゃん', ' (baby)'), _('の子ども', ' (young)'), _('の子', ' (child)')][L.rec(S, key).form] : S.animals[L.sp(key)].mate.found ? n + (v === 'f' ? _('のメス', ' (female)') : _('のオス', ' (male)')) : n; };
   // 成長した子の見た目。form 0 赤ちゃん、1 子ども、2 大人
   const FORM = () => [_('赤ちゃん', 'Baby'), _('子ども', 'Young'), _('大人', 'Adult')];
   const formOf = key => L.kind(key) === 'b' ? L.rec(S, key).form : 2, sexOf = key => L.kind(key) === 'b' ? L.rec(S, key).sex : L.kind(key);
@@ -6043,6 +6209,7 @@ const Music = (() => {
     big: () => { [784, 988, 1175, 1568, 1976, 2349].forEach((f, i) => { tone(i * .065, f, f, .42, .08, 'triangle'); tone(i * .065, f * 2, f * 2, .3, .025); }); tone(.46, 3136, 3520, .5, .03); },
     land: () => { tone(0, 523, 1047, .16, .12, 'triangle'); tone(.05, 1568, 1568, .4, .06); tone(.12, 2093, 2093, .5, .04); },
     crop: () => [523, 698, 880].forEach((f, i) => tone(i * .06, f, f * 1.1, .1, .09, 'triangle')),
+    shot: () => { tone(0, 1800, 900, .04, .08, 'square'); tone(.07, 1200, 500, .05, .07, 'square'); },
     twinkle: () => [1319, 1760, 2217, 1760].forEach((f, i) => tone(i * .1, f, f, .16, .05)),
     squirrel: () => [0, .14, .3].forEach(t => tone(t, 2300, 1500, .07, .07, 'square')),
     deer: () => tone(0, 1250, 760, .5, .1, 'triangle'),
@@ -6237,7 +6404,42 @@ const Music = (() => {
     snowfield: [{ 'a9c0cf': '86b572', 'c5d8e4': 'f2a3b8' }, { 'a9c0cf': '6a9c52', 'c5d8e4': 'f6c945', 'e4eef5': 'd5e6cb', 'f7fbfd': 'e2eed8' }, { 'a9c0cf': 'c08a4c', 'c5d8e4': 'd8a867' }, null]
   };
   const season = () => { const q = L.season(S); Sprites.coat(q); return q; };
-  function world(area, se = season()) {
+  const world = (area, se = season()) => area === 'plaza' ? plazaWorld(se) : world0(area, se);
+  // ひろばは、模様替えに合わせて地面・さく・明かりを描き足す。CX、CY は、まん中のかざりの場所
+  const CX = 372, CY = .25;
+  const LAWN = [['9ccb68', 'a8d574', 'f7c9d8'], ['86b356', '95c264', 'fff6e2'], ['b8b45c', 'c6c26c', 'd4762f'], ['e6eef0', 'f4f8fa', 'c5d8e4']];
+  const TILE = {
+    lawn: (x, y, se) => LAWN[se][rnd(x, y + 700) > .994 ? 2 : (x + y * 1.4) / 26 & 1],
+    sand: (x, y) => rnd(x, y + 710) > .996 ? 'ffffff' : Math.abs((y + Math.sin(x / 17) * 3) % 13) < 1 ? 'dcc07e' : rnd(x >> 1, y) > .9 ? 'f8e8bc' : 'f0dba4',
+    flower: (x, y, se) => { const i = x / 9 | 0, j = y / 9 | 0, d = Math.hypot(x - i * 9 - 2 - rnd(i, j) * 4, y - j * 9 - 2 - rnd(j, i + 50) * 4); return d < 1.1 ? 'ffe27a' : d < 2.6 ? ['f28aa6', 'ffffff', 'f6c945', 'c79be0', 'f08a5a'][rnd(i, j + 720) * 5 | 0] : rnd(x, y) > .8 ? LAWN[se][1] : LAWN[se][0]; },
+    stone: (x, y) => { const r = y / 8 | 0, u = x + (r & 1) * 7 + (rnd(r, 731) * 5 | 0), c = u / 14 | 0, a = (u - c * 14 - 6.5) / 6.6, b = (y - r * 8 - 3.5) / 3.7, d = a * a * a * a + b * b * b * b; return d > 1 ? '9b988c' : d > .62 && b > 0 ? 'aeab9f' : ['c3c0b3', 'cbc8bc', 'b9b6a9', 'c6bfb0'][rnd(c, r + 730) * 4 | 0]; },
+    brick: (x, y) => { const c = x / 16 | 0, r = y / 10 | 0, a = x % 16, b = y % 10, up = (c + r) & 1, n = up ? a / 8 | 0 : b / 5 | 0; return (up ? a % 8 === 0 || b === 0 : b % 5 === 0 || a === 0) ? 'a5634a' : ['c98063', 'd18b6c', 'be7257', 'cc8568'][rnd(c * 3 + n, r + 740) * 4 | 0]; },
+    sakura: (x, y, se) => { const i = x / 5 | 0, j = y / 5 | 0; return rnd(i, j + 750) > .52 && Math.abs(x - i * 5 - 2) + Math.abs(y - j * 5 - 2) < 2 + (rnd(j, i) > .5) ? rnd(i + 9, j) > .5 ? 'f7bfd0' : 'fde0e8' : (x + y) / 30 & 1 ? 'a9cf7a' : '9fc66f'; },
+    snow: (x, y) => rnd(x, y + 760) > .995 ? 'a9cfe6' : rnd(x >> 3, y >> 2) > .8 ? 'dfeaf1' : rnd(x >> 2, y >> 1) > .75 ? 'ffffff' : 'f2f7fa',
+    star: (x, y) => { const c = x / 24 | 0, r = y / 24 | 0, a = x % 24 - 12, b = y % 24 - 12, on = rnd(c, r + 770) > .45; return x % 24 === 0 || y % 24 === 0 ? '1d2650' : on && (Math.abs(a) + Math.abs(b) < 3 || a === 0 && Math.abs(b) < 6 || b === 0 && Math.abs(a) < 6) ? 'ffe9a0' : rnd(x, y) > .994 ? 'c8d4ff' : (c + r) & 1 ? '34427c' : '2c3869'; }
+  };
+  function plazaWorld(se) {
+    const d = S.deco, key = `plaza@${se}${d.ground}/${d.fence}/${d.light}`; if (worlds[key]) return worlds[key]; Object.keys(worlds).forEach(k => { if (k.startsWith('plaza@')) delete worlds[k]; });
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), R1 = (q, a, b, e, f) => { x.fillStyle = q; x.fillRect(a, b, e, f); }; x.drawImage(world0('plaza', se), 0, 0);
+    const T = TILE[d.ground];
+    if (T) {
+      const im = x.getImageData(0, 0, W, H), q = im.data; for (let py = 99; py < H; py++) for (let px = 0; px < W; px++) if (!inWater(px, py, 3, 'plaza')) { const v = parseInt(T(px, py, se), 16), i = (py * W + px) * 4; q[i] = v >> 16; q[i + 1] = v >> 8 & 255; q[i + 2] = v & 255; } x.putImageData(im, 0, 0);
+      for (let i = 0; i < 90; i++) { const a = i / 90 * Math.PI * 2, px = 372 + Math.cos(a) * 112 | 0, py = 316 + Math.sin(a) * 62 | 0; if (d.ground === 'lawn' || d.ground === 'flower' || d.ground === 'sakura') { R1('#3f7a34', px, py, 1, 3); R1(['#ffffff', '#f28a7a', '#f6c945', '#c79be0'][i % 4], px - 1, py - 1, 3, 1); } else { R1('#6f6d66', px - 3, py - 1, 7, 4); R1(i % 2 ? '#c9c6ba' : '#b3b0a4', px - 2, py - 2, 6, 4); } }
+    }
+    const F1 = { wood: () => { for (let i = 0; i < W / 15; i++) { const px = i * 15 + 4; R1('#6b4a2a', px + 4, 108, 4, 13); R1('#e9d6ad', px + 4, 107, 3, 12); R1('#e9d6ad', px, 110, 15, 2); R1('#e9d6ad', px, 115, 15, 2); } },
+      white: () => { R1('#c3ccd0', 0, 112, W, 1); R1('#ffffff', 0, 110, W, 2); R1('#c3ccd0', 0, 118, W, 1); R1('#ffffff', 0, 116, W, 2); for (let i = 0; i < W; i += 8) { R1('#b4bec4', i + 4, 107, 1, 15); R1('#ffffff', i, 107, 4, 15); R1('#ffffff', i + 1, 105, 2, 2); } },
+      hedge: () => { const G = [['#7fb45c', '#5f9a48', '#f59ab8'], ['#4f8a3a', '#3c7030', '#76b24c'], ['#c98a35', '#a06a2c', '#e5b04c'], ['#dbe6ea', '#a9bfc9', '#ffffff']][se]; for (let i = 0; i < W / 7 + 1; i++) { blob(x, i * 7, 115, 6, G[1], .9); blob(x, i * 7, 112, 6, G[0], .8); if (i % 2) R1(G[2], i * 7 - 2 + i % 3, 109 + i % 4, 2, 2); } },
+      bamboo: () => { for (let i = 0; i < W; i += 5) { R1('#7f8f3e', i + 3, 102, 1, 20); R1(i % 3 ? '#b7bf62' : '#c9cd78', i, 102 + i % 2, 3, 20); R1('#8f9a48', i, 108 + i % 4, 3, 1); } R1('#4a3a22', 0, 106, W, 2); R1('#4a3a22', 0, 116, W, 2); },
+      wall: () => { for (let py = 102; py < 121; py++) for (let px = 0; px < W; px++) { const r = (py - 102) / 5 | 0, u = px + (r & 1) * 6; R1(py < 104 ? '#d8cdb8' : (py - 102) % 5 === 0 || u % 12 === 0 ? '#8a4a36' : rnd(u / 12 | 0, r) > .5 ? '#c4694c' : '#b55a40', px, py, 1, 1); } R1('#6d3a2a', 0, 121, W, 1); } }[d.fence]; if (F1) F1();
+    if (d.light !== 'none') for (let s = 0; s < 8; s++) {
+      const x0 = s * 90 + 2; R1('#6b4a2a', x0, 70, 3, 50); R1('#8f6a40', x0, 70, 1, 50); R1('#f6c945', x0 - 1, 68, 5, 3);
+      for (let i = 0; i < 90; i++) { const y = lampY(i); R1('#4a3a2a', x0 + i, y, 1, 1); }
+      for (let i = d.light === 'flags' ? 7 : 9; i < 88; i += d.light === 'lantern' ? 18 : 9) { const y = lampY(i), n = (s * 10 + i / 9 | 0) % 5, C1 = ['#e0524a', '#f6c945', '#5fa8e0', '#7cc96a', '#f28ab2'][n]; if (d.light === 'flags') for (let j = 0; j < 6; j++) R1(C1, x0 + i - 3 + (j >> 1), y + 1 + j, 6 - (j >> 1) * 2, 1); else if (d.light === 'bulbs') { R1('#3a2a1a', x0 + i, y + 1, 2, 1); R1(C1, x0 + i - 1, y + 2, 4, 3); R1('#fff6d0', x0 + i, y + 2, 1, 1); } else { R1('#3a2a1a', x0 + i - 2, y + 1, 6, 1); R1('#d8412f', x0 + i - 3, y + 2, 8, 7); R1('#f07a55', x0 + i - 1, y + 2, 3, 7); R1('#3a2a1a', x0 + i - 2, y + 9, 6, 1); } }
+    }
+    return worlds[key] = c;
+  }
+  const lampY = i => Math.round(72 + 13 * (1 - ((i - 45) / 45) ** 2));
+  function world0(area, se) {
     const map = SEASON[area][se], key = area + se; if (!map) return ground(area);
     if (worlds[key]) return worlds[key];
     const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.drawImage(ground(area), 0, 0);
@@ -6361,7 +6563,6 @@ const Music = (() => {
       const zone = (zx, zy, rx, ry, C) => { for (let py = hz + 14; py < H - 8; py++) for (let px = 8; px < W - 8; px++) { const d = ((px - zx) / rx) ** 2 + ((py - zy) / ry) ** 2 + (rnd(px >> 1, py >> 1) - .5) * .12; if (d < 1) { const q = rnd(px >> 3, py); x.fillStyle = q > .93 ? C[1] : q < .06 ? C[2] : C[0]; x.fillRect(px, py, 1, 1); } } };
       zone(590, 200, 130, 82, ['#dcb455', '#e8c76f', '#cfa344']); zone(120, 418, 124, 76, ['#edf4f8', '#ffffff', '#d3e2ec']); zone(610, 430, 104, 56, ['#a4c97a', '#b7da90', '#95b96b']);
       for (let i = 0; i < 90; i++) { const a = i / 90 * Math.PI * 2, px = 372 + Math.cos(a) * 124, py = 316 + Math.sin(a) * 74; x.fillStyle = '#3f7a34'; x.fillRect(px | 0, py | 0, 1, 3); x.fillStyle = ['#ffffff', '#f28a7a', '#f6c945', '#c79be0'][i % 4]; x.fillRect((px | 0) - 1, (py | 0) - 1, 3, 1); x.fillRect(px | 0, (py | 0) - 2, 1, 3); }
-      for (let i = 0; i < W / 15; i++) { const px = i * 15 + 4; x.fillStyle = '#6b4a2a'; x.fillRect(px + 4, 108, 4, 13); x.fillStyle = '#e9d6ad'; x.fillRect(px + 4, 107, 3, 12); x.fillRect(px, 110, 15, 2); x.fillRect(px, 115, 15, 2); }
     }
     if (WATERY.includes(area)) paintWater(x, area);
     if (mar) for (let i = 0; i < W; i += 4) { const k = Math.max(0, i / W - .36) / .64; if (k > 0) { x.fillStyle = `rgba(22,72,138,${(k * .5).toFixed(3)})`; x.fillRect(i, 12, 4, H); } }   // 沖へ行くほど深い青
@@ -6423,7 +6624,7 @@ const Music = (() => {
   const resting = () => { const l = L.present(S); return l.length > Object.keys(actors).length ? l.filter(k => !actors[k]) : []; };
   const off = k => S.area !== 'plaza' && S.rest.includes(k);   // 自分で休ませている動物
   const visible = (a, m = 30) => a.x > cam.x - m && a.x < cam.x + w + m && sy(a.y) > cam.y - 10 && sy(a.y) < cam.y + h + 50;
-  const busy = a => a.stay > 0 || a.sc || a.lift || a.st === 'held' || a.st === 'petted' || a.act === 'eat' || a.act === 'held' || a.key === sel && (det || a.selT > 0) || look && look.a === a || a.bt > 0 || nest && nest.id === a.id || askId === a.id || growId === a.id || foods.some(f => f.by === a.key) || S.pins.includes(a.key);
+  const busy = a => a.stay > 0 || a.gift || a.sc || a.lift || a.st === 'held' || a.st === 'petted' || a.act === 'eat' || a.act === 'held' || a.key === sel && (det || a.selT > 0) || look && look.a === a || a.bt > 0 || nest && nest.id === a.id || askId === a.id || growId === a.id || foods.some(f => f.by === a.key) || S.pins.includes(a.key);
   function sendHome(a) { a.bye = 9; a.done = null; const b = bedOf(a); b ? go(a, b.x, b.y, 'move', () => { a.bye = .01; }) : rest(a, 'walk', 9); }
   function goneHome(a) { if (visible(a, 0)) puff(a.x, sy(a.y)); foods.forEach(f => { if (f.by === a.key) f.by = null; }); lastOut[a.key] = S.play; delete actors[a.key]; if (sel === a.key) { sel = null; det = false; } }
   function comeOut(key, stay = 0) {
@@ -6708,10 +6909,10 @@ const Music = (() => {
   }
 
   // ===== 感情 =====
-  const FEEL = () => ({ happy: _('ごきげん', 'Happy'), calm: _('おちついている', 'Calm'), hungry: _('おなかがすいた', 'Hungry'), lonely: _('さびしい', 'Lonely'), heart: _('大好物でうれしい', 'Loves this food'), note: _('大満足', 'Very satisfied'), angry: _('いやがっている', 'Annoyed'), bang: _('びっくり', 'Surprised'), sleep: _('眠っている', 'Sleeping'), dots: _('がっかり', 'Disappointed'), star: _('しぐさの最中', 'Special moment') });
-  const emo = (key, k) => k === 'hungry' ? Sprites.item(D.animals[L.sp(key)].fav) : Sprites.icon(k);
+  const FEEL = () => ({ happy: _('ごきげん', 'Happy'), calm: _('おちついている', 'Calm'), hungry: _('おなかがすいた', 'Hungry'), lonely: _('さびしい', 'Lonely'), heart: _('大好物でうれしい', 'Loves this food'), note: _('大満足', 'Very satisfied'), angry: _('いやがっている', 'Annoyed'), bang: _('びっくり', 'Surprised'), sleep: _('眠っている', 'Sleeping'), gift: _('おくりものがある', 'Has a present'), dots: _('がっかり', 'Disappointed'), star: _('しぐさの最中', 'Special moment') });
+  const emo = (key, k) => k === 'gift' ? Sprites.icon('gift') : k === 'hungry' ? Sprites.item(D.animals[L.sp(key)].fav) : Sprites.icon(k);
   // 今の気持ち。直前の出来事 → 眠り → 機嫌 の順に決める
-  function mood(key) { const a = actors[key]; if (a && a.sc && scene && scene.hid && scene.ph) return 'star'; if (a && a.bt > 0) return a.bub; if (a && a.act === 'sleep') return 'sleep'; return L.feeling(L.rec(S, key)); }
+  function mood(key) { const a = actors[key]; if (a && a.sc && scene && scene.hid && scene.ph) return 'star'; if (a && a.gift) return 'gift'; if (a && a.bt > 0) return a.bub; if (a && a.act === 'sleep') return 'sleep'; return L.feeling(L.rec(S, key)); }
   function bubble(x, y, img) {
     x = Math.round(x); y = Math.round(y); const s = 17;
     cx.fillStyle = '#2f2416'; cx.fillRect(x - 8, y - s - 1, s, s); cx.fillRect(x - 9, y - s, s + 2, s - 2); cx.fillRect(x - 2, y - 1, 5, 2); cx.fillRect(x - 1, y + 1, 3, 1); cx.fillRect(x, y + 2, 1, 1);
@@ -6750,9 +6951,10 @@ const Music = (() => {
     const items = here().filter(i => !(drag && drag.item === i));
     if (WATERY.includes(S.area)) for (let i = 0; i < 80; i++) { const q = (S.t * .35 + rnd(i, 95)) % 1, px = (SC[S.area] || S.area === 'amazon' ? 0 : S.area === 'jungle' ? -120 : S.area === 'antarctic' ? -60 : 280) + rnd(i, 96) * (SC[S.area] || S.area === 'amazon' ? W : 420) | 0, py = 120 + rnd(i, 97) * 370 | 0; if (q < .5 && inWater(px, py) && inWater(px + 8, py)) { cx.fillStyle = S.area === 'amazon' ? '#ecd9b4' : '#c9ecf5'; cx.fillRect(px - X, py - Y, q < .15 || q > .35 ? 3 : 7, 1); } }
     items.filter(i => FLAT.includes(i.kind)).forEach(i => drawItem(i, ...scr(i)));
-    const list = [...items.filter(i => !FLAT.includes(i.kind)).map(i => ({ y: i.y, i })), ...foods.filter(f => !(drag && drag.item === f)).map(f => ({ y: f.y, f })), ...(nest && nest.ph === 2 ? [{ y: nest.y + .002, egg: 1 }] : []), ...Object.values(actors).map(a => ({ y: a.y + .001, a }))].sort((p, q) => p.y - q.y);
+    const list = [...items.filter(i => !FLAT.includes(i.kind)).map(i => ({ y: i.y, i })), ...foods.filter(f => !(drag && drag.item === f)).map(f => ({ y: f.y, f })), ...(nest && nest.ph === 2 ? [{ y: nest.y + .002, egg: 1 }] : []), ...(S.area === 'plaza' && S.deco.center !== 'none' ? [{ y: CY, c: 1 }] : []), ...Object.values(actors).map(a => ({ y: a.y + .001, a }))].sort((p, q) => p.y - q.y);
     for (const o of list) {
       if (o.i) drawItem(o.i, ...scr(o.i));
+      else if (o.c) { const s = Sprites.item('d' + S.deco.center), x = CX - X, y = Math.round(sy(CY)) - Y; shadow(x, y, s.width * .32 | 0); cx.drawImage(s, x - (s.width >> 1), y - s.height + 1); }
       else if (o.egg) { const s = Sprites.item('egg'), [x, y] = scr(nest), q = nest.t > 2 && !calm ? Math.round(Math.sin(nest.t * 26)) : 0; shadow(x, y + 3, 5); cx.drawImage(s, x - 6 + q, y - 10); }
       else if (o.f) { const s = Sprites.item(o.f.kind), [x, y] = scr(o.f); shadow(x, y, 4); cx.drawImage(s, x - (s.width >> 1), y - s.height + 1); }
       else drawActor(o.a, ...scr(o.a));
@@ -6765,6 +6967,7 @@ const Music = (() => {
         cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over';
       }
       if (Y < 40 && !noSky(S.area)) { cx.globalAlpha = n; cx.fillStyle = '#fff6d0'; for (let i = 0, m = S.area === 'desert' ? 260 : S.area === 'oceania' ? 200 : S.area === 'alpine' ? 150 : 70; i < m; i++) if ((i + (S.t | 0)) % 9) cx.fillRect((rnd(i, 40) * W | 0) - X, (rnd(i, 41) * (m > 200 ? 46 : 24) | 0) - Y, m > 70 && i % 17 === 0 ? 2 : 1, 1); cx.globalAlpha = 1; }
+      if (S.area === 'plaza' && (S.deco.light === 'bulbs' || S.deco.light === 'lantern') && Y < 110) { cx.globalCompositeOperation = 'lighter'; for (let s = 0; s < 8; s++) for (let i = 9; i < 88; i += S.deco.light === 'lantern' ? 18 : 9) { const x = s * 90 + 3 + i - X, y = lampY(i) + 4 - Y; if (x < -14 || x > w + 14) continue; cx.globalAlpha = n * .5; blob(cx, x, y, S.deco.light === 'lantern' ? 9 : 6, '#7a4a18'); blob(cx, x, y, 3, '#ffb84d'); } cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over'; }
       items.filter(i => i.kind === 'lantern' || i.kind === 'bonfire').forEach(i => { const [x, y0] = scr(i), y = y0 - 15; cx.globalCompositeOperation = 'lighter'; const g = cx.createRadialGradient(x, y, 2, x, y, 46); g.addColorStop(0, '#ffc95a99'); g.addColorStop(1, '#ffb03a00'); cx.globalAlpha = n; cx.fillStyle = g; cx.fillRect(x - 46, y - 46, 92, 92); cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over'; });
     }
     if ((S.area === 'snowfield' || S.area === 'antarctic') && !calm) for (let i = 0; i < 46; i++) { const v = 9 + rnd(i, 82) * 10, px = ((rnd(i, 80) * w + Math.sin(S.t * .7 + i) * 7 - X * .8 + S.t * 3) % w + w) % w | 0, py = ((rnd(i, 81) * h + S.t * v - Y * .8) % h + h) % h | 0, s = i % 4 ? 1 : 2; cx.fillStyle = i % 3 ? '#ffffff' : '#c4d9e6'; cx.fillRect(px, py, s, s); }
@@ -6772,8 +6975,8 @@ const Music = (() => {
     drawSky(X, Y, n);
     // たくさんいるときは、まん中に近い動物だけ。困っているとき、何か起きたとき、選んだときは必ず出す
     const n6 = Object.keys(actors).length > 7, seen = Object.values(actors).filter(a => visible(a, 12)), near = seen.length > 8 ? new Set([...seen].sort((p, q) => Math.hypot(p.x - X - w / 2, sy(p.y) - Y - h / 2) - Math.hypot(q.x - X - w / 2, sy(q.y) - Y - h / 2)).slice(0, 7)) : null;
-    for (const a of seen) {
-      const m = mood(a.key), [x, y] = scr(a), must = a.bt > 0 || m === 'star' || m === 'lonely' || m === 'hungry' && !near || a.key === sel && a.selT > 0;
+    if (!snap) for (const a of seen) {
+      const m = mood(a.key), [x, y] = scr(a), must = a.bt > 0 || m === 'gift' || m === 'star' || m === 'lonely' || m === 'hungry' && !near || a.key === sel && a.selT > 0;
       if (near && !must && !near.has(a)) continue;
       if (must || m === 'hungry' || m === 'sleep' || a.key === sel && a.selT > 0 || (S.t + a.x * .01 + WIDE[a.id] * 1.7 + (a.v === 'f' ? 4 : 0)) % (n6 ? 16 : 9) < 2.4) bubble(x, y - Math.round(a.lift) - flo(a) - (isBig(a) ? TALL[a.id] || 24 : 0) - (formOf(a.key) === 0 ? (a.act === 'sleep' ? 14 : 20) : Math.round((a.id === 'crocodile' ? 15 : a.id === 'seal' ? 23 : a.act === 'sleep' ? (a.id === 'flamingo' ? 28 : LOW[a.id] || 20) : TALL[a.id] || 31) * (.3 + .7 * scale(a)))), emo(a.key, m));
     }
@@ -6782,6 +6985,7 @@ const Music = (() => {
       if (p.k === 'heart') { cx.fillStyle = '#e0403f'; HEART.forEach((r, j) => [...r].forEach((q, i) => q === 'r' && cx.fillRect(x - 2 + i, y + j, 1, 1))); cx.fillStyle = '#ffb3a8'; cx.fillRect(x - 1, y + 1, 1, 1); }
       else { cx.fillStyle = '#f3e6bf'; const s = p.t < .25 ? 3 : 2; cx.fillRect(x, y - p.t * 8 | 0, s, s); }
     }
+    if (snap) return; if (photo) { drawFrame(); return; }
     // 収穫できる物の目印
     if (!recall) items.forEach((i, q) => { if (!L.ripe(S, i) || drag && drag.it === i) return; const [x, y] = scr(i); bubble(x, y - Math.min(itemSize(i).sh, 44) - 5 - (calm ? 0 : Math.round(Math.abs(Math.sin(performance.now() / 420 + q)) * 3)), Sprites.item(L.cropOf(i))); });
     // 回収できる物の目印
@@ -6843,6 +7047,7 @@ const Music = (() => {
   function drawMini() {
     const k = mini.width / W; mx.imageSmoothingEnabled = true; mx.drawImage(world(S.area), 0, 0, mini.width, mini.height); mx.imageSmoothingEnabled = false; if (!noSky(S.area)) { const q = sky(); if (q.w === 'rainbow') { mx.save(); mx.scale(k, k); rainbow(mx, 0, 0, q.k); mx.restore(); } if (q.w === 'rain' || q.w === 'snow' || q.w === 'cloudy') { mx.fillStyle = `rgba(70,88,110,${(q.w === 'rain' ? .3 : .14) * q.k})`; mx.fillRect(0, 0, mini.width, mini.height); } if (q.w === 'rain' || q.w === 'snow') { mx.fillStyle = q.w === 'rain' ? '#cfe8f4' : '#ffffff'; for (let i = 0; i < 60; i++) mx.fillRect(rnd(i, 1) * mini.width | 0, (rnd(i, 2) * mini.height + (calm ? 0 : S.t * (q.w === 'rain' ? 120 : 14))) % mini.height | 0, q.w === 'rain' ? 1 : 2, q.w === 'rain' ? 5 : 2); } }
     const n = night(); if (n > 0) { mx.fillStyle = `rgba(24,38,92,${.45 * n})`; mx.fillRect(0, 0, mini.width, mini.height); }
+    if (S.area === 'plaza' && S.deco.center !== 'none') { const s = Sprites.item('d' + S.deco.center); mx.drawImage(s, CX * k - s.width * .3, sy(CY) * k - s.height * .6, s.width * .6, s.height * .6); }
     here().forEach(i => { const { s, sw, sh } = itemSize(i); mx.drawImage(s, i.x * k - sw * .35, sy(i.y) * k - sh * .7, sw * .7, sh * .7); });
     Object.values(actors).sort((p, q) => p.y - q.y).forEach(a => {
       const x = a.x * k, y = sy(a.y) * k; if (a.key === sel) { mx.strokeStyle = '#fff'; mx.lineWidth = 3; mx.beginPath(); mx.ellipse(x, y - 1, 17, 7, 0, 0, 7); mx.stroke(); }
@@ -6866,8 +7071,8 @@ const Music = (() => {
       const ic = (k, t) => { const b = document.createElement('span'); b.append(copyOf(Sprites.icon(k)), t); return b; };
       $('sign').replaceChildren(ic(D.seasons[season()].id, D.seasons[season()].name), ...(noSky(S.area) ? [] : [ic(w, D.weathers[w])]), ic('clock', _(`${L.dayOf(S) + 1}日目 ${L.isNight(S) ? '夜' : '昼'} ${L.clock(S)}`, `Day ${L.dayOf(S) + 1} ${L.isNight(S) ? 'Night' : 'Day'} ${L.clock(S)}`))); return;
     }
-    const id = L.sp(sel), v = L.kind(sel), a = L.rec(S, sel), s = L.stage(a), m = mood(sel), ask = L.canBaby(S, id) && !nest, k2 = [sel, skin(sel), s, a.f, m, ask].join(); if (k2 === infoKey) return; infoKey = k2;
-    $('dName').textContent = D.animals[id].name; $('dSex').textContent = S.animals[id].mate.found ? { m: _('♂ オス', '♂ Male'), f: _('♀ メス', '♀ Female') }[sexOf(sel)] : ''; $('dSex').className = sexOf(sel);
+    const id = L.sp(sel), v = L.kind(sel), a = L.rec(S, sel), s = L.stage(a), m = mood(sel), ask = L.canBaby(S, id) && !nest, k2 = [sel, skin(sel), s, a.f, m, ask, S.names[sel]].join(); if (k2 === infoKey) return; infoKey = k2;
+    $('dName').textContent = S.names[sel] || D.animals[id].name; $('dSex').textContent = (S.names[sel] ? D.animals[id].name + ' ' : '') + (S.animals[id].mate.found ? S.names[sel] ? MARK()[sexOf(sel)] : { m: _('♂ オス', '♂ Male'), f: _('♀ メス', '♀ Female') }[sexOf(sel)] : ''); $('bName').hidden = !L.canName(S, sel); $('dSex').className = sexOf(sel);
     $('dStage').textContent = v === 'b' ? FORM()[a.form] : STAGE()[s]; $('dLab').textContent = v === 'b' ? _('成長度', 'Growth') : _('なつき度', 'Friendship'); $('dNum').textContent = a.f; $('dBar').style.width = a.f + '%';
     $('dFeel').textContent = FEEL()[m]; put($('dIcon'), emo(sel, m)); $('bPair').hidden = !ask; $('bPair').onclick = () => { audio(); askPair(id); };
   }
@@ -6901,7 +7106,7 @@ const Music = (() => {
   // 実った物の上に出る、エサの絵の吹き出し
   const hitCrop = (px, py) => { const x = px / Z + cam.x, y = py / Z + cam.y; return here().filter(i => { const t = sy(i.y) - Math.min(itemSize(i).sh, 44) - 5; return L.ripe(S, i) && Math.abs(i.x - x) < 12 && y > t - 23 && y < t + 3; }).sort((p, q) => q.y - p.y)[0]; };
   const free = a => { a.play = false; a.after = a.done = null; a.food = null; foods.forEach(f => { if (f.by === a.key) f.by = null; }); };
-  const bars = k => { $('bar').hidden = k !== 'bar'; $('recall').hidden = k !== 'recall'; $('dropz').hidden = k !== 'dropz'; };
+  const bars = k => { $('bar').hidden = k !== 'bar'; $('recall').hidden = k !== 'recall'; $('dropz').hidden = k !== 'dropz'; $('shootb').hidden = k !== 'shootb'; };
   function hold() {
     if (!drag || drag.mode !== 'wait') return;
     if (drag.a && !drag.it) {
@@ -6931,7 +7136,7 @@ const Music = (() => {
     if (drag) return;
     track(e); ptr.show = true;
     try { cv.setPointerCapture(e.pointerId); } catch {}
-    const a = recall ? null : hitActor(ptr.x, ptr.y), it = a ? nearThing(ptr.x, ptr.y, a) : hitFood(ptr.x, ptr.y) || hitItem(ptr.x, ptr.y);
+    const a = recall || photo ? null : hitActor(ptr.x, ptr.y), it = photo ? null : a ? nearThing(ptr.x, ptr.y, a) : hitFood(ptr.x, ptr.y) || hitItem(ptr.x, ptr.y);
     drag = { id: e.pointerId, a, it, sx: ptr.x, sy: ptr.y, mode: 'wait', rub: 0, last: 0, cx: cam.x, cy: cam.y };
     if ((a || it) && !recall) drag.timer = setTimeout(hold, it ? 340 : 420);
   });
@@ -6976,8 +7181,11 @@ const Music = (() => {
     }
     if (d.ghost && !cancel) { if (Math.hypot(ptr.x - d.sx, ptr.y - d.sy) > 40) drop(d.ghost, true); else { toast(_('置きたい場所まで、指で引っぱって運ぼう', 'Drag it with your finger to where you want it'), 2.6); SND.no(); } }
     if (d.mode === 'wait' && !cancel) {
-      const crop = !recall && hitCrop(d.sx, d.sy);
-      if (recall) { if (d.it) { D.foods[d.it.kind] ? takeFood(d.it) : takeBack(d.it); if (noThings()) setRecall(false); } }
+      const crop = !recall && !photo && hitCrop(d.sx, d.sy);
+      const pre = !recall && !photo && hitGift(d.sx, d.sy);
+      if (photo) {}
+      else if (pre) takeGift(pre);
+      else if (recall) { if (d.it) { D.foods[d.it.kind] ? takeFood(d.it) : takeBack(d.it); if (noThings()) setRecall(false); } }
       else if (crop) pickCrop(crop);
       else if (d.a) { if (scene && scene.hid && scene.ph && d.a.sc) foundScene(); else pickOne(d.a.key); } else { if (det) toMap(); if (skyTap()) {} else if (d.it) D.foods[d.it.kind] ? toast(D.foods[d.it.kind].name + _('。長押しで動かせる。「回収」でカバンに戻せる', ': press and hold to move it, or use "Put away" to return it to the bag'), 3) : cardItem(d.it); }
     }
@@ -6986,7 +7194,7 @@ const Music = (() => {
   cv.addEventListener('contextmenu', e => e.preventDefault());
   cv.addEventListener('wheel', e => { look = null; cam.x += e.deltaX / Z; cam.y += e.deltaY / Z; clampCam(); }, { passive: true });
   addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !$('wipe').hidden) $('wipeNo').click(); else if (e.key === 'Escape') { closeAll(); closeTray(); $('card').hidden = true; if (recall) setRecall(false); }
+    if (e.key === 'Escape' && !$('wipe').hidden) $('wipeNo').click(); else if (e.key === 'Escape') { closeAll(); closeTray(); $('card').hidden = true; if (recall) setRecall(false); if (photo) setPhoto(false); if (!$('namem').hidden) closeName(); }
     const v = { ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16] }[e.key];
     if (v && !/TEXTAREA|INPUT/.test(e.target.tagName) && !openModal()) { look = null; cam.x += v[0]; cam.y += v[1]; clampCam(); }
   });
@@ -7082,8 +7290,8 @@ const Music = (() => {
   // ===== 図鑑・地図・設定 =====
   const openModal = () => document.querySelector('.modal:not([hidden])');
   let opener = null;
-  function open(id) { closeTray(); if (recall) setRecall(false); $('card').hidden = true; audio(); opener = document.activeElement; $(id).hidden = false; const b = $(id).querySelector('[data-close]'); document.querySelectorAll('.head [data-close]').forEach(q => { q.textContent = q.dataset.ok !== undefined ? _('決定', 'Done') : !$('menu').hidden ? _('もどる', 'Back') : _('とじる', 'Close'); }); if (b) b.focus({ preventScroll: true }); }
-  function closeAll() { if (guestsChanged) { guestsChanged = false; $('invite').hidden = true; setup(); hud(); save(); } ['book', 'map', 'set', 'help', 'pair', 'invite', 'scenes', 'grow', 'ach', 'bagm', 'pals'].forEach(i => $(i).hidden = true); if (opener && opener.focus) opener.focus({ preventScroll: true }); opener = null; }
+  function open(id) { closeTray(); if (recall) setRecall(false); if (photo) setPhoto(false); $('card').hidden = true; audio(); opener = document.activeElement; $(id).hidden = false; const b = $(id).querySelector('[data-close]'); document.querySelectorAll('.head [data-close]').forEach(q => { q.textContent = q.dataset.ok !== undefined ? _('決定', 'Done') : !$('menu').hidden ? _('もどる', 'Back') : _('とじる', 'Close'); }); if (b) b.focus({ preventScroll: true }); }
+  function closeAll() { if (guestsChanged) { guestsChanged = false; $('invite').hidden = true; setup(); hud(); save(); } ['book', 'map', 'set', 'help', 'pair', 'invite', 'scenes', 'grow', 'ach', 'bagm', 'pals', 'wishm', 'giftm', 'albm', 'decom', 'namem'].forEach(i => $(i).hidden = true); if (opener && opener.focus) opener.focus({ preventScroll: true }); opener = null; }
   document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => { audio(); closeAll(); if (!$('menu').hidden) fillMenu(); });
   // ひろばに招く
   let guestsChanged = false;
@@ -7094,7 +7302,7 @@ const Music = (() => {
     $('invList').replaceChildren(...L.areas.flatMap(ar => {
       const keys = L.idsIn(ar).flatMap(L.family).filter(k => L.canInvite(S, k)); if (!keys.length) return [];
       const head = document.createElement('h3'), grid = document.createElement('div'); head.textContent = D.areas[ar].name; grid.className = 'guests';
-      grid.append(...keys.map(k => { const b = document.createElement('button'), on = S.plaza.includes(k), n = D.animals[L.sp(k)]; b.append(copyOf(Sprites.get(skin(k), on ? 'joy' : 'walk', on ? 1 : 0, 0)), (n.short || n.name) + ' ' + (formOf(k) === 2 && L.kind(k) === 'b' ? _('子', 'Baby') + MARK()[sexOf(k)] : MARK()[L.kind(k)])); b.dataset.guest = k; b.setAttribute('aria-pressed', on); b.disabled = !on && full; b.onclick = () => { audio(); if (L.invite(S, k)) { guestsChanged = true; SND.pick(); fillInvite(); } }; return b; }));
+      grid.append(...keys.map(k => { const b = document.createElement('button'), on = S.plaza.includes(k), n = D.animals[L.sp(k)]; b.append(copyOf(Sprites.get(skin(k), on ? 'joy' : 'walk', on ? 1 : 0, 0)), (S.names[k] || n.short || n.name) + ' ' + (formOf(k) === 2 && L.kind(k) === 'b' ? _('子', 'Baby') + MARK()[sexOf(k)] : MARK()[L.kind(k)])); b.dataset.guest = k; b.setAttribute('aria-pressed', on); b.disabled = !on && full; b.onclick = () => { audio(); if (L.invite(S, k)) { guestsChanged = true; SND.pick(); fillInvite(); } }; return b; }));
       return [head, grid];
     }));
     if (!$('invList').children.length) $('invList').textContent = _('まだ招ける動物がいません。なつき度が40になって、なついた動物を招けます。', 'No animals to invite yet. You can invite tame animals (friendship 40 or more).');
@@ -7105,9 +7313,20 @@ const Music = (() => {
   const plain = t => t.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96)).replace(/\s+/g, '');
   function hit(id, q) {
     const A = D.animals[id], n = L.bookStage(S, id); if (!n) return false;
-    return plain([A.name, D.areas[A.area].name, D.foods[A.fav].name, D.items[A.home].name, ...(n > 1 ? [A.size, A.life, A.cry] : []), ...(n > 2 ? [A.sexes, A.trivia] : []), ...(n > 3 ? [A.baby, A.t2] : []), n > 4 ? A.t3 : ''].join('|')).includes(q);
+    return plain([A.name, ...L.family(id).map(k => S.names[k] || ''), D.areas[A.area].name, D.foods[A.fav].name, D.items[A.home].name, ...(n > 1 ? [A.size, A.life, A.cry] : []), ...(n > 2 ? [A.sexes, A.trivia] : []), ...(n > 3 ? [A.baby, A.t2] : []), n > 4 ? A.t3 : ''].join('|')).includes(q);
   }
   function pickBook(id) { cur = id; showAct = 'walk'; bookV = 'm'; $('page').scrollTop = 0; book(); }
+  // 説明を隠すと、一覧が画面いっぱいに広がる。隠したことは覚えておき、動物をたたいたときだけ説明を出す
+  const FOLD = 'mori-zukan-fold';
+  let fold = false; try { fold = localStorage.getItem(FOLD) === '1'; } catch {}
+  function setFold(on, keep) {
+    if (keep) { fold = on; try { localStorage.setItem(FOLD, on ? '1' : '0'); } catch {} }
+    $('book').classList.toggle('wide', on); const b = $('bFold'); b.setAttribute('aria-expanded', !on);
+    b.textContent = on ? _('▲ 説明を出す', '▲ Show details') : _('▼ 説明を隠して、一覧を広げる', '▼ Hide details, show more animals');
+    const c = $('list').querySelector('[aria-current=true]'), l = $('listBox'); if (!c) return;
+    if (c.offsetTop < l.scrollTop || c.offsetTop + c.offsetHeight > l.scrollTop + l.clientHeight) l.scrollTop = Math.max(0, c.offsetTop - l.clientHeight / 2 + c.offsetHeight / 2);
+  }
+  $('bFold').onclick = () => { audio(); SND.pick(); setFold(!$('book').classList.contains('wide'), true); };
   function filterBook() {
     const q = plain($('bFind').value), ids = bookIds(q); $('bClear').hidden = !$('bFind').value; $('listBox').scrollTop = 0;
     if (ids.length && !ids.includes(cur)) pickBook(ids[0]); else book();
@@ -7146,7 +7365,7 @@ const Music = (() => {
       if (s) { const m = copyOf(Sprites.badge(L.bookStage(S, id))); m.className = 'bd'; b.append(m); }
       b.append(copyOf(s ? Sprites.get(id, 'walk', 0, 0) : lk ? Sprites.icon('lock') : Sprites.silhouette(id)), lk ? '？？？' : s ? D.animals[id].short || D.animals[id].name : '？'); b.dataset.id = id; if (s && (D.animals[id].short || D.animals[id].name).split('\n').some(q => q.length > (EN ? 9 : 5))) b.className = 'long';
       b.setAttribute('aria-current', id === cur); if (!s) b.setAttribute('aria-label', _('未発見の動物', 'Animal not met yet'));
-      b.onclick = () => { audio(); SND.pick(); pickBook(id); }; return b;
+      b.onclick = () => { audio(); SND.pick(); pickBook(id); if ($('book').classList.contains('wide')) setFold(false); const n = $('list').querySelector('[aria-current=true]'); if (n) n.focus({ preventScroll: true }); }; return b;
     }));
     const A = D.animals[cur], a = S.animals[cur], s = L.stage(a), st = L.bookStage(S, cur), lk = !areaKnown(A.area), row = (t, d) => `<dt>${t}</dt><dd>${d}</dd>`, un = (n, t, d, how) => st >= n ? d ? row(t, d) : '' : `<dt>${t}</dt><dd class="un">？？？　<small>${how}</small></dd>`;
     let t = `<div id="pic"><canvas width="32" height="32" role="img" aria-label="${s ? A.name : lk ? '？？？' : _('影の絵', 'Silhouette')}"></canvas><div style="flex:1"><h2${s && !EN && (A.short || '').split('\n').some(q => q.length > 5) ? ' class="long"' : ''}>${s ? A.short ? A.short.replace('\n', '<wbr>') : A.name : '？？？'}</h2>`;
@@ -7154,6 +7373,7 @@ const Music = (() => {
     if (s && fam.length > 1) t += '<div class="fam">' + fam.map(k => `<button data-v="${L.kind(k)}" aria-pressed="${L.kind(k) === bookV}" aria-label="${{ m: _('オス', 'Male'), f: _('メス', 'Female'), b: _('赤ちゃん', 'Baby') }[L.kind(k)]}">${MARK()[L.kind(k)]}</button>`).join('') + '</div>';
     if (s && bookV === 'b') t += _(`<p>${FORM()[va.form]}（${va.sex === 'f' ? 'メス' : 'オス'}）</p><div class="meter"><i style="width:${va.f}%"></i></div><p>成長度 ${va.f}</p>`, `<p>${FORM()[va.form]} (${va.sex === 'f' ? 'female' : 'male'})</p><div class="meter"><i style="width:${va.f}%"></i></div><p>Growth ${va.f}</p>`);
     else if (s) t += _(`<p>${STAGE()[L.stage(va)]}</p><div class="meter"><i style="width:${va.f}%"></i></div><p>なつき度 ${va.f}</p>`, `<p>${STAGE()[L.stage(va)]}</p><div class="meter"><i style="width:${va.f}%"></i></div><p>Friendship ${va.f}</p>`);
+    if (s) { const k = cur + (bookV === 'm' ? '' : ':' + bookV); t += L.canName(S, k) ? `<p class="nm"><span>${_('名前', 'Name')}：${S.names[k] || _('まだない', 'none yet')}</span><button class="btn" id="bNm">${S.names[k] ? _('変える', 'Change') : _('つける', 'Give one')}</button></p>` : ''; }
     else t += `<p>${lk ? _('まだ行けないエリアの動物', "Lives in an area you can't visit yet") : _('まだ出会っていない', 'Not met yet')}</p>`;
     t += `</div></div><div class="lad" role="img" aria-label="${BST()[st]}">${[1, 2, 3, 4, 5].map(n => `<span class="${n <= st ? 'on' : ''}${n === st ? ' now' : ''}"><canvas data-bd="${n}"></canvas>${BST()[n]}</span>`).join('')}</div>`;
     if (s && bookV === 'b') t += _(`<div class="row"><span>見た目</span><div class="fam" style="flex:1">${FORM().map((n, i) => `<button data-form="${i}" aria-pressed="${va.form === i}"${i > L.maxForm(va) ? ' disabled' : ''}>${n}</button>`).join('')}</div></div><p class="lock">なでたりエサをあげたりすると育ちます。成長度50で子ども、100で大人の姿を選べます。</p>`, `<div class="row"><span>Look</span><div class="fam" style="flex:1">${FORM().map((n, i) => `<button data-form="${i}" aria-pressed="${va.form === i}"${i > L.maxForm(va) ? ' disabled' : ''}>${n}</button>`).join('')}</div></div><p class="lock">It grows when you pet and feed it. You can choose the young form at growth 50 and the adult form at 100.</p>`);
@@ -7172,6 +7392,7 @@ const Music = (() => {
     if (s === 3) t += '<div class="acts">' + [['walk', SWIM.includes(cur) ? _('泳ぐ', 'Swim') : _('歩く', 'Walk')], ['run', SWIM.includes(cur) ? _('速く泳ぐ', 'Swim fast') : cur === 'octopus' || cur === 'seaotter' ? _('泳ぐ', 'Swim') : Sprites.flies(cur) ? _('飛ぶ', 'Fly') : _('走る', 'Run')], ['cry', _('鳴く', 'Call')], ['eat', _('食べる', 'Eat')], ['sleep', _('眠る', 'Sleep')], ['joy', _('喜ぶ', 'Happy')], ['held', _('つままれる', 'Held')]].map(([k, n]) => `<button class="btn${k === showAct ? ' main' : ''}" data-act="${k}">${n}</button>`).join('') + '</div>';
     $('page').innerHTML = t; { const k = A.area === 'sea' ? '#7fc6dc' : SC[A.area] && SC[A.area].pic; if (s && k) $('page').querySelector('#pic canvas').style.background = k; }
     $('page').querySelectorAll('[data-bd]').forEach(c => put(c, Sprites.badge(+c.dataset.bd)));
+    if ($('bNm')) $('bNm').onclick = () => { audio(); openName(cur + (bookV === 'm' ? '' : ':' + bookV)); };
     if ($('bCry')) $('bCry').onclick = () => { audio(); cry(cur + (bookV === 'm' ? '' : ':' + bookV)); };
     $('page').querySelectorAll('[data-v]').forEach(b => b.onclick = () => { bookV = b.dataset.v; book(); });
     $('page').querySelectorAll('[data-form]').forEach(b => b.onclick = () => { audio(); if (L.setForm(S, cur, +b.dataset.form)) { SND.pick(); save(); infoKey = ''; hud(); book(); } });
@@ -7185,7 +7406,7 @@ const Music = (() => {
   $('bArea').onchange = () => { bookArea = $('bArea').value; filterBook(); };
   $('bFind').oninput = filterBook; $('bFind').onkeydown = e => { if (e.key === 'Enter') $('bFind').blur(); };
   $('bClear').onclick = () => { $('bFind').value = ''; filterBook(); $('bFind').focus(); };
-  $('bBook').onclick = () => { open('book'); $('bFind').value = ''; $('bClear').hidden = true; $('bAgain').hidden = !S.done.all; $('bAgain2').hidden = !S.done.babies; cur = sel && $('menu').hidden ? L.sp(sel) : L.idsIn(S.area)[0] || 'squirrel'; bookArea = bookSt = 'all'; bookV = sel && L.rec(S, sel).found ? L.kind(sel) : 'm'; showAct = 'walk'; book(); $('page').scrollTop = 0; const b = $('list').querySelector('[aria-current=true]'); $('listBox').scrollTop = b ? Math.max(0, b.offsetTop - $('listBox').clientHeight / 2 + 30) : 0; };
+  $('bBook').onclick = () => { open('book'); $('bFind').value = ''; $('bClear').hidden = true; $('bAgain').hidden = !S.done.all; $('bAgain2').hidden = !S.done.babies; cur = sel && $('menu').hidden ? L.sp(sel) : L.idsIn(S.area)[0] || 'squirrel'; bookArea = bookSt = 'all'; bookV = sel && L.rec(S, sel).found ? L.kind(sel) : 'm'; showAct = 'walk'; book(); setFold(fold && !(sel && $('menu').hidden)); $('page').scrollTop = 0; const b = $('list').querySelector('[aria-current=true]'); $('listBox').scrollTop = b ? Math.max(0, b.offsetTop - $('listBox').clientHeight / 2 + 30) : 0; };
   // エリアの移動。初めての場所では、先に紹介の画面を出す
   function goArea(ar) { if (S.seen[ar]) enterArea(ar); else openIntro(ar); }
   function enterArea(ar) {
@@ -7312,13 +7533,14 @@ const Music = (() => {
   let fromTitle = true;
   const isNew = () => S.animals.squirrel.f === 0 && S.t < 70 && !S.seen.forest;
   function fillMenu() {
+    L.wishDay(S, today()); $('bWish2').classList.toggle('ready', wishReady() > 0);
     put($('iDay'), Sprites.icon(D.seasons[season()].id)); $('mTime').textContent = playTime(S); $('mDay').textContent = _(`${L.dayOf(S) + 1}日目　${D.seasons[season()].name}`, `Day ${L.dayOf(S) + 1}, ${D.seasons[season()].name}`);
     $('mGo').textContent = fromTitle ? isNew() ? _('はじめる', 'Start') : _('つづきから', 'Continue') : _('ゲームにもどる', 'Back to the game');
-    const n = { bBook2: `${L.areas.reduce((q, a) => q + L.found(S, a), 0)}/${L.ids.length}`, bScenes: `${L.sceneNum(S)}/${D.scenes.length}`, bAch: `${Object.keys(S.ach).length}/${D.achievements.length}`, bBag: L.bagReady(S) ? _('大きくできる！', 'Upgrade!') : `Lv.${S.bagLv + 1}` };
+    const n = { bBook2: `${L.areas.reduce((q, a) => q + L.found(S, a), 0)}/${L.ids.length}`, bScenes: `${L.sceneNum(S)}/${D.scenes.length}`, bAch: `${Object.keys(S.ach).length}/${D.achievements.length}`, bWish2: (l => l.filter(w => w.got).length + '/' + l.length)(S.wish.list), bGift2: `${L.giftKinds(S)}/${L.ids.length}`, bAlb2: `${album.length}/${D.photoMax}`, bBag: L.bagReady(S) ? _('大きくできる！', 'Upgrade!') : `Lv.${S.bagLv + 1}` };
     Object.entries(n).forEach(([k, v]) => { $(k).querySelector('small').textContent = v; });
   }
-  function openMenu(title) { fromTitle = title === true; closeAll(); closeTray(); if (recall) setRecall(false); $('card').hidden = true; $('title').hidden = true; $('menu').hidden = false; save(); fillMenu(); menuSize(); $('mGo').focus({ preventScroll: true }); }
-  [['bBook2', 'book'], ['bScenes', 'note'], ['bAch', 'trophy'], ['bBag', 'bag'], ['bHelp', 'q'], ['bSet', 'gear'], ['bTitle', 'home']].forEach(([id, k]) => $(id).prepend(copyOf(k === 'q' ? Sprites.hand('open') : k === 'home' ? Sprites.get('squirrel', 'joy', 1, 0) : Sprites.icon(k))));
+  function openMenu(title) { fromTitle = title === true; closeAll(); closeTray(); if (recall) setRecall(false); if (photo) setPhoto(false); $('card').hidden = true; $('title').hidden = true; $('menu').hidden = false; save(); fillMenu(); menuSize(); $('mGo').focus({ preventScroll: true }); }
+  [['bBook2', 'book'], ['bWish2', 'wish'], ['bGift2', 'gift'], ['bAlb2', 'album'], ['bScenes', 'note'], ['bAch', 'trophy'], ['bBag', 'bag'], ['bHelp', 'q'], ['bSet', 'gear'], ['bTitle', 'home']].forEach(([id, k]) => $(id).prepend(copyOf(k === 'q' ? Sprites.hand('open') : k === 'home' ? Sprites.get('squirrel', 'joy', 1, 0) : Sprites.icon(k))));
   put($('iTime'), Sprites.icon('clock'));
   $('bMenu').onclick = () => { audio(); openMenu(false); };
   $('mGo').onclick = () => { audio(); SND.up(); $('menu').hidden = true; fromTitle = false; size(); gaugeKey = infoKey = ''; hud(); if (!S.seen[S.area]) openIntro(S.area); else homeTip(); };
@@ -7368,7 +7590,7 @@ const Music = (() => {
     })); open('scenes'); $('scenes').querySelector('.in').scrollTop = 0;
   }
   // 設定
-  let loaded = null, saver = null;
+  let loaded = null, loadedPics = null, saver = null;
   function setUi() { document.querySelectorAll('[data-cap]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cap === S.cap)); $('capNow').textContent = S.cap === 'all' ? _('エリアの動物が、全員出ます。動きが重くなることがあります。', 'Everyone in the area is out. The game may get slow.') : _(`1つのエリアで、${S.cap === 'auto' ? capAuto() : R.caps[S.cap]}匹まで出ます。`, `Up to ${S.cap === 'auto' ? capAuto() : R.caps[S.cap]} animals are out in an area.`); ['bgm', 'se'].forEach(k => { $('v_' + k).value = S.vol[k]; $('n_' + k).textContent = S.vol[k]; }); loaded = null; $('bUse').hidden = $('bShare').hidden = true; $('setMsg').textContent = ''; }
   function openSet() { setUi(); $('code').value = ''; open('set'); setTab('sound'); }
   function setTab(k) { $('setTabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.st === k)); $('set').querySelectorAll('[data-pn]').forEach(p => { p.hidden = p.dataset.pn !== k; }); $('set').querySelector('.in').scrollTop = 0; }
@@ -7397,7 +7619,7 @@ const Music = (() => {
       const chip = (img, x, c) => { const q = el('em', 'fl f-' + c); const w = el('i'); w.append(copyOf(img)); q.append(w, x || ''); return q; };
       box.className = 'pal' + (on ? '' : ' off'); const feel = chip(m === 'hungry' ? Sprites.item(A.fav) : Sprites.icon(m), on ? { calm: _('おちつき', 'Calm'), hungry: _('はらぺこ', 'Hungry'), heart: _('大好物！', 'Yum!'), angry: _('いやいや', 'Annoyed'), note: _('大満足', 'Full') }[m] || FEEL()[m] : '', m); if (!on) { feel.setAttribute('role', 'img'); feel.setAttribute('aria-label', FEEL()[m]); }
       const st = el('small'); if (where) st.append(chip(Sprites.icon(where), where === 'bed' ? _('お休み中', 'Resting') : _('交代まち', 'Waiting'), where)); st.append(feel);
-      t.append(el('b', '', `${A.name} ${MARK()[L.kind(k)]}`), st); b.append(copyOf(Sprites.get(skin(k), on && a.act !== 'sleep' ? 'walk' : 'sleep', 1, 0)), t); b.setAttribute('aria-label', `${nameOf(k)} ${FEEL()[m]} ${on ? _('のいる場所へ', ': go to it') : _('を呼ぶ', ': call it out')}`);
+      t.append(el('b', '', `${S.names[k] ? S.names[k] + _(`（${A.name}）`, ` (${A.name})`) : A.name} ${MARK()[L.kind(k)]}`), st); b.append(copyOf(Sprites.get(skin(k), on && a.act !== 'sleep' ? 'walk' : 'sleep', 1, 0)), t); b.setAttribute('aria-label', `${nameOf(k)} ${FEEL()[m]} ${on ? _('のいる場所へ', ': go to it') : _('を呼ぶ', ': call it out')}`);
       b.onclick = () => { audio(); L.restSet(S, k, false); const q = comeOut(k, R.staySec); q.since = S.play; closeAll(); SND.pick(); sel = k; det = false; q.selT = 5; look = { a: q, t: 4 }; if (!on) { rest(q, 'joy', 1.6); say(q, 'note', 2); cry(k); toast(nameOf(k) + _('が遊びに来た！', ' came out to play!'), 3); } save(); info(); };
       box.append(b); if (plaza) return box;
       const bar = el('div', 'palA'), z = el('button', 'rst', on ? _('休ませる', 'Rest') : _('呼ぶ', 'Call')), p = el('button', 'pin', _('★ いつも', '★ Stay'));
@@ -7416,13 +7638,13 @@ const Music = (() => {
   let palKey = '';
   function palBtn() { const n = L.present(S).length, m = Object.keys(actors).length, k = [n, m, EN].join(); if (k === palKey) return; palKey = k; $('bPals').textContent = _('なかま\n', 'Friends\n') + (m < n ? `${m}/${n}` : n); }
   document.querySelectorAll('[data-cap]').forEach(b => b.onclick = () => { audio(); SND.pick(); S.cap = b.dataset.cap; save(); setUi(); });
-  const swap = s => { nest = null; foods = []; s.vol = S.vol; S = s; setup(); save(); hud(); setUi(); if (!$('menu').hidden) { menuSize(); fillMenu(); } };
+  const swap = (s, pics) => { if (pics) { album = pics; saveAlbum(); } wishTold.clear(); wishKey = ''; giftT = 0; nest = null; foods = []; s.vol = S.vol; S = s; setup(); save(); hud(); setUi(); if (!$('menu').hidden) { menuSize(); fillMenu(); } };
   if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { saver = d; }).catch(() => {});
   // セーブのファイル。スマホでは使える方法が端末ごとにちがうので、だめなら次の方法へ進み、最後はコードを作る
   const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || /Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1, coarse = matchMedia('(pointer:coarse)').matches;
   function saveFile() {
     const d = new Date(), z = n => String(n).padStart(2, '0'), day = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`, name = `doubutsu-zukan_${day}_${z(d.getHours())}${z(d.getMinutes())}`;
-    return { name, text: JSON.stringify({ app: _('てのひらどうぶつ図鑑', 'Palm-Sized Animal Guide'), version: D.version, saved: `${day} ${z(d.getHours())}:${z(d.getMinutes())}`, progress: progress(S), code: L.toCode(S) }, null, 2) };
+    return { name, text: JSON.stringify({ app: _('てのひらどうぶつ図鑑', 'Palm-Sized Animal Guide'), version: D.version, saved: `${day} ${z(d.getHours())}:${z(d.getMinutes())}`, progress: progress(S), code: L.toCode(S), ...(album.length ? { album } : {}) }, null, 2) };
   }
   // 共有画面で渡せる形をえらぶ。.json を受けつけない端末では .txt にする
   const shareable = q => { if (!navigator.share || !navigator.canShare) return null; for (const [e, type] of [['.json', 'application/json'], ['.txt', 'text/plain']]) { try { const f = new File([q.text], q.name + e, { type }); if (navigator.canShare({ files: [f] })) return f; } catch {} } return null; };
@@ -7451,19 +7673,19 @@ const Music = (() => {
   $('bShare').onclick = async () => { const r = await shareSave(saveFile()); r === 'no' ? await codeInstead(_('共有できませんでした。', 'Sharing failed.')) : say1(r === 'ok' ? _('共有しました。', 'Shared.') : _('共有をやめました。', 'Sharing was cancelled.')); };
   $('bLoad').onclick = () => { $('file').value = ''; $('file').click(); };
   $('file').onchange = async () => {
-    const f = $('file').files[0]; if (!f) return; setUi(); let s = null;
-    try { if (f.size < 2e6) { const t = await f.text(); let c = t; try { c = JSON.parse(t).code || ''; } catch {} s = L.fromCode(c); } } catch {}
+    const f = $('file').files[0]; if (!f) return; setUi(); let s = null; loadedPics = null;
+    try { if (f.size < 9e6) { const t = await f.text(); let c = t; try { const j = JSON.parse(t); c = j.code || ''; if (Array.isArray(j.album)) loadedPics = okAlbum(j.album); } catch {} s = L.fromCode(c); } } catch {}
     if (!s) { $('setMsg').textContent = _('セーブデータとして読み取れませんでした。このゲームで保存したファイルか確認してください。', 'This could not be read as save data. Please check that the file was saved from this game.'); return; }
-    loaded = s; $('bUse').hidden = false; $('setMsg').textContent = _(`${L.dayOf(s) + 1}日目のデータです（${progress(s)}）。読み込むと、今の進み具合と入れかわります。`, `This is data from day ${L.dayOf(s) + 1} (${progress(s)}). Loading it replaces your current progress.`);
+    loaded = s; $('bUse').hidden = false; $('setMsg').textContent = _(`${L.dayOf(s) + 1}日目のデータです（${progress(s)}）。読み込むと、今の進み具合と入れかわります。${loadedPics ? `アルバムの写真も、ファイルの${loadedPics.length}枚に入れかわります。` : ''}`, `This is data from day ${L.dayOf(s) + 1} (${progress(s)}). Loading it replaces your current progress.${loadedPics ? ` Your album is also replaced with the ${loadedPics.length} photo(s) in the file.` : ''}`);
   };
-  $('bUse').onclick = () => { if (loaded) { swap(loaded); $('setMsg').textContent = _('読み込みました。', 'Loaded.'); } };
+  $('bUse').onclick = () => { if (loaded) { swap(loaded, loadedPics); $('setMsg').textContent = _('読み込みました。', 'Loaded.'); } };
   $('bOut').onclick = async () => { say1(await copyCode() ? _('コードをコピーしました。メモなどに貼り付けて残してください。', 'Code copied. Paste it into a note to keep it.') : _('コードを選びました。長押しでコピーして残してください。', 'Code selected. Press and hold to copy it.')); };
   $('bIn').onclick = () => { const s = L.fromCode($('code').value); if (!s) { $('setMsg').textContent = _('コードを読み取れませんでした。最後まで貼り付いているか確認してください。', 'The code could not be read. Please check that all of it was pasted.'); return; } swap(s); $('setMsg').textContent = _('復元しました。', 'Restored.'); };
   // データの削除：警告パネルで確かめてから消し、タイトル画面へ戻る
   const closeWipe = () => { $('wipe').hidden = true; $('set').inert = false; $('bReset').focus({ preventScroll: true }); };
   $('bReset').onclick = () => { audio(); const n = L.areas.reduce((q, a) => q + L.found(S, a), 0); $('wipeNow').textContent = _(`消えるデータ：図鑑 ${n}/${L.ids.length}種類、プレイ時間 ${playTime(S)}`, `Data to be erased: ${n}/${L.ids.length} kinds in the guide, ${playTime(S)} played`); $('wipe').hidden = false; $('set').inert = true; $('wipeNo').focus({ preventScroll: true }); };
   $('wipeNo').onclick = () => { audio(); closeWipe(); };
-  $('wipeYes').onclick = () => { audio(); closeWipe(); swap(L.newState()); closeAll(); $('menu').hidden = true; $('intro').hidden = true; showTitle(); toast(_('データを削除しました。', 'Your data has been erased.')); };
+  $('wipeYes').onclick = () => { audio(); closeWipe(); swap(L.newState(), []); closeAll(); $('menu').hidden = true; $('intro').hidden = true; showTitle(); toast(_('データを削除しました。', 'Your data has been erased.')); };
   const note = ([v, d, l]) => `<p><b>Ver. ${v}</b>　${d}</p><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const fillNews = () => { $('news').innerHTML = note(D.updates[0]); $('newsOld').innerHTML = D.updates.slice(1).map(note).join(''); $('srcNum').textContent = _(`${SRC.length}件`, `${SRC.length}`); $('srcs').innerHTML = SRC.map(([n, u]) => `<a href="${u}">${EN ? new URL(u).hostname.replace(/^www\./, '') : n}</a>`).join(EN ? ', ' : '、'); };
   const SRC = [['リス：政府広報オンライン', 'https://www.gov-online.go.jp/hlj/ja/june_2025/june_2025-12.html'], ['シカ：環境省', 'https://www.env.go.jp/nature/choju/effort/effort5/effort5-r07/kanri/lecture3-1.pdf'], ['シカ：近畿地方環境事務所', 'https://kinki.env.go.jp/nature/odaigahara/DL/learn/re_Q2_1.pdf'], ['キツネ：ナゾロジー', 'https://nazology.kusuguru.co.jp/zukan/ikimono/kitsune'], ['クマ：札幌市', 'https://www.city.sapporo.jp/kurashi/animal/choju/kuma/seitai/'], ['フクロウ：サントリーの愛鳥活動', 'https://www.suntory.co.jp/eco/birds/encyclopedia/detail/1483.html'], ['フクロウ：ナゾロジー', 'https://nazology.kusuguru.co.jp/archives/167091'],
@@ -7480,6 +7702,159 @@ const Music = (() => {
     ['ヒツジ：ミネソタ動物園', 'https://mnzoo.org/blog/animals/sheep/'], ['ヒツジの子：EBSCO', 'https://www.ebsco.com/research-starters/anatomy-and-physiology/sheep'], ['ヒツジの目と品種：Live Science', 'https://www.livescience.com/52755-sheep-facts.html'], ['ヤギ：スミソニアン国立動物園', 'https://nationalzoo.si.edu/animals/goat'], ['ヤギ：ミネソタ動物園', 'https://mnzoo.org/blog/animals/goat/'], ['ヤギの子：オークランド動物園', 'https://www.oaklandzoo.org/animals/domestic-goat'], ['アルパカ：スミソニアン国立動物園', 'https://nationalzoo.si.edu/animals/alpaca'], ['アルパカ：ナショナルジオグラフィック', 'https://www.nationalgeographic.com/animals/mammals/facts/alpaca'], ['ウシの食事：Business Insider', 'https://www.businessinsider.jp/post-227034'], ['ウシ：明治', 'https://www.meiji.co.jp/meiji-shokuiku/know/lovable-milk/milk/cow/'], ['ブタ：ナゾロジー', 'https://nazology.kusuguru.co.jp/zukan/ikimono/buta'], ['ブタの泥あび：PBS', 'https://www.pbs.org/wnet/nature/the-joy-of-pigs-smart-clean-and-lean'], ['ブタ：ナショナルジオグラフィック キッズ', 'https://kids.nationalgeographic.com/animals/mammals/pig/'], ['ウマ：ナゾロジー', 'https://nazology.kusuguru.co.jp/zukan/ikimono/uma'], ['ロバ：仙台市八木山動物公園', 'https://www.city.sendai.jp/zoo/animals/mammal/uma/038.html'], ['ロバ：ホンシェルジュ', 'https://honcierge.jp/articles/shelf_story/6180'], ['ニワトリ：ナゾロジー', 'https://nazology.kusuguru.co.jp/zukan/ikimono/niwatori'], ['アヒル：農林水産省', 'https://www.maff.go.jp/j/pr/aff/1612/spe1_06.html'], ['ボーダーコリー：UKC', 'https://www.ukcdogs.com/border-collie'], ['ボーダーコリー：ShowSight', 'https://showsightmagazine.com/dog-breeds/border-collie'], ['イヌ：ナゾロジー', 'https://nazology.kusuguru.co.jp/zukan/ikimono/inu'], ['プレーリードッグ：国立公園局', 'https://www.nps.gov/thro/learn/nature/prairie-dogs.htm'], ['プレーリードッグの声：国立公園局', 'https://www.nps.gov/articles/000/black-tailed-prairie-dogs.htm'], ['バイソン：アメリカ内務省', 'https://www.doi.gov/node/44906'], ['バイソン：サンディエゴ動物園', 'https://ielc.libguides.com/sdzg/factsheets/americanbison'], ['バイソンの冬：ヘンリービラス動物園', 'https://www.henryvilaszoo.gov/animal/american-bison'], ['コヨーテ：ミシガン大学', 'https://biokids.umich.edu/critters/Canis_latrans'], ['コヨーテ：Live Science', 'https://www.livescience.com/27976-coyotes.html'], ['クロアシイタチ：魚類野生生物局', 'https://www.fws.gov/node/32111'], ['クロアシイタチ：スミソニアン国立動物園', 'https://nationalzoo.si.edu/node/17333'], ['アナホリフクロウ：コーネル大学', 'https://www.allaboutbirds.org/guide/burrowing_owl/id'], ['シマスカンク：スミソニアン国立動物園', 'https://nationalzoo.si.edu/node/6924'], ['シチメンチョウ：ミシガン大学', 'https://animaldiversity.org/accounts/meleagris_gallopavo'], ['シチメンチョウ：スミソニアン国立動物園', 'https://nationalzoo.si.edu/node/16876'], ['シチメンチョウ：PBS', 'https://www.pbs.org/wnet/nature/blog/wild-turkey-fact-sheet'], ['ピューマ：サンディエゴ動物園', 'https://animals.sandiegozoo.org/animals/mountain-lion-puma-cougar'], ['ピューマの子：A-Z Animals', 'https://a-z-animals.com/blog/10-incredible-cougar-facts/'], ['ハクトウワシ：ミシガン大学', 'https://biokids.umich.edu/critters/Haliaeetus_leucocephalus'], ['マヌルネコ：るるぶKids', 'https://kids.rurubu.jp/article/148594/'], ['マヌルネコ：北海道新聞', 'https://www.hokkaido-np.co.jp/movies/detail/5829082483001/'], ['モウコノウマ：サンディエゴ動物園', 'https://ielc.libguides.com/sdzg/factsheets/przewalskishorse'], ['サイガ：Ultimate Ungulate', 'https://ultimateungulate.com/Artiodactyla/Saiga_tatarica.html'], ['サイガの鼻：A-Z Animals', 'https://a-z-animals.com/animals/saiga/'], ['アネハヅル：サファリウエスト', 'https://safariwest.org/?p=588'], ['アネハヅル：シーワールド', 'https://seaworld.org/animals/facts/birds/demoiselle-crane/'], ['ノガンの重さ：WorldSpecies', 'https://worldspecies.org/ntaxa/830482'], ['タルバガン：WCSモンゴル', 'https://mongolia.wcs.org/Wildlife/Siberian-Marmot.aspx'], ['コビトカバ：サンディエゴ動物園', 'https://animals.sandiegozoo.org/node/210'], ['コビトカバ：トロント動物園', 'https://www.torontozoo.com/animals/Pygmy%20hippopotamus'], ['ボンゴの子：NPR', 'https://www.npr.org/sections/thetwo-way/2017/02/24/517073827/bounding-baby-bongo-born'], ['ボノボ：サンディエゴ動物園', 'https://ielc.libguides.com/sdzg/factsheets/bonobo'], ['マンドリル：サンディエゴ動物園', 'https://animals.sandiegozoo.org/animals/mandrill'], ['コロブスの子：サンディエゴ動物園', 'https://stories.sandiegozoo.org/?p=123505'], ['ヨウム：ナショナルジオグラフィック', 'https://www.nationalgeographic.com/animals/birds/facts/african-gray-parrot'], ['ゴライアスガエル：サンディエゴ動物園', 'https://animals.sandiegozoo.org/node/165'], ['ゴライアスガエルの大きさ：サンフランシスコ動物園', 'https://sfzoo.org/?p=924'], ['カンムリエボシドリ：ダラス・ワールド水族館', 'https://dwazoo.com/animal/great-blue-turaco/'], ['ワオキツネザル：Zaonce', 'https://cms.zaonce.net/ja-JP/node/433'], ['シファカのなかま：Zaonce', 'https://cms.zaonce.net/ja-JP/node/6059'], ['マダガスカルの自然：仙台市八木山動物公園', 'https://www.city.sendai.jp/zoo/madagascar/kanrenjigyo/madagasukarunoshizen.html'], ['シマテンレック：Animal Bliss', 'https://www.animalbliss.com/?p=12402'], ['テンレック：ロンドン自然史博物館', 'https://www.nhm.ac.uk/discover/the-weird-world-of-tenrecs.html'], ['ハダカデバネズミ：サスカトゥーン動物園', 'https://saskatoon.ca/parks-recreation-attractions/events-attractions/saskatoon-forestry-farm-park-zoo/zoo-animals/naked-mole-rat'], ['ハダカデバネズミ：サンディエゴ動物園', 'https://animals.sandiegozoo.org/node/130'], ['ハダカデバネズミの歯：スミソニアン国立動物園', 'https://nationalzoo.si.edu/node/10826'], ['ホシバナモグラ：Discover Wildlife', 'https://www.discoverwildlife.com/how-to/identify-wildlife/animal-facts/mammals/weirdest-mammals'], ['センザンコウ：サンディエゴ動物園', 'https://animals.sandiegozoo.org/node/245'], ['ツチブタ：ナショナルジオグラフィック', 'https://www.nationalgeographic.com/animals/mammals/facts/aardvark'], ['ツチブタ：コロンバス動物園', 'https://columbuszoo.org/animals/aardvark'], ['コツメカワウソ：ジョージア水族館', 'https://www.georgiaaquarium.org/animal/asian-small-clawed-otter/'], ['コツメカワウソ：スミソニアン国立動物園', 'https://nationalzoo.si.edu/animals/asian-small-clawed-otter'], ['カワウソのなかま：PBS', 'https://www.pbs.org/wnet/nature/blog/otter-fact-sheet'], ['トビハゼとシオマネキ：Selangor Maritime Gateway', 'https://selangormaritimegateway.com/?p=4176'], ['トビハゼのなかま：ライプツィヒ動物園', 'https://www.zoo-leipzig.de/en/animal/atlantic-mudskipper/'], ['カブトガニのなかま：Dimensions', 'https://dimensions.com/element/mangrove-horseshoe-crab-carcinoscorpius-rotundicauda'], ['マナティー：アメリカ国立公園局', 'https://www.nps.gov/deso/learn/nature/mammals.htm'], ['マングローブの動物：WorldAtlas', 'https://www.worldatlas.com/animals/fascinating-animals-that-live-in-mangrove-forests.html'], ['深海の生き物：サライ', 'https://serai.jp/?p=1183936'], ['ダイオウイカの目：スミソニアン', 'https://ocean.si.edu/ocean-life/invertebrates/largest-eye-world-giant-squid'], ['ダイオウイカ：スミソニアン', 'https://ocean.si.edu/node/109790'], ['ガラパゴスの動物：Galápagos Conservancy', 'https://www.galapagos.org/?p=10913'], ['ガラパゴスゾウガメ：Zaonce', 'https://cms.zaonce.net/ja-JP/node/394'], ['ガラパゴスゾウガメ：サンディエゴ動物園', 'https://animals.sandiegozoo.org/node/122'], ['ガラパゴスの動物：Discover Wildlife', 'https://www.discoverwildlife.com/animal-facts/15-species-you-must-see-on-your-galapagos-islands-trip'], ['アオアシカツオドリ：Green Global Travel', 'https://greenglobaltravel.com/?p=18856'], ['ガラパゴスの動物：Oceanic Society', 'https://www.oceanicsociety.org/travel-ideas/iconic-animals-of-the-galapagos-islands/'], ['カカポ：Te Ara ニュージーランド百科事典', 'https://teara.govt.nz/en/large-forest-birds/page-5'], ['カカポ：ニュージーランド自然保護省', 'https://www.doc.govt.nz/nature/native-animals/birds/birds-a-z/kakapo/'], ['カカポ：New Zealand Birds Online', 'https://nzbirdsonline.org.nz/species/kakapo'], ['ニュージーランドの森の鳥：Te Ara', 'https://teara.govt.nz/en/large-forest-birds'], ['ニュージーランドの動物：自然保護省のブログ', 'https://blog.doc.govt.nz/2018/05/16/10-creatures-you-might-spot/'], ['大平原：WWF', 'https://www.worldwildlife.org/resources/facts/what-animals-live-in-the-great-plains/'],
     ['ジャガー：Zaonce', 'https://cms.zaonce.net/ja-JP/node/682'], ['ジャガー：レインフォレスト・アライアンス', 'https://www.rainforest-alliance.org/species/jaguar/'], ['ナマケモノ：東山動植物園', 'https://www.higashiyama.city.nagoya.jp/document/education/selfguide17.pdf'], ['ナマケモノの泳ぎ：カラパイア', 'https://karapaia.com/archives/495620.html'], ['オオアリクイ：オールボー動物園', 'https://aalborgzoo.dk/en/large-anteater/'], ['オオアリクイ：スミソニアン国立動物園', 'https://nationalzoo.si.edu/animals/giant-anteater'], ['オオアリクイ：Zaonce', 'https://cms.zaonce.net/ja-JP/node/685'], ['オニオオハシ：サンディエゴ動物園', 'https://ielc.libguides.com/sdzg/factsheets/toco-toucan'], ['オオハシのくちばし：ブルックフィールド動物園', 'https://www.brookfieldzoo.org/tocotoucan'], ['オオハシのくらし：サンディエゴ動物園キッズ', 'https://Kids.sandiegozoo.org/stories/get-know-toucans'], ['インコ：ナゾロジー', 'https://nazology.kusuguru.co.jp/zukan/ikimono/oumu'], ['コンゴウインコ：ニューイングランド動物園', 'https://www.zoonewengland.org/stone-zoo/our-animals/birds/scarlet-macaw'], ['リスザル：ホンシェルジュ', 'https://honcierge.jp/articles/shelf_story/6300'], ['リスザル：円山動物園', 'https://www.city.sapporo.jp/zoo/048-f.html'], ['アルマジロ：Zaonce', 'https://cms.zaonce.net/ja-JP/node/3977'], ['アルマジロ：ホンシェルジュ', 'https://honcierge.jp/articles/shelf_story/6158'], ['ヤドクガエル：ASCII', 'https://ascii.jp/elem/000/004/292/4292489/'], ['ヤドクガエル：ボルチモア国立水族館', 'https://aqua.org/explore/animals/blue-poison-dart-frog'], ['ヤドクガエルの毒：Weblio', 'https://www.weblio.jp/content/dendrobatidae'], ['キンカジュー：ナショナル ジオグラフィック', 'https://www.nationalgeographic.com/animals/mammals/facts/kinkajou'], ['キンカジュー：香港海洋公園', 'https://oceanpark.com.hk/en/node/1955'], ['ヤブイヌ：ニューイングランド動物園', 'https://zoonewengland.org/stone-zoo/our-animals/mammals/bush-dog'], ['ヤブイヌ：ウォバーン・サファリパーク', 'https://woburnsafari.co.uk/discover-your-safari/meet-the-animals/bush-dog/'], ['ヤブイヌ：The Animal Facts', 'https://www.theanimalfacts.com/mammals/bush-dog'], ['コアラ：ホンシェルジュ', 'https://honcierge.jp/articles/shelf_story/5844'], ['コアラ：オーストラリア政府観光局', 'https://www.australia.com/ja-jp/things-to-do/wildlife/facts-about-koalas.html'], ['コアラの胸と袋：EOL', 'https://api.eol.org/pages/128425/articles'], ['コアラの指紋：Discover Wildlife', 'https://www.discoverwildlife.com/mammals/koala-bear'], ['カンガルー：ホンシェルジュ', 'https://honcierge.jp/articles/shelf_story/6059'], ['アカカンガルー：東山動植物園', 'https://www.higashiyama.city.nagoya.jp/document/education/selfguide1.pdf'], ['アカカンガルー：Zaonce', 'https://cms.zaonce.net/ja-JP/node/1092'], ['アカカンガルー：大森山動物園', 'https://www.city.akita.lg.jp/zoo/information/1003682/1005302/1003824.html'], ['ウォンバット：カラパイア', 'https://karapaia.com/archives/52180114.html'], ['ウォンバットのフン：ぽんだいち', 'https://www.pondaichi-act2.tech/wombat-facts/'], ['ウォンバット：Live Science', 'https://www.livescience.com/52640-wombats.html'], ['カモノハシ：Live Science', 'https://www.livescience.com/27572-platypus.html'], ['カモノハシ：ナゾロジー', 'https://nazology.kusuguru.co.jp/archives/49937'], ['カモノハシ：ニューズウィーク日本版', 'https://www.newsweekjapan.jp/articles/-/42069'], ['タスマニアデビル：オーストラリア政府観光局', 'https://www.australia.com/ja-jp/things-to-do/wildlife/tasmanian-devil-facts.html'], ['タスマニアデビル：ホンシェルジュ', 'https://honcierge.jp/articles/shelf_story/6030'], ['タスマニアデビル：ナショナル ジオグラフィック', 'https://nationalgeographic.com/animals/mammals/facts/tasmanian-devil'], ['タスマニアデビル：コロンバス動物園', 'https://columbuszoo.org/animals/tasmanian-devil'], ['クオッカ：いこーよ', 'https://iko-yo.net/facilities/396/attractions/16645'], ['クオッカ：時事通信', 'https://sp.m.jiji.com/english/show/35136'], ['クオッカ：ネイティブキャンプ', 'https://nativecamp.net/blog/20261012_study_abroad_quokka-rottnest'], ['ハリモグラ：ホンシェルジュ', 'https://honcierge.jp/articles/shelf_story/6352'], ['ハリモグラ：ウィキペディア日本語版の内容', 'https://pedia.3rd-in.co.jp/wiki/%E3%83%8F%E3%83%AA%E3%83%A2%E3%82%B0%E3%83%A9'], ['ハリモグラの子：カラパイア', 'https://karapaia.com/archives/52055063.html'], ['エミュー：Zaonce', 'https://cms.zaonce.net/ja-JP/node/3975'], ['エミュー：大森山動物園', 'https://www.city.akita.lg.jp/zoo/information/1003682/1005303/1003865.html'], ['エミュー：ホンシェルジュ', 'https://honcierge.jp/articles/shelf_story/6763'], ['エミューの声：シュベナカディ野生動物公園', 'https://wildlifepark.novascotia.ca/node/1124'], ['ワライカワセミ：オークベール野生動物公園', 'https://oakvalewildlife.com.au/explore/our-animals/laughing-kookaburra'], ['ワライカワセミ：ホンシェルジュ', 'https://honcierge.jp/articles/shelf_story/11439'], ['フクロモモンガ：Discover Wildlife', 'https://www.discoverwildlife.com/mammals/sugar-glider'],
     ['ラクダ：ホンシェルジュ', 'https://honcierge.jp/articles/shelf_story/6147'], ['フタコブラクダ：大森山動物園', 'https://www.city.akita.lg.jp/zoo/information/1003682/1005302/1003838.html'], ['フタコブラクダの毛：ライブドアニュース', 'https://news.livedoor.com/article/detail/23142394/'], ['フタコブラクダ：Zaonce', 'https://cms.zaonce.net/ja-JP/node/379'], ['ラクダの子：ナショナル ジオグラフィック キッズ', 'https://kids.nationalgeographic.com/animals/mammals/bactrian-camel/'], ['フェネック：Zaonce', 'https://cms.zaonce.net/ja-JP/node/1800'], ['フェネック：京都市動物園', 'https://zoo.city.kyoto.lg.jp/zoo/uploads/image/Q223.pdf'], ['フェネック：ロサンゼルス動物園', 'https://lazoo.org/?p=4071'], ['フェネックの子：EOL', 'https://api.eol.org/pages/328001/articles'], ['砂漠の動物：カラパイア', 'https://karapaia.com/archives/52155813.html'], ['アラビアオリックス：Wikipedia', 'https://www.wikipedia.com/wiki/Operation_Oryx'], ['ケヅメリクガメ：Zaonce', 'https://cms.zaonce.net/ja-JP/node/6058'], ['ケヅメリクガメ：大森山動物園', 'https://www.city.akita.lg.jp/zoo/information/1003682/1005304/1003885.html'], ['オオミチバシリ：オーデュボン協会', 'https://audubon.org/field-guide/bird/greater-roadrunner'], ['オオミチバシリ：Wikipedia', 'https://en.wikipedia.com/wiki/Geococcyx'], ['アルマジロトカゲ：円山動物園', 'https://www.city.sapporo.jp/zoo/072-j.html'], ['アルマジロトカゲ：Animal Diversity Web', 'https://animaldiversity.org/accounts/Cordylus_cataphractus/'], ['プロングホーン：アメリカ国立公園局', 'https://www.nps.gov/yell/learn/nature/pronghorn.htm'], ['プロングホーン：サンディエゴ動物園', 'https://ielc.libguides.com/sdzg/factsheets/pronghorn'], ['ユキヒョウ：円山動物園', 'https://www.city.sapporo.jp/zoo/001-a.html'], ['ユキヒョウ：大森山動物園', 'https://www.city.akita.lg.jp/zoo/information/1003682/1005302/1010351.html'], ['ユキヒョウの声：公募ガイド', 'https://koubo.jp/article/43223'], ['レッサーパンダ：Zaonce', 'https://cms.zaonce.net/ja-JP/node/430'], ['レッサーパンダの立つ姿：京都市動物園', 'https://zoo.city.kyoto.lg.jp/zoo/uploads/image/anon708.pdf'], ['ジャイアントパンダ：ナゾロジー', 'https://nazology.kusuguru.co.jp/zukan/ikimono/panda'], ['ライチョウ：環境省', 'https://www.env.go.jp/nature/kisho/hogozoushoku/raicho.html'], ['オコジョとライチョウ：国土交通省', 'https://www.mlit.go.jp/tagengo-db/common/001927694.pdf'], ['ニホンカモシカ：国土交通省', 'https://www.mlit.go.jp/tagengo-db/common/001555267.pdf'], ['ターキン：カラパイア', 'https://karapaia.com/archives/52232959.html'], ['ビクーニャ：ヘラブルン動物園', 'https://www.hellabrunn.de/en/animals/america/vicuna'], ['コンドル：カラパイア', 'https://karapaia.com/archives/52322520.html'], ['コンドルの飛び方：ナゾロジー', 'https://nazology.kusuguru.co.jp/archives/64779'], ['コンドルのヒナ：EOL', 'https://www.eol.org/pages/1049160/articles'], ['ナキウサギ：国土交通省', 'https://www.mlit.go.jp/tagengo-db/R4-00346.html'], ['ナキウサギの冬じたく：現代メディア', 'https://gendai.media/articles/-/66856'], ['マレーバク：カラパイア', 'https://karapaia.com/archives/52318488.html'], ['マレーバク：東京都', 'https://www.metro.tokyo.lg.jp/information/press/2025/04/2025042411'], ['マレーバクの模様：DIME', 'https://dime.jp/genre/861027/'], ['トラ：ヤマハ発動機', 'https://global.yamaha-motor.com/jp/showroom/entertainment-land/papercraft/animal-global/tiger/'], ['トラ：円山動物園', 'https://www.city.sapporo.jp/zoo/138-r.html'], ['オランウータン：WikiD', 'https://ja.wikid.org/%E3%82%AA%E3%83%A9%E3%83%B3%E3%82%A6%E3%83%BC%E3%82%BF%E3%83%B3'], ['オランウータン：ホンシェルジュ', 'https://honcierge.jp/articles/shelf_story/6304'], ['オランウータンのベッド：ナショナル ジオグラフィック キッズ', 'https://kids.nationalgeographic.com/animals/mammals/orangutan/'], ['ゴリラ：ナゾロジー', 'https://nazology.kusuguru.co.jp/zukan/ikimono/gorira'], ['ゴリラ：Zaonce', 'https://cms.zaonce.net/ja-JP/node/446'], ['チンパンジー：ナゾロジー', 'https://nazology.kusuguru.co.jp/zukan/ikimono/chinpanji'], ['オカピ：Zaonce', 'https://cms.zaonce.net/ja-JP/node/425'], ['オカピ：るるぶKids', 'https://kids.rurubu.jp/article/115519/'], ['オカピ：横浜市', 'https://www.welcome.city.yokohama.jp/topics/tp_detail.php?tpid=T04383'], ['ビントロング：DIME', 'https://dime.jp/genre/1166088'], ['ビントロング：Zaonce', 'https://cms.zaonce.net/ja-JP/node/1550'], ['サイチョウ：ダラス・ワールド水族館', 'https://dwazoo.com/?p=632'], ['サイチョウの巣：レンジャーリック', 'https://rangerrick.org/ranger_rick/hooked-on-hornbills'], ['テングザル：Zaonce', 'https://cms.zaonce.net/ja-JP/node/1555'], ['テングザルの鼻：サイエンスポータル', 'https://scienceportal.jst.go.jp/newsflash/20180223_01/'], ['テングザルの子：サイエンティフィック・アメリカン', 'https://www.scientificamerican.com/blog/tetrapod-zoology/amazing-swimming-proboscis-monkey-part-i/'], ['ウンピョウ：Zaonce', 'https://cms.zaonce.net/ja-JP/node/1551']];
+  // ===== 今日のおねがい・おくりもの・写真とアルバム・名前・ひろばの模様替え（Ver. 3.6.0） =====
+  const N2 = o => EN ? o.en : o.name, GT = D.gifts, spName = id => D.animals[id].name;
+  const giftName = id => { const g = L.giftOf(id), t = GT.tones[g.tone], k = GT.kinds[g.kind]; return EN ? `${t[1]} ${k[1]}` : t[0] + k[0]; };
+  const giftImg = id => { const g = L.giftOf(id); return Sprites.gift(g.kind, g.tone, GT.tones[g.tone].slice(2)); };
+  const el2 = (t, c, ...x) => { const q = document.createElement(t); if (c) q.className = c; q.append(...x); return q; };
+  const btn2 = (x, c, f, dis) => { const b = el2('button', 'btn' + (c ? ' ' + c : ''), x); b.disabled = !!dis; b.onclick = () => { audio(); f(); }; return b; };
+  const DECO = { ground: () => _('地面', 'Ground'), fence: () => _('さく', 'Fence'), center: () => _('まん中のかざり', 'Centrepiece'), light: () => _('明かりと旗', 'Lights and flags') };
+  // おねがいなどが進んで、模様替えの種類が増えたら知らせる
+  function withDeco(f) { const had = new Set(L.decoList(S)), r = f(), got = L.decoList(S).filter(k => !had.has(k)); if (got.length) setTimeout(() => toast(_('ひろばの模様替えに', 'New for the Plaza: ') + got.map(k => { const [g, i] = k.split(':'), o = D.deco[g].find(q => q[0] === i); return EN ? o[2] : `「${o[1]}」`; }).join(EN ? ', ' : '') + _('が増えた！', ''), 4), 3400); return r; }
+
+  // おねがい
+  const today = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; };
+  const wishText = w => { const n = spName(w.who), x = w.k === 'go' ? areaName(w.x) : w.x && D.foods[w.x].name; return {
+    feed: () => _(`${n}に「${x}」をあげる`, `Give this food to the ${n}: ${x}`), pet: () => _(`${n}を${w.goal}回なでる`, `Pet the ${n} ${w.goal} times`), night: () => _(`夜に、${n}を${w.goal}回なでる`, `Pet the ${n} ${w.goal} times at night`), wet: () => _(`雨か雪の日に、動物を${w.goal}回なでる`, `Pet animals ${w.goal} times in rain or snow`), toy: () => _(`おもちゃで、動物と${w.goal}回遊ぶ`, `Play with animals ${w.goal} times using toys`), crop: () => _(`「${x}」を${w.goal}個、収穫する`, `Harvest ${w.goal} of this food: ${x}`), fav: () => _(`動物に、好物を${w.goal}回あげる`, `Give animals their favourite food ${w.goal} times`), place: () => _(`植物・物・すみかを${w.goal}つ置く`, `Place ${w.goal} plants, objects or homes`), go: () => _(`${x}へ出かける`, `Take a trip to: ${x}`), snap: () => _(`${n}の写真を撮る`, `Take a photo of the ${n}`), duo: () => _('ちがう種類の動物2匹を、1枚の写真に撮る', 'Take one photo with two different kinds of animals'), nap: () => _('眠っている動物の写真を撮る', 'Take a photo of a sleeping animal') }[w.k](); };
+  const wishTip = w => ['feed', 'pet', 'night', 'snap'].includes(w.k) ? S.plaza.some(k => L.sp(k) === w.who) ? _('ひろばか、', 'At the Plaza or: ') + D.areas[D.animals[w.who].area].name + _('にいる', '') : _(`${D.areas[D.animals[w.who].area].name}にいる`, `Lives in: ${D.areas[D.animals[w.who].area].name}`) : w.k === 'crop' ? _('作れる場所：', 'Made in: ') + L.areas.filter(a => S.openDay[a] !== undefined && D.areas[a].foods.includes(w.x)).slice(0, 3).map(a => D.areas[a].name).join(_('、', ', ')) : w.k === 'wet' ? _('天気は、2分ごとに変わる', 'The weather can change every 2 minutes') : '';
+  const wishReady = () => S.wish.list.filter(w => !w.got && L.wishDone(w)).length;
+  const wishTold = new Set();
+  function wishTick() {
+    const first = !S.wish.day; if (L.wishDay(S, today())) { save(); wishTold.clear(); if (!first || S.play > 30) toast(_('今日のおねがいが届いた！　上の「おねがい」を見てみよう', "Today's wishes have arrived! See \"Wishes\" above"), 4.5); }
+    S.wish.list.forEach((w, i) => { const k = i + w.k + w.who; if (!w.got && L.wishDone(w)) { if (!wishTold.has(k) && $('toast').hidden) { wishTold.add(k); SND.up(); toast(_('おねがいがかなった！　上の「おねがい」で、おくりものを受けとろう', 'Wish granted! Get your present from "Wishes" above'), 4.5); save(); } } });
+    wishBtn();
+  }
+  let wishKey = '';
+  function wishBtn() { const l = S.wish.list, n = wishReady(), key = [n, l.filter(w => w.got).length, EN].join(); if (key === wishKey) return; wishKey = key; const b = $('bWish'); b.classList.toggle('ready', n > 0); b.replaceChildren(copyOf(Sprites.icon(n ? 'gift' : 'wish')), _('おねがい', 'Wishes')); }
+  function openWish() { L.wishDay(S, today()); wishKey = ''; wishBtn(); fillWish(); open('wishm'); $('wishm').querySelector('.in').scrollTop = 0; }
+  function fillWish() {
+    const l = S.wish.list, left = l.filter(w => !w.got).length;
+    $('wishMsg').textContent = left ? _(`動物たちからのおねがいです。かなえると、おくりものがもらえます。残ったおねがいは、次の日もなくなりません。`, 'Wishes from the animals. Grant one to receive a present. Wishes you have not finished stay for the next day.') : _('今日のおねがいは、全部かないました！　新しいおねがいは、また明日届きます。', "All of today's wishes are granted! New ones arrive tomorrow.");
+    $('wishList').replaceChildren(...l.map((w, i) => {
+      const done = L.wishDone(w), pic = el2('div', 'wpic', copyOf(Sprites.get(w.who, w.got || done ? 'joy' : 'walk', 1, w.got || done ? 1 : 0))), tip = wishTip(w), bar = el2('i'), side = el2('div', 'wgift', copyOf(w.got || S.gifts[w.who] ? giftImg(w.who) : Sprites.icon('gift')));
+      bar.style.width = w.n / w.goal * 100 + '%'; const act = w.got ? el2('p', 'wok', _('かなえた！', 'Granted!')) : done ? btn2(_('受けとる', 'Receive'), 'main', () => getWish(i)) : btn2(_(`ほかのおねがいに（${S.wish.swap}）`, `Swap wish (${S.wish.swap})`), 'small', () => { if (L.wishSwap(S, i)) { SND.pick(); save(); fillWish(); } }, !S.wish.swap);
+      const mid = el2('div', 'wmid', el2('small', '', _(`${spName(w.who)}から`, `From the ${spName(w.who)}`)), el2('b', '', wishText(w)), ...(tip && !done ? [el2('small', '', tip)] : []), el2('div', 'wbar', el2('div', 'meter', bar), `${w.n}/${w.goal}`), act);
+      return el2('div', 'wcard' + (w.got ? ' got' : done ? ' done' : ''), pic, mid, side);
+    }));
+  }
+  function getWish(i) {
+    const r = withDeco(() => L.wishGet(S, i)); if (!r) return; SND.crop(); SND.big(); save(); fillWish(); wishKey = ''; wishBtn(); gotGift(r.id, r.first);
+  }
+  // おくりものをもらったときの、小さなお祝い
+  let gotT = 0;
+  function gotGift(id, first) { const b = $('gotg'); b.replaceChildren(copyOf(giftImg(id)), el2('span', '', _(`${spName(id)}から`, `From the ${spName(id)}`), el2('b', '', giftName(id)), first ? _('はじめてもらった！', 'A new present!') : _(`${S.gifts[id]}個目`, `You have ${S.gifts[id]}`))); b.hidden = false; clearTimeout(gotT); gotT = setTimeout(() => { b.hidden = true; }, 2600); }
+
+  // 仲良しの動物が、ときどきおくりものを持って来る
+  let giftT = 0;
+  function giftStep(dt) {
+    giftT += dt; if (giftT < D.giftSec) return; giftT = D.giftSec - 15;
+    const l = Object.values(actors); if (nest || scene || l.some(a => a.gift)) return;
+    const c = l.filter(a => !a.bye && a.v !== 'b' && rc(a).f >= R.friend && !S.gifts[a.id] && a.act !== 'sleep' && a.st !== 'held'); if (!c.length) return;
+    giftT = 0; const a = pick(c); a.gift = true; SND.twinkle(); toast(nameOf(a.key) + _('が、おくりものを持って来た！　たたいて受けとろう', ' has brought you a present! Tap to receive it'), 4);
+  }
+  function takeGift(a) { a.gift = false; const first = withDeco(() => L.giveGift(S, a.id)); SND.crop(); for (let i = 0; i < 5; i++) heart(a, i * .1); say(a, 'happy', 2); gotGift(a.id, first); save(); }
+  const hitGift = (px, py) => { const x = px / Z + cam.x, y = py / Z + cam.y; return Object.values(actors).find(a => a.gift && Math.abs(a.x - x) < 14 && y < sy(a.y) + 6 && y > sy(a.y) - a.lift - flo(a) - (isBig(a) ? 84 : 58)); };
+  let giftSel = '';
+  function openGifts() { giftSel = S.shelf[0] || L.ids.find(i => S.gifts[i]) || L.ids[0]; fillGifts(); open('giftm'); $('giftm').querySelector('.in').scrollTop = 0; }
+  function fillGifts() {
+    $('giftNum').textContent = `${L.giftKinds(S)}/${L.ids.length}`;
+    $('shelf').replaceChildren(...Array.from({ length: D.shelfMax }, (_1, i) => { const id = S.shelf[i], b = el2('button', '', ...(id ? [copyOf(giftImg(id))] : [])); b.setAttribute('aria-label', id ? _(`棚の${giftName(id)}`, `On the shelf: ${giftName(id)}`) : _('空いている棚', 'Empty shelf space')); b.disabled = !id; b.onclick = () => { audio(); SND.pick(); giftSel = id; giftDet(); }; return b; }));
+    $('giftList').replaceChildren(...L.areas.flatMap(ar => {
+      const kn = areaKnown(ar), l = L.idsIn(ar), n = l.filter(i => S.gifts[i]).length; if (!kn && !n) return [];
+      return [el2('h3', '', `${areaName(ar)}　${n}/${l.length}`), el2('div', 'gg', ...l.map(id => { const on = S.gifts[id], b = el2('button', on ? '' : 'off', copyOf(on ? giftImg(id) : Sprites.giftShade(L.giftOf(id).kind)), ...(on > 1 ? [el2('i', '', '×' + on)] : [])); b.dataset.gift = id; b.setAttribute('aria-label', on ? giftName(id) : S.animals[id].found ? _(`${spName(id)}のおくりもの（まだ）`, `Present from the ${spName(id)} (not yet)`) : _('まだ出会っていない動物のおくりもの', "A present from an animal you haven't met")); b.onclick = () => { audio(); SND.pick(); giftSel = id; giftDet(); }; return b; }))];
+    }), ...(L.areas.some(a => !areaKnown(a)) ? [el2('p', 'lock', _('新しい場所がひらくと、続きの棚が出ます。', 'More shelves appear when you open new places.'))] : []));
+    giftDet();
+  }
+  function giftDet() {
+    const id = giftSel, on = S.gifts[id], met = S.animals[id].found, sh = S.shelf.includes(id), full = S.shelf.length >= D.shelfMax;
+    $('giftList').querySelectorAll('[data-gift]').forEach(b => b.setAttribute('aria-current', b.dataset.gift === id));
+    $('gdet').replaceChildren(copyOf(on ? giftImg(id) : Sprites.giftShade(L.giftOf(id).kind)), el2('div', '', el2('b', '', on ? giftName(id) : '？？？'), el2('p', '', on ? _(`${spName(id)}からのおくりもの　${on}個`, `From the ${spName(id)} ×${on}`) : met ? _(`${spName(id)}のおねがいをかなえるか、仲良しになるともらえます。`, `Grant a wish from the ${spName(id)}, or become best friends.`) : _('まだ出会っていない動物のおくりもの。', "From an animal you haven't met yet.")), ...(on ? [btn2(sh ? _('棚からはずす', 'Take off the shelf') : full ? _('棚がいっぱい（8個まで）', 'The shelf is full (8)') : _('棚にかざる', 'Put on the shelf'), sh ? '' : 'main', () => { if (L.shelve(S, id)) { SND.put(); save(); const y = $('giftm').querySelector('.in').scrollTop; fillGifts(); $('giftm').querySelector('.in').scrollTop = y; } }, !sh && full)] : [])));
+  }
+
+  // 写真。セーブデータとは別に、この端末のブラウザに残す
+  const ALBUM = 'mori-zukan-album', PNG = /^data:image\/png;base64,[A-Za-z0-9+/=]+$/;
+  const okPhoto = p => p && typeof p === 'object' && typeof p.u === 'string' && p.u.length < 90000 && PNG.test(p.u) ? { u: p.u, d: Number.isFinite(p.d) ? clamp(Math.floor(p.d), 0, 1e6) : 0, a: p.a === 'plaza' || Object.hasOwn(D.areas, p.a || '') ? p.a : 'forest', s: [0, 1, 2, 3].includes(p.s) ? p.s : 0, w: Object.hasOwn(D.weathers, p.w || '') ? p.w : 'sunny', n: p.n === true, k: (Array.isArray(p.k) ? p.k : []).filter(k => typeof k === 'string' && Object.hasOwn(D.animals, L.sp(k)) && L.family(L.sp(k)).includes(k)).slice(0, 12), r: /^\d{4}-\d\d-\d\d$/.test(p.r || '') ? p.r : '' } : null;
+  const okAlbum = l => (Array.isArray(l) ? l : []).map(okPhoto).filter(Boolean).slice(-D.photoMax);
+  let album = []; try { album = okAlbum(JSON.parse(localStorage.getItem(ALBUM) || '[]')); } catch {}
+  function saveAlbum() { try { localStorage.setItem(ALBUM, JSON.stringify(album)); return true; } catch { return false; } }
+  let photo = false, snap = false;
+  const PW = 128, PH = 96, frameAt = () => { const a = Math.min(PW, w - 4), b = Math.min(PH, h - 4); return [(w - a) >> 1, (h - b) >> 1, a, b]; };
+  function setPhoto(on) { photo = on; closeTray(); $('card').hidden = true; if (on && det) toMap(); look = null; bars(on ? 'shootb' : 'bar'); $('bCam').hidden = on; shotNum(); }
+  const shotNum = () => { $('shotN').textContent = _(`お題 ${Object.keys(S.shots).length}/${D.shots.length}`, `Themes ${Object.keys(S.shots).length}/${D.shots.length}`); };
+  // 撮るときのわく
+  function drawFrame() {
+    const [x, y, a, b] = frameAt(); cx.fillStyle = '#1a241799'; cx.fillRect(0, 0, w, y); cx.fillRect(0, y + b, w, h - y - b); cx.fillRect(0, y, x, b); cx.fillRect(x + a, y, w - x - a, b);
+    cx.fillStyle = '#fff8e4'; [[x, y, 1, 1], [x + a, y, -1, 1], [x, y + b, 1, -1], [x + a, y + b, -1, -1]].forEach(([p, q, i, j]) => { cx.fillRect(i > 0 ? p : p - 14, j > 0 ? q : q - 2, 14, 2); cx.fillRect(i > 0 ? p : p - 2, j > 0 ? q : q - 14, 2, 14); });
+  }
+  function takePhoto() {
+    if (album.length >= D.photoMax) { SND.no(); toast(_(`アルバムがいっぱい（${D.photoMax}枚まで）。メニューの「アルバム」で、いらない写真を消そう`, `The album is full (${D.photoMax} photos). Delete some from "Album" in the menu`), 4); return; }
+    const [x, y, a, b] = frameAt(), X = Math.round(cam.x) + x, Y = Math.round(cam.y) + y, inF = (px, py) => px > X + 3 && px < X + a - 3 && py > Y + 8 && py < Y + b + 3;
+    snap = true; draw(); snap = false; const c = document.createElement('canvas'); c.width = a; c.height = b; c.getContext('2d').drawImage(cv, x, y, a, b, 0, 0, a, b);
+    const who = Object.values(actors).filter(q => inF(q.x, sy(q.y) - q.lift - flo(q))).map(q => ({ key: q.key, act: q.act, wet: under(S.area) || !q.lift && inWater(q.x, sy(q.y)) })), items = here().filter(i => inF(i.x, sy(i.y)) && L.growth(S, i) >= .5).map(i => i.kind);
+    let bow = false; if (!noSky(S.area) && sky().w === 'rainbow' && sky().k > .4) for (let i = 0; i <= 60 && !bow; i++) { const q = Math.PI * (1 + i / 60), px = 300 + Math.cos(q) * 226, py = 262 + Math.sin(q) * 226; bow = py < 90 && px > X + 6 && px < X + a - 6 && py > Y + 2 && py < Y + b - 2; }
+    const p = { u: c.toDataURL('image/png'), d: L.dayOf(S), a: S.area, s: season(), w: noSky(S.area) ? 'sunny' : L.weather(S), n: L.isNight(S), k: who.map(q => q.key).slice(0, 12), r: today() };
+    album.push(p); if (!saveAlbum()) { album.pop(); saveAlbum(); SND.no(); toast(_('写真を保存できませんでした。端末の空きが足りないかもしれません。古い写真を消してみてください', 'The photo could not be saved. Storage may be full. Try deleting old photos'), 5); return; }
+    const got = withDeco(() => L.shoot(S, { who, items, rainbow: bow, scene: !!(scene && scene.ph && scene.who.some(q => who.some(o => o.key === q.key))) })); save(); shotNum();
+    SND.shot(); const f = $('flash'); f.hidden = false; f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+    const pr = $('print'); pr.replaceChildren(c); pr.hidden = false; pr.classList.remove('go'); void pr.offsetWidth; pr.classList.add('go');
+    const n = who.length; toast(got.length ? _('お題達成！　', 'Theme complete! ') + got.slice(0, 3).map(q => _(`「${N2(q)}」`, `"${N2(q)}"`)).join(' ') + (got.length > 3 ? _(` ほか${got.length - 3}つ`, ` and ${got.length - 3} more`) : '') : n ? _(`${nameOf(who[0].key)}${n > 1 ? `たち${n}匹` : ''}を撮った`, n > 1 ? `Photo of ${n} animals taken` : `Photo taken: ${nameOf(who[0].key)}`) : _('景色を撮った', 'Photo of the view taken'), got.length ? 4.5 : 2.2); if (got.length) SND.up();
+  }
+  $('bCam').onclick = () => { audio(); SND.pick(); setPhoto(true); }; $('bShot').onclick = () => { audio(); takePhoto(); }; $('bShotEnd').onclick = () => { audio(); setPhoto(false); };
+  // アルバム
+  let albTab = 'pic', albSel = -1; const imgOf = p => { const i = new Image(); i.src = p.u; i.alt = photoCap(p); return i; };
+  const photoWho = p => [...new Set(p.k.map(k => S.names[k] || spName(L.sp(k))))], photoCap = p => `${areaName(p.a)} ${D.seasons[p.s].name} ${p.n ? _('夜', 'Night') : _('昼', 'Day')}`;
+  function openAlbum() { albTab = 'pic'; albSel = -1; fillAlbum(); open('albm'); $('albm').querySelector('.in').scrollTop = 0; }
+  function fillAlbum() {
+    $('albNum').textContent = albTab === 'pic' ? `${album.length}/${D.photoMax}` : `${Object.keys(S.shots).length}/${D.shots.length}`; $('albm').querySelectorAll('[data-alb]').forEach(b => b.setAttribute('aria-pressed', b.dataset.alb === albTab));
+    const box = $('albBox'), p = album[albSel];
+    if (albTab === 'shot') { box.replaceChildren(el2('p', '', _('写真に、こんな場面を入れてみよう。達成すると、ひろばの模様替えの種類も増えます。', 'Try to capture these in a photo. Completing themes unlocks more Plaza decorations.')), el2('div', 'shots', ...D.shots.map(q => { const on = S.shots[q.id]; return el2('div', 'sc' + (on ? '' : ' off'), copyOf(Sprites.icon(on ? 'star' : 'camera')), el2('div', '', el2('b', '', N2(q)), el2('p', '', EN ? q.tx : q.text))); }))); return; }
+    if (p) {
+      const msg = el2('p', 'lock'), names = photoWho(p); msg.hidden = true; msg.setAttribute('role', 'status'); let sure = false;
+      const del = btn2(_('この写真を消す', 'Delete this photo'), '', () => { if (!sure) { sure = true; del.textContent = _('本当に消す', 'Really delete'); del.classList.add('bad'); return; } album.splice(albSel, 1); saveAlbum(); albSel = -1; SND.put(); fillAlbum(); });
+      box.replaceChildren(el2('div', 'big', imgOf(p)), el2('p', '', `${photoCap(p)}　${D.weathers[p.w]}　${_(`${p.d + 1}日目`, `Day ${p.d + 1}`)}${p.r ? `　${p.r}` : ''}`), ...(names.length ? [el2('p', '', _('写っている動物：', 'In this photo: ') + names.join(_('、', ', ')))] : []), msg, el2('div', 'row wrap', btn2(_('一覧にもどる', 'Back to photos'), '', () => { albSel = -1; fillAlbum(); }), btn2(_('画像を保存', 'Save image'), 'main', () => savePhoto(p, msg)), del)); return;
+    }
+    box.replaceChildren(...(album.length ? [el2('div', 'pics', ...album.map((q, i) => { const b = el2('button', '', imgOf(q), el2('small', '', photoCap(q))); b.onclick = () => { audio(); SND.pick(); albSel = i; fillAlbum(); $('albm').querySelector('.in').scrollTop = 0; }; return b; }).reverse()), el2('p', 'lock', _('写真は、この端末のブラウザに残ります。設定の「ファイルに保存」をすると、写真も一緒に残せます。', 'Photos are kept in this browser. "Save to a file" in Settings also keeps your photos.'))] : [el2('p', 'lock', _('まだ写真がありません。下の画面のカメラのボタンで撮れます。', 'No photos yet. Use the camera button on the lower screen.'))]));
+  }
+  // 4倍の大きさの PNG にして保存する
+  async function savePhoto(p, msg) {
+    const say2 = t => { msg.hidden = false; msg.textContent = t; }, name = `doubutsu-photo_${p.r || 'day' + (p.d + 1)}_${album.indexOf(p) + 1}.png`;
+    try {
+      const i = new Image(); i.src = p.u; await i.decode(); const c = document.createElement('canvas'), k = 6; c.width = i.width * k; c.height = i.height * k; const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(i, 0, 0, c.width, c.height);
+      const b = await new Promise((ok, no) => c.toBlob(q => q ? ok(q) : no(Error('blob')), 'image/png'));
+      if (window.claude && window.claude.use) {
+        if (!saver) saver = await Promise.race([window.claude.use('downloads').catch(() => null), new Promise(f => setTimeout(f, 5000, null))]);
+        if (!saver) return say2(_('この画面では、画像を保存できません。画面の写真（スクリーンショット）で残してください。', "Images can't be saved on this screen. Please take a screenshot instead."));
+        try { await saver.save({ filename: name, data: b }); say2(_('保存しました。', 'Saved.')); } catch (e) { const q = e && e.code; say2(q === 'declined' ? _('保存をやめました。', 'Saving was cancelled.') : q === 'rate_limited' ? _('少し待ってから、もう一度押してください。', 'Please wait a moment and press again.') : _('保存できませんでした。画面の写真（スクリーンショット）で残してください。', 'The image could not be saved. Please take a screenshot instead.')); }
+        return;
+      }
+      const f = new File([b], name, { type: 'image/png' });
+      if (coarse && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); return say2(_('共有しました。', 'Shared.')); } catch (e) { if (e && e.name === 'AbortError') return say2(_('保存をやめました。', 'Saving was cancelled.')); } }
+      const a = document.createElement('a'), u = URL.createObjectURL(b); a.href = u; a.download = name; a.style.display = 'none'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 120000); say2(_('ダウンロードを始めました。', 'Download started.'));
+    } catch { say2(_('保存できませんでした。', 'The image could not be saved.')); }
+  }
+  $('albm').querySelectorAll('[data-alb]').forEach(b => b.onclick = () => { audio(); SND.pick(); albTab = b.dataset.alb; albSel = -1; fillAlbum(); });
+
+  // 名前
+  const NAMES = () => EN ? ['Coco', 'Mocha', 'Sunny', 'Poppy', 'Leo', 'Maple', 'Pepper', 'Luna', 'Biscuit', 'Hazel', 'Teddy', 'Ginger', 'Olive', 'Pip', 'Honey', 'Bella'] : ['モカ', 'ココ', 'くるみ', 'ハナ', 'レオ', 'もも', 'そら', 'きなこ', 'ルル', 'あずき', 'まる', 'チョコ', 'こむぎ', 'ミルク', 'ゆず', 'ぽんた', 'はる', 'つくし', 'むぎ', 'リリー'];
+  let nameKey = '';
+  function openName(key) { nameKey = key; const id = L.sp(key), v = L.kind(key); put($('nmPic'), Sprites.get(skin(key), 'joy', 1, 0)); $('nmWho').textContent = `${spName(id)} ${v === 'b' ? _('の子', '(baby)') : MARK()[v]}`; $('nmIn').value = S.names[key] || ''; $('nmClear').hidden = !S.names[key]; $('namem').hidden = false; $('nmIn').focus({ preventScroll: true }); }
+  function closeName() { $('namem').hidden = true; infoKey = ''; if (!$('book').hidden) book(); if ($('menu').hidden && $('book').hidden) info(); }
+  function putName(t) { const had = S.names[nameKey]; L.setName(S, nameKey, t); const n = S.names[nameKey]; save(); if (n) { SND.up(); if (n !== had && actors[nameKey]) { say(actors[nameKey], 'heart', 2.4); for (let i = 0; i < 4; i++) heart(actors[nameKey], i * .12); } toast(_(`「${n}」、よろしくね！`, `Nice to meet you, ${n}!`), 3); } else SND.put(); closeName(); }
+  $('nmOk').onclick = () => { audio(); putName($('nmIn').value); }; $('nmClear').onclick = () => { audio(); putName(''); }; $('nmNo').onclick = () => { audio(); closeName(); };
+  $('nmRnd').onclick = () => { audio(); SND.pick(); const l = NAMES().filter(n => n !== $('nmIn').value && !Object.values(S.names).includes(n)); $('nmIn').value = pick(l.length ? l : NAMES()); };
+  $('nmIn').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); putName($('nmIn').value); } };
+  $('bName').onclick = () => { audio(); if (sel) openName(sel); };
+
+  // ひろばの模様替え
+  const decoNeed = o => { const n = o[3][1]; return { wish: _(`おねがい ${n}回`, `${n} wishes`), gifts: _(`おくりもの ${n}種類`, `${n} presents`), shots: _(`写真のお題 ${n}つ`, `${n} photo themes`) }[o[3][0]]; };
+  function openDeco() { fillDeco(); open('decom'); $('decom').querySelector('.in').scrollTop = 0; }
+  function drawDeco() { const c = $('dcv'), g = c.getContext('2d'), vx = 232, vy = 72; g.imageSmoothingEnabled = false; g.drawImage(world('plaza'), -vx, -vy); if (S.deco.center !== 'none') { const s = Sprites.item('d' + S.deco.center); shadow(CX - vx, Math.round(sy(CY)) - vy, s.width * .32 | 0, g); g.drawImage(s, CX - vx - (s.width >> 1), Math.round(sy(CY)) - vy - s.height + 1); } }
+  function fillDeco() {
+    drawDeco(); $('decoList').replaceChildren(...Object.entries(D.deco).flatMap(([g, l]) => [el2('h3', '', DECO[g]()), el2('div', 'dg', ...l.map(o => { const on = L.decoOpen(S, o), b = el2('button', '', ...(on ? [] : [copyOf(Sprites.icon('lock'))]), el2('span', '', EN ? o[2] : o[1], ...(on ? [] : [el2('small', '', decoNeed(o))]))); b.dataset.deco = g + ':' + o[0]; b.disabled = !on; b.setAttribute('aria-pressed', S.deco[g] === o[0]); b.onclick = () => { audio(); if (L.setDeco(S, g, o[0])) { SND.put(); save(); const y = $('decom').querySelector('.in').scrollTop; fillDeco(); $('decom').querySelector('.in').scrollTop = y; } }; return b; }))]));
+  }
+  $('bCam').append(copyOf(Sprites.icon('camera'))); $('bDeco').prepend(copyOf(Sprites.icon('brush'))); $('bName').append(copyOf(Sprites.icon('tag')));
+  $('bWish').onclick = () => { audio(); openWish(); }; $('bWish2').onclick = openWish; $('bGift2').onclick = openGifts; $('bAlb2').onclick = openAlbum; $('bDeco').onclick = () => { audio(); openDeco(); };
+
   // ===== 遊び方：動く絵を見ながらめくる =====
   const hcv = $('hcv'), hx2 = hcv.getContext('2d'); let hp = 0, hT = 0;
   const hBack = (ar, vx, vy) => hx2.drawImage(world(ar, 1), -vx, -vy), hAn = (k, act, dir, x, y, f, lift = 0) => { shadow(x, y, Math.round(WIDE[L.sp(k)] * (k.endsWith(':b') ? .62 : k.endsWith(':c') ? .82 : 1)), hx2); hx2.drawImage(Sprites.get(k, act, dir, f), x - 16, y - 30 - lift | 0); };
@@ -7502,7 +7877,13 @@ const Music = (() => {
     [_('図鑑の印を集める', 'Collecting guide badges'), _('動物ごとに、5段階の印があります。出会う、なつく、メスを発見する、赤ちゃんを迎える、大人まで育てる、の順に豪華になり、読める情報も増えます。', 'Each animal has five badges: meet it, tame it, find the female, welcome a baby, and raise it to an adult. Badges get fancier, and you can read more.'), T => { hx2.fillStyle = '#f3dfae'; hx2.fillRect(0, 0, 180, 120); [1, 2, 3, 4, 5].forEach((n, i) => { const on = (T * 1.1 | 0) % 6 >= i; hx2.globalAlpha = on ? 1 : .22; hx2.drawImage(Sprites.badge(n), 8 + i * 34, 48 + (on ? Math.sin(T * 4 + i) * 2 | 0 : 0)); hx2.globalAlpha = 1; }); }],
     [_('ひろばと季節', 'Plaza and seasons'), _('地図の「ひろば」には、なついた動物をエリアに関係なく招けます。季節は3日ごとに変わり、雨の日は植物が速く育ちます。', 'Invite tame animals from any area to the Plaza on the map. Seasons change every 3 days, and plants grow faster on rainy days.'), (T, f) => { const se = (T / 1.6 | 0) % 4; hx2.drawImage(world('plaza', se), -300, -50); ['lion', 'penguin', 'flamingo', 'rabbit'].forEach((k, i) => hAn(k, i % 2 ? 'joy' : 'walk', 1, 34 + i * 38, 62 + i % 2 * 8, (f + i) % 4)); hIcon(D.seasons[se].id, 162, 16); }]
   ];
-  let pg = null, pgL = null; const pages = () => pg && pgL === EN ? pg : (pgL = EN, pg = PAGES());
+  const PAGES2 = () => [
+    [_('今日のおねがい', "Today's wishes"), _('上の「おねがい」に、動物からのおねがいが毎日3つ届きます。かなえると、おくりものがもらえます。終わらなかったおねがいは、次の日も残ります。', 'Three wishes a day arrive in "Wishes" above. Grant one to get a present. Unfinished wishes stay for the next day.'), (T, f) => { hBack('forest', 60, 70); const p = T % 4.5, ok = p > 2.3; hAn('squirrel', ok ? 'joy' : 'walk', 1, 66, 92, ok ? f : 0); hBox(84, 22, 78, 44, '#fffaf0'); hx2.drawImage(Sprites.icon(ok ? 'gift' : 'wish'), 92, 30); hBox(108, 34, 46, 9, '#fff'); hx2.fillStyle = '#c5362f'; hx2.fillRect(110, 36, 42 * clamp(p / 2.2, 0, 1), 5); if (ok) { hx2.drawImage(giftImg('squirrel'), 112, 76 - Math.abs(Math.sin(T * 4)) * 8 | 0); hHeart(62, 48); } }],
+    [_('おくりものを集める', 'Collecting presents'), _('仲良しの動物が、ときどきおくりものを持って来ます。印が出たら、たたいて受けとりましょう。220種類あり、気に入った物は棚にかざれます。', 'Best friends sometimes bring you a present. When you see the mark, tap the animal. There are 220 kinds, and you can put favourites on the shelf.'), (T, f) => { hBack('waterside', 420, 60); hAn('capybara', 'walk', 1, ease(150, 96, T % 5 / 1.6), 92, T % 5 < 1.6 ? f : 0); if (T % 5 < 3.2) hIcon('gift', ease(150, 96, T % 5 / 1.6), 44); if (T % 5 > 2.4) hHand(100, T % 5 < 3.2 ? 62 : 70, 'grab'); if (T % 5 > 3.2) hx2.drawImage(giftImg('capybara'), 34, 40 - Math.abs(Math.sin(T * 4)) * 5 | 0); }],
+    [_('写真を撮る', 'Taking photos'), _('下の画面のカメラを押すと、写真を撮れます。指でマップを動かして、わくに入れましょう。メニューの「アルバム」で見られて、24のお題もあります。', 'Press the camera on the lower screen to take photos. Move the map to frame your shot. See them in "Album" in the menu, along with 24 themes.'), (T, f) => { hBack('savanna', 60, 70); const p = T % 4; hAn('giraffe', 'walk', 1, 80, 92, f); hAn('rabbit', 'joy', 1, 112, 96, f); const x = ease(8, 44, p / 1.5); hx2.fillStyle = '#fff8e4'; [[x, 28, 14, 2], [x, 28, 2, 14], [x + 78, 28, 14, 2], [x + 90, 28, 2, 14], [x, 104, 14, 2], [x, 92, 2, 14], [x + 78, 104, 14, 2], [x + 90, 92, 2, 14]].forEach(q => hx2.fillRect(...q)); if (p > 2 && p < 2.25) { hx2.fillStyle = '#ffffffcc'; hx2.fillRect(0, 0, 180, 120); } hIcon('camera', 164, 106); }],
+    [_('名前と模様替え', 'Names and decorating'), _('なついた動物と赤ちゃんには、名前をつけられます。動物をたたいて、名札の印を押しましょう。ひろばでは「模様替え」で、地面やさく、かざりを変えられます。', 'You can name tame animals and babies: tap one, then press the tag. At the Plaza, use "Decorate" to change the ground, fence and decorations.'), (T, f) => { hx2.drawImage(world0('plaza', 1), -290, -60); const k = ['dfountain', 'darch', 'dbigtree'][(T / 1.8 | 0) % 3], s = Sprites.item(k); hx2.drawImage(s, 122 - (s.width >> 1), 88 - s.height); hAn('fox', 'joy', 1, 42, 92, f); hBox(16, 30, 54, 20, '#f6c945'); hx2.fillStyle = '#2f2416'; hx2.font = '12px DotGothic16'; hx2.textAlign = 'center'; hx2.fillText(_('モカ', 'Mocha'), 43, 44); }]
+  ];
+  let pg = null, pgL = null; const pages = () => pg && pgL === EN ? pg : (pgL = EN, pg = [...PAGES(), ...PAGES2()]);
   function openHelp(n) { hp = n; open('help'); helpPage(); }
   function helpPage() { const [t, d] = pages()[hp]; hT = 0; $('hpT').textContent = t; $('hpD').textContent = d; $('hpN').textContent = `${hp + 1}/${pages().length}`; $('hpPrev').disabled = !hp; $('hpNext').textContent = hp === pages().length - 1 ? _('遊ぶ', 'Play') : _('つぎへ', 'Next'); $('dots').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-current', i === hp)); }
   const fillDots = () => $('dots').replaceChildren(...pages().map((p, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', _(`${i + 1}ページ：${p[0]}`, `Page ${i + 1}: ${p[0]}`)); b.onclick = () => { hp = i; helpPage(); }; return b; }));
@@ -7511,7 +7892,7 @@ const Music = (() => {
   let hsx = null; $('help').addEventListener('pointerdown', e => { hsx = e.clientX; }); $('help').addEventListener('pointerup', e => { if (hsx !== null && Math.abs(e.clientX - hsx) > 60) { const n = clamp(hp + (e.clientX < hsx ? 1 : -1), 0, pages().length - 1); if (n !== hp) { hp = n; helpPage(); } } hsx = null; });
   function drawHelp(dt) { hT += dt; hx2.setTransform(4, 0, 0, 4, 0, 0); hx2.imageSmoothingEnabled = false; hx2.textAlign = 'start'; pages()[hp][2](calm ? 2 : hT, calm ? 0 : (hT * 7 | 0) % 4); }
   $('bRest').onclick = () => { audio(); if (queue.length) return; L.rest(S); Object.values(actors).forEach(a => { if (a.act === 'sleep') a.t = .5; }); toast(L.isNight(S) ? _('夜になった', 'Night has come') : _('朝になった', 'Morning has come')); save(); hud(); };
-  function hud() { $('num').textContent = L.areas.reduce((n, a) => n + L.found(S, a), 0) + '/' + L.ids.length; info(); gauge(); }
+  function hud() { $('bDeco').hidden = S.area !== 'plaza' || photo; $('num').textContent = L.areas.reduce((n, a) => n + L.found(S, a), 0) + '/' + L.ids.length; info(); gauge(); }
 
   // ===== タイトル画面 =====
   const tcv = $('tcv'), tx = tcv.getContext('2d');
@@ -7586,7 +7967,7 @@ const Music = (() => {
     document.documentElement.lang = EN ? 'en' : 'ja'; document.body.classList.toggle('en', EN); document.title = EN ? 'Palm-Sized Animal Guide' : _('てのひらどうぶつ図鑑', 'Palm-Sized Animal Guide');
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.lang === 'en') === EN)); fillNews(); fillDots(); window.dispatchEvent(new Event('langchange'));
   }
-  function setLang(en) { EN = en; try { localStorage.setItem(LANG, en ? 'en' : 'ja'); } catch {} setWords(); infoKey = gaugeKey = ''; closeTray(); hud(); setUi(); if (!$('menu').hidden) fillMenu(); $('set').querySelector('[data-close]').textContent = $('menu').hidden ? _('とじる', 'Close') : _('もどる', 'Back'); }
+  function setLang(en) { EN = en; try { localStorage.setItem(LANG, en ? 'en' : 'ja'); } catch {} setWords(); infoKey = gaugeKey = wishKey = ''; closeTray(); hud(); setUi(); shotNum(); wishBtn(); if (!$('menu').hidden) fillMenu(); $('set').querySelector('[data-close]').textContent = $('menu').hidden ? _('とじる', 'Close') : _('もどる', 'Back'); }
 
   // ===== 動かす =====
   let last = 0, tick = 0, saveT = 0, comeT = 0, miniT = 0;
@@ -7599,9 +7980,9 @@ const Music = (() => {
     else if (!openModal()) {
       if (drag && (drag.mode === 'item' || drag.mode === 'held')) edge(dt);
       if (look && !drag) { look.t -= dt; const k = Math.min(1, dt * 4); cam.x += (clamp(look.a.x - w / 2, 0, Math.max(0, W - w)) - cam.x) * k; cam.y += (clamp(sy(look.a.y) - h * .58, 0, Math.max(0, H - h)) - cam.y) * k; if (look.t <= 0) look = null; }
-      if (raw < 1) watchFps(raw); S.play += dt; achStep(dt); step(dt); Object.values(actors).forEach(a => { if (a.selT > 0) a.selT -= dt; });
+      if (raw < 1) watchFps(raw); S.play += dt; achStep(dt); giftStep(dt); step(dt); Object.values(actors).forEach(a => { if (a.selT > 0) a.selT -= dt; });
       tick += dt; saveT += dt; comeT -= dt; miniT += dt;
-      if (tick > .25) { tick = 0; hud(); { const rb = L.weather(S) === 'rainbow' && !noSky(S.area); if (rb && !rbTold && !S.stat.rainbow) toast(_('空に、にじが出た！　上のほうへ動かして、にじをタップしよう', 'A rainbow is in the sky! Move up and tap it'), 5); rbTold = rb; } achQ.push(...L.newAch(S)); if (season() !== seasonNow) { seasonNow = season(); toast(D.seasons[seasonNow].name + _('になった', ' has come'), 3.4); } L.arrivals(S, foods.map(q => q.kind)).forEach(id => { if (!queue.includes(id)) queue.push(id); }); }
+      if (tick > .25) { tick = 0; hud(); wishTick(); { const rb = L.weather(S) === 'rainbow' && !noSky(S.area); if (rb && !rbTold && !S.stat.rainbow) toast(_('空に、にじが出た！　上のほうへ動かして、にじをタップしよう', 'A rainbow is in the sky! Move up and tap it'), 5); rbTold = rb; } achQ.push(...L.newAch(S)); if (season() !== seasonNow) { seasonNow = season(); toast(D.seasons[seasonNow].name + _('になった', ' has come'), 3.4); } L.arrivals(S, foods.map(q => q.kind)).forEach(id => { if (!queue.includes(id)) queue.push(id); }); }
       if (queue.length && comeT <= 0 && !nest && !askId && !(drag && drag.mode !== 'pan')) { const q = queue.shift(); if (!L.rec(S, q).found) { arrive(q); comeT = 5; } }
       if (askId && !nest && !drag && (askIn -= dt) <= 0) askPair(askId);
       if (growId && !nest && !askId && !drag && (growIn -= dt) <= 0) askGrow(growId);
@@ -7620,7 +8001,7 @@ const Music = (() => {
     new ResizeObserver(size).observe($('stage')); addEventListener('resize', size);
     addEventListener('visibilitychange', () => { if (document.hidden) { save(); extStop(); if (ac) ac.suspend().catch(() => {}); } else if (ac) audio(); });
     addEventListener('pointerdown', audio, true); addEventListener('keydown', audio, true); setInterval(bgm, 120); addEventListener('pagehide', save);
-    if (location.protocol === 'file:' || location.hostname === 'localhost') window.__GAME__ = { get S() { return S; }, get foods() { return foods; }, setLang, get EN() { return EN; }, foundScene, bigHeart, pickCrop, get actors() { return actors; }, get crowd() { return { cap: capNow(), resting: resting(), fps, lite, lastOut }; }, set autoCap(v) { autoCap = v; }, watchFps, crowdSwap() { swapT = 1e9; crowdT = 9; }, openPals, book: pickBook, askPair, cam, get Z() { return Z; }, sy, center, setup, L, pick: pickOne, inWater, goSleep, startScene, get scene() { return scene; }, bg, ext: { m: extM, e: extE, x: extX }, get ac() { return ac; }, sky, say, set queue(q) { queue = q; }, hush() { quiet = true; } };
+    if (location.protocol === 'file:' || location.hostname === 'localhost') window.__GAME__ = { get S() { return S; }, get foods() { return foods; }, setLang, get EN() { return EN; }, foundScene, bigHeart, pickCrop, get actors() { return actors; }, get crowd() { return { cap: capNow(), resting: resting(), fps, lite, lastOut }; }, set autoCap(v) { autoCap = v; }, watchFps, crowdSwap() { swapT = 1e9; crowdT = 9; }, openPals, takePhoto, setPhoto, get album() { return album; }, giftStep, openName, openWish, openDeco, openGifts, openAlbum, wishTick, book: pickBook, askPair, cam, get Z() { return Z; }, sy, center, setup, L, pick: pickOne, inWater, goSleep, startScene, get scene() { return scene; }, bg, ext: { m: extM, e: extE, x: extX }, get ac() { return ac; }, sky, say, set queue(q) { queue = q; }, hush() { quiet = true; } };
     requestAnimationFrame(loop);
   }
   const hot = window.claude && window.claude.hot;
