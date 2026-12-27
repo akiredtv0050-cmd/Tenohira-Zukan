@@ -43,7 +43,7 @@ canvas{image-rendering:pixelated;display:block}
 .tools{display:flex;gap:6px}.tools .btn{flex:1 1 auto;padding:4px 6px}
 .mid{min-height:0;overflow:hidden;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
 #mapv{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto;gap:5px;min-height:0}
-#mini{max-width:100%;max-height:100%;justify-self:center;align-self:center;border:3px solid var(--ink);touch-action:none;background:#86b356;image-rendering:auto;aspect-ratio:18/13;height:100%;object-fit:contain}
+#mini{max-width:100%;max-height:100%;justify-self:center;align-self:center;border:3px solid var(--ink);touch-action:none;background:#86b356;image-rendering:auto;aspect-ratio:18/13;height:100%;object-fit:contain}#mapv.own #mini{background:#24482a}
 #sign{display:flex;justify-content:center;gap:14px;color:#fff8e4;font-size:15px;line-height:1;align-items:center;white-space:nowrap}#sign span{display:flex;gap:5px;align-items:center}#sign canvas{width:22px;height:22px}
 #sign{grid-column:1/-1}#bPals{align-self:end;min-height:52px;min-width:50px;padding:4px 3px;font-size:13px;line-height:1.35;white-space:pre-line}
 #detail{background:var(--paper);border:3px solid var(--ink);display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);min-height:0}
@@ -205,6 +205,7 @@ textarea{font:16px/1.4 monospace;width:100%;height:64px;border:3px solid var(--i
       <p id="capNow"></p>
       <p>動物が多いエリアでは、決めた数だけが画面に出て、交代で遊びに来ます。ほかの動物はすみかで休み、機嫌は下がりません。</p><p>「おまかせ」は、動きが重くなると自動で数をへらします。</p>
       <div id="install" class="news" hidden><h3>ホーム画面に追加</h3><p id="insMsg"></p><div class="row"><button class="btn main" id="bInstall" hidden>ホーム画面に追加</button></div></div>
+    <div id="picset" class="news"><h3>差し替え用の画像</h3><p>「image」フォルダの画像は、「はじめる」を押したときに読みこみます。新しく足した画像が出ないときは、下のボタンを押してください。</p><div class="row"><button class="btn" id="bPics">画像を探し直す</button></div></div>
     </div>
     <div class="pn" data-pn="data" hidden><h3>セーブデータ</h3>
       <p>進み具合は、この端末のブラウザに自動で保存されます。消えたときや、別の端末で続けるときのために、ファイルに残せます。</p>
@@ -332,6 +333,17 @@ textarea{font:16px/1.4 monospace;width:100%;height:64px;border:3px solid var(--i
   <div id="tbtn"><button class="btn main" id="bStart">はじめる</button><span id="tstat"></span><span id="ver"></span></div>
 </section>
 <style>
+#load{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:#24180fb0;padding:16px}#load[hidden]{display:none}#ldBox{width:min(100%,400px);background:var(--paper);border:4px solid var(--ink);padding:16px 18px 18px;display:grid;gap:10px;color:var(--ink)}#ldBox h2{margin:0;font-size:22px;line-height:1.3;font-weight:400}#ldBox p{margin:0;font-size:14px;line-height:1.5}#ldTop{display:flex;justify-content:space-between;align-items:baseline;gap:10px}#ldNum{font-size:22px}
+#lcv{width:100%;height:120px;image-rendering:pixelated;background:linear-gradient(#a7dbe8 0 78%,#86b356 78%);border:3px solid var(--ink)}#ldTrack{height:22px;border:3px solid var(--ink);background:#fff}#ldBar{height:100%;width:0;background:var(--sun)}#ldBox .btn{min-height:48px}@media(max-height:480px){#lcv{height:84px;object-fit:cover}}
+</style>
+<section id="load" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="hLoad" hidden><div id="ldBox">
+  <div id="ldTop"><h2 id="hLoad">読みこみ中…</h2><span id="ldNum">0%</span></div>
+  <canvas id="lcv" width="96" height="40" aria-hidden="true"></canvas>
+  <div id="ldTrack" role="progressbar" aria-labelledby="hLoad" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="ldBar"></div></div>
+  <p>画像や音を用意しています。</p>
+  <button class="btn" id="ldSkip" hidden>先に始める</button><p id="ldLate" hidden>先に始めると、残りは遊んでいる間に読みこみます。</p>
+</div></section>
+<style>
 #party{z-index:6;padding:0;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;text-align:center;background:#a7dbe8;overflow:hidden}
 #pcv{position:absolute;left:0;top:0}#party>:not(#pcv){position:relative}
 #party h2{margin-top:max(18px,5vh);font-size:clamp(40px,min(13vw,14vh),84px);line-height:1.1;color:var(--sun);text-shadow:2px 0 var(--ink),-2px 0 var(--ink),0 2px var(--ink),0 -2px var(--ink),2px 2px var(--ink),-2px -2px var(--ink),2px -2px var(--ink),-2px 2px var(--ink),0 6px 0 var(--ink)}
@@ -342,7 +354,7 @@ textarea{font:16px/1.4 monospace;width:100%;height:64px;border:3px solid var(--i
 <script>
 // ===== データ：動物・道具・条件・数値（種類を足すときはここに書く） =====
 const DATA = {
-  version: '3.6.2',
+  version: '3.6.3',
   // 遊び方の分け方。pages の名前は main.js の HELP_ID と同じ
   help: [
     { id: 'touch', name: '動物とふれあう', en: 'Being with animals', pages: ['pet', 'look', 'mood', 'carry'] },
@@ -351,6 +363,7 @@ const DATA = {
     { id: 'family', name: '家族とひろば', en: 'Families and the Plaza', pages: ['family', 'name', 'plaza'] },
     { id: 'daily', name: '毎日の楽しみ', en: 'Daily fun', pages: ['wish', 'gift', 'photo'] }],
   updates: [
+    ['3.6.3', '2026-12-27', ['マップの画像を差し替えたとき、タイトル画面・メインメニュー・お祝いの画面の背景に切れ目が出ないように', '「はじめる」を押したときに、画像や音をまとめて読みこむように（GitHub に置いた版だけ）。遊んでいる途中で絵が急に変わらない']],
     ['3.6.2', '2026-12-26', ['図鑑に「気持ちごとの姿」を追加。4つの気持ちの画像を、大人と、赤ちゃん・子どもに分けて見られる。たたくと大きくなる']],
     ['3.6.1', '2026-12-26', ['動物の顔の画像を、自分の画像に差し替えられるように（大人と、赤ちゃん・子どもで、気持ちごとに4枚ずつ。GitHub に置いた版だけ）', '動物の後ろの背景と、マップ全体の背景も、エリアごとに差し替えられるように', '地図を開くときと、エリアを移るときの重さを軽くした', '遊び方は、初めての場面で1枚ずつ出るように。メニューの「遊び方」は、5つの分野に分けた']],
     ['3.6.0', '2026-12-26', ['「今日のおねがい」を追加。動物からのお願いが毎日3つ届き、かなえるとおくりものがもらえる。休んだ日があっても、お願いはなくならない', '「おくりもの」を追加。動物ごとに1つ、全部で220種類。仲良しの動物が、ときどき持って来る。気に入った物は棚にかざれる', '「写真とアルバム」を追加。下の画面のカメラで撮って、60枚まで残せる。24のお題つき', 'なついた動物と赤ちゃんに、名前をつけられるように', 'ひろばの「模様替え」を追加。地面、さく、かざり、明かりを選べる。お願いやおくりもの、写真のお題を進めると種類が増える', '実績を11個追加', 'ファイルに保存すると、アルバムの写真も一緒に残るように']],
@@ -2900,7 +2913,7 @@ const ENGLISH = {
   page: {
     '画面に出る動物の数': 'Animals on screen', 'おまかせ': 'Auto', '少なめ': 'Fewer', 'ふつう': 'Normal', '全員': 'Everyone', 'なかま': 'Friends', '動物が多いエリアでは、決めた数だけが画面に出て、交代で遊びに来ます。ほかの動物はすみかで休み、機嫌は下がりません。': 'In busy areas, only this many animals are out at once and they take turns. The others rest at home, and their mood does not drop.', '「おまかせ」は、動きが重くなると自動で数をへらします。': '"Auto" lowers the number by itself when the game gets slow.', '休んでいる動物をたたくと、呼び出せます。出ている動物をたたくと、いる場所へ移動します。': 'Tap a resting animal to call it out. Tap one that is out to go to it.',
     '図鑑': 'Guide', '地図': 'Map', 'ひとやすみ': 'Rest', 'メニュー': 'Menu', '赤ちゃんを迎える': 'Welcome a baby', '実績達成！': 'Achievement!', 'カバン': 'Bag', '植物・物': 'Plants', 'すみか': 'Homes', 'おもちゃ': 'Toys', '回収': 'Put away',
-    '回収する物をたたいてね': 'Tap things to put away', '終わる': 'Done', '置きたい場所で指をはなすと、動かせます': 'Release where you want it to move it', '共有して保存': 'Save by sharing', 'とじる': 'Close', 'エリア': 'Area', '図鑑完成のお祝い': 'Guide party', '家族のお祝い': 'Family party', '世界地図': 'World Map', '2本の指でひろげると、大きくなります': 'Pinch with two fingers to zoom',
+    '回収する物をたたいてね': 'Tap things to put away', '終わる': 'Done', '置きたい場所で指をはなすと、動かせます': 'Release where you want it to move it', '共有して保存': 'Save by sharing', 'とじる': 'Close', '差し替え用の画像': 'Your own pictures', '「image」フォルダの画像は、「はじめる」を押したときに読みこみます。新しく足した画像が出ないときは、下のボタンを押してください。': 'Pictures in the "image" folder load when you press Start. If a picture you just added does not appear, press the button below.', '画像を探し直す': 'Look for pictures again', '読みこみ中…': 'Loading...', '画像や音を用意しています。': 'Getting pictures and sounds ready.', '先に始める': 'Start now', '先に始めると、残りは遊んでいる間に読みこみます。': 'If you start now, the rest will load while you play.', 'エリア': 'Area', '図鑑完成のお祝い': 'Guide party', '家族のお祝い': 'Family party', '世界地図': 'World Map', '2本の指でひろげると、大きくなります': 'Pinch with two fingers to zoom',
     'おねがい': 'Wishes', '今日のおねがい': "Today's Wishes", 'おくりもの': 'Presents', 'アルバム': 'Album', 'かざり棚': 'Display shelf', '写真': 'Photos', 'お題': 'Themes', 'ひろばの模様替え': 'Decorate the Plaza', '今のひろばの見本': 'Preview of your Plaza', '名前をつける': 'Give a Name', '名前（8文字まで）': 'Name (up to 8 letters)', 'おまかせで決める': 'Pick one for me', 'やめる': 'Cancel', '名前をはずす': 'Remove the name', '写真を撮る': 'Take a photo', '模様替え': 'Decorate', '撮る': 'Shoot',
     '新しい家族': 'A New Family', 'まだにする': 'Not yet', 'ひろばに招く': 'Invite to the Plaza', '決定': 'Done', 'なついた動物と赤ちゃんを、10匹まで招けます。招いている間は、もとのエリアを留守にします。': 'You can invite up to 10 tame animals and babies. While invited, they are away from their own area.',
     'メインメニュー': 'Main Menu', 'プレイ時間': 'Play time', 'しぐさ集': 'Moments', '実績': 'Trophies', '遊び方': 'How to Play', 'タイトルへ': 'Title', 'カバンを大きくする': 'Get a bigger bag', '動物どうしが同じ場所にいると、ときどき特別なしぐさを見せます。ゲームの中だけの場面です。': 'When animals are together, they sometimes share a special moment. These scenes happen only in the game.',
@@ -2973,6 +2986,7 @@ const ENGLISH = {
     musicians: ['Town Musicians', 'A bird on the farm wants to ride on a long-eared back', 'The chicken rides the donkey, and they pretend to be a band.'], neighbors: ['Burrow Neighbours', 'When two kinds that live under the plains are together...', 'They say hello at the burrow door.'], partners: ['Hunting Partners', 'When a good runner and a good digger of the plains are together...', 'Which way today? They run across the plains together.'], turkeydance: ['Fan Dance', 'When there are two or more turkeys...', 'With tails spread wide, they turn right and left.']
   },
   updates: [
+    ['3.6.3', '2026-12-27', ['The title, menu and party screens no longer show a seam when the map picture is replaced', 'Pictures and sounds now load all together when you press Start (only in the version on your own website), so nothing changes suddenly while you play']],
     ['3.6.2', '2026-12-26', ['The guide now shows how each animal looks in its four moods, for adults and for babies and young. Tap a picture to enlarge it']],
     ['3.6.1', '2026-12-26', ['You can now replace the animal face pictures with your own (four moods each for adults and for babies and young; only in the version on your own website)', 'You can also replace the background behind the animal and the whole map for each area', 'Opening the map and moving between areas is much lighter', 'How to Play now appears one page at a time when you first need it, and the menu version is sorted into five topics']],
     ['3.6.0', '2026-12-26', ['Today\'s Wishes: animals make three wishes a day, and you get a present for each one you grant. Wishes wait for you if you take a day off', 'Presents: one for each animal, 220 in all. Best friends sometimes bring you one. Put your favourites on the shelf', 'Photos and album: take photos with the camera on the lower screen and keep up to 60, with 24 themes', 'You can name tame animals and babies', 'Redecorate the Plaza: choose the ground, fence, centrepiece and lights. Wishes, presents and photo themes unlock more', '11 new achievements', 'Saving to a file now includes your album']],
@@ -6168,9 +6182,14 @@ const Music = (() => {
     const o = extX[url]; if (o && !(o.st === 'retry' && performance.now() > o.at)) return o;
     const x = extX[url] = { st: 'wait', buf: null }, bad = again => { x.st = again ? 'retry' : 'none'; x.at = performance.now() + 60000; };
     if (LOCAL) { const e = x.el = new Audio(); e.loop = true; e.preload = 'auto'; e.oncanplay = () => { if (x.st === 'wait') x.st = 'ok'; }; e.onerror = () => bad(false); e.src = url; }   // ファイルを直接開いたとき
-    else fetch(url).then(q => q.ok ? q.arrayBuffer() : null, () => { bad(true); return null; }).then(b => b ? new Promise((y, n) => { const p = ac.decodeAudioData(b, y, n); if (p) p.catch(() => {}); }).then(d => { x.buf = d; x.st = 'ok'; }) : x.st === 'wait' && bad(false)).catch(() => bad(false));
+    else if (extRaw[url] === null) bad(false);
+    else (extRaw[url] ? extRaw[url].arrayBuffer() : fetch(url).then(q => q.ok ? q.arrayBuffer() : null, () => { bad(true); return null; })).then(b => b ? new Promise((y, n) => { const p = ac.decodeAudioData(b, y, n); if (p) p.catch(() => {}); }).then(d => { x.buf = d; x.st = 'ok'; }) : x.st === 'wait' && bad(false)).catch(() => bad(false));
     return x;
   }
+  // はじめに読んでおいた音声ファイル。なかったものは null、通信できなかったものは入れない
+  const extRaw = {}, extUrl = (kind, n) => { const f = EXT && EXT[kind] && (EXT[kind][n] === undefined && NEWSND.test(n) ? n + '.mp3' : EXT[kind][n]); return typeof f === 'string' && f ? kind + '/' + f.split('/').map(encodeURIComponent).join('/') : ''; };
+  const extAll = () => LOCAL || !EXT ? [] : [...new Set(['bgm', 'env'].flatMap(k => [...Object.keys(EXT[k] || {}), ...['farm', 'prairie', ...Object.keys(SCENERY)].flatMap(a => [a, a + '_night'])].map(n => extUrl(k, n))))].filter(Boolean);
+  const extGet = url => fetch(url).then(q => q.ok ? q.blob().then(b => { extRaw[url] = b; }) : q.status === 404 ? void (extRaw[url] = null) : 0).catch(() => {});
   // 使うファイルを決める。夜用のファイルがなければ昼用。'wait' は読み込み中、null はファイルなし
   const NEWSND = new RegExp('^(farm|prairie|' + Object.keys(SCENERY).join('|') + ')(_night)?$');
   function extPick(kind, names) {
@@ -6202,13 +6221,13 @@ const Music = (() => {
   // BGM：少し先まで音を予約しながら進む。エリアが変わると曲が、昼と夜で曲調が変わる
   const bg = { name: '', song: '', since: 0, step: 0, at: 0, night: false, g: null };
   function bgm() {
-    if (!ac || ac.state !== 'running' || document.hidden) return;
+    if (!ac || ac.state !== 'running' || document.hidden || !$('load').hidden) return;
     // 今の画面に合う曲。初めてのエリアでは、紹介の画面が出たときに切りかわる
     const name = !$('title').hidden || !$('party').hidden ? 'title' : !$('menu').hidden ? 'menu' : !$('intro').hidden ? introAr : S.area, titled = name === 'title' || name === 'menu', song = S.vol.bgm ? name : '', dark = !titled && night() > .5, now = ac.currentTime;
     if (song !== bg.song) { bg.song = song; bg.since = now; }
     // ファイルの曲があればそれを、なければ内蔵の曲を鳴らす。読み込みに時間がかかるときは、先に内蔵の曲を始める
     const file = song ? extPick('bgm', dark ? [name + '_night', name] : [name]) : null; extM.set(song, file, loud(S.vol.bgm) * .6);
-    const want = extM.cur || file === 'wait' && now - bg.since < 2 ? '' : song;
+    const want = extM.cur || file === 'wait' && now - bg.since < (extRaw[extUrl('bgm', name)] ? 10 : 2) ? '' : song;
     if (want !== bg.name) {
       if (bg.g) { const old = bg.g; old.gain.setTargetAtTime(0, now, .12); setTimeout(() => old.disconnect(), 2500); }
       Object.assign(bg, { name: want, step: 0, at: now + (bg.g ? .3 : .1), night: dark, g: null });
@@ -6433,9 +6452,23 @@ const Music = (() => {
   // ファイルがなければ、内蔵の絵のまま。png → webp → jpg の順にさがす
   const IMG = typeof window.IMG_DIR === 'string' ? window.IMG_DIR : '', imgs = {}, maps = {}; let imgV = 0;
   function pic(path) {   // 読み込めたら画像、まだなら undefined、なければ null
-    if (!IMG) return null; if (path in imgs) return imgs[path]; imgs[path] = undefined;
-    const go = ext => { if (!ext.length) { imgs[path] = null; imgV++; return; } const i = new Image(), next = () => go(ext.slice(1)); i.onload = () => { if (!i.naturalWidth) return next(); imgs[path] = i; imgV++; }; i.onerror = next; i.src = `${IMG}${path}.${ext[0]}`; };
-    go(['png', 'webp', 'jpg']); return undefined;
+    if (!IMG) return null; if (!(path in imgs)) { imgs[path] = undefined; findPic(path).then(i => { imgs[path] = i; imgV++; (picWait[path] || []).forEach(f => f(i)); delete picWait[path]; }); } return imgs[path];
+  }
+  const picWait = {}, picOf = path => { const i = pic(path); return i !== undefined ? Promise.resolve(i) : new Promise(y => { (picWait[path] = picWait[path] || []).push(y); }); };
+  // 画像がない場所が多いときは、ない場所を1日だけ覚えておき、次から探す手間をはぶく。設定の「画像を探し直す」で忘れる
+  const NOPIC = 'mori-zukan-nopic', noPic = (() => { try { const q = JSON.parse(localStorage.getItem(NOPIC)); return q && q.v === D.version && Date.now() - q.t < 864e5 && q.t <= Date.now() && Array.isArray(q.l) ? q : null; } catch { return null; } })(), noSet = new Set(noPic ? noPic.l : []), gone = new Set(noSet), picHit = {};
+  const loadPic = url => new Promise(y => { const i = new Image(); i.decoding = 'sync'; i.onload = () => y(i.naturalWidth ? i : null); i.onerror = () => y(null); i.src = url; });
+  const headPic = url => fetch(url, { method: 'HEAD', cache: 'no-cache' }).then(r => r.ok ? 'ok' : r.status === 404 ? 'none' : 'bad', () => 'bad');
+  async function findPic(path) {
+    if (noSet.has(path)) return null; const dir = path.split('/')[0], n = picHit[dir] = picHit[dir] || [0, 0]; let none = 0;
+    for (const ext of ['png', 'webp', 'jpg']) {
+      const url = `${IMG}${path}.${ext}`; let st = '';
+      // その種類の画像がほとんどないときや、2つ目からの形式は、先に「あるかどうか」だけを聞く
+      if (location.protocol !== 'file:' && (none || n[1] > 20 && n[1] > n[0])) { st = await headPic(url); if (st === 'none') { none++; continue; } }
+      let i = await loadPic(url); if (!i && !st && location.protocol !== 'file:') { st = await headPic(url); if (st === 'none') { none++; continue; } if (st === 'ok') i = await loadPic(url); }   // 通信が切れたときは、もう1度だけ読む
+      if (i) { n[0]++; return i; }
+    }
+    n[1]++; if (none === 3) gone.add(path); return null;
   }
   // 季節つきの名前（forest_spring）を先に、なければ季節なし（forest）を使う
   const seasonPic = (dir, area, se) => { const a = pic(`${dir}/${area}_${D.seasons[se].id}`); return a === null ? pic(`${dir}/${area}`) : a; };
@@ -6448,9 +6481,9 @@ const Music = (() => {
   // 図鑑の「気持ちごとの姿」。画像があれば画像、なければ内蔵の絵に、気持ちのアイコンをそえる
   const FEELS = ['happy', 'calm', 'hungry', 'lonely']; let faceTab = '', faceBig = -1, faceV = -1, faceFrom = null;
   const FEEL_WHY = () => ({ happy: _('なでたり、エサをあげたりして、よく世話をしているとき。', 'When you pet it and feed it often.'), calm: _('いつもの、おだやかな気持ち。', 'Its usual, peaceful mood.'), hungry: _(`おなかがすいたとき。好物は「${D.foods[D.animals[cur].fav].name}」。`, `When it is hungry. Favourite food: ${D.foods[D.animals[cur].fav].name}.`), lonely: _('しばらく世話をしていないとき。なでてあげよう。', 'When you have left it alone for a while. Try petting it.') });
-  const facePath = f => `face_${faceTab}/${cur}/${f}`;
+  $('dFace').decoding = 'sync'; const facePath = f => `face_${faceTab}/${cur}/${f}`;
   function faceEl(f) {
-    const i = pic(facePath(f)); if (i) { const q = document.createElement('img'); q.src = i.src; q.alt = ''; return q; }
+    const i = pic(facePath(f)); if (i) { const q = document.createElement('img'); q.decoding = 'sync'; q.src = i.src; q.alt = ''; return q; }
     const kid = faceTab === 'child', sp = Sprites.get(kid ? cur + (S.animals[cur].baby.form ? ':c' : ':b') : bookV === 'f' || bookV === 'b' && S.animals[cur].baby.sex === 'f' ? cur + ':f' : cur, f === 'happy' ? 'joy' : 'walk', 0, 0), ic = emo(cur, f), c = document.createElement('canvas'), n = Math.max(sp.width, sp.height) + 8, g = (c.width = c.height = n, c.getContext('2d'));
     g.drawImage(sp, (n - sp.width) / 2 | 0, n - sp.height); g.drawImage(ic, n - ic.width - 1, 1); return c;
   }
@@ -6471,6 +6504,8 @@ const Music = (() => {
   function closeFace() { faceBig = -1; $('facem').hidden = true; const b = $('faces') && $('faces').querySelector(`[data-face=${faceFrom}]`); if (b) b.focus({ preventScroll: true }); }
   const placePic = area => seasonPic('place', area, season());
   // 動物の後ろの背景。画像があれば、枠いっぱいに広げる
+  // タイトル・メニュー・お祝いの背景。差し替えたマップは、空を継ぎ足さずに、上の端から画面いっぱいに描く
+  function wideMap(g, tw, th, area) { const m = userMap(area, season()); if (!m) return false; const k = Math.max(1, tw / W, th / H); g.drawImage(m, Math.round((tw - W * k) / 2), 0, Math.ceil(W * k), Math.ceil(H * k)); return true; }
   const backOf = (area, plain1) => { const i = IMG && placePic(area); return i ? `url("${i.src}") center/cover no-repeat` : plain1; };
   const world = (area, se = season()) => userMap(area, se) || (area === 'plaza' ? plazaWorld(se) : world0(area, se));
   // ひろばは、模様替えに合わせて地面・さく・明かりを描き足す。CX、CY は、まん中のかざりの場所
@@ -7117,7 +7152,7 @@ const Music = (() => {
 
   // ===== 上の画面：全体の地図・ようす・みんなの気持ち =====
   function drawMini() {
-    const k = mini.width / W; mx.imageSmoothingEnabled = true; mx.drawImage(world(S.area), 0, 0, mini.width, mini.height); mx.imageSmoothingEnabled = false; if (!noSky(S.area)) { const q = sky(); if (q.w === 'rainbow') { mx.save(); mx.scale(k, k); rainbow(mx, 0, 0, q.k); mx.restore(); } if (q.w === 'rain' || q.w === 'snow' || q.w === 'cloudy') { mx.fillStyle = `rgba(70,88,110,${(q.w === 'rain' ? .3 : .14) * q.k})`; mx.fillRect(0, 0, mini.width, mini.height); } if (q.w === 'rain' || q.w === 'snow') { mx.fillStyle = q.w === 'rain' ? '#cfe8f4' : '#ffffff'; for (let i = 0; i < 60; i++) mx.fillRect(rnd(i, 1) * mini.width | 0, (rnd(i, 2) * mini.height + (calm ? 0 : S.t * (q.w === 'rain' ? 120 : 14))) % mini.height | 0, q.w === 'rain' ? 1 : 2, q.w === 'rain' ? 5 : 2); } }
+    const k = mini.width / W; mx.imageSmoothingEnabled = true; mx.drawImage(world(S.area), 0, 0, mini.width, mini.height); { const own = !!userMap(S.area, season()); if (own !== miniOwn) { miniOwn = own; $('mapv').classList.toggle('own', own); } } mx.imageSmoothingEnabled = false; if (!noSky(S.area)) { const q = sky(); if (q.w === 'rainbow') { mx.save(); mx.scale(k, k); rainbow(mx, 0, 0, q.k); mx.restore(); } if (q.w === 'rain' || q.w === 'snow' || q.w === 'cloudy') { mx.fillStyle = `rgba(70,88,110,${(q.w === 'rain' ? .3 : .14) * q.k})`; mx.fillRect(0, 0, mini.width, mini.height); } if (q.w === 'rain' || q.w === 'snow') { mx.fillStyle = q.w === 'rain' ? '#cfe8f4' : '#ffffff'; for (let i = 0; i < 60; i++) mx.fillRect(rnd(i, 1) * mini.width | 0, (rnd(i, 2) * mini.height + (calm ? 0 : S.t * (q.w === 'rain' ? 120 : 14))) % mini.height | 0, q.w === 'rain' ? 1 : 2, q.w === 'rain' ? 5 : 2); } }
     const n = night(); if (n > 0) { mx.fillStyle = `rgba(24,38,92,${.45 * n})`; mx.fillRect(0, 0, mini.width, mini.height); }
     if (S.area === 'plaza' && S.deco.center !== 'none') { const s = Sprites.item('d' + S.deco.center); mx.drawImage(s, CX * k - s.width * .3, sy(CY) * k - s.height * .6, s.width * .6, s.height * .6); }
     here().forEach(i => { const { s, sw, sh } = itemSize(i); mx.drawImage(s, i.x * k - sw * .35, sy(i.y) * k - sh * .7, sw * .7, sh * .7); });
@@ -7130,7 +7165,7 @@ const Music = (() => {
   }
   const put = (c, img) => { if (c.width !== img.width || c.height !== img.height) { c.width = img.width; c.height = img.height; } const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0); };
   // ふだんは地図だけ。動物をたたくと、その動物のようすに切りかわる
-  let faceOf = '', det = false, infoKey = '', gaugeKey = '';
+  let miniOwn = false, faceOf = '', det = false, infoKey = '', gaugeKey = '';
   const STAGE = () => [_('未発見', 'Not met'), _('出会った', 'Met'), _('なついた', 'Tame'), _('仲良し', 'Best friends')];
   function pickOne(key) { audio(); sel = key; det = true; const a = actors[key]; if (a) a.selT = 3; info(); }
   function toMap() { det = false; sel = null; info(); }
@@ -7639,9 +7674,9 @@ const Music = (() => {
   const mcv = $('mcv'), m2 = mcv.getContext('2d'); let MZ = 3, walkers = [];
   function menuSize() { const dpr = window.devicePixelRatio || 1; MZ = Math.max(2, Math.round(Math.min(innerWidth / 150, innerHeight / 230) * dpr) / dpr); mcv.width = Math.ceil(innerWidth / MZ); mcv.height = Math.ceil(innerHeight / MZ); mcv.style.width = mcv.width * MZ + 'px'; mcv.style.height = mcv.height * MZ + 'px'; const k = L.ids.filter(i => S.animals[i].found).flatMap(i => L.family(i).filter(q => L.rec(S, q).found)); walkers = k.sort((a, b) => rnd(a.length, a.charCodeAt(0)) - rnd(b.length, b.charCodeAt(0))).slice(0, 9).map((key, i) => ({ key, x: (i * .37 + .3) % 1 * mcv.width, d: i % 2 ? 1 : -1, y: i % 3, v: 9 + rnd(i, 6) * 8 })); }
   function drawMenu(t, dt) {
-    const mw = mcv.width, mh = mcv.height, gy = mh - 74, bgw = world('forest'); m2.fillStyle = '#a7dbe8'; m2.fillRect(0, 0, mw, mh); m2.fillStyle = '#c4e8e6'; m2.fillRect(0, gy - 150, mw, 160);
+    const mw = mcv.width, mh = mcv.height, gy = mh - 74, bgw = world('forest'); if (!wideMap(m2, mw, mh, 'forest')) { m2.fillStyle = '#a7dbe8'; m2.fillRect(0, 0, mw, mh); m2.fillStyle = '#c4e8e6'; m2.fillRect(0, gy - 150, mw, 160);
     for (let i = 0; i < 9; i++) { const q = ((rnd(i, 31) * (mw + 60) + (calm ? 0 : t / 1000 * (2 + i % 3))) % (mw + 60)) - 40 | 0, v = rnd(i, 32) * Math.max(20, gy - 70) | 0; m2.fillStyle = '#ffffffb0'; m2.fillRect(q, v + 3, 30, 4); m2.fillRect(q + 6, v, 15, 4); }
-    for (let x = 0; x < mw; x += W) m2.drawImage(bgw, 0, 34, W, H - 34, x, gy - 58, W, H - 34);
+    for (let x = 0; x < mw; x += W) m2.drawImage(bgw, 0, 34, W, H - 34, x, gy - 58, W, H - 34); }
     walkers.forEach(a => { if (!calm) a.x += a.d * a.v * dt; if (a.x < -20) a.x = mw + 18; if (a.x > mw + 20) a.x = -18; }); [...walkers].sort((a, b) => a.y - b.y).forEach((a, i) => { const y = gy + 26 + a.y * 17, x = Math.round(a.x); shadow(x, y, Math.round(WIDE[L.sp(a.key)] * [.62, .82, 1][formOf(a.key)]), m2); m2.drawImage(Sprites.get(skin(a.key), 'walk', a.d < 0 ? 1 : 2, calm ? 0 : (t / 150 + i | 0) % 4), x - 16, y - 30); bubAt(m2, L.sp(a.key), x, y, [.62, .82, 1][formOf(a.key)]); });
   }
   // 実績
@@ -8024,10 +8059,12 @@ const Music = (() => {
     if (!quiet) $('bStart').focus({ preventScroll: true });
   }
   function drawTitle(t, dt) {
-    const tw = tcv.width, th = tcv.height, wide = tw > th, bgw = world(S.area), gy = Math.round(th * (wide ? .62 : .5)), f = calm ? 0 : (t / 150 | 0) % 4;
-    tx.fillStyle = '#a7dbe8'; tx.fillRect(0, 0, tw, th);
-    for (let x = 0; x < tw; x += W) tx.drawImage(bgw, x, gy - 92);
-    tx.fillStyle = '#a7dbe8'; if (gy - 92 > 0) tx.fillRect(0, 0, tw, gy - 92);
+    const tw = tcv.width, th = tcv.height, wide = tw > th, bgw = IMG && t < 4000 && seasonPic('map', S.area, season()) === undefined ? null : world(S.area), gy = Math.round(th * (wide ? .62 : .5)), f = calm ? 0 : (t / 150 | 0) % 4;
+    tx.fillStyle = '#a7dbe8'; tx.fillRect(0, 0, tw, th); if (!bgw) return;
+    if (!wideMap(tx, tw, th, S.area)) {
+      for (let x = 0; x < tw; x += W) tx.drawImage(bgw, x, gy - 92);
+      tx.fillStyle = '#a7dbe8'; if (gy - 92 > 0) tx.fillRect(0, 0, tw, gy - 92);
+    }
     // 切り株の上のリスを、手でなでている
     const px = wide ? Math.round(tw * .16) : tw >> 1, py = gy + (wide ? 34 : 40), stump = Sprites.item('stump'), q = t / 420, rub = calm ? 0 : Math.sin(q) * 5;
     shadow(px, py, 13, tx); tx.drawImage(stump, px - (stump.width >> 1), py - stump.height + 1);
@@ -8037,7 +8074,30 @@ const Music = (() => {
     const len = march.length * 38 + tw + 40, my = Math.round(th * (wide ? .8 : .72));
     march.forEach((m, i) => { if (!calm) m.x += dt * 17; else m.x = 10 + i * 34; if (m.x > tw + 30) m.x -= len; const x = Math.round(m.x); shadow(x, my, WIDE[m.id], tx); tx.drawImage(Sprites.get(m.id, 'walk', 2, (f + i) % 4), x - 16, my - 30); bubAt(tx, m.id, x, my); });
   }
-  $('bStart').onclick = () => { audio(); SND.up(); openMenu(true); };
+  $('bStart').onclick = () => { audio(); SND.up(); if (ldDone || !IMG && !EXT) openMenu(true); else loadAll(); };
+  // ===== はじめの読み込み：画像・音声・文字・地図を全部そろえてから、メインメニューへ進む（GitHub 用だけ） =====
+  const lcv = $('lcv'), lx2 = lcv.getContext('2d'); let ldDone = false, ldAll = 1, ldNow = 0, ldAt = 0, ldShown = 0;
+  function loadJobs() {
+    const seas = D.seasons.map(q => q.id), l = [], face = (d, i, f) => l.push(() => picOf(`${d}/${i}/${f}`)); if (!IMG) return extAll().map(u => () => extGet(u));
+    const both = (dir, a) => seas.forEach(q => l.push(() => picOf(`${dir}/${a}_${q}`).then(i => i || picOf(`${dir}/${a}`)))); [...L.areas, 'plaza'].forEach(a => { both('map', a); if (a !== 'plaza') both('place', a); });
+    l.push(...extAll().map(u => () => extGet(u))); L.ids.forEach(i => ['face_adult', 'face_child'].forEach(d => FEELS.forEach(f => face(d, i, f)))); return l;
+  }
+  const wait = ms => new Promise(y => setTimeout(y, ms));
+  function loadAll() {
+    const jobs = loadJobs(); ldAll = jobs.length + 1; ldNow = ldShown = 0; ldAt = performance.now(); $('load').hidden = false; $('ldSkip').hidden = $('ldLate').hidden = true; $('title').inert = true; $('load').focus({ preventScroll: true }); loadBar();
+    let at = 0; const run = async () => { while (at < jobs.length) { const f = jobs[at++]; try { await f(); } catch {} ldNow++; } };
+    const font = Promise.race([document.fonts ? document.fonts.load('16px DotGothic16', 'あ').then(() => document.fonts.ready).catch(() => {}) : 0, wait(4000)]);
+    Promise.all([font, ...Array.from({ length: 24 }, run)]).then(async () => { while (!wbase) { warmMap(12); await wait(0); } ldNow = ldAll; remember(); loadBar(); await wait(250); endLoad(); });
+  }
+  function remember() { try { const l = [...gone]; if (l.length > 250) { if (!noPic || l.length !== noSet.size) localStorage.setItem(NOPIC, JSON.stringify({ v: D.version, t: noPic ? noPic.t : Date.now(), l })); } else localStorage.removeItem(NOPIC); } catch {} }
+  function loadBar() { const p = Math.min(100, ldNow / ldAll * 100 | 0); if (p !== ldShown || !p) { ldShown = p; $('ldBar').style.width = p + '%'; $('ldNum').textContent = p + '%'; $('ldTrack').setAttribute('aria-valuenow', p); } if ($('ldSkip').hidden && performance.now() - ldAt > 10000) $('ldSkip').hidden = $('ldLate').hidden = false; }
+  // 先に始めたときは、残りを遊んでいる間に読む
+  function endLoad() { if (ldDone) return; ldDone = true; $('load').hidden = true; $('title').inert = false; openMenu(true); }
+  $('ldSkip').onclick = () => { audio(); SND.pick(); endLoad(); };
+  function drawLoad(t) {
+    loadBar(); const n = Math.round(lcv.clientWidth / 3) || 96; if (lcv.width !== n) lcv.width = n; lcv.height = 40; const x = 16 + (n - 32) * Math.min(1, ldNow / ldAll) | 0;
+    shadow(x, 36, 11, lx2); lx2.drawImage(Sprites.get('squirrel', 'run', 2, calm ? 0 : (t / 110 | 0) % 4), x - 16, 6);
+  }
 
   // ===== 図鑑完成のお祝い：みんなが集まる =====
   const pcv = $('pcv'), pc = pcv.getContext('2d');
@@ -8054,9 +8114,9 @@ const Music = (() => {
   function drawParty(t) {
     const tw = pcv.width, th = pcv.height, gy = Math.round(th * .36);
     pc.fillStyle = '#a7dbe8'; pc.fillRect(0, 0, tw, th); pc.fillStyle = '#86b356'; pc.fillRect(0, gy, tw, th);
-    for (let x = 0; x < tw; x += W) pc.drawImage(world('forest'), x, gy - 92);
+    if (!wideMap(pc, tw, th, 'forest')) { for (let x = 0; x < tw; x += W) pc.drawImage(world('forest'), x, gy - 92);
     if (gy - 92 + H < th) { pc.fillStyle = '#86b356'; pc.fillRect(0, gy - 92 + 300, tw, th); }
-    if (gy > 92) { pc.fillStyle = '#a7dbe8'; pc.fillRect(0, 0, tw, gy - 92); }
+    if (gy > 92) { pc.fillStyle = '#a7dbe8'; pc.fillRect(0, 0, tw, gy - 92); } }
     seats.forEach(s => { const f = calm ? 0 : (t / 150 + s.p | 0) % 4; const b = partyKind ? 7 : 0; if (b) { shadow(s.x - 7, s.y - 5, WIDE[s.id], pc); pc.drawImage(Sprites.get(s.id + ':f', 'joy', 1, (f + 1) % 4), s.x - 23, s.y - 36); } shadow(s.x + b, s.y, Math.round(WIDE[s.id] * (b ? .62 : 1)), pc); pc.drawImage(Sprites.get(s.id + partyKind, 'joy', 1, f), s.x - 16 + b, s.y - 30 - (calm ? 0 : [0, 3, 5, 2][f])); if (!b) bubAt(pc, s.id, s.x, s.y - (calm ? 0 : [0, 3, 5, 2][f]), .88); });
     const C = ['#d13b3b', '#f6c945', '#4d74c4', '#f28a7a', '#ffffff', '#4f8a3a'];
     for (let i = 0; i < 90; i++) { const v = 16 + rnd(i, 3) * 22, y = calm ? rnd(i, 4) * th : (rnd(i, 4) * th + t / 1000 * v) % th, x = rnd(i, 5) * tw + (calm ? 0 : Math.sin(t / 500 + i) * 5); pc.fillStyle = C[i % 6]; pc.fillRect(x | 0, y | 0, calm || Math.sin(t / 160 + i) > 0 ? 3 : 1, 2); }
@@ -8093,6 +8153,7 @@ const Music = (() => {
   function loop(t) {
     const raw = (t - last) / 1000 || 0, dt = Math.min(.1, raw); last = t;
     if (!$('party').hidden) drawParty(t);
+    else if (!$('load').hidden) { drawTitle(t, dt); drawLoad(t); }
     else if (!$('title').hidden) drawTitle(t, dt);
     else if (!$('menu').hidden) drawMenu(t, dt);
     else if (!$('intro').hidden) drawIntro(t);
@@ -8121,7 +8182,7 @@ const Music = (() => {
     new ResizeObserver(size).observe($('stage')); addEventListener('resize', size);
     addEventListener('visibilitychange', () => { if (document.hidden) { save(); extStop(); if (ac) ac.suspend().catch(() => {}); } else if (ac) audio(); });
     addEventListener('pointerdown', audio, true); addEventListener('keydown', audio, true); setInterval(bgm, 120); addEventListener('pagehide', save);
-    if (location.protocol === 'file:' || location.hostname === 'localhost') window.__GAME__ = { get S() { return S; }, get foods() { return foods; }, setLang, get EN() { return EN; }, foundScene, bigHeart, pickCrop, get actors() { return actors; }, get crowd() { return { cap: capNow(), resting: resting(), fps, lite, lastOut }; }, set autoCap(v) { autoCap = v; }, watchFps, crowdSwap() { swapT = 1e9; crowdT = 9; }, openPals, world, VIEW, imgs, takePhoto, setPhoto, get album() { return album; }, giftStep, openName, openWish, openDeco, openGifts, openAlbum, wishTick, book: pickBook, askPair, cam, get Z() { return Z; }, sy, center, setup, L, pick: pickOne, inWater, goSleep, startScene, get scene() { return scene; }, bg, ext: { m: extM, e: extE, x: extX }, get ac() { return ac; }, sky, say, set queue(q) { queue = q; }, hush() { quiet = true; } };
+    if (location.protocol === 'file:' || location.hostname === 'localhost') window.__GAME__ = { get S() { return S; }, get foods() { return foods; }, setLang, get EN() { return EN; }, foundScene, bigHeart, pickCrop, get actors() { return actors; }, get crowd() { return { cap: capNow(), resting: resting(), fps, lite, lastOut }; }, set autoCap(v) { autoCap = v; }, watchFps, crowdSwap() { swapT = 1e9; crowdT = 9; }, openPals, world, VIEW, imgs, takePhoto, setPhoto, get album() { return album; }, giftStep, openName, openWish, openDeco, openGifts, openAlbum, wishTick, book: pickBook, askPair, cam, get Z() { return Z; }, sy, center, setup, L, pick: pickOne, inWater, goSleep, startScene, get scene() { return scene; }, bg, ext: { m: extM, e: extE, x: extX }, get ac() { return ac; }, sky, say, set queue(q) { queue = q; }, hush() { quiet = true; }, party };
     requestAnimationFrame(loop);
   }
   const hot = window.claude && window.claude.hot;
@@ -8143,6 +8204,8 @@ const Music = (() => {
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; $('bInstall').hidden = false; $('insMsg').textContent = t('アプリのように、ホーム画面から遊べます。', 'Play from your home screen, like an app.'); });
   addEventListener('appinstalled', () => { $('install').hidden = true; });
   $('bInstall').onclick = async () => { if (!ask) return; ask.prompt(); await ask.userChoice; ask = null; $('bInstall').hidden = true; };
+  // 差し替え用の画像：「ない」と覚えた場所を忘れて、開き直す
+  $('bPics').onclick = () => { try { localStorage.removeItem('mori-zukan-nopic'); } catch {} location.reload(); };
   // BGM・環境音のファイル：見つかったものと、作者の名前を設定に出す
   const LIST = window.BGM_LIST, msg = $('sndMsg');
   if (!LIST) { msg.textContent = t('「bgm」フォルダの list.js を読み込めませんでした。今は、内蔵の曲が流れます。', 'list.js in the "bgm" folder could not be loaded. The built-in music is playing.'); $('bSound').hidden = true; }
