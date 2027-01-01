@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .btn[aria-expanded=true],.btn.main{background:var(--leaf);color:#fff8e4;box-shadow:inset 0 -4px 0 #21472a}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 h2,h3,p{margin:0;font-weight:400}h2{font-size:24px;line-height:1.2}h3{font-size:15px;color:var(--leaf)}
-canvas{image-rendering:pixelated;display:block}
+canvas{image-rendering:pixelated;display:block}canvas.hd{image-rendering:auto}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -47,7 +47,7 @@ canvas{image-rendering:pixelated;display:block}
 #sign{display:flex;justify-content:center;gap:14px;color:#fff8e4;font-size:15px;line-height:1;align-items:center;white-space:nowrap}#sign span{display:flex;gap:5px;align-items:center}#sign canvas{width:22px;height:22px}
 #sign{grid-column:1/-1}#bPals{align-self:end;min-height:52px;min-width:50px;padding:4px 3px;font-size:13px;line-height:1.35;white-space:pre-line}
 #detail{background:var(--paper);border:3px solid var(--ink);display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);min-height:0}
-#dPicBox{background:linear-gradient(#a7dbe8 0 46%,#8fc05c 46%);border-right:3px solid var(--ink);display:grid;place-items:center;min-height:0;overflow:hidden}#dFace{width:100%;height:100%;min-height:0;object-fit:contain;grid-area:1/1}#dPic{width:min(100%,190px);aspect-ratio:1;max-height:100%;object-fit:contain}
+#dPicBox{background:linear-gradient(#a7dbe8 0 46%,#8fc05c 46%);border-right:3px solid var(--ink);display:grid;place-items:center;min-height:0;overflow:hidden}#dFace{width:100%;height:100%;min-height:0;object-fit:contain;object-position:100% 100%;grid-area:1/1}#dPic{width:min(100%,190px);aspect-ratio:1;max-height:100%;object-fit:contain}
 #dInfo{padding:8px 12px;display:grid;align-content:center;gap:5px;overflow:auto;line-height:1.35}#dName{font-size:21px;line-height:1.15}#dSex.m{color:#2f62c8}#dSex.f{color:#c22d54}.dr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dr canvas{width:28px;height:28px}#dInfo .btn{min-height:40px;padding:2px 8px;font-size:15px}
 
 .meter{height:12px;border:2px solid var(--ink);background:#fff}.meter i{display:block;height:100%;background:var(--red)}
@@ -61,8 +61,9 @@ canvas{image-rendering:pixelated;display:block}
 #tray{position:absolute;left:50%;transform:translateX(-50%);bottom:62px;width:max-content;max-width:calc(100% - 12px);background:var(--paper);border:3px solid var(--ink);padding:4px;display:flex;flex-wrap:wrap;gap:2px;justify-content:center}
 #tray .tool{width:86px;min-height:62px;border:0;background:none;padding:2px;display:grid;justify-items:center;align-content:end;font-size:13px;line-height:1.2;touch-action:none}
 #tray .tool:active{background:var(--paper2)}
+.tool .use{font-size:11px;line-height:15px;padding:0 5px;color:#fff8e4;background:#2f7d33;white-space:nowrap}.tool .use.w{background:#2b6ea8}.tool .use.l{background:#7a5a34}.tool .use.x{background:#b3322c}.tool.no>canvas{filter:grayscale(1);opacity:.45}
 #tray canvas{pointer-events:none;height:38px;max-width:64px;object-fit:contain}
-.chips{flex:0 0 100%;display:flex;gap:4px}.chip{flex:1;min-height:36px;border:2px solid var(--ink);background:#fff;padding:0 4px}.chip[aria-pressed=true]{background:var(--leaf);color:#fff8e4}
+.chips{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:4px}.chip{flex:1 1 auto;min-height:36px;border:2px solid var(--ink);background:#fff;padding:0 4px}.chip[aria-pressed=true]{background:var(--leaf);color:#fff8e4}
 #toast{text-wrap:balance;word-break:auto-phrase;position:absolute;left:50%;top:8px;transform:translateX(-50%);background:var(--ink);color:#fff8e4;padding:6px 14px;max-width:94%;width:max-content;text-align:center;pointer-events:none;font-size:15px;line-height:1.45}
 #achv{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:var(--sun);border:3px solid var(--ink);padding:5px 16px;text-align:center;pointer-events:none;font-size:14px;line-height:1.35;width:max-content;max-width:94%}#achv b{display:block;font-weight:400;font-size:19px}
 #card{position:absolute;background:var(--paper);border:3px solid var(--ink);padding:8px 10px;width:176px;font-size:15px;display:grid;gap:6px}
@@ -354,7 +355,7 @@ textarea{font:16px/1.4 monospace;width:100%;height:64px;border:3px solid var(--i
 <script>
 // ===== データ：動物・道具・条件・数値（種類を足すときはここに書く） =====
 const DATA = {
-  version: '3.6.3',
+  version: '3.9.0',
   // 遊び方の分け方。pages の名前は main.js の HELP_ID と同じ
   help: [
     { id: 'touch', name: '動物とふれあう', en: 'Being with animals', pages: ['pet', 'look', 'mood', 'carry'] },
@@ -363,6 +364,11 @@ const DATA = {
     { id: 'family', name: '家族とひろば', en: 'Families and the Plaza', pages: ['family', 'name', 'plaza'] },
     { id: 'daily', name: '毎日の楽しみ', en: 'Daily fun', pages: ['wish', 'gift', 'photo'] }],
   updates: [
+    ['3.9.0', '2027-01-01', ['植物・物、すみか、おもちゃ、エサ、おくりもの、手の絵を、動物と同じ細かさで描き直した。草や葉は風に、海の物は水にゆれる', 'エサ場とおもちゃが、海・深海・雪原・南極・砂漠・地下では、その場所に合う姿と名前になる。魚やエビはカゴに入れず、いけすや海藻のまわりを泳ぐ', '道具を引っぱると「置ける」「置けない」が出る。道具欄にも、使える場所の印がつく', 'できたエサがあるエサ場や植物を回収すると、エサがカバンに入る']],
+    ['3.8.0', '2027-01-01', ['すべての動物の絵を描き直した。走る足の動き、口の位置、体のバランスを直し、ネコのなかまはきりっとした顔に', 'カメのこうらの形を直した', '気持ちごとの絵（ごきげん・おちついている・おなかがすいた・さびしい）を、220種類の大人と子どもに用意した']],
+    ['3.7.1', '2027-01-01', ['動物の大きさに差をつけた。ゾウやクジラは大きく、ハムスターやヤマネは小さく（見やすいように、本当の差よりゆるやか）']],
+    ['3.7.0', '2027-01-01', ['220種類の動物すべての絵を、128×128ドット・8コマの細かい絵に。大人・子ども・赤ちゃんの、歩く・走る・立ち止まる・鳴く・しょんぼり・食べる・眠る・よろこぶ・つままれる動きを新しくした', '動物の絵は、image フォルダの中の sprite に、動物ごとに分けて入れた。行った場所の分だけ読み込む']],
+    ['3.6.4', '2026-12-31', ['ためしに、リスの絵を細かく、なめらかに。128×128ドット・8コマで、大人・子ども・赤ちゃんの、歩く・走る・食べる・眠るなどの動きを新しくした']],
     ['3.6.3', '2026-12-27', ['マップの画像を差し替えたとき、タイトル画面・メインメニュー・お祝いの画面の背景に切れ目が出ないように', '「はじめる」を押したときに、画像や音をまとめて読みこむように（GitHub に置いた版だけ）。遊んでいる途中で絵が急に変わらない']],
     ['3.6.2', '2026-12-26', ['図鑑に「気持ちごとの姿」を追加。4つの気持ちの画像を、大人と、赤ちゃん・子どもに分けて見られる。たたくと大きくなる']],
     ['3.6.1', '2026-12-26', ['動物の顔の画像を、自分の画像に差し替えられるように（大人と、赤ちゃん・子どもで、気持ちごとに4枚ずつ。GitHub に置いた版だけ）', '動物の後ろの背景と、マップ全体の背景も、エリアごとに差し替えられるように', '地図を開くときと、エリアを移るときの重さを軽くした', '遊び方は、初めての場面で1枚ずつ出るように。メニューの「遊び方」は、5つの分野に分けた']],
@@ -408,6 +414,18 @@ const DATA = {
     ['wish1', 'はじめてのおねがい', 'おねがいをかなえて、おくりものを受けとる', 'wish', 1], ['wish15', 'たのまれ上手', 'おねがいを15回かなえる', 'wish', 15], ['wish50', 'みんなの願いごと', 'おねがいを50回かなえる', 'wish', 50], ['gift10', '宝物の棚', 'おくりものを10種類集める', 'gifts', 10], ['gift50', '宝物コレクター', 'おくりものを50種類集める', 'gifts', 50], ['gift150', '宝物の博物館', 'おくりものを150種類集める', 'gifts', 150], ['photo1', 'はい、チーズ', '写真を撮る', 'photo', 1], ['shot8', 'お題カメラマン', '写真のお題を8つ達成する', 'shots', 8], ['shot24', '動物写真家', '写真のお題をすべて達成する', 'shots', 24], ['name1', '名づけ親', '動物に名前をつける', 'names', 1], ['name10', '名前がいっぱい', '10匹に名前をつける', 'names', 10],
     ['rainbow', 'にじの下で', 'にじを見つけて、タップする', 'rainbow', 1], ['year', '季節をひとめぐり', '12日間すごす', 'days', 12], ['hour', 'のんびり一時間', '1時間遊ぶ', 'hours', 1]
   ].map(([id, name, text, m, n]) => ({ id, name, text, m, n, tier: 'met80 met100 met120 friend80 friend100 friend120 baby50 baby80 baby100 baby120 sc30 sc40 area10 area12 home26 home36 make500 bag5 full50 full120 met140 friend140 baby140 sc46 area14 full140 home41 met160 friend160 baby160 full160 area16 sc52 met180 friend180 baby180 full180 area18 sc58 met200 friend200 baby200 full200 area20 sc64 met220 friend220 baby220 full220 area22 sc70 wish50 gift150 shot24'.split(' ').includes(id) ? 3 : 'met20 met35 met50 friend20 friend50 baby10 baby20 sc12 sc20 area5 area8 home12 home20 make100 bag3 full10 fav20 year plaza5 wish15 gift50 shot8 name10'.split(' ').includes(id) ? 2 : 1 })),   // tier：1 ブロンズ、2 シルバー、3 ゴールド
+  // ===== 環境に合わせた見た目（Ver. 3.9.0）。働きは同じで、絵と名前だけが変わる。絵は image/item/名前_sea.png など =====
+  envs: { sea: 'sea', deepsea: 'deep', snowfield: 'ice', antarctic: 'ice', desert: 'dry', underground: 'cave' },
+  swims: ['fish', 'shrimp', 'krill', 'squid'],
+  looks: {
+    field: { sea: ['海底の畑', 'Seabed patch'], deep: ['深海の畑', 'Deep-sea patch'], ice: ['雪よけの畑', 'Sheltered patch'], dry: ['石がこいの畑', 'Stone-ringed patch'], cave: ['地下の畑', 'Cave patch'] },
+    trap: { pond: ['いけす', 'Small pond'], sea: ['海藻のかくれ場', 'Seaweed hideout'], deep: ['光るさそい場', 'Glowing lure'], ice: ['氷の釣り穴', 'Ice fishing hole'] },
+    pot: { sea: ['貝のお皿', 'Shell plate'], deep: ['貝のお皿', 'Shell plate'], ice: ['氷の台', 'Ice table'], dry: ['石の台', 'Stone table'], cave: ['石の台', 'Stone table'] },
+    beach: { sea: 0 }, searockbed: { sea: 0 },   // 0：絵だけが変わる（水の上の波がない姿）
+    ball: { sea: ['あわの玉', 'Bubble ball'], deep: ['あわの玉', 'Bubble ball'], ice: ['氷の玉', 'Ice ball'] },
+    leaves: { sea: ['海藻の山', 'Seaweed pile'], deep: ['マリンスノーの山', 'Marine snow pile'], dry: ['枯れ草の玉', 'Tumbleweeds'], ice: ['雪玉の山', 'Snowball pile'], cave: ['コケの山', 'Moss pile'] },
+    log: { sea: ['しずんだ流木', 'Sunken log'], deep: ['クジラの骨', 'Whale bone'], ice: ['こおった丸太', 'Frozen log'], dry: ['かれた丸太', 'Dry log'], cave: ['キノコの丸太', 'Mushroom log'] }
+  },
   // ===== おくりもの（Ver. 3.6.0）：動物ごとに1つ。形はすむ場所と鳥かどうか、色は順番で決まる =====
   gifts: {
     kinds: { feather: ['羽根', 'feather'], leaf: ['葉っぱ', 'leaf'], acorn: ['どんぐり', 'acorn'], pinecone: ['松ぼっくり', 'pine cone'], mushroom: ['キノコ', 'mushroom'], twig: ['小枝', 'twig'], stone: ['小石', 'pebble'], seed: ['種', 'seed'], flower: ['花', 'flower'], fluff: ['ふわふわの毛玉', 'fluff ball'], shell: ['貝がら', 'seashell'], driftwood: ['流木', 'driftwood'], ice: ['氷のかけら', 'ice shard'], crystal: ['水晶', 'crystal'], rose: ['砂漠のバラ', 'desert rose'], pearl: ['真珠', 'pearl'], star: ['ヒトデのかざり', 'starfish charm'], glass: ['シーグラス', 'sea glass'], coral: ['サンゴのかけら', 'coral piece'], bell: ['すず', 'bell'], fossil: ['化石', 'fossil'] },
@@ -2986,6 +3004,11 @@ const ENGLISH = {
     musicians: ['Town Musicians', 'A bird on the farm wants to ride on a long-eared back', 'The chicken rides the donkey, and they pretend to be a band.'], neighbors: ['Burrow Neighbours', 'When two kinds that live under the plains are together...', 'They say hello at the burrow door.'], partners: ['Hunting Partners', 'When a good runner and a good digger of the plains are together...', 'Which way today? They run across the plains together.'], turkeydance: ['Fan Dance', 'When there are two or more turkeys...', 'With tails spread wide, they turn right and left.']
   },
   updates: [
+    ['3.9.0', '2027-01-01', ['Plants, objects, homes, toys, food, presents and the hand were redrawn as finely as the animals. Grass and leaves sway in the wind, and sea things sway in the water', 'In the sea, deep sea, snow, Antarctica, desert and underground, food makers and toys change their look and name to suit the place. Fish and shrimp are no longer kept in a basket: they swim in a pond or around seaweed', 'While you drag something, you see whether it can go there. The tray also shows where things can be used', 'Putting away a food maker or plant with food ready puts the food in your bag']],
+    ['3.8.0', '2027-01-01', ['Every animal was redrawn: running legs, mouth position and body balance were fixed, and the cats got sharper faces', 'Fixed the shape of the turtle and tortoise shells', 'Added mood pictures (happy, calm, hungry, lonely) for the adults and young of all 220 animals']],
+    ['3.7.1', '2027-01-01', ['Animals now differ in size: elephants and whales are big, hamsters and dormice are small (gentler than in real life, so everyone is easy to see)']],
+    ['3.7.0', '2027-01-01', ['All 220 animals have new detailed art: 128×128 pixels and 8 frames. Adults, young and babies each have new walking, running, resting, calling, sad, eating, sleeping, happy and held poses', 'Animal art now lives in the image/sprite folder, one folder per animal, and loads only for the places you visit']],
+    ['3.6.4', '2026-12-31', ['As a trial, the squirrel has new detailed art: 128×128 pixels and 8 frames for walking, running, eating, sleeping and more, for adults, young and babies']],
     ['3.6.3', '2026-12-27', ['The title, menu and party screens no longer show a seam when the map picture is replaced', 'Pictures and sounds now load all together when you press Start (only in the version on your own website), so nothing changes suddenly while you play']],
     ['3.6.2', '2026-12-26', ['The guide now shows how each animal looks in its four moods, for adults and for babies and young. Tap a picture to enlarge it']],
     ['3.6.1', '2026-12-26', ['You can now replace the animal face pictures with your own (four moods each for adults and for babies and young; only in the version on your own website)', 'You can also replace the background behind the animal and the whole map for each area', 'Opening the map and moving between areas is much lighter', 'How to Play now appears one page at a time when you first need it, and the menu version is sorted into five topics']],
@@ -3513,6 +3536,9 @@ const SCENE_CRY = tone => ({
 });
 </script>
 <script>
+// 高解像度スプライトの一覧（build.js が作る）
+const HD_ITEM = {"item/acacia":[64,56,"i_savanna"],"item/aloe":[24,18,"i_common"],"item/alpflower_autumn":[30,15,"i_alpine"],"item/alpflower_spring":[30,15,"i_alpine"],"item/alpflower_summer":[30,15,"i_alpine"],"item/alpflower_winter":[30,15,"i_alpine"],"item/alpgrass":[32,18,"i_alpine"],"item/anemone":[46,30,"i_sea"],"item/appletree_autumn":[46,56,"i_common"],"item/appletree_spring":[46,56,"i_common"],"item/appletree_summer":[46,56,"i_common"],"item/appletree_winter":[46,56,"i_common"],"item/ball":[13,13,"i_common"],"item/ball_deep":[13,13,"i_common"],"item/ball_ice":[13,13,"i_common"],"item/ball_sea":[13,13,"i_common"],"item/bamboo_autumn":[46,66,"i_common"],"item/bamboo_spring":[46,66,"i_common"],"item/bamboo_summer":[46,66,"i_common"],"item/bamboo_winter":[46,66,"i_common"],"item/bamboobed":[58,44,"i_alpine"],"item/bananatree":[48,56,"i_common"],"item/bank":[54,32,"i_waterside"],"item/baobab":[84,82,"i_common"],"item/barn_autumn":[84,66,"i_farm"],"item/barn_spring":[84,66,"i_farm"],"item/barn_summer":[84,66,"i_farm"],"item/barn_winter":[84,66,"i_farm"],"item/beach":[66,28,"i_common"],"item/beach_sea":[66,28,"i_common"],"item/bigbranch":[70,74,"i_congo"],"item/bigriver":[76,34,"i_amazon"],"item/bonfire":[26,26,"i_snowfield"],"item/branchbed":[80,62,"i_common"],"item/burrow_autumn":[50,28,"i_common"],"item/burrow_spring":[50,28,"i_common"],"item/burrow_summer":[50,28,"i_common"],"item/burrow_winter":[50,28,"i_common"],"item/bush_autumn":[30,22,"i_common"],"item/bush_spring":[30,22,"i_common"],"item/bush_summer":[30,22,"i_common"],"item/bush_winter":[30,22,"i_common"],"item/cactus":[30,46,"i_common"],"item/cactusshade":[60,42,"i_galapagos"],"item/cart":[58,36,"i_farm"],"item/cave":[62,44,"i_forest"],"item/cavepool":[62,28,"i_underground"],"item/caveroof":[70,60,"i_underground"],"item/cedar_autumn":[50,88,"i_satoyama"],"item/cedar_spring":[50,88,"i_satoyama"],"item/cedar_summer":[50,88,"i_satoyama"],"item/cedar_winter":[50,88,"i_satoyama"],"item/chamber":[64,40,"i_underground"],"item/cliff_autumn":[70,62,"i_common"],"item/cliff_spring":[70,62,"i_common"],"item/cliff_summer":[70,62,"i_common"],"item/cliff_winter":[70,62,"i_common"],"item/cliffnest":[58,38,"i_galapagos"],"item/clover":[26,13,"i_forest"],"item/coolsea":[66,28,"i_galapagos"],"item/coop_autumn":[50,50,"i_farm"],"item/coop_spring":[50,50,"i_farm"],"item/coop_summer":[50,50,"i_farm"],"item/coop_winter":[50,50,"i_farm"],"item/coral":[56,40,"i_sea"],"item/coralshade":[66,44,"i_sea"],"item/crag":[70,52,"i_antarctic"],"item/creek":[70,26,"i_oceania"],"item/creekden":[62,38,"i_oceania"],"item/darch":[62,54,"i_common"],"item/darkwater":[64,30,"i_deepsea"],"item/dballoon":[48,72,"i_common"],"item/dbigtree":[50,66,"i_common"],"item/dclock":[30,66,"i_common"],"item/deadtree":[56,70,"i_prairie"],"item/deeprock":[56,44,"i_deepsea"],"item/deepsand":[62,22,"i_deepsea"],"item/den":[48,30,"i_snowfield"],"item/dfountain":[58,46,"i_common"],"item/dirtmound":[38,24,"i_prairie"],"item/doghouse_autumn":[44,40,"i_farm"],"item/doghouse_spring":[44,40,"i_farm"],"item/doghouse_summer":[44,40,"i_farm"],"item/doghouse_winter":[44,40,"i_farm"],"item/donguri_autumn":[56,64,"i_common"],"item/donguri_spring":[56,64,"i_common"],"item/donguri_summer":[56,64,"i_common"],"item/donguri_winter":[56,64,"i_common"],"item/driftwood":[38,16,"i_common"],"item/drygrass":[32,24,"i_common"],"item/dune":[62,26,"i_desert"],"item/egg":[12,14,"i_common"],"item/euca":[60,88,"i_oceania"],"item/eucafork":[78,78,"i_oceania"],"item/eyrie":[64,72,"i_prairie"],"item/fence":[54,26,"i_farm"],"item/fern":[38,28,"i_common"],"item/fernbed":[58,34,"i_common"],"item/field":[34,18,"i_common"],"item/field_cave":[34,18,"i_common"],"item/field_deep":[34,18,"i_common"],"item/field_dry":[34,18,"i_common"],"item/field_ice":[34,18,"i_common"],"item/field_sea":[34,18,"i_common"],"item/figtree":[66,72,"i_common"],"item/firtree_autumn":[44,66,"i_common"],"item/firtree_spring":[44,66,"i_common"],"item/firtree_summer":[44,66,"i_common"],"item/firtree_winter":[44,66,"i_common"],"item/flametree":[72,70,"i_madagascar"],"item/flax":[52,54,"i_newzealand"],"item/floe":[56,24,"i_common"],"item/flower":[26,14,"i_common"],"item/frogpool":[52,26,"i_congo"],"item/fruittree":[56,62,"i_common"],"item/ger_autumn":[62,46,"i_steppe"],"item/ger_spring":[62,46,"i_steppe"],"item/ger_summer":[62,46,"i_steppe"],"item/ger_winter":[62,46,"i_steppe"],"item/geyser":[56,66,"i_newzealand"],"item/giantclam":[40,26,"i_sea"],"item/glowcoral":[50,48,"i_deepsea"],"item/glowshroom":[40,30,"i_underground"],"item/glowstone":[44,40,"i_underground"],"item/grassbed_autumn":[54,24,"i_common"],"item/grassbed_spring":[54,24,"i_common"],"item/grassbed_summer":[54,24,"i_common"],"item/grassbed_winter":[54,24,"i_common"],"item/grublog":[54,26,"i_madagascar"],"item/gumshade":[88,84,"i_oceania"],"item/haystack_autumn":[56,40,"i_farm"],"item/haystack_spring":[56,40,"i_farm"],"item/haystack_summer":[56,40,"i_farm"],"item/haystack_winter":[56,40,"i_farm"],"item/heliconia":[40,40,"i_amazon"],"item/hollowlog":[68,34,"i_oceania"],"item/icebed":[62,26,"i_common"],"item/iceberg":[72,60,"i_antarctic"],"item/icehole":[46,19,"i_common"],"item/igloo":[46,30,"i_snowfield"],"item/inlet":[74,34,"i_mangrove"],"item/kakinoki_autumn":[48,58,"i_satoyama"],"item/kakinoki_spring":[48,58,"i_satoyama"],"item/kakinoki_summer":[48,58,"i_satoyama"],"item/kakinoki_winter":[48,58,"i_satoyama"],"item/kelp":[48,78,"i_sea"],"item/kelpbed":[62,40,"i_sea"],"item/kowhai":[64,68,"i_newzealand"],"item/lantern":[16,26,"i_common"],"item/lavacave":[64,40,"i_galapagos"],"item/lavarock":[56,34,"i_galapagos"],"item/leaflitter":[56,26,"i_common"],"item/leafnest":[66,72,"i_common"],"item/leaves":[28,14,"i_common"],"item/leaves_cave":[28,14,"i_common"],"item/leaves_deep":[28,14,"i_common"],"item/leaves_dry":[28,14,"i_common"],"item/leaves_ice":[28,14,"i_common"],"item/leaves_sea":[28,14,"i_common"],"item/ledge_autumn":[68,48,"i_common"],"item/ledge_spring":[68,48,"i_common"],"item/ledge_summer":[68,48,"i_common"],"item/ledge_winter":[68,48,"i_common"],"item/lilypad":[54,20,"i_amazon"],"item/lodge":[64,38,"i_waterside"],"item/log":[28,14,"i_common"],"item/log_cave":[28,14,"i_common"],"item/log_deep":[28,14,"i_common"],"item/log_dry":[28,14,"i_common"],"item/log_ice":[28,14,"i_common"],"item/log_sea":[28,14,"i_common"],"item/lotus":[34,18,"i_waterside"],"item/lowpine_autumn":[48,26,"i_alpine"],"item/lowpine_spring":[48,26,"i_alpine"],"item/lowpine_summer":[48,26,"i_alpine"],"item/lowpine_winter":[48,26,"i_alpine"],"item/mangrove":[72,74,"i_mangrove"],"item/mangroveroot":[60,42,"i_mangrove"],"item/moss":[30,14,"i_snowfield"],"item/mound":[24,30,"i_common"],"item/mud":[44,17,"i_common"],"item/mudbed":[58,24,"i_waterside"],"item/mudflat":[62,24,"i_mangrove"],"item/mudhole":[48,24,"i_mangrove"],"item/mushroom":[20,15,"i_common"],"item/nestbox":[50,34,"i_newzealand"],"item/nesttower":[48,90,"i_satoyama"],"item/nipa":[56,50,"i_mangrove"],"item/oasis":[64,30,"i_desert"],"item/oldtree_autumn":[70,84,"i_common"],"item/oldtree_spring":[70,84,"i_common"],"item/oldtree_summer":[70,84,"i_common"],"item/oldtree_winter":[70,84,"i_common"],"item/openwater":[70,26,"i_sea"],"item/outcrop":[66,40,"i_desert"],"item/paddy_autumn":[62,28,"i_satoyama"],"item/paddy_spring":[62,28,"i_satoyama"],"item/paddy_summer":[62,28,"i_satoyama"],"item/paddy_winter":[62,28,"i_satoyama"],"item/palm":[72,74,"i_desert"],"item/pasture":[40,22,"i_farm"],"item/pebblenest":[48,24,"i_antarctic"],"item/pebbles":[28,14,"i_common"],"item/perch":[44,34,"i_farm"],"item/pond":[60,26,"i_common"],"item/post":[22,34,"i_prairie"],"item/pot":[30,20,"i_common"],"item/pot_cave":[30,20,"i_common"],"item/pot_deep":[30,20,"i_common"],"item/pot_dry":[30,20,"i_common"],"item/pot_ice":[30,20,"i_common"],"item/pot_sea":[30,20,"i_common"],"item/puddle":[44,20,"i_underground"],"item/redrock":[74,40,"i_oceania"],"item/reednest":[54,28,"i_common"],"item/reeds":[26,32,"i_common"],"item/rock":[48,30,"i_common"],"item/rockcrack":[62,40,"i_deepsea"],"item/rockden_autumn":[56,34,"i_common"],"item/rockden_spring":[56,34,"i_common"],"item/rockden_summer":[56,34,"i_common"],"item/rockden_winter":[56,34,"i_common"],"item/rockhole":[56,36,"i_sea"],"item/rocknook":[62,44,"i_antarctic"],"item/rootbed":[76,60,"i_amazon"],"item/roots":[56,48,"i_underground"],"item/saltrock":[40,28,"i_common"],"item/sand":[50,20,"i_waterside"],"item/sandbed":[56,22,"i_galapagos"],"item/sandburrow":[50,26,"i_desert"],"item/sandhollow":[54,22,"i_deepsea"],"item/scalesia":[58,66,"i_galapagos"],"item/scarecrow":[34,44,"i_satoyama"],"item/seabirdhole":[54,30,"i_newzealand"],"item/seacliff":[62,58,"i_galapagos"],"item/seagrass":[44,24,"i_sea"],"item/searock":[54,60,"i_sea"],"item/searockbed":[74,40,"i_sea"],"item/searockbed_sea":[74,40,"i_common"],"item/seaweedrock":[50,30,"i_galapagos"],"item/shallows":[50,20,"i_common"],"item/snowbed":[56,24,"i_snowfield"],"item/snowman":[28,34,"i_common"],"item/snowrock":[52,48,"i_deepsea"],"item/spinyshade":[58,40,"i_madagascar"],"item/spinytree":[52,66,"i_madagascar"],"item/sprout":[12,10,"i_common"],"item/stalagmite":[48,50,"i_underground"],"item/starfish":[24,18,"i_sea"],"item/stonebeach":[72,26,"i_antarctic"],"item/strawbed":[54,24,"i_farm"],"item/streamrock":[50,28,"i_congo"],"item/stump":[26,17,"i_forest"],"item/sunflower_autumn":[42,40,"i_steppe"],"item/sunflower_spring":[42,40,"i_steppe"],"item/sunflower_summer":[42,40,"i_steppe"],"item/sunflower_winter":[42,40,"i_steppe"],"item/swamp":[62,28,"i_congo"],"item/tallgrass":[30,20,"i_common"],"item/talltree":[64,104,"i_common"],"item/tidepool":[56,26,"i_galapagos"],"item/trap":[26,18,"i_common"],"item/trap_deep":[28,19,"i_common"],"item/trap_ice":[28,19,"i_common"],"item/trap_pond":[28,19,"i_common"],"item/trap_sea":[28,19,"i_common"],"item/travelpalm":[64,70,"i_madagascar"],"item/treecactus":[54,72,"i_galapagos"],"item/treefern":[66,68,"i_newzealand"],"item/treehole_autumn":[44,50,"i_common"],"item/treehole_spring":[44,50,"i_common"],"item/treehole_summer":[44,50,"i_common"],"item/treehole_winter":[44,50,"i_common"],"item/trough":[46,24,"i_farm"],"item/tubeworm":[44,42,"i_deepsea"],"item/tussock":[52,30,"i_common"],"item/vent":[46,66,"i_deepsea"],"item/vine":[34,52,"i_common"],"item/wallow":[58,24,"i_prairie"],"item/water":[46,18,"i_common"],"item/waterplant":[30,18,"i_common"],"item/wattle":[44,36,"i_oceania"],"item/whalebone":[74,38,"i_deepsea"],"item/whitebeach":[64,24,"i_galapagos"],"item/willow_autumn":[62,64,"i_waterside"],"item/willow_spring":[62,64,"i_waterside"],"item/willow_summer":[62,64,"i_waterside"],"item/willow_winter":[62,64,"i_waterside"],"item/windhill":[78,46,"i_antarctic"],"item/wreck":[82,58,"i_common"],"food/acaleaf":[13,12,"i_small"],"food/acorn":[11,13,"i_small"],"food/apple":[11,12,"i_small"],"food/banana":[13,12,"i_small"],"food/berry":[12,12,"i_small"],"food/cactusfruit":[11,14,"i_small"],"food/carrot":[12,13,"i_small"],"food/corn":[13,17,"i_small"],"food/eucaleaf":[14,15,"i_small"],"food/fig":[12,14,"i_small"],"food/fish":[15,10,"i_small"],"food/grass":[13,12,"i_small"],"food/hay":[17,13,"i_small"],"food/insect":[13,11,"i_small"],"food/kaki":[13,12,"i_small"],"food/krill":[14,12,"i_small"],"food/lichen":[13,12,"i_small"],"food/meat":[13,11,"i_small"],"food/melon":[14,11,"i_small"],"food/nectar":[14,15,"i_small"],"food/pondweed":[17,15,"i_small"],"food/redjuice":[13,17,"i_small"],"food/sasa":[14,14,"i_small"],"food/seaweed":[14,14,"i_small"],"food/shell":[14,11,"i_small"],"food/shrimp":[13,11,"i_small"],"food/squid":[17,15,"i_small"],"food/sunseed":[15,13,"i_small"],"food/walnut":[11,11,"i_small"],"food/worm":[16,12,"i_small"],"food/yam":[17,13,"i_small"],"gift/acorn_1":[19,19,"i_small"],"gift/acorn_2":[19,19,"i_small"],"gift/acorn_3":[19,19,"i_small"],"gift/acorn_4":[19,19,"i_small"],"gift/bell_2":[19,19,"i_small"],"gift/bell_3":[19,19,"i_small"],"gift/bell_5":[19,19,"i_small"],"gift/coral_1":[19,19,"i_small"],"gift/coral_4":[19,19,"i_small"],"gift/coral_5":[19,19,"i_small"],"gift/crystal_1":[19,19,"i_small"],"gift/crystal_3":[19,19,"i_small"],"gift/crystal_4":[19,19,"i_small"],"gift/crystal_5":[19,19,"i_small"],"gift/crystal_6":[19,19,"i_small"],"gift/driftwood_2":[19,19,"i_small"],"gift/driftwood_4":[19,19,"i_small"],"gift/feather_0":[19,19,"i_small"],"gift/feather_1":[19,19,"i_small"],"gift/feather_2":[19,19,"i_small"],"gift/feather_3":[19,19,"i_small"],"gift/feather_4":[19,19,"i_small"],"gift/feather_5":[19,19,"i_small"],"gift/feather_6":[19,19,"i_small"],"gift/flower_0":[19,19,"i_small"],"gift/flower_1":[19,19,"i_small"],"gift/flower_2":[19,19,"i_small"],"gift/flower_3":[19,19,"i_small"],"gift/flower_4":[19,19,"i_small"],"gift/flower_5":[19,19,"i_small"],"gift/flower_6":[19,19,"i_small"],"gift/fluff_0":[19,19,"i_small"],"gift/fluff_1":[19,19,"i_small"],"gift/fluff_2":[19,19,"i_small"],"gift/fluff_3":[19,19,"i_small"],"gift/fluff_4":[19,19,"i_small"],"gift/fluff_6":[19,19,"i_small"],"gift/fossil_2":[19,19,"i_small"],"gift/fossil_4":[19,19,"i_small"],"gift/fossil_6":[19,19,"i_small"],"gift/glass_1":[19,19,"i_small"],"gift/glass_2":[19,19,"i_small"],"gift/glass_4":[19,19,"i_small"],"gift/glass_6":[19,19,"i_small"],"gift/ice_1":[19,19,"i_small"],"gift/ice_5":[19,19,"i_small"],"gift/leaf_0":[19,19,"i_small"],"gift/leaf_1":[19,19,"i_small"],"gift/leaf_3":[19,19,"i_small"],"gift/leaf_4":[19,19,"i_small"],"gift/leaf_5":[19,19,"i_small"],"gift/leaf_6":[19,19,"i_small"],"gift/mushroom_2":[19,19,"i_small"],"gift/mushroom_3":[19,19,"i_small"],"gift/mushroom_4":[19,19,"i_small"],"gift/pearl_1":[19,19,"i_small"],"gift/pearl_2":[19,19,"i_small"],"gift/pearl_3":[19,19,"i_small"],"gift/pearl_6":[19,19,"i_small"],"gift/pinecone_0":[19,19,"i_small"],"gift/pinecone_5":[19,19,"i_small"],"gift/pinecone_6":[19,19,"i_small"],"gift/rose_0":[19,19,"i_small"],"gift/rose_2":[19,19,"i_small"],"gift/rose_3":[19,19,"i_small"],"gift/rose_5":[19,19,"i_small"],"gift/seed_0":[19,19,"i_small"],"gift/seed_2":[19,19,"i_small"],"gift/seed_3":[19,19,"i_small"],"gift/seed_4":[19,19,"i_small"],"gift/seed_5":[19,19,"i_small"],"gift/shell_0":[19,19,"i_small"],"gift/shell_1":[19,19,"i_small"],"gift/shell_2":[19,19,"i_small"],"gift/shell_3":[19,19,"i_small"],"gift/shell_4":[19,19,"i_small"],"gift/shell_5":[19,19,"i_small"],"gift/shell_6":[19,19,"i_small"],"gift/star_0":[19,19,"i_small"],"gift/star_1":[19,19,"i_small"],"gift/star_2":[19,19,"i_small"],"gift/star_3":[19,19,"i_small"],"gift/star_5":[19,19,"i_small"],"gift/star_6":[19,19,"i_small"],"gift/stone_0":[19,19,"i_small"],"gift/stone_1":[19,19,"i_small"],"gift/stone_2":[19,19,"i_small"],"gift/stone_3":[19,19,"i_small"],"gift/stone_4":[19,19,"i_small"],"gift/stone_5":[19,19,"i_small"],"gift/stone_6":[19,19,"i_small"],"gift/twig_0":[19,19,"i_small"],"gift/twig_1":[19,19,"i_small"],"gift/twig_6":[19,19,"i_small"],"hand/grab":[13,13,"i_small"],"hand/open":[13,13,"i_small"]};
+const HD_LIST = {"aardvark":1,"adelie":1,"albatross":1,"alpaca":1,"amebadger":1,"anglerfish":1,"anteater":1,"arcticfox":1,"arctichare":1,"armadillo":1,"armadillolizard":1,"ayeaye":1,"bactrian":1,"badger":1,"barreleye":1,"bear":1,"beaver":1,"binturong":1,"bison":1,"blindfish":1,"boar":1,"bongo":1,"bonobo":1,"booby":1,"burrowowl":1,"bushdog":1,"bustard":1,"capybara":3,"chameleon":1,"cheetah":1,"chicken":3,"chimpanzee":1,"chinstrap":1,"cloudedleopard":1,"clownfish":1,"collie":1,"colobus":1,"condor":3,"cormorant":1,"corsac":5,"cow":1,"coyote":1,"crabmacaque":1,"crocodile":1,"dartfrog":1,"deer":3,"demoiselle":1,"devil":1,"dolphin":1,"donkey":1,"dormouse":1,"dromedary":1,"duck":1,"eagle":1,"echidna":1,"elephant":1,"elephantseal":3,"emu":1,"fennec":1,"ferret":1,"fiddler":3,"finch":3,"fishingcat":1,"flamingo":1,"fossa":1,"fox":1,"frigatebird":3,"frillshark":1,"galago":1,"galapenguin":1,"gentoo":1,"giantsquid":1,"giraffe":1,"goat":3,"goldeneagle":1,"goliathfrog":1,"gorilla":3,"greyparrot":1,"gsealion":3,"gtortoise":1,"hamster":5,"hedgehog":1,"hippo":1,"hornbill":3,"horse":1,"horsebat":1,"horseshoecrab":1,"humpback":1,"indri":1,"iriomotecat":1,"isopod":1,"jaguar":1,"jerboa":1,"kakapo":1,"kangaroo":3,"kea":1,"kingfisher":3,"kingpenguin":1,"kinkajou":1,"kiwi":1,"koala":1,"kookaburra":1,"kulan":1,"landiguana":1,"leafgecko":1,"leopard":1,"leopardcat":1,"leopardseal":1,"lion":3,"littlepenguin":1,"lynx":1,"macaque":1,"macaw":1,"manatee":1,"mandrill":3,"manta":1,"manul":5,"marineiguana":1,"marten":1,"meerkat":1,"mendako":1,"mole":1,"molerat":1,"monitor":1,"moose":3,"mouselemur":1,"mudskipper":1,"musasabi":1,"muskox":1,"oarfish":1,"octopus":1,"oilbird":1,"okapi":3,"olm":1,"orangutan":3,"orca":3,"oryx":1,"ostrich":3,"otter":1,"owl":1,"oystercatcher":1,"panda":1,"pangolin":1,"pelican":1,"penguin":1,"pheasant":3,"pig":1,"pika":1,"platypus":1,"polarbear":1,"prairiedog":1,"proboscis":3,"pronghorn":3,"ptarmigan":7,"puma":1,"pygmyhippo":1,"quokka":1,"rabbit":1,"raccoon":1,"radiated":1,"redpanda":1,"reindeer":3,"rhino":1,"ringtail":1,"roadrunner":1,"rockhopper":1,"saiga":7,"sallycrab":1,"sandcat":1,"seal":1,"sealion":3,"seaotter":1,"seaturtle":1,"serow":1,"sheep":1,"shoebill":1,"shortbat":1,"sifaka":1,"skua":1,"skunk":1,"sloth":1,"smallotter":1,"snowleopard":1,"snowyowl":3,"spermwhale":1,"spidercrab":1,"spoonbill":1,"squirrel":1,"squirrelmonkey":1,"starmole":1,"stoat":5,"stork":1,"sugarglider":1,"swan":1,"takahe":1,"takhi":1,"takin":1,"tanuki":1,"tapir":1,"tarbagan":1,"tenrec":1,"tiger":1,"tortoise":1,"toucan":3,"tuatara":1,"tui":1,"turaco":1,"turkey":3,"vampire":1,"vampsquid":1,"vicuna":1,"walrus":1,"weddell":1,"weta":1,"whaleshark":1,"wilddog":1,"wolf":1,"wolverine":1,"wombat":1,"zebra":1}, HD_ICON = true, HD_EAT = {"squirrel":[-14.4,-8.9,25.8,13.5],"fox":[-12.8,-3.0,16.2,8.0],"deer":[-11.2,-3.0,26.5,13.2],"bear":[-11.8,-3.0,17.5,11.5],"owl":[-13.2,-3.0,26.2,21.8],"wolf":[-12.0,-3.0,18.2,7.8],"raccoon":[-10.1,-9.9,13.8,7.8],"moose":[-9.5,-3.0,26.2,16.8],"hedgehog":[-12.2,-3.0,15.8,16.0],"lynx":[-11.0,-3.0,24.8,15.0],"rabbit":[-11.2,-3.0,26.8,20.2],"zebra":[-12.5,-3.0,20.2,9.5],"giraffe":[-10.2,-3.0,26.5,6.5],"elephant":[-11.8,-3.0,20.2,11.2],"lion":[-12.8,-3.0,15.2,9.2],"cheetah":[-12.0,-3.0,17.0,6.2],"rhino":[-13.0,-3.0,14.8,11.0],"meerkat":[-11.1,-11.2,17.5,7.8],"ostrich":[-10.0,-3.0,26.5,10.0],"wilddog":[-12.2,-3.0,19.0,8.5],"capybara":[-12.8,-3.0,14.2,11.0],"otter":[-8.9,-10.4,8.8,5.8],"flamingo":[-7.5,-3.0,27.0,8.2],"hippo":[-12.2,-3.0,13.0,12.8],"beaver":[-8.9,-10.3,11.2,9.2],"shoebill":[-9.2,-3.0,26.0,16.5],"swan":[-13.0,-3.0,23.0,12.0],"pelican":[-12.5,-3.0,19.8,11.8],"kingfisher":[-11.0,-3.0,21.5,18.8],"crocodile":[-12.0,-3.0,7.8,6.5],"penguin":[-12.2,-3.0,26.2,23.8],"seal":[-12.8,-3.0,9.8,9.0],"reindeer":[-10.0,-3.0,26.2,14.8],"arcticfox":[-13.0,-3.0,16.5,8.0],"polarbear":[-11.5,-3.0,14.8,10.0],"walrus":[-13.0,-3.0,13.5,14.0],"snowyowl":[-13.2,-3.0,26.2,21.8],"arctichare":[-12.0,-3.0,25.2,18.2],"muskox":[-11.8,-3.0,17.8,13.2],"wolverine":[-12.5,-3.0,11.8,8.0],"tanuki":[-12.8,-3.0,14.2,8.8],"macaque":[-7.9,-12.0,19.8,10.5],"boar":[-11.8,-3.0,14.0,10.2],"badger":[-12.2,-3.0,11.5,9.8],"musasabi":[-12.9,-8.7,18.0,9.2],"marten":[-12.8,-3.0,13.0,6.0],"leopardcat":[-13.0,-3.0,16.0,8.2],"stork":[-10.2,-3.0,26.5,11.0],"dormouse":[-11.9,-7.5,13.2,10.8],"pheasant":[-13.5,-3.0,17.8,13.0],"fennec":[-12.2,-3.0,23.0,14.2],"dromedary":[-11.5,-3.0,22.0,13.0],"bactrian":[-11.5,-3.0,21.2,13.0],"jerboa":[-13.8,-5.3,19.2,13.8],"sandcat":[-13.2,-3.0,15.8,9.2],"oryx":[-8.5,-3.0,26.5,15.5],"tortoise":[-12.5,-3.0,15.5,15.8],"roadrunner":[-11.0,-3.0,18.5,10.8],"armadillolizard":[-12.5,-3.0,7.8,7.0],"pronghorn":[-12.2,-3.0,26.2,12.2],"snowleopard":[-12.8,-3.0,13.8,6.5],"redpanda":[-10.3,-9.5,14.8,8.8],"panda":[-8.0,-12.5,18.5,11.8],"serow":[-12.0,-3.0,21.2,10.5],"stoat":[-13.0,-3.0,12.8,8.2],"takin":[-11.8,-3.0,16.8,12.0],"vicuna":[-11.8,-3.0,26.2,8.8],"pika":[-10.9,-9.7,17.8,15.8],"condor":[-13.5,-3.0,25.0,20.5],"ptarmigan":[-13.2,-3.0,23.0,18.5],"tapir":[-12.0,-3.0,16.0,12.8],"tiger":[-12.8,-3.0,15.0,8.0],"orangutan":[-9.0,-11.0,22.2,13.2],"chimpanzee":[-8.3,-11.4,20.5,11.0],"gorilla":[-7.6,-12.1,21.0,13.0],"okapi":[-12.0,-3.0,26.2,9.5],"binturong":[-10.8,-10.2,15.2,7.8],"hornbill":[-13.2,-3.0,20.0,16.8],"proboscis":[-9.2,-9.6,14.8,8.2],"cloudedleopard":[-13.0,-3.0,12.8,6.0],"squirrelmonkey":[-12.9,-7.8,19.0,7.5],"jaguar":[-13.0,-3.0,15.0,7.2],"sloth":[-8.0,-13.1,16.0,13.0],"anteater":[-12.2,-3.0,10.0,6.5],"toucan":[-11.2,-3.0,19.2,17.0],"macaw":[-13.5,-3.0,26.2,22.8],"armadillo":[-12.2,-3.0,10.2,8.5],"dartfrog":[-7.8,-3.0,17.5,12.2],"kinkajou":[-11.7,-9.7,18.5,8.0],"bushdog":[-12.8,-3.0,14.5,8.8],"kangaroo":[-10.5,-11.0,26.8,9.2],"quokka":[-10.8,-9.3,27.0,10.8],"koala":[-9.4,-10.2,21.5,16.5],"wombat":[-12.2,-3.0,14.0,13.0],"platypus":[-12.2,-3.0,7.0,6.8],"devil":[-12.5,-3.0,13.5,9.0],"echidna":[-12.0,-3.0,15.8,16.2],"emu":[-10.5,-3.0,26.2,11.5],"kookaburra":[-12.2,-3.0,23.0,20.8],"sugarglider":[-13.4,-7.3,17.0,11.5],"dolphin":[-12.8,-3.0,14.5,11.0],"orca":[-13.2,-3.0,19.8,16.2],"seaotter":[-8.5,-10.3,9.8,8.5],"sealion":[-12.8,-3.0,15.0,7.8],"seaturtle":[-12.8,-3.0,10.0,10.2],"whaleshark":[-12.8,-3.0,13.5,10.8],"manta":[-14.0,-3.0,22.0,16.5],"humpback":[-13.2,-3.0,12.0,10.2],"octopus":[-12.2,-3.0,18.8,14.5],"clownfish":[-13.2,-3.0,18.2,14.8],"adelie":[-12.2,-3.0,26.2,23.8],"chinstrap":[-12.2,-3.0,26.2,23.8],"gentoo":[-12.2,-3.0,26.2,23.8],"rockhopper":[-12.0,-3.0,26.0,23.5],"kingpenguin":[-12.2,-3.0,26.2,23.5],"weddell":[-13.0,-3.0,11.0,10.2],"leopardseal":[-13.0,-3.0,7.5,6.8],"elephantseal":[-13.2,-3.0,13.0,11.0],"skua":[-13.0,-3.0,17.5,12.0],"albatross":[-11.8,-3.0,15.0,10.2],"sheep":[-12.2,-3.0,17.8,13.5],"horse":[-12.5,-3.0,18.5,8.8],"cow":[-12.0,-3.0,16.5,10.8],"pig":[-12.2,-3.0,14.8,11.2],"goat":[-12.2,-3.0,23.0,13.8],"chicken":[-12.8,-3.0,24.8,19.0],"duck":[-12.8,-3.0,19.2,15.2],"donkey":[-12.2,-3.0,22.8,12.8],"alpaca":[-13.5,-3.0,26.2,11.5],"collie":[-12.8,-3.0,16.2,7.5],"prairiedog":[-10.3,-9.3,12.8,10.0],"bison":[-11.8,-3.0,18.8,15.0],"coyote":[-12.5,-3.0,18.2,8.2],"amebadger":[-12.2,-3.0,11.5,10.0],"ferret":[-12.8,-3.0,11.5,6.8],"burrowowl":[-11.2,-3.0,26.5,19.8],"skunk":[-12.5,-3.0,19.2,9.0],"turkey":[-12.5,-3.0,25.8,17.5],"puma":[-12.5,-3.0,14.8,6.2],"eagle":[-13.2,-3.0,26.2,23.5],"hamster":[-11.5,-9.0,17.8,16.5],"tarbagan":[-9.5,-10.4,11.0,10.2],"manul":[-13.0,-3.0,13.0,10.2],"takhi":[-12.2,-3.0,17.5,9.5],"saiga":[-11.0,-3.0,26.2,16.0],"corsac":[-12.8,-3.0,16.2,7.5],"kulan":[-12.2,-3.0,22.0,10.5],"demoiselle":[-8.2,-3.0,26.0,10.2],"bustard":[-13.0,-3.0,24.8,13.2],"goldeneagle":[-13.5,-3.0,26.2,23.5],"galago":[-13.6,-7.5,20.2,13.5],"mandrill":[-8.3,-11.5,18.0,10.5],"bongo":[-11.5,-3.0,26.2,14.8],"pygmyhippo":[-12.5,-3.0,15.2,12.8],"greyparrot":[-13.2,-3.0,26.2,22.2],"leopard":[-12.8,-3.0,14.2,6.2],"bonobo":[-7.6,-11.5,21.2,10.2],"colobus":[-10.5,-10.7,19.2,7.8],"goliathfrog":[-8.2,-3.0,16.2,11.5],"turaco":[-13.5,-3.0,25.8,23.8],"ringtail":[-12.7,-9.7,23.2,7.5],"sifaka":[-10.6,-9.9,17.5,7.2],"ayeaye":[-10.6,-8.9,16.0,9.0],"indri":[-7.4,-11.7,20.0,10.2],"fossa":[-12.8,-3.0,15.8,5.8],"chameleon":[-12.2,-3.0,12.2,8.5],"leafgecko":[-12.2,-3.0,7.5,6.5],"radiated":[-12.5,-3.0,15.5,15.8],"tenrec":[-11.8,-3.0,13.5,12.8],"mouselemur":[-13.3,-7.2,16.5,12.2],"mole":[-12.0,-3.0,11.0,11.5],"molerat":[-12.5,-3.0,8.8,8.2],"starmole":[-12.8,-3.0,9.5,9.2],"horsebat":[-10.5,-3.0,26.5,20.5],"vampire":[-11.2,-3.0,26.5,20.2],"olm":[-12.5,-3.0,6.8,4.8],"blindfish":[-13.8,-3.0,18.0,13.2],"oilbird":[-13.2,-3.0,17.5,15.5],"aardvark":[-12.5,-3.0,13.0,7.2],"pangolin":[-12.5,-3.0,9.2,7.8],"mudskipper":[-12.8,-3.0,11.5,10.2],"fiddler":[-11.8,-3.0,13.2,9.5],"horseshoecrab":[-13.0,-3.0,12.2,10.5],"smallotter":[-8.9,-10.3,9.5,7.0],"fishingcat":[-13.0,-3.0,15.2,7.5],"crabmacaque":[-11.1,-9.8,18.0,7.5],"monitor":[-12.5,-3.0,7.2,4.8],"manatee":[-13.0,-3.0,11.5,10.8],"iriomotecat":[-13.0,-3.0,15.8,7.8],"spoonbill":[-9.5,-3.0,26.2,11.5],"mendako":[-13.5,-3.0,16.0,13.8],"isopod":[-13.2,-3.0,10.2,12.0],"spidercrab":[-12.5,-3.0,14.8,8.5],"anglerfish":[-13.2,-3.0,19.5,16.2],"barreleye":[-12.8,-3.0,15.5,11.5],"vampsquid":[-13.5,-3.0,18.0,14.8],"frillshark":[-12.2,-3.0,11.5,8.0],"oarfish":[-12.5,-3.0,11.8,8.2],"giantsquid":[-12.0,-3.0,26.5,23.8],"spermwhale":[-13.0,-3.0,11.5,8.5],"gtortoise":[-13.0,-3.0,18.0,18.2],"marineiguana":[-12.8,-3.0,8.8,6.2],"booby":[-12.8,-3.0,22.0,16.8],"galapenguin":[-11.8,-3.0,26.2,23.8],"landiguana":[-12.8,-3.0,8.0,6.5],"finch":[-13.2,-3.0,24.2,19.5],"cormorant":[-12.8,-3.0,24.0,18.5],"frigatebird":[-12.5,-3.0,13.8,11.5],"gsealion":[-12.8,-3.0,15.2,8.0],"sallycrab":[-12.0,-3.0,12.8,8.0],"kiwi":[-10.2,-3.0,16.5,14.8],"kakapo":[-13.5,-3.0,26.2,23.5],"kea":[-13.2,-3.0,25.0,22.0],"takahe":[-12.2,-3.0,22.2,15.0],"tuatara":[-12.5,-3.0,7.8,6.2],"littlepenguin":[-12.2,-3.0,26.2,23.5],"tui":[-13.2,-3.0,20.8,17.8],"weta":[-11.0,-3.0,26.2,24.2],"shortbat":[-12.5,-3.0,26.5,21.0],"oystercatcher":[-11.8,-3.0,20.0,11.5]}, HD_SIZE = {"squirrel":[22,0.66],"deer":[150,1.12],"fox":[70,0.91],"bear":[200,1.21],"owl":[50,0.83],"wolf":[130,1.07],"raccoon":[58,0.86],"moose":[270,1.31],"hedgehog":[22,0.66],"lynx":[100,1.0],"rabbit":[50,0.83],"zebra":[220,1.24],"giraffe":[500,1.54],"elephant":[550,1.58],"lion":[210,1.22],"cheetah":[130,1.07],"rhino":[330,1.38],"meerkat":[30,0.72],"ostrich":[245,1.27],"wilddog":[95,0.99],"capybara":[120,1.05],"otter":[65,0.89],"flamingo":[115,1.04],"hippo":[370,1.42],"crocodile":[420,1.47],"beaver":[82,0.95],"shoebill":[120,1.05],"swan":[140,1.1],"pelican":[150,1.12],"kingfisher":[17,0.62],"penguin":[112,1.03],"seal":[165,1.14],"reindeer":[195,1.2],"arcticfox":[57,0.86],"polarbear":[230,1.25],"walrus":[315,1.36],"snowyowl":[60,0.87],"arctichare":[60,0.87],"muskox":[210,1.22],"wolverine":[85,0.96],"tanuki":[60,0.87],"macaque":[55,0.85],"boar":[140,1.1],"badger":[56,0.86],"musasabi":[40,0.78],"marten":[48,0.82],"leopardcat":[55,0.85],"stork":[112,1.03],"dormouse":[8,0.6],"pheasant":[75,0.93],"fennec":[37,0.76],"dromedary":[300,1.35],"bactrian":[300,1.35],"jerboa":[12,0.6],"sandcat":[48,0.82],"oryx":[160,1.14],"tortoise":[78,0.94],"roadrunner":[58,0.86],"armadillolizard":[20,0.65],"pronghorn":[138,1.09],"snowleopard":[115,1.04],"redpanda":[57,0.86],"panda":[155,1.13],"ptarmigan":[37,0.76],"serow":[115,1.04],"stoat":[20,0.65],"takin":[200,1.21],"vicuna":[150,1.12],"condor":[115,1.04],"pika":[14,0.6],"tapir":[215,1.23],"tiger":[210,1.22],"orangutan":[97,0.99],"chimpanzee":[85,0.96],"gorilla":[165,1.14],"okapi":[225,1.24],"binturong":[78,0.94],"hornbill":[100,1.0],"proboscis":[71,0.91],"cloudedleopard":[90,0.97],"squirrelmonkey":[32,0.74],"jaguar":[150,1.12],"sloth":[64,0.89],"anteater":[115,1.04],"toucan":[58,0.86],"macaw":[90,0.97],"armadillo":[48,0.82],"dartfrog":[5,0.6],"kinkajou":[50,0.83],"bushdog":[66,0.89],"kangaroo":[145,1.11],"koala":[72,0.92],"wombat":[100,1.0],"platypus":[50,0.83],"devil":[56,0.86],"quokka":[46,0.81],"echidna":[38,0.77],"emu":[170,1.15],"kookaburra":[43,0.8],"sugarglider":[17,0.62],"dolphin":[300,1.35],"orca":[700,1.69],"seaotter":[120,1.05],"sealion":[235,1.26],"seaturtle":[100,1.0],"whaleshark":[1100,1.91],"manta":[500,1.54],"humpback":[1500,2.08],"octopus":[60,0.87],"clownfish":[10,0.6],"adelie":[70,0.91],"chinstrap":[70,0.91],"gentoo":[75,0.93],"rockhopper":[60,0.87],"kingpenguin":[88,0.97],"weddell":[300,1.35],"leopardseal":[295,1.34],"elephantseal":[520,1.56],"skua":[55,0.85],"albatross":[121,1.05],"sheep":[130,1.07],"horse":[230,1.25],"cow":[230,1.25],"pig":[160,1.14],"goat":[130,1.07],"chicken":[48,0.82],"duck":[58,0.86],"donkey":[190,1.19],"alpaca":[130,1.07],"collie":[75,0.93],"prairiedog":[35,0.75],"bison":[320,1.37],"coyote":[90,0.97],"amebadger":[75,0.93],"ferret":[50,0.83],"burrowowl":[23,0.67],"skunk":[50,0.83],"turkey":[115,1.04],"puma":[125,1.06],"eagle":[84,0.95],"hamster":[9,0.6],"tarbagan":[58,0.86],"manul":[58,0.86],"takhi":[220,1.24],"saiga":[125,1.06],"corsac":[52,0.84],"kulan":[210,1.22],"demoiselle":[92,0.98],"bustard":[95,0.99],"goldeneagle":[85,0.96],"galago":[16,0.61],"mandrill":[80,0.94],"bongo":[220,1.24],"pygmyhippo":[162,1.14],"greyparrot":[33,0.74],"leopard":[140,1.1],"bonobo":[78,0.94],"colobus":[62,0.88],"goliathfrog":[30,0.72],"turaco":[43,0.8],"ringtail":[43,0.8],"sifaka":[47,0.82],"ayeaye":[40,0.78],"indri":[68,0.9],"fossa":[75,0.93],"chameleon":[40,0.78],"leafgecko":[9,0.6],"radiated":[38,0.77],"tenrec":[15,0.6],"mouselemur":[12,0.6],"mole":[14,0.6],"molerat":[9,0.6],"starmole":[18,0.63],"horsebat":[8,0.6],"olm":[25,0.69],"blindfish":[8,0.6],"oilbird":[45,0.81],"aardvark":[130,1.07],"pangolin":[70,0.91],"vampire":[8,0.6],"mudskipper":[10,0.6],"fiddler":[4,0.6],"horseshoecrab":[60,0.87],"smallotter":[52,0.84],"fishingcat":[75,0.93],"crabmacaque":[48,0.82],"monitor":[190,1.19],"manatee":[320,1.37],"iriomotecat":[56,0.86],"spoonbill":[76,0.93],"mendako":[20,0.65],"isopod":[30,0.72],"spidercrab":[300,1.35],"anglerfish":[40,0.78],"barreleye":[15,0.6],"vampsquid":[28,0.71],"frillshark":[180,1.17],"oarfish":[550,1.58],"giantsquid":[900,1.81],"spermwhale":[1600,2.1],"gtortoise":[130,1.07],"marineiguana":[110,1.03],"booby":[82,0.95],"galapenguin":[50,0.83],"landiguana":[105,1.01],"finch":[12,0.6],"cormorant":[95,0.99],"frigatebird":[105,1.01],"gsealion":[215,1.23],"sallycrab":[10,0.6],"kiwi":[45,0.81],"kakapo":[62,0.88],"kea":[48,0.82],"takahe":[63,0.88],"tuatara":[55,0.85],"littlepenguin":[35,0.75],"tui":[30,0.72],"weta":[9,0.6],"shortbat":[7,0.6],"oystercatcher":[43,0.8]};
 // ===== ドット絵：ライオンと同じく、文字のマスに部品を重ねて描く =====
 const Sprites = (() => {
   const F = 32;
@@ -5528,6 +5554,60 @@ const Sprites = (() => {
     if (white) return cache['w' + key] || (cache['w' + key] = canvas(frame(id, act, dir, f), { ...spec(id).pal, ...white }));
     return cache[key] || (cache[key] = canvas(frame(id, act, dir, f), spec(id).pal));
   }
+  // ===== 128×128・8コマの高解像度スプライト =====
+  // image/sprite/動物id/ の adult.png、child.png、baby.png（姿が違う動物は female.png、冬に白くなる動物は winter.png と winter_child.png も）。
+  // 行は HD_ROWS（動き＋向き 0下 1左 3上）。右向きは左の反転。使うときに読み込み、しばらく使わない絵は手放す。読めるまでと、ファイルがないときは、内蔵のドット絵
+  const HD_DIR = 'image/sprite/', HD_ROWS = ['walk', 'run', 'sad', 'cry', 'idle'].flatMap(a => [a + 0, a + 1, a + 3]).concat('eat1', 'sleep1', 'joy0', 'held0'), HD_KEEP = 40;
+  const HD = typeof HD_LIST === 'undefined' ? {} : HD_LIST, sheets = new Map(), waits = [], hdPic = {}; let plain = false, icons = null;
+  const hdFile = id => { const [n, v] = id.split(':'), m = HD[n]; if (!m) return ''; return n + '/' + (v === 'b' ? 'baby' : winter && m & 4 ? v === 'c' ? 'winter_child' : 'winter' : v === 'c' ? 'child' : v === 'f' && m & 2 ? 'female' : 'adult'); };
+  const hdTint = id => { const [n, v] = id.split(':'); return v === 'f' && (!(HD[n] & 2) || winter && HD[n] & 4); };   // メスだけの絵がない動物は、少し明るい色にする
+  // アーティファクト版は、エリアごとにまとめた sprite/エリア.json から取り出す。ほかは image/sprite/ の PNG
+  const packs = {}, packed = typeof window !== 'undefined' && typeof window.IMG_DIR !== 'string';
+  const pack = ar => packs[ar] || (packs[ar] = fetch('sprite/' + ar + '.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => Object.fromEntries(Object.entries(d).map(([k, v]) => { const b = atob(v), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return [k, URL.createObjectURL(new Blob([u], { type: 'image/webp' }))]; }))).catch(e => { delete packs[ar]; throw e; }));
+  const fetchPic = file => packed ? pack(DATA.animals[file.split('/')[0]].area).then(d => { if (!d[file]) throw Error(file); return d[file]; }) : Promise.resolve(HD_DIR + file + '.png');
+  function load(file, n = 0) {
+    const q = { img: null, at: performance.now(), done: null }; sheets.set(file, q);
+    q.done = new Promise(y => { const i = new Image(); i.decoding = 'async'; i.onload = () => { const ok = () => { q.img = i; q.at = performance.now(); ready(file); y(true); }; i.decode ? i.decode().then(ok, ok) : ok(); }; i.onerror = () => { q.img = false; if (n < 2) setTimeout(() => { if (sheets.get(file) === q) { const r = load(file, n + 1); r.at = q.at; } }, 4000 * (n + 1)); y(false); }; fetchPic(file).then(u => { i.src = u; }, () => i.onerror()); });
+    sweep();
+    return q;
+  }
+  // 8秒以上使っていない絵を、40枚まで減らす（スマホのメモリーを使いすぎないように）
+  function sweep() { if (sheets.size <= HD_KEEP) return; const now = performance.now(); [...sheets].filter(([, s]) => s.img && now - s.at > 8000).sort((a, b) => a[1].at - b[1].at).slice(0, sheets.size - HD_KEEP).forEach(([k]) => sheets.delete(k)); }
+  if (typeof window !== 'undefined') setInterval(sweep, 5000);
+  const ready = file => { Object.keys(hdPic).forEach(k => { if (hdPic[k].file === file) delete hdPic[k]; }); waits.forEach(f => f(file)); };
+  const onReady = f => { waits.push(f); };
+  function hdSheet(id) { if (plain) return null; const f = hdFile(id); if (!f) return null; const q = sheets.get(f) || load(f); q.at = performance.now(); return q.img || null; }
+  // 先に読んでおく。全部そろうか、読めないと分かったら終わる
+  const need = ids => Promise.all([...new Set(ids.map(hdFile).filter(Boolean))].map(f => { const q = sheets.get(f) || load(f); q.at = performance.now(); return q.done; }));
+  const hd = id => !!hdSheet(id), tmp = document.createElement('canvas'), tg = tmp.getContext('2d'); tmp.width = tmp.height = 128;
+  // 32×32 のわく（x, y が左上）に合わせて描く。f は 0〜4 の小数でよい（8コマに直す）。cut は、下からかくすドット数
+  function draw(g, id, act, dir, f, x, y, cut = 0) {
+    let s = hdSheet(id);
+    if (!s) { const c = get(id, act, dir, Math.floor(f) % 4); if (cut) g.drawImage(c, 0, 0, F, F - cut, x, y, F, F - cut); else g.drawImage(c, x, y); return; }
+    const d = act === 'joy' || act === 'held' ? 0 : ONE[act] ? 1 : dir === 2 ? 1 : dir, n = Math.floor(f * 2 + 1e-4) % 8, h = 128 - cut * 4, sm = g.imageSmoothingEnabled, m = dir === 2 && d === 1, k = g.getTransform().a; let sx = n * 128, sy = HD_ROWS.indexOf(act + d) * 128;
+    if (hdTint(id)) { tg.globalCompositeOperation = 'copy'; tg.drawImage(s, sx, sy, 128, 128, 0, 0, 128, 128); tg.globalCompositeOperation = 'source-atop'; tg.fillStyle = '#ffd9a03d'; tg.fillRect(0, 0, 128, 128); s = tmp; sx = sy = 0; }
+    g.imageSmoothingEnabled = k !== 4; g.imageSmoothingQuality = 'high';
+    if (m) { g.save(); g.translate(x + F, y + 1); g.scale(-1, 1); g.drawImage(s, sx, sy, 128, h, 0, 0, F, h / 4); g.restore(); } else g.drawImage(s, sx, sy, 128, h, x, y + 1, F, h / 4);
+    g.imageSmoothingEnabled = sm;
+  }
+  // 動物ごとの大きさ（size.json。1m の動物を 1 倍として、0.6〜2.1 倍）。足もと（x, y）を基準に描く
+  const size = id => { const q = typeof HD_SIZE === 'undefined' ? 0 : HD_SIZE[id.split(':')[0]]; return q ? q[1] : 1; };
+  function putAt(g, id, act, dir, f, x, y, s = size(id), cut = 0) { g.save(); g.translate(x, y); g.scale(s, s); draw(g, id, act, dir, f, -F / 2, -30 + Math.max(0, cut - 2), cut); g.restore(); }
+  // 画面の部品（図鑑など）に置く絵。まだ読めていないときは、ドット絵に「あとで描き直す」印（wait）をつけて返す
+  const later = (c, wait) => { const q = document.createElement('canvas'); q.width = c.width; q.height = c.height; q.getContext('2d').drawImage(c, 0, 0); q.wait = wait; return q; };
+  function pic(id, act, dir, f) {
+    if (!hd(id)) { const c = get(id, act === 'idle' ? 'walk' : act, dir, Math.floor(f) % 4), file = plain ? '' : hdFile(id), q = sheets.get(file); return q && q.img === null ? later(c, { file, a: [id, act, dir, f] }) : c; }
+    const key = [id, act, dir, Math.floor(f * 2 + 1e-4) % 8, winter].join(); if (hdPic[key]) return hdPic[key];
+    const ks = Object.keys(hdPic); if (ks.length > 60) delete hdPic[ks[0]]; const c = hdPic[key] = document.createElement('canvas'); c.width = c.height = 128; c.hd = true; c.file = hdFile(id); const g = c.getContext('2d'); g.setTransform(4, 0, 0, 4, 0, 0); draw(g, id, act, dir, f, 0, -1); return c;
+  }
+  // 図鑑の一覧の小さな絵。全部の動物を1枚にまとめた icons.png から切り出す
+  function thumb(id) {
+    const at = Object.keys(HD).indexOf(id); if (at < 0 || typeof HD_ICON === 'undefined' || !HD_ICON) return HD[id] ? pic(id, 'walk', 1, 0) : get(id, 'walk', 0, 0);
+    if (!icons) { icons = { img: null }; icons.done = new Promise(y => { const i = new Image(); i.onload = () => { icons.img = i; ready('icons'); y(); }; i.onerror = () => { icons.img = false; y(); }; i.src = packed ? 'sprite/icons.png' : HD_DIR + 'icons.png'; }); }
+    if (!icons.img) { const c = get(id, 'walk', 0, 0); return icons.img === null ? later(c, { file: 'icons', t: id }) : c; }
+    const c = document.createElement('canvas'); c.width = c.height = 128; c.hd = true; c.getContext('2d').drawImage(icons.img, at % 20 * 128, Math.floor(at / 20) * 128, 128, 128, 0, 0, 128, 128); return c;
+  }
+  const iconsReady = () => { if (Object.keys(HD).length) thumb(Object.keys(HD)[0]); return icons ? icons.done : Promise.resolve(); };
   // とても大きい動物（ジンベエザメ、ザトウクジラ）を、海で2倍に描くための絵。ななめの線がなめらかになるように広げる
   function big(id, act, dir, f) {
     if (ONE[act]) dir = dir === 2 ? 2 : 1; const key = 'B' + id + act + dir + f; if (cache[key]) return cache[key];
@@ -5535,7 +5615,7 @@ const Sprites = (() => {
     for (let y = 0; y < F; y++) for (let x = 0; x < F; x++) { const p = at(a, x, y), u = at(a, x, y - 1), l = at(a, x - 1, y), r = at(a, x + 1, y), d = at(a, x, y + 1); const w = (i, j, c) => { g[(y * 2 + j) * g.w + x * 2 + i] = c; }; w(0, 0, l === u && l !== d && u !== r ? u : p); w(1, 0, u === r && u !== l && r !== d ? r : p); w(0, 1, d === l && d !== r && l !== u ? l : p); w(1, 1, r === d && r !== u && d !== l ? d : p); }
     return cache[key] = canvas(g, spec(id).pal);
   }
-  let winter = false; const coat = se => { winter = se === 3; };
+  let winter = false; function coat(se) { winter = se === 3; }
   function silhouette(id) {
     const key = id + '?'; if (cache[key]) return cache[key];
     const g = frame(id, 'walk', 0, 0), p = {}; Object.keys(S[id].pal).forEach(k => p[k] = '#5d6650');
@@ -5818,8 +5898,8 @@ const Sprites = (() => {
     bell: g => { part(g, t => { oval(t, 9, 10, 6, 5.6, 'a'); rect(t, 7, 1, 5, 4, 'd'); }); rect(g, 8, 2, 3, 2, 'l'); rect(g, 3, 10, 13, 1, 'd'); rect(g, 9, 12, 1, 4, 'k'); oval(g, 9, 12, 1.2, 1.2, 'k'); oval(g, 6, 7, 1.4, 1.4, 'l'); },
     fossil: g => { part(g, t => oval(t, 9, 9, 7.4, 7, 'N')); let px = 9, py = 9; for (let i = 0; i < 60; i++) { const q = i * .24, k = i * .1, x = Math.round(9 + Math.cos(q) * k), y = Math.round(9 + Math.sin(q) * k); put(g, x, y, i % 5 ? 'a' : 'd'); px = x; py = y; } put(g, 5, 4, 'w'); }
   };
-  const gift = (k, tone, c) => cache['g' + k + tone] || (cache['g' + k + tone] = (() => { const g = grid(19, 19); GIFTS[k](g); return canvas(g, { ...GP, a: c[0], l: c[1], d: c[2] }); })());
-  const giftShade = (k, c) => cache['G' + k] || (cache['G' + k] = (() => { const g = grid(19, 19); GIFTS[k](g); return canvas(g.map(q => q && 'x').reduce((t, q, i) => { t[i] = q; return t; }, grid(19, 19)), { x: '#b9a883' }); })());
+  const gift = (k, tone, c) => tag('tg' + k + tone, gift0(k, tone, c), `gift/${k}_${tone}`), gift0 = (k, tone, c) => cache['g' + k + tone] || (cache['g' + k + tone] = (() => { const g = grid(19, 19); GIFTS[k](g); return canvas(g, { ...GP, a: c[0], l: c[1], d: c[2] }); })());
+  const giftShade = k => { const t = [0, 1, 2, 3, 4, 5, 6].find(q => IT[`gift/${k}_${q}`]), q = giftShade0(k); if (t === undefined) return q; const r = tag('tG' + k, q, `gift/${k}_${t}`); r.tint = '#b9a883'; return r; }, giftShade0 = (k, c) => cache['G' + k] || (cache['G' + k] = (() => { const g = grid(19, 19); GIFTS[k](g); return canvas(g.map(q => q && 'x').reduce((t, q, i) => { t[i] = q; return t; }, grid(19, 19)), { x: '#b9a883' }); })());
   const ICON = {
     camera: () => { const g = grid(17, 13); part(g, t => { rect(t, 1, 3, 15, 9, 'd'); rect(t, 5, 1, 6, 2, 'd'); }); rect(g, 1, 6, 15, 3, 'k'); oval(g, 8, 7, 3.4, 3.4, 'w'); oval(g, 8, 7, 2.4, 2.4, 'b'); put(g, 7, 6, 'w'); rect(g, 13, 4, 2, 1, 'y'); return g; },
     gift: () => { const g = grid(13, 13); part(g, t => { rect(t, 1, 4, 11, 3, 'r'); rect(t, 2, 7, 9, 5, 'q'); }); rect(g, 6, 4, 1, 8, 'y'); part(g, t => { oval(t, 4, 2.4, 2, 1.2, 'y'); oval(t, 8, 2.4, 2, 1.2, 'y'); }); rect(g, 5, 4, 3, 1, 'y'); return g; },
@@ -5876,14 +5956,42 @@ const Sprites = (() => {
     paddy: [null, null, { g: '#d9ae55', G: '#f0cf72' }, { g: '#a08a5c', G: '#c9b98a', A: '#a9c8d6', a: '#cfe2ea' }],
     willow: [{ G: '#a5cf72' }, null, { g: '#c9a640', G: '#e3c65f', d: '#937529' }, { g: '#cddbe0', G: '#f7fbfc', d: '#93aab3' }]
   };
-  const item = (k, se = 1) => { const c = LEAF[k] && LEAF[k][se], n = 'i' + k + (c ? se : ''); return cache[n] || (cache[n] = canvas(ITEM[k](), c ? { ...IP, ...c } : IP)); };
+  const item0 = (k, se = 1) => { const c = LEAF[k] && LEAF[k][se], n = 'i' + k + (c ? se : ''); return cache[n] || (cache[n] = canvas(ITEM[k](), c ? { ...IP, ...c } : IP)); };
+  // ===== 物・エサ・おくりもの・手の 128 ドットの絵（Ver. 3.9.0） =====
+  // image/item/、image/food/、image/gift/、image/hand/ の PNG。正方形のコマを横にならべる（動く物は8コマ）。季節で変わる物は「名前_spring」など、環境で変わる物は「名前_sea」など。
+  // わくは、物の幅と高さの大きいほうの 1.12 倍。下から 4% の所が地面。読めるまでと、ファイルがないときは、内蔵のドット絵
+  const IT = typeof HD_ITEM === 'undefined' ? {} : HD_ITEM, SEA4 = ['spring', 'summer', 'autumn', 'winter'], its = new Map(), IT_KEEP = 90;
+  function itLoad(f, n = 0) {
+    const q = { img: null, at: performance.now(), done: null }; its.set(f, q);
+    const url = packed ? pack(IT[f][2]).then(d => { if (!d[f]) throw Error(f); return d[f]; }) : Promise.resolve('image/' + f + '.png');
+    q.done = new Promise(y => { const i = new Image(); i.decoding = 'async'; i.onload = () => { q.img = i; ready(f); y(true); }; i.onerror = () => { q.img = false; if (n < 2) setTimeout(() => { if (its.get(f) === q) itLoad(f, n + 1).at = q.at; }, 4000 * (n + 1)); y(false); }; url.then(u => { i.src = u; }, () => i.onerror()); });
+    if (its.size > IT_KEEP) { const now = q.at; [...its].filter(([, s]) => s.img && now - s.at > 8000).sort((a, b) => a[1].at - b[1].at).slice(0, its.size - IT_KEEP).forEach(([k]) => its.delete(k)); }
+    return q;
+  }
+  const itSheet = s => { if (plain || !s.it) return null; const q = its.get(s.it) || itLoad(s.it); q.at = performance.now(); return q.img || null; };
+  const needItems = l => Promise.all([...new Set(l.map(s => s.it).filter(Boolean))].map(f => (its.get(f) || itLoad(f)).done));
+  const tag = (key, c, f) => { if (!IT[f]) return c; if (cache[key]) return cache[key]; const q = document.createElement('canvas'); q.width = c.width; q.height = c.height; q.getContext('2d').drawImage(c, 0, 0); q.it = f; return cache[key] = q; };
+  // look：環境ちがいの名前（data.js の looks）
+  const item = (k, se = 1, look = '') => { const c = item0(k, se), d = DATA.foods[k] && k !== 'mushroom' ? 'food/' : 'item/', f = [d + k + '_' + look, d + k + '_' + SEA4[se], d + k].find(q => IT[q]); return f ? tag('t' + f, c, f) : c; };
+  // (x, y, w, h)：ドット絵を描くときと同じ四角。t：コマの番号（小数でよい）
+  function paint(g, s, x, y, w = s.width, h = s.height, t = 0) {
+    const q = itSheet(s); if (!q) { g.drawImage(s, x, y, w, h); return; }
+    const [a, b] = IT[s.it], n = q.naturalHeight, c = Math.max(1, Math.round(q.naturalWidth / n)), U = Math.max(a, b) * 1.12 * w / s.width, sm = g.imageSmoothingEnabled;
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(q, (Math.floor(t) % c + c) % c * n, 0, n, n, x + w / 2 - U / 2, y + h - U * .96, U, U); g.imageSmoothingEnabled = sm;
+  }
+  // 画面の部品に置く絵。まわりの余白を切り取る
+  function itemPic(s) {
+    if (!itSheet(s)) { const q = its.get(s.it); return q && q.img === null ? later(s, { file: s.it, i: s }) : s; }
+    const [a, b] = IT[s.it], m = 128 / Math.max(a, b), c = document.createElement('canvas'), g = c.getContext('2d'); c.width = Math.round(a * m) + 8; c.height = Math.round(b * m) + 8; c.hd = true; g.setTransform(m, 0, 0, m, 4, 4); paint(g, s, (a - s.width) / 2, b - s.height);
+    if (s.tint) { g.globalCompositeOperation = 'source-in'; g.fillStyle = s.tint; g.fillRect(-9, -9, a + 18, b + 18); } return c;
+  }
   const icon = k => cache['e' + k] || (cache['e' + k] = canvas(ICON[k](), EP));
-  const hand = k => cache['h' + k] || (cache['h' + k] = (() => { const g = grid(13, 11); stamp(g, 0, 0, HAND[k]); return canvas(g, HP); })());
+  const hand = k => tag('th' + k, hand0(k), 'hand/' + k), hand0 = k => cache['h' + k] || (cache['h' + k] = (() => { const g = grid(13, 11); stamp(g, 0, 0, HAND[k]); return canvas(g, HP); })());
   // 走るときに空を飛ぶ動物
   const flies = id => id === 'flamingo' || S[id].type === 'bird' || !!S[id].wings || !!S[id].glide || !!(S[id].bird && !S[id].bird.runs);
   // 足の裏から頭のてっぺんまでの高さと、体の幅（横向き・立ち姿）
   const dims = {}; function dim(id, act = 'walk') { const k = id + act; if (dims[k]) return dims[k]; const g = frame(id, act, 1, 0); let top = 32, a = 32, b = 0; g.forEach((c, i) => { if (c) { top = Math.min(top, i / 32 | 0); a = Math.min(a, i % 32); b = Math.max(b, i % 32); } }); return dims[k] = { h: 30 - top, w: b - a + 1 }; }
-  return { F, big, coat, flies, dim, get, silhouette, item, hand, icon, badge, gift, giftShade, GIFTS: Object.keys(GIFTS), ICONS: Object.keys(ICON), POSES: Object.keys(POSE), ITEMS: Object.keys(ITEM) };
+  return { packed, hd, draw, at: putAt, size, pic, thumb, need, onReady, iconsReady, count: () => [...sheets.values()].filter(q => q.img).length, EAT: typeof HD_EAT === 'undefined' ? {} : HD_EAT, plain: v => { plain = v; }, hdFile, F, big, coat, flies, dim, get, silhouette, item, paint, itemPic, needItems, hand, icon, badge, gift, giftShade, GIFTS: Object.keys(GIFTS), ICONS: Object.keys(ICON), POSES: Object.keys(POSE), ITEMS: Object.keys(ITEM) };
 })();
 </script>
 <script>
@@ -6403,6 +6511,9 @@ const Music = (() => {
 
   // ===== 画面の大きさ =====
   const cv = $('scene'), cx = cv.getContext('2d'), mini = $('mini'), mx = mini.getContext('2d');
+  // 画面のキャンバスは、1ドットを Q×Q の画素で持つ。ドット絵の見た目は同じで、128×128 の絵だけが細かく出る。D は1ドットの端末の画素数
+  let slowQ = false; const fine = D => { if (slowQ) return 1; for (let q = Math.min(D, 5); q > 2; q--) if (D % q === 0) return q; return D <= 7 ? Math.max(1, D) : 4; };
+  function fitCv(c, g, a, b, z) { const q = fine(Math.max(1, Math.round(z * (window.devicePixelRatio || 1)))); c.width = a * q; c.height = b * q; c.lw = a; c.lh = b; c.q = q; g.setTransform(q, 0, 0, q, 0, 0); g.imageSmoothingEnabled = false; c.style.width = a * z + 'px'; c.style.height = b * z + 'px'; }
   const cam = { x: 120, y: 120 };
   let Z = 2, w = 200, h = 200;
   const clampCam = () => { cam.x = clamp(cam.x, 0, Math.max(0, W - w)); cam.y = clamp(cam.y, 0, Math.max(0, H - h)); };
@@ -6414,7 +6525,7 @@ const Music = (() => {
     // 端末の画素の整数倍にそろえて、ドットをぼかさない
     Z = Math.max(Math.round(clamp(Math.min(vw, vh) / 165, 2, 3.4) * dpr), Math.ceil(vw / W * dpr), Math.ceil(vh / H * dpr)) / dpr;
     w = Math.min(W, Math.ceil(vw / Z)); h = Math.min(H, Math.ceil(vh / Z));
-    cv.width = w; cv.height = h; cv.style.width = w * Z + 'px'; cv.style.height = h * Z + 'px';
+    fitCv(cv, cx, w, h, Z);
     cam.x = mid[0] - w / 2; cam.y = mid[1] - h / 2; clampCam();
     if (!$('title').hidden) titleSize();
     if (!$('menu').hidden) menuSize();
@@ -6452,14 +6563,20 @@ const Music = (() => {
   // ファイルがなければ、内蔵の絵のまま。png → webp → jpg の順にさがす
   const IMG = typeof window.IMG_DIR === 'string' ? window.IMG_DIR : '', imgs = {}, maps = {}; let imgV = 0;
   function pic(path) {   // 読み込めたら画像、まだなら undefined、なければ null
-    if (!IMG) return null; if (!(path in imgs)) { imgs[path] = undefined; findPic(path).then(i => { imgs[path] = i; imgV++; (picWait[path] || []).forEach(f => f(i)); delete picWait[path]; }); } return imgs[path];
+    if (!IMG && !(Sprites.packed && path.startsWith('face_'))) return null; if (!(path in imgs)) { imgs[path] = undefined; findPic(path).then(i => { imgs[path] = i; imgV++; (picWait[path] || []).forEach(f => f(i)); delete picWait[path]; }); } return imgs[path];
   }
   const picWait = {}, picOf = path => { const i = pic(path); return i !== undefined ? Promise.resolve(i) : new Promise(y => { (picWait[path] = picWait[path] || []).push(y); }); };
   // 画像がない場所が多いときは、ない場所を1日だけ覚えておき、次から探す手間をはぶく。設定の「画像を探し直す」で忘れる
   const NOPIC = 'mori-zukan-nopic', noPic = (() => { try { const q = JSON.parse(localStorage.getItem(NOPIC)); return q && q.v === D.version && Date.now() - q.t < 864e5 && q.t <= Date.now() && Array.isArray(q.l) ? q : null; } catch { return null; } })(), noSet = new Set(noPic ? noPic.l : []), gone = new Set(noSet), picHit = {};
   const loadPic = url => new Promise(y => { const i = new Image(); i.decoding = 'sync'; i.onload = () => y(i.naturalWidth ? i : null); i.onerror = () => y(null); i.src = url; });
   const headPic = url => fetch(url, { method: 'HEAD', cache: 'no-cache' }).then(r => r.ok ? 'ok' : r.status === 404 ? 'none' : 'bad', () => 'bad');
+  // アーティファクト版の気持ちごとの絵は、エリアごとにまとめた face/エリア.json から取り出す
+  const facePacks = {}; function facePack(path) {
+    const [d, id, f] = path.split('/'), ar = D.animals[id].area; if (!facePacks[ar]) facePacks[ar] = fetch(`face/${ar}.json`).then(r => r.ok ? r.json() : {}, () => ({}));
+    return facePacks[ar].then(q => { const b = q[`${d.slice(5)}/${id}/${f}`]; return b ? loadPic('data:image/webp;base64,' + b) : null; }, () => null);
+  }
   async function findPic(path) {
+    if (!IMG) return facePack(path);
     if (noSet.has(path)) return null; const dir = path.split('/')[0], n = picHit[dir] = picHit[dir] || [0, 0]; let none = 0;
     for (const ext of ['png', 'webp', 'jpg']) {
       const url = `${IMG}${path}.${ext}`; let st = '';
@@ -6484,8 +6601,8 @@ const Music = (() => {
   $('dFace').decoding = 'sync'; const facePath = f => `face_${faceTab}/${cur}/${f}`;
   function faceEl(f) {
     const i = pic(facePath(f)); if (i) { const q = document.createElement('img'); q.decoding = 'sync'; q.src = i.src; q.alt = ''; return q; }
-    const kid = faceTab === 'child', sp = Sprites.get(kid ? cur + (S.animals[cur].baby.form ? ':c' : ':b') : bookV === 'f' || bookV === 'b' && S.animals[cur].baby.sex === 'f' ? cur + ':f' : cur, f === 'happy' ? 'joy' : 'walk', 0, 0), ic = emo(cur, f), c = document.createElement('canvas'), n = Math.max(sp.width, sp.height) + 8, g = (c.width = c.height = n, c.getContext('2d'));
-    g.drawImage(sp, (n - sp.width) / 2 | 0, n - sp.height); g.drawImage(ic, n - ic.width - 1, 1); return c;
+    const kid = faceTab === 'child', sk = kid ? cur + (S.animals[cur].baby.form ? ':c' : ':b') : bookV === 'f' || bookV === 'b' && S.animals[cur].baby.sex === 'f' ? cur + ':f' : cur, fine1 = Sprites.hd(sk), sp = Sprites.pic(sk, f === 'happy' ? 'joy' : fine1 ? f === 'lonely' ? 'sad' : f === 'hungry' ? 'cry' : 'idle' : 'walk', fine1 ? 1 : 0, fine1 && f === 'hungry' ? 1.5 : 0), ic = emo(cur, f), c = document.createElement('canvas'), z = sp.hd ? 4 : 1, n = Math.max(sp.width, sp.height) / z + 8, g = (c.width = c.height = n * z, c.getContext('2d'));
+    if (sp.hd) c.className = 'hd'; g.imageSmoothingEnabled = false; g.drawImage(sp, (n * z - sp.width) / 2 | 0, n * z - sp.height); DI(g, ic, (n - ic.width - 1) * z, z, ic.width * z, ic.height * z); return c;
   }
   function fillFaces() {
     const box = $('faces'); if (!box) return; faceV = imgV; const a = S.animals[cur], kidOk = a.baby.found; if (faceTab === 'child' && !kidOk) faceTab = 'adult';
@@ -6715,7 +6832,9 @@ const Music = (() => {
     dolphin: 27, orca: 23, seaotter: 12, sealion: 17, seaturtle: 11, whaleshark: 11, manta: 15, humpback: 10, octopus: 9, clownfish: 16, adelie: 13, chinstrap: 13, gentoo: 15, rockhopper: 14, kingpenguin: 11, weddell: 10, leopardseal: 13, elephantseal: 8, skua: 15, albatross: 12, ...SCENE_ITEMS.speed,
     sheep: 13, horse: 22, cow: 11, pig: 13, goat: 17, chicken: 15, duck: 11, donkey: 14, alpaca: 15, collie: 23, prairiedog: 17, bison: 13, coyote: 21, amebadger: 14, ferret: 21, burrowowl: 14, skunk: 11, turkey: 15, puma: 20, eagle: 12 };
   function actor(key, x, y) { return { key, id: L.sp(key), v: L.kind(key), x, y, dir: 1, act: 'walk', st: 'idle', f: 0, ft: 0, t: rand(.5, 2), tx: x, ty: y, after: null, lift: 0, hop: 0, bub: '', bt: 0 }; }
+  const areaPics = ar => [...new Set(ar === 'plaza' ? S.plaza : L.idsIn(ar).flatMap(i => [i, ...L.family(i).filter(k => (L.rec(S, k) || {}).found)]))].map(skin);
   function setup() {
+    season(); Sprites.need(areaPics(S.area)); Sprites.needItems(itemPics());
     if (nest) L.birth(S, nest.id);   // 誕生の途中でエリアを移っても、赤ちゃんは生まれている
     foods.forEach(f => L.bagAdd(S, f.kind, 1)); actors = {}; foods = []; fx = []; queue = []; nest = null; askId = null; growId = null; scene = null; sceneT = 9; seasonNow = season(); swapT = 0; crowdT = 0;
     L.roster(S, L.present(S).filter(k => !off(k)), capNow(), lastOut).forEach((key, i) => { const p = L.kind(key) === 'b' && (actors[L.sp(key) + ':f'] || actors[L.sp(key)]); actors[key] = p && formOf(key) < 2 ? actor(key, clamp(p.x + 22, 12, W - 12), clamp(p.y + .03, 0, 1)) : actor(key, ...open1(i)); if (!swims(actors[key])) Object.assign(actors[key], (q => ({ x: q.x, y: q.y, tx: q.x, ty: q.y }))(dryNear(actors[key].x, actors[key].y))); });
@@ -6753,7 +6872,7 @@ const Music = (() => {
   // 動きの重さを見はる。「おまかせ」で重い状態が続いたら、出る数と雨や雪のつぶをへらす
   function watchFps(sec) {
     fpsN++; fpsT += sec; if (fpsT < 4) return; fps = fpsN / fpsT; fpsN = fpsT = 0;
-    if (fps < 40) { fineT = 0; if (++slowN >= 2) { slowN = 0; lite = true; if (S.cap === 'auto') autoCap = Math.max(R.autoMin, capAuto() - 3); } } else { slowN = 0; if (fps > 54 && (fineT += 4) > 180) { fineT = 0; if (capAuto() < autoTop()) autoCap = capAuto() + 2; else lite = false; } }
+    if (fps < 40) { fineT = 0; if (++slowN >= 2) { slowN = 0; lite = true; if (!slowQ) { slowQ = true; size(); return; } if (S.cap === 'auto') autoCap = Math.max(R.autoMin, capAuto() - 3); } } else { slowN = 0; if (fps > 54 && (fineT += 4) > 180) { fineT = 0; if (capAuto() < autoTop()) autoCap = capAuto() + 2; else lite = false; } }
   }
   const capAuto = () => autoCap || (autoCap = autoTop());
   // なるべく混んでいない場所を選んで歩く
@@ -6827,6 +6946,12 @@ const Music = (() => {
   }
   // なつき度が動いたときの反応
   // 絵を、画面の上を飛ばす（大きなハート、収穫したエサ）
+  // 物の絵は、どれもここを通して描く（高解像度の絵があればそれを、なければドット絵を）。t はコマの番号
+  const DI = (g, s, x, y, w, h, t) => s.it ? Sprites.paint(g, s, x, y, w, h, t === undefined ? itT() : t) : g.drawImage(s, x, y, w || s.width, h || s.height);
+  const itT = (k = 5.5) => calm ? 0 : performance.now() / 1000 * k;
+  // 環境に合わせた見た目。深海に落ち葉やカゴが出ないように、同じ働きの別の姿にする（data.js の envs と looks）
+  const lookOf = (kind, crop, ar = S.area) => { const l = D.looks[kind], e = D.envs[ar]; return !l ? '' : e && e in l ? e : l.pond && D.swims.includes(crop) ? 'pond' : ''; };
+  const kindName = (kind, crop, ar) => { const k = lookOf(kind, crop, ar); const n = k && D.looks[kind][k]; return n ? n[EN ? 1 : 0] : D.items[kind].name; };
   function fly(img, x, y, el, size, ms, done) {
     if (calm || !el.getClientRects().length) return done && done();
     const c = copyOf(img), q = el.getBoundingClientRect(), dx = q.left + q.width / 2 - x, dy = q.top + q.height / 2 - y; c.className = 'fly'; c.style.cssText = `width:${size}px;height:${size * img.height / img.width}px;left:${x - size / 2}px;top:${y - size / 2}px`; document.body.append(c);
@@ -6834,7 +6959,7 @@ const Music = (() => {
     c.animate([{ transform: 'scale(.2)', opacity: 0 }, { transform: 'translate(0,-26px) scale(1.2)', opacity: 1, offset: .28 }, { transform: 'translate(0,-32px) scale(1)', opacity: 1, offset: .46 }, { transform: `translate(${dx}px,${dy}px) scale(.4)`, opacity: 1 }], { duration: ms, easing: 'ease-in-out' }).onfinish = end;
   }
   const onScreen = (x, y) => { const q = $('stage').getBoundingClientRect(); return [q.left + clamp((x - cam.x) * Z, 0, q.width), q.top + clamp((y - cam.y) * Z, 0, q.height)]; };
-  function bigHeart(a) { SND.big(); const [x, y] = onScreen(a.x, sy(a.y) - 24), h1 = $('hinge'); fly(Sprites.icon('heart'), x, y, h1, 84, 1150, () => { SND.land(); h1.classList.remove('beat'); void h1.offsetWidth; h1.classList.add('beat'); }); }
+  function bigHeart(a) { SND.big(); const [x, y] = onScreen(a.x, sy(a.y) - 24 * grow(a)), h1 = $('hinge'); fly(Sprites.icon('heart'), x, y, h1, 84, 1150, () => { SND.land(); h1.classList.remove('beat'); void h1.offsetWidth; h1.classList.add('beat'); }); }
   function bonded(a, r, petted) {
     if (!r) return;
     // 好物を食べたときと、なでて10ポイント上がるごとに、大きなハートがゲージへ飛ぶ
@@ -6863,7 +6988,7 @@ const Music = (() => {
     if (r.add || r.up) save();
     hud();
   }
-  const heart = (a, d = 0) => fx.push({ k: 'heart', x: a.x + rand(-11, 11), y: sy(a.y) - 22, t: -d, life: 1.1 });
+  const heart = (a, d = 0) => fx.push({ k: 'heart', x: a.x + rand(-11, 11) * grow(a), y: sy(a.y) - 22 * grow(a), t: -d, life: 1.1 });
   const puff = (x, y) => { for (let i = 0; i < 6; i++) fx.push({ k: 'puff', x: x + rand(-8, 8), y: y + rand(-3, 2), t: 0, life: .5 }); };
 
   function arrive(key) {
@@ -6878,7 +7003,7 @@ const Music = (() => {
   function askPair(id) {
     askId = null; if (!L.canBaby(S, id)) return; callKeys([id, id + ':f']);
     const both = actors[id] && actors[id + ':f'], n = D.animals[id].name;
-    put($('pm'), Sprites.get(id, 'joy', 1, 0)); put($('pf'), Sprites.get(id + ':f', 'joy', 1, 0));
+    put($('pm'), Sprites.pic(id, 'joy', 1, 0)); put($('pf'), Sprites.pic(id + ':f', 'joy', 1, 0));
     $('pairMsg').textContent = _(`${n}のオスもメスも、なつき度が最大になりました。赤ちゃんを迎えますか？`, `Both the male and female ${n} have reached the highest friendship. Would you like to welcome a baby?`);
     $('pairNote').textContent = both ? _('迎えられるのは、1種類につき1度だけです。', 'You can do this only once for each kind.') : _('オスとメスが同じ場所にいるときに迎えられます。「ひろば」から戻すか、2匹とも招いてください。', 'Both must be in the same place. Bring them back from the Plaza, or invite both of them there.');
     $('bBirth').disabled = !both; $('bBirth').onclick = () => { closeAll(); startNest(id); }; open('pair');
@@ -6908,7 +7033,7 @@ const Music = (() => {
   let growId = null, growIn = 0, seasonNow = 0;
   function askGrow(id) {
     growId = null; const key = id + ':b', n = D.animals[id].name; callKeys([key]);
-    put($('gm'), Sprites.get(skin(key), 'joy', 1, 0)); put($('gf'), Sprites.get(S.animals[id].baby.sex === 'f' ? id + ':f' : id, 'joy', 1, 0));
+    put($('gm'), Sprites.pic(skin(key), 'joy', 1, 0)); put($('gf'), Sprites.pic(S.animals[id].baby.sex === 'f' ? id + ':f' : id, 'joy', 1, 0));
     $('growMsg').textContent = _(`${n}の子どもが、大きく育ちました（${S.animals[id].baby.sex === 'f' ? 'メス' : 'オス'}）。大人の姿になりますか？`, `The young ${n} has grown up (${S.animals[id].baby.sex === 'f' ? 'female' : 'male'}). Change to its adult form?`);
     $('bGrow').onclick = () => { closeAll(); L.setForm(S, id, 2); const a = actors[key]; if (a) { puff(a.x, sy(a.y)); for (let i = 0; i < 10; i++) heart(a, i * .06); sel = key; look = { a, t: 3 }; cry(key); } SND.come(); toast(n + _('の子が、大人になった！', ' (child) is now an adult!'), 4); save(); hud(); }; open('grow');
   }
@@ -6959,7 +7084,7 @@ const Music = (() => {
     // まだ見つけていないしぐさは、少し長く続ける
     const fin = () => { if (q.hid && (q.loop = (q.loop || 0) + 1) < 3) { q.t = 0; q.k = 0; } else endScene(); };
     const move = (p, v) => { const nx = p.x + q.d * v * dt; if (nx < 40 || nx > W - 40 || inWater(nx + q.d * 14, sy(p.y))) return false; p.x = nx; p.dir = q.d < 0 ? 1 : 2; p.still = false; return true; };
-    const beat = (p, act, n) => { p.act = act; p.still = false; p.f = Math.floor(q.t * n) % 4; };
+    const beat = (p, act, n) => { p.act = act; p.still = false; p.f = Math.floor(q.t * n) % 4; p.fq = calm ? p.f : q.t * n % 4; };
     if (T === 'ride') {
       const go1 = q.t > 1.4 && q.t < 7.5 && move(a, SPEED[a.id] * .8); if (!go1) { a.still = true; a.f = 0; }
       b.x = a.x + (a.dir === 1 ? 3 : -3); b.y = a.y + .002; b.lift = HIGH[a.id] || 13; b.act = q.t < 1.4 || q.t > 7.5 ? 'joy' : 'walk'; b.still = b.act === 'walk'; b.dir = a.dir === 2 ? 2 : 1;
@@ -6993,6 +7118,7 @@ const Music = (() => {
       a.ft += dt; a.bt -= dt;
       const rate = { run: 12, walk: 7, sad: 4, joy: 8, sleep: 1.4, eat: 5, cry: 5, held: 6 }[a.act] || 6;
       if (a.ft > 1 / rate) { a.ft = 0; if (!(a.act === 'walk' && (a.st === 'idle' || a.still))) a.f = (a.f + 1) % 4; else a.f = 0; }
+      a.fq = a.act === 'walk' && (a.st === 'idle' || a.still) ? -1 : a.f + Math.min(.99, a.ft * rate); if (calm && a.fq >= 0) a.fq = a.f;
       a.hop = a.act === 'joy' ? [0, 3, 5, 2][a.f] : 0;
       if (a.st === 'held' || a.st === 'scene') continue;
       if (a.lift > 0) { a.lift = Math.max(0, a.lift - dt * 130); if (!a.lift) { SND.put(); puff(a.x, sy(a.y)); } continue; }
@@ -7024,7 +7150,7 @@ const Music = (() => {
     x = Math.round(x); y = Math.round(y); const s = 17;
     cx.fillStyle = '#2f2416'; cx.fillRect(x - 8, y - s - 1, s, s); cx.fillRect(x - 9, y - s, s + 2, s - 2); cx.fillRect(x - 2, y - 1, 5, 2); cx.fillRect(x - 1, y + 1, 3, 1); cx.fillRect(x, y + 2, 1, 1);
     cx.fillStyle = '#fffaf0'; cx.fillRect(x - 7, y - s, s - 2, s - 2); cx.fillRect(x - 8, y - s + 1, s, s - 4); cx.fillRect(x - 1, y - 2, 3, 2); cx.fillRect(x, y, 1, 1);
-    cx.drawImage(img, x - (img.width >> 1), y - 9 - (img.height >> 1));
+    DI(cx, img, x - (img.width >> 1), y - 9 - (img.height >> 1));
   }
 
   // ===== 描く =====
@@ -7032,7 +7158,10 @@ const Music = (() => {
   L.ids.forEach(i => { WIDE[i] = WIDE[i] || clamp(Math.round(Sprites.dim(i).w * .4), 6, 13); });
   // 吹き出しと、つまんだときの高さ。追加した動物は、絵の高さから求める
   const TALL = { squirrel: 27, fox: 27, otter: 21, arcticfox: 25 }, LOW = {}; L.ids.slice(20).forEach(i => { TALL[i] = Sprites.dim(i).h + 2; LOW[i] = Sprites.dim(i, 'sleep').h + 5; });
-  const wide = a => Math.round(WIDE[a.id] * scale(a) * (isBig(a) ? 1.9 : 1));
+  Object.entries(Sprites.EAT).forEach(([i, q]) => { TALL[i] = Math.round(q[2]) + 2; LOW[i] = Math.round(q[3]) + 5; });   // 新しい絵の高さ
+  // 動物ごとの大きさ。ひろばであわに入る動物は、あわからはみ出さない大きさまで
+  const grow = a => !under(S.area) && D.animals[a.id].aqua ? Math.min(Sprites.size(a.id), 1.15) : Sprites.size(a.id);
+  const wide = a => Math.round(WIDE[a.id] * scale(a) * grow(a));
   // 海の中では、底から少しうかんで泳ぐ。とても大きい2種類は、海の中だけ2倍の姿になる。ひろばでは、陸に上がれない動物はあわに入る
   const BIG = ['whaleshark', 'humpback', ...SCENE_ITEMS.big], isBig = a => BIG.includes(a.id) && under(S.area) && formOf(a.key) === 2;
   const inBub = a => !!D.animals[a.id].aqua && !under(S.area) && (a.lift > 0 || !inWater(a.x, sy(a.y)));
@@ -7045,12 +7174,25 @@ const Music = (() => {
   function shadow(x, y, r, g = cx) { g.fillStyle = '#2c3a1a4d'; g.fillRect(x - r, y - 1, r * 2, 2); g.fillRect(x - r + 2, y - 2, r * 2 - 4, 4); }
   const FLAT = [...SCENE_ITEMS.flat, 'water', 'mud', 'shallows', 'sand', 'icehole', 'floe', 'grassbed', 'mudbed', 'reednest', 'icebed', 'snowbed', 'paddy', 'oasis', 'fernbed', 'leaflitter', 'bigriver', 'creek', 'lilypad', 'openwater', 'kelpbed', 'beach', 'pebblenest', 'stonebeach', 'strawbed', 'pond', 'wallow'], TREE = [...SCENE_ITEMS.tree, 'appletree', 'oldtree', 'acacia', 'bananatree', 'willow', 'firtree', 'kakinoki', 'donguri', 'bamboo', 'cedar', 'baobab', 'palm', 'talltree', 'fruittree', 'euca', 'wattle', 'kelp', 'eyrie', 'deadtree'];
   const SINK = { ...SCENE_ITEMS.sink, flamingo: 7, crocodile: 4, otter: 6, hippo: 10, capybara: 9, penguin: 12, seal: 5, polarbear: 11, reindeer: 10, beaver: 7, shoebill: 5, swan: 4, pelican: 4, kingfisher: 4, walrus: 5, wolf: 9, moose: 10, rhino: 10, ostrich: 8, muskox: 10, hedgehog: 4, dormouse: 3, meerkat: 5, badger: 5, marten: 5, stork: 6, pheasant: 4, fennec: 4, jerboa: 3, sandcat: 5, tortoise: 4, roadrunner: 4, armadillolizard: 2, stoat: 3, pika: 3, ptarmigan: 4, hornbill: 4, condor: 5, tiger: 10, tapir: 11, gorilla: 9, jaguar: 10, anteater: 10, sloth: 7, armadillo: 5, dartfrog: 3, toucan: 4, macaw: 4, kinkajou: 5, squirrelmonkey: 5, koala: 9, wombat: 8, platypus: 3, echidna: 4, quokka: 7, emu: 8, kookaburra: 4, sugarglider: 4, dolphin: 9, orca: 10, whaleshark: 10, manta: 6, humpback: 10, octopus: 8, clownfish: 7, seaotter: 5, sealion: 6, seaturtle: 6, adelie: 12, chinstrap: 12, gentoo: 12, rockhopper: 12, kingpenguin: 12, weddell: 5, leopardseal: 5, elephantseal: 6, skua: 4, albatross: 4, chicken: 4, duck: 4, burrowowl: 4, turkey: 5, eagle: 5, prairiedog: 5, amebadger: 5, ferret: 3, skunk: 5, sheep: 9, pig: 9, cow: 10, bison: 11 };
-  function itemSize(i) { const g = L.growth(S, i), big = TREE.includes(i.kind), kid = g < (big ? .35 : .5), s = Sprites.item(kid ? 'sprout' : i.kind, EVER.includes(S.area) ? 1 : season()), k = g >= 1 || kid ? 1 : big ? .6 : .75; return { s, big, kid, sw: Math.round(s.width * k), sh: Math.round(s.height * k) }; }
+  function itemSize(i) { const g = L.growth(S, i), big = TREE.includes(i.kind), kid = g < (big ? .35 : .5), s = Sprites.item(kid ? 'sprout' : i.kind, EVER.includes(S.area) ? 1 : season(), lookOf(i.kind, i.crop)), k = g >= 1 || kid ? 1 : big ? .6 : .75; return { s, big, kid, sw: Math.round(s.width * k), sh: Math.round(s.height * k) }; }
+  const INSEA = ['coral', 'kelp', 'seagrass', 'giantclam', 'anemone', 'coralshade', 'kelpbed', 'glowcoral', 'tubeworm', 'vent'], QUICK = ['bonfire', 'geyser', 'vent'];
+  // 水の中でとれるエサ。カゴに入れたままにせず、いけすや海藻のまわりを自由に泳がせる
+  function catchAt(i, x, y) {
+    const left = L.cropLeft(S, i), ok = !left, k = ok ? 1 : 1 - left / R.plotSec, f = Sprites.item(i.crop), e = lookOf('trap', i.crop), q = (ok ? .62 : .3 + k * .25), a = f.width * q, b = f.height * q, T = calm ? 0 : S.t; if (k < .2) return;
+    const one = (px, py, flip, al, t) => { cx.save(); cx.globalAlpha = al; cx.translate(px, py); if (flip) cx.scale(-1, 1); DI(cx, f, -a / 2, -b / 2, a, b, t); cx.restore(); };
+    if (!D.swims.includes(i.crop)) { [-6, 6].slice(0, ok ? 2 : 1).forEach(d => one(x + d, y - (e === 'pond' || e === 'ice' ? 5 : 7), d > 0, ok ? 1 : .6, itT() + d)); return; }
+    if (e === 'ice') { const p = (T * .55 + i.x * .01) % 1, h = Math.sin(p * Math.PI) * (ok ? 13 : 7); if (calm || p < .96) one(x - 2, y - 7 - (calm ? 6 : h), false, ok ? 1 : .7, itT(8)); return; }
+    for (let n = 0; n < (ok ? 3 : 1); n++) { const p = T * .9 + n * 2.1 + i.x * .02, flat = e === 'pond'; one(x + Math.cos(p) * (flat ? 8 : 13), y - (flat ? 6 : 10 + n * 2.5) + Math.sin(p) * (flat ? 2 : 3), Math.sin(p) > 0, flat ? .9 : 1, itT(8) + n * 3); }
+  }
   function drawItem(i, x, y) {
     const { s, big, kid, sw, sh } = itemSize(i);
     if (!kid && ![...FLAT, ...SCENE_ITEMS.noshadow, 'clover', 'flower', 'pasture', 'fence', 'tallgrass', 'waterplant', 'reeds', 'lotus', 'moss', 'drygrass', 'alpgrass', 'alpflower', 'fern', 'seagrass', 'starfish'].includes(i.kind) && !inWater(i.x, sy(i.y))) shadow(x, y, Math.max(4, sw * (big ? .3 : .42) | 0));
-    cx.drawImage(s, x - (sw >> 1), y - sh + (FLAT.includes(i.kind) ? sh >> 1 : 1), sw, sh);
-    if (i.crop) { const left = L.cropLeft(S, i), ok = !left, f = Sprites.item(ok ? i.crop : i.kind === 'field' ? 'sprout' : i.crop), k = ok ? 1 : 1 - left / R.plotSec, top = i.kind === 'field' ? 5 : i.kind === 'trap' ? 6 : 11; if (ok || k > .25) { cx.globalAlpha = ok ? 1 : i.kind === 'field' ? 1 : .35; (i.kind === 'field' ? [-10, 0, 10] : ok ? [-5, 5] : [0]).forEach((d, n) => { const q = (ok ? .85 : .5 + k * .4), a = Math.round(f.width * q), b = Math.round(f.height * q); cx.drawImage(f, x + d - (a >> 1), y - top - b + (n % 2), a, b); }); cx.globalAlpha = 1; } }
+    const top0 = y - sh + (FLAT.includes(i.kind) ? sh >> 1 : 1), air = S.area === 'plaza' && INSEA.includes(i.kind) && !inWater(i.x, sy(i.y)) ? Math.max(sw, sh) * .5 + 4 : 0;
+    if (air) { cx.fillStyle = '#9fdcf2'; cx.globalAlpha = .34; cx.beginPath(); cx.ellipse(x, top0 + sh / 2, Math.max(sw * .5 + 5, air * .8), Math.max(sh * .5 + 5, air * .7), 0, 0, 7); cx.fill(); cx.globalAlpha = 1; }
+    DI(cx, s, x - (sw >> 1), top0, sw, sh, itT(under(S.area) || air ? 3.6 : QUICK.includes(i.kind) ? 9 : 5.5) + i.x * .05);
+    if (air) { cx.strokeStyle = '#ffffffd0'; cx.lineWidth = 1; cx.beginPath(); cx.ellipse(x, top0 + sh / 2, Math.max(sw * .5 + 5, air * .8), Math.max(sh * .5 + 5, air * .7), 0, 0, 7); cx.stroke(); cx.fillStyle = '#ffffffd0'; cx.beginPath(); cx.ellipse(x - Math.max(sw * .5 + 5, air * .8) * .5, top0 + sh / 2 - Math.max(sh * .5 + 5, air * .7) * .55, 4, 2, -.6, 0, 7); cx.fill(); }   // ひろばの海の物は、水のあわに入っている
+    if (i.crop && i.kind === 'trap' && lookOf('trap', i.crop)) { catchAt(i, x, y); return; }
+    if (i.crop) { const left = L.cropLeft(S, i), ok = !left, f = Sprites.item(ok ? i.crop : i.kind === 'field' ? 'sprout' : i.crop), k = ok ? 1 : 1 - left / R.plotSec, top = i.kind === 'field' ? 5 : i.kind === 'trap' ? 6 : 11; if (ok || k > .25) { cx.globalAlpha = ok ? 1 : i.kind === 'field' ? 1 : .35; (i.kind === 'field' ? [-10, 0, 10] : ok ? [-5, 5] : [0]).forEach((d, n) => { const q = (ok ? .85 : .5 + k * .4), a = Math.round(f.width * q), b = Math.round(f.height * q); DI(cx, f, x + d - (a >> 1), y - top - b + (n % 2), a, b); }); cx.globalAlpha = 1; } }
   }
   function draw() {
     const n = night(), X = Math.round(cam.x), Y = Math.round(cam.y), scr = o => [Math.round(o.x) - X, Math.round(sy(o.y)) - Y];
@@ -7061,9 +7203,9 @@ const Music = (() => {
     const list = [...items.filter(i => !FLAT.includes(i.kind)).map(i => ({ y: i.y, i })), ...foods.filter(f => !(drag && drag.item === f)).map(f => ({ y: f.y, f })), ...(nest && nest.ph === 2 ? [{ y: nest.y + .002, egg: 1 }] : []), ...(S.area === 'plaza' && S.deco.center !== 'none' ? [{ y: CY, c: 1 }] : []), ...Object.values(actors).map(a => ({ y: a.y + .001, a }))].sort((p, q) => p.y - q.y);
     for (const o of list) {
       if (o.i) drawItem(o.i, ...scr(o.i));
-      else if (o.c) { const s = Sprites.item('d' + S.deco.center), x = CX - X, y = Math.round(sy(CY)) - Y; shadow(x, y, s.width * .32 | 0); cx.drawImage(s, x - (s.width >> 1), y - s.height + 1); }
-      else if (o.egg) { const s = Sprites.item('egg'), [x, y] = scr(nest), q = nest.t > 2 && !calm ? Math.round(Math.sin(nest.t * 26)) : 0; shadow(x, y + 3, 5); cx.drawImage(s, x - 6 + q, y - 10); }
-      else if (o.f) { const s = Sprites.item(o.f.kind), [x, y] = scr(o.f); shadow(x, y, 4); cx.drawImage(s, x - (s.width >> 1), y - s.height + 1); }
+      else if (o.c) { const s = Sprites.item('d' + S.deco.center), x = CX - X, y = Math.round(sy(CY)) - Y; shadow(x, y, s.width * .32 | 0); DI(cx, s, x - (s.width >> 1), y - s.height + 1); }
+      else if (o.egg) { const s = Sprites.item('egg'), [x, y] = scr(nest), q = nest.t > 2 && !calm ? Math.round(Math.sin(nest.t * 26)) : 0; shadow(x, y + 3, 5); DI(cx, s, x - 6 + q, y - 10); }
+      else if (o.f) { const s = Sprites.item(o.f.kind), [x, y] = scr(o.f); shadow(x, y, 4); DI(cx, s, x - (s.width >> 1), y - s.height + 1); }
       else drawActor(o.a, ...scr(o.a));
     }
     if (n > 0) {
@@ -7085,7 +7227,7 @@ const Music = (() => {
     if (!snap) for (const a of seen) {
       const m = mood(a.key), [x, y] = scr(a), must = a.bt > 0 || m === 'gift' || m === 'star' || m === 'lonely' || m === 'hungry' && !near || a.key === sel && a.selT > 0;
       if (near && !must && !near.has(a)) continue;
-      if (must || m === 'hungry' || m === 'sleep' || a.key === sel && a.selT > 0 || (S.t + a.x * .01 + WIDE[a.id] * 1.7 + (a.v === 'f' ? 4 : 0)) % (n6 ? 16 : 9) < 2.4) bubble(x, y - Math.round(a.lift) - flo(a) - (isBig(a) ? TALL[a.id] || 24 : 0) - (formOf(a.key) === 0 ? (a.act === 'sleep' ? 14 : 20) : Math.round((a.id === 'crocodile' ? 15 : a.id === 'seal' ? 23 : a.act === 'sleep' ? (a.id === 'flamingo' ? 28 : LOW[a.id] || 20) : TALL[a.id] || 31) * (.3 + .7 * scale(a)))), emo(a.key, m));
+      if (must || m === 'hungry' || m === 'sleep' || a.key === sel && a.selT > 0 || (S.t + a.x * .01 + WIDE[a.id] * 1.7 + (a.v === 'f' ? 4 : 0)) % (n6 ? 16 : 9) < 2.4) bubble(x, y - Math.round(a.lift) - flo(a) - Math.round((formOf(a.key) === 0 ? (a.act === 'sleep' ? 14 : 20) : (a.act === 'sleep' ? LOW[a.id] || 20 : TALL[a.id] || 31) * (.3 + .7 * scale(a))) * grow(a) + (grow(a) < 1 ? 5 * (1 - grow(a)) : 0)), emo(a.key, m));
     }
     for (const p of fx) if (p.t > 0) {
       const x = Math.round(p.x) - X, y = Math.round(p.y) - Y;
@@ -7099,11 +7241,13 @@ const Music = (() => {
     if (recall) [...items, ...foods].forEach((i, q) => { const [x, y] = scr(i), t = y - (D.foods[i.kind] ? Sprites.item(i.kind).height : Math.min(itemSize(i).sh, 40)) - 4 - (calm ? 0 : Math.sin(performance.now() / 180 + q) * 2 | 0); cx.fillStyle = '#2f2416'; cx.fillRect(x - 5, t - 9, 11, 11); cx.fillStyle = '#f6c945'; cx.fillRect(x - 4, t - 8, 9, 9); cx.fillStyle = '#2f2416'; cx.fillRect(x, t - 7, 1, 5); [[-1, -3], [1, -3], [-2, -4], [2, -4]].forEach(([a, b]) => cx.fillRect(x + a, t + b, 1, 1)); cx.fillRect(x - 3, t - 1, 7, 1); });
     if (drag && (drag.item || drag.ghost)) {
       const x = Math.round(ptr.x / Z), y = Math.round(ptr.y / Z);
-      const kind = drag.item ? drag.item.kind : itemOf(drag.ghost), q = toWorld(ptr.x, ptr.y + 8 * Z), bad = below() || ptr.y < 0 || D.items[kind] && !D.items[kind].wet && inWater(q.x, sy(q.y)), rx = Math.round(q.x) - X, ry = Math.round(sy(q.y)) - Y;
-      if (!below()) { cx.strokeStyle = bad ? '#e0403f' : '#fff8d8'; cx.lineWidth = 2; cx.beginPath(); cx.ellipse(rx, ry, 15, 6, 0, 0, 7); cx.stroke(); cx.fillStyle = cx.strokeStyle; cx.fillRect(rx - 1, ry - 1, 2, 2); }
-      if (drag.item && !D.foods[drag.item.kind]) drawItem(drag.item, x, y - 5); else { const s = Sprites.item(drag.item ? drag.item.kind : itemOf(drag.ghost)); cx.drawImage(s, x - (s.width >> 1), y - s.height - 5); }
+      const kind = drag.item ? drag.item.kind : itemOf(drag.ghost), q = toWorld(ptr.x, ptr.y + 8 * Z), over = D.foods[kind] && !drag.item ? hitActor(ptr.x, ptr.y) : null, [good, word] = canPut(kind, drag.item, q.x, q.y, over), bad = below() || ptr.y < 0 || !good, rx = Math.round(q.x) - X, ry = Math.round(sy(q.y)) - Y;
+      if (!below()) { cx.strokeStyle = bad ? '#e0403f' : '#57c94a'; cx.lineWidth = 2; cx.beginPath(); cx.ellipse(rx, ry, 15, 6, 0, 0, 7); cx.stroke(); cx.fillStyle = cx.strokeStyle; cx.fillRect(rx - 1, ry - 1, 2, 2); }
+      const tagAt = below() || ptr.y < 0 ? null : () => { cx.font = '10px DotGothic16'; cx.textAlign = 'center'; const tw = Math.ceil(cx.measureText(word).width) + 20, tx0 = clamp(rx, tw / 2 + 2, w - tw / 2 - 2), ty = ry + 9 > h - 16 ? ry - 62 : ry + 9; cx.fillStyle = '#2f2416'; cx.fillRect(tx0 - tw / 2, ty, tw, 15); cx.fillStyle = bad ? '#c5362f' : '#2f7d33'; cx.fillRect(tx0 - tw / 2 + 1, ty + 1, tw - 2, 13); cx.fillStyle = '#fff8e4'; cx.fillText((bad ? '✕ ' : '○ ') + word, tx0, ty + 11); };
+      if (drag.item && !D.foods[drag.item.kind]) drawItem(drag.item, x, y - 5); else { const g0 = drag.item ? drag.item.kind : itemOf(drag.ghost), s = Sprites.item(g0, EVER.includes(S.area) ? 1 : season(), lookOf(g0, drag.item ? drag.item.crop : mkOf(drag.ghost))); DI(cx, s, x - (s.width >> 1), y - s.height - 5); }
+      if (tagAt) tagAt();
     }
-    if (ptr.show) cx.drawImage(Sprites.hand(drag && (drag.mode === 'held' || drag.mode === 'item' || drag.mode === 'ghost') ? 'grab' : 'open'), Math.round(ptr.x / Z) - 6, Math.round(ptr.y / Z) - (drag && drag.mode === 'pet' ? 6 : 3));
+    if (ptr.show) DI(cx, Sprites.hand(drag && (drag.mode === 'held' || drag.mode === 'item' || drag.mode === 'ghost') ? 'grab' : 'open'), Math.round(ptr.x / Z) - 6, Math.round(ptr.y / Z) - (drag && drag.mode === 'pet' ? 6 : 3));
   }
   // 天気と季節：雨・雪・くもり・にじ、花びら・落ち葉・ホタル
   function rainbow(g, X, Y, k) { g.save(); g.beginPath(); g.rect(0, 0, W, 94 - Y); g.clip(); ['#e8605a', '#f2a04a', '#f6d95a', '#7cc96a', '#5fa8e0', '#8f7bd1'].forEach((c, i) => { g.strokeStyle = c; g.globalAlpha = .55 * k; g.lineWidth = 3; g.beginPath(); g.arc(300 - X, 262 - Y, 236 - i * 3, Math.PI * 1.2, Math.PI * 1.8); g.stroke(); }); g.restore(); }
@@ -7134,19 +7278,23 @@ const Music = (() => {
     if ((se === 0 || se === 2) && wt !== 'rain') for (let i = 0; i < 16; i++) { const v = 9 + rnd(i, 84) * 9, px = wrap(rnd(i, 85) * w + T * 9 + Math.sin(T + i) * 10 - X, w), py = wrap(rnd(i, 86) * h + T * v - Y, h), turn = Math.sin(T * 3 + i) > 0; cx.fillStyle = se ? ['#e0912f', '#c4522c', '#e8bd4a'][i % 3] : i % 2 ? '#f9c6d5' : '#f3a5bd'; cx.fillRect(px, py, turn ? 3 : 2, turn ? 1 : 2); }
     if (se === 1 && n > .4 && wt !== 'rain') for (let i = 0; i < 18; i++) { const q = Math.sin(T * 1.3 + i * 2.1); if (q < 0) continue; const px = wrap(rnd(i, 87) * w + Math.sin(T * .4 + i) * 22 - X, w), py = wrap(rnd(i, 88) * h + Math.cos(T * .33 + i) * 16 - Y, h); cx.globalAlpha = q * .35 * n; cx.fillStyle = '#d8ff7a'; cx.fillRect(px - 1, py - 1, 4, 4); cx.globalAlpha = q * n; cx.fillStyle = '#f6ffc0'; cx.fillRect(px, py, 2, 2); cx.globalAlpha = 1; }
   }
+  // 高解像度の動物の、今の動きとコマ。立ち止まっているときは専用の動き（idle）
+  const hdAct = a => a.fq === undefined || a.fq < 0 ? a.act === 'walk' ? 'idle' : a.act : a.act, hdF = a => a.fq === undefined ? a.f : a.fq < 0 ? a.act === 'walk' ? calm ? 0 : (S.t * 1.7 + a.key.length * 1.3) % 4 : a.f : a.fq;
   function drawActor(a, x, y) {
-    if (x < -30 || x > w + 30 || y < -10 || y > h + 60) return;
-    const img = Sprites.get(skin(a.key), a.act, a.dir, a.f), fly = a.act === 'run' && formOf(a.key) > 0 && Sprites.flies(a.id);
+    if (x < -50 || x > w + 50 || y < -10 || y > h + 80) return;
+    const sk = skin(a.key), fine1 = Sprites.hd(sk), fly = a.act === 'run' && formOf(a.key) > 0 && Sprites.flies(a.id);
     const up = flo(a);
     if (!a.lift && !fly && a.st !== 'held' && inWater(a.x, sy(a.y))) {   // 水の中：下のほうをかくして、波紋を描く
-      const k = Math.round((SINK[a.id] || 8) * (scale(a) < .7 ? .55 : scale(a))), top = y - 30 + k, r = wide(a) + 2;
-      cx.drawImage(img, 0, 0, 32, 31 - k, x - 16, top, 32, 31 - k);
+      const k = Math.round(Math.min(SINK[a.id] || 8, fine1 && Sprites.EAT[a.id] ? Sprites.EAT[a.id][2] * .42 : 99) * (scale(a) < .7 ? .55 : scale(a))), r = wide(a) + 2;
+      Sprites.at(cx, sk, fine1 ? hdAct(a) : a.act, a.dir, fine1 ? hdF(a) : a.f, x, y, grow(a), 2 + k);
       const p = calm ? 0 : (S.t * 3 | 0) % 3; cx.fillStyle = '#d7f1f8'; cx.fillRect(x - r - p, y, 5, 1); cx.fillRect(x + r - 4 + p, y, 5, 1); cx.fillRect(x - r + 3, y + 1, r * 2 - 6, 1);
     } else {
       const q = y - Math.round(a.lift) - (calm ? 0 : a.hop) - up; shadow(x, y, up ? wide(a) * .8 | 0 : wide(a));
-      if (isBig(a)) cx.drawImage(Sprites.big(skin(a.key), a.act, a.dir, a.f), x - 32, q - 58); else cx.drawImage(img, x - 16, q - 30); if (inBub(a)) bubAt(cx, a.id, x, q, scale(a) < 1 ? scale(a) : 1);
+Sprites.at(cx, sk, fine1 ? hdAct(a) : a.act, a.dir, fine1 ? hdF(a) : a.f, x, q, grow(a)); if (inBub(a)) bubAt(cx, a.id, x, q, Math.max(.5, scale(a) * grow(a)));
     }
-    if (a.food && a.f < 3) { const s = Sprites.item(a.food); cx.drawImage(s, x + (a.dir === 2 ? 14 : -14) * (.35 + .65 * scale(a)) * (isBig(a) ? 2.1 : 1) - (s.width >> 1) | 0, y - s.height + 2 - (under(S.area) ? up : 0)); }
+    const spot = fine1 && Sprites.EAT[a.id];   // 口もと・手もとの位置（sprite_eat.json）
+    if (a.food && spot && spot[1] < -5 && a.act === 'eat') { const s = Sprites.item(a.food), k = scale(a) * grow(a), z = .42 * (.5 + .5 * k), m = a.dir === 2 ? -1 : 1; if (a.f < 3 || a.ft > .1) DI(cx, s, x + m * spot[0] * k - s.width * z / 2, y + spot[1] * k - s.height * z / 2, s.width * z, s.height * z); }
+    else if (a.food && a.f < 3) { const s = Sprites.item(a.food); DI(cx, s, x + (a.dir === 2 ? 1 : -1) * (spot ? -spot[0] : 14) * (.35 + .65 * scale(a)) * grow(a) - (s.width >> 1) | 0, y - s.height + 2 - (under(S.area) ? up : 0)); }
     const sg = formOf(a.key) === 2 && SIGN[sexOf(a.key)]; if (sg && S.animals[a.id].mate.found && !a.lift) sg.forEach((q, j) => [...q].forEach((c, i) => { if (c !== '.') { cx.fillStyle = c === 'b' ? '#2f62c8' : '#d8365f'; cx.fillRect(x + wide(a) + i, y - 1 + j, 1, 1); } }));
   }
 
@@ -7154,16 +7302,18 @@ const Music = (() => {
   function drawMini() {
     const k = mini.width / W; mx.imageSmoothingEnabled = true; mx.drawImage(world(S.area), 0, 0, mini.width, mini.height); { const own = !!userMap(S.area, season()); if (own !== miniOwn) { miniOwn = own; $('mapv').classList.toggle('own', own); } } mx.imageSmoothingEnabled = false; if (!noSky(S.area)) { const q = sky(); if (q.w === 'rainbow') { mx.save(); mx.scale(k, k); rainbow(mx, 0, 0, q.k); mx.restore(); } if (q.w === 'rain' || q.w === 'snow' || q.w === 'cloudy') { mx.fillStyle = `rgba(70,88,110,${(q.w === 'rain' ? .3 : .14) * q.k})`; mx.fillRect(0, 0, mini.width, mini.height); } if (q.w === 'rain' || q.w === 'snow') { mx.fillStyle = q.w === 'rain' ? '#cfe8f4' : '#ffffff'; for (let i = 0; i < 60; i++) mx.fillRect(rnd(i, 1) * mini.width | 0, (rnd(i, 2) * mini.height + (calm ? 0 : S.t * (q.w === 'rain' ? 120 : 14))) % mini.height | 0, q.w === 'rain' ? 1 : 2, q.w === 'rain' ? 5 : 2); } }
     const n = night(); if (n > 0) { mx.fillStyle = `rgba(24,38,92,${.45 * n})`; mx.fillRect(0, 0, mini.width, mini.height); }
-    if (S.area === 'plaza' && S.deco.center !== 'none') { const s = Sprites.item('d' + S.deco.center); mx.drawImage(s, CX * k - s.width * .3, sy(CY) * k - s.height * .6, s.width * .6, s.height * .6); }
-    here().forEach(i => { const { s, sw, sh } = itemSize(i); mx.drawImage(s, i.x * k - sw * .35, sy(i.y) * k - sh * .7, sw * .7, sh * .7); });
+    if (S.area === 'plaza' && S.deco.center !== 'none') { const s = Sprites.item('d' + S.deco.center); DI(mx, s, CX * k - s.width * .3, sy(CY) * k - s.height * .6, s.width * .6, s.height * .6); }
+    here().forEach(i => { const { s, sw, sh } = itemSize(i); DI(mx, s, i.x * k - sw * .35, sy(i.y) * k - sh * .7, sw * .7, sh * .7); });
     Object.values(actors).sort((p, q) => p.y - q.y).forEach(a => {
       const x = a.x * k, y = sy(a.y) * k; if (a.key === sel) { mx.strokeStyle = '#fff'; mx.lineWidth = 3; mx.beginPath(); mx.ellipse(x, y - 1, 17, 7, 0, 0, 7); mx.stroke(); }
-      mx.drawImage(Sprites.get(skin(a.key), 'walk', a.dir === 2 ? 2 : 1, 0), x - 16, y - 30);
+      Sprites.at(mx, skin(a.key), 'walk', a.dir === 2 ? 2 : 1, 0, x, y, grow(a));
     });
     if (scene && scene.hid && scene.ph) { const a = scene.who[0], q = calm ? 0 : Math.round(Math.sin(S.t * 6) * 2); mx.drawImage(Sprites.icon('star'), a.x * k - 13, sy(a.y) * k - 52 + q, 26, 26); }
     mx.strokeStyle = '#c5362f'; mx.lineWidth = 4; mx.strokeRect(cam.x * k + 2, cam.y * k + 2, w * k - 4, h * k - 4);
   }
-  const put = (c, img) => { if (c.width !== img.width || c.height !== img.height) { c.width = img.width; c.height = img.height; } const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0); };
+  const put = (c, img) => { if (img.it) img = Sprites.itemPic(img); if (c.width !== img.width || c.height !== img.height) { c.width = img.width; c.height = img.height; } c.classList.toggle('hd', !!img.hd); const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0); c.wait = img.wait || null; };
+  // 絵の読み込みが終わったら、ドット絵で出しておいた部品を描き直す
+  Sprites.onReady(file => document.querySelectorAll('canvas').forEach(c => { const q = c.wait; if (q && q.file === file) put(c, q.i ? q.i : q.t ? Sprites.thumb(q.t) : Sprites.pic(...q.a)); }) || (!$('book').hidden && file.startsWith(cur + '/') && fillFaces()));
   // ふだんは地図だけ。動物をたたくと、その動物のようすに切りかわる
   let miniOwn = false, faceOf = '', det = false, infoKey = '', gaugeKey = '';
   const STAGE = () => [_('未発見', 'Not met'), _('出会った', 'Met'), _('なついた', 'Tame'), _('仲良し', 'Best friends')];
@@ -7202,7 +7352,7 @@ const Music = (() => {
   let drag = null, look = null, recall = false;
   const track = e => { const r = $('stage').getBoundingClientRect(); ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; };
   const below = () => ptr.y > $('stage').clientHeight;
-  const hitActor = (px, py, only) => { const x = px / Z + cam.x, y = py / Z + cam.y; return (only ? [only] : Object.values(actors)).filter(a => Math.abs(a.x - x) < (isBig(a) ? 32 : [13, 16, 18][formOf(a.key)]) && y > sy(a.y) - a.lift - flo(a) - (isBig(a) ? 56 : [23, 29, 34][formOf(a.key)]) && y < sy(a.y) - a.lift + 6).sort((p, q) => q.y - p.y)[0]; };
+  const hitActor = (px, py, only) => { const x = px / Z + cam.x, y = py / Z + cam.y; return (only ? [only] : Object.values(actors)).filter(a => Math.abs(a.x - x) < [13, 16, 18][formOf(a.key)] * Math.max(.8, grow(a)) && y > sy(a.y) - a.lift - flo(a) - [23, 29, 34][formOf(a.key)] * Math.max(.75, grow(a)) && y < sy(a.y) - a.lift + 6).sort((p, q) => q.y - p.y)[0]; };
   const hitItem = (px, py) => { const x = px / Z + cam.x, y = py / Z + cam.y; return here().filter(i => { const { sw, sh } = itemSize(i), low = FLAT.includes(i.kind) ? sh / 2 : 0; return Math.abs(i.x - x) < Math.max(11, sw / 2) && y > sy(i.y) + low - Math.max(18, sh) && y < sy(i.y) + low + 6; }).sort((p, q) => q.y - p.y)[0]; };
   // 地面に置いたエサ。小さいので、少し広めに当たりをとる
   const hitFood = (px, py) => { const x = px / Z + cam.x, y = py / Z + cam.y; return foods.filter(f => Math.abs(f.x - x) < 11 && y > sy(f.y) - 18 && y < sy(f.y) + 8).sort((p, q) => Math.abs(p.x - x) - Math.abs(q.x - x))[0]; };
@@ -7228,8 +7378,12 @@ const Music = (() => {
     const x = v(ptr.x, sw), y = v(ptr.y, sh); if (!x && !y) return;
     cam.x += x * dt * 130; cam.y += y * dt * 130; clampCam(); if (drag.mode === 'held') moveHeld();
   }
-  function moveHeld() { const a = drag.a, y = Math.min(ptr.y / Z, h) + cam.y + (formOf(a.key) === 0 ? 20 : (formOf(a.key) === 1 ? .85 : 1) * ({ squirrel: 27, fox: 27, owl: 27, rabbit: 27, otter: 21, crocodile: 19, seal: 24, arcticfox: 25, penguin: 29 }[a.id] || (TALL[a.id] || 31) + flo(a) + (isBig(a) ? 26 : 0))); a.x = clamp(ptr.x / Z + cam.x, 12, W - 12); a.y = clamp((y + 14 - TOP) / (BOT - TOP), 0, 1); a.lift = Math.max(6, sy(a.y) - y); }
-  function takeBack(i) { L.remove(S, i.id); puff(i.x, sy(i.y)); SND.pick(); toast(itemName(i) + _('を回収した', ' put away'), 1.6); save(); }
+  function moveHeld() { const a = drag.a, y = Math.min(ptr.y / Z, h) + cam.y + Math.round((formOf(a.key) === 0 ? 20 : (formOf(a.key) === 1 ? .85 : 1) * 29) * grow(a)) + flo(a); a.x = clamp(ptr.x / Z + cam.x, 12, W - 12); a.y = clamp((y + 14 - TOP) / (BOT - TOP), 0, 1); a.lift = Math.max(6, sy(a.y) - y); }
+  // 片づけるとき、できているエサは、カバンに入れてから回収する。入らない分や、育つ途中の魚などは、逃がしてやる
+  function takeBack(i) {
+    const food = L.cropOf(i), q = L.ripe(S, i) ? L.harvest(S, i) : null, got = q && q.n ? _(`${D.foods[food].name}を${q.n}個カバンに入れて、`, `${D.foods[food].name} ×${q.n} went into your bag. `) : i.crop && D.swims.includes(i.crop) ? _(`${D.foods[i.crop].name}を逃がして、`, `Let the ${D.foods[i.crop].name.toLowerCase()} go. `) : '';
+    L.remove(S, i.id); puff(i.x, sy(i.y)); SND.pick(); toast(got + (got ? kindName(i.kind, i.crop) : itemName(i)) + _('を回収した', ' put away'), got ? 2.6 : 1.6); save(); hud();
+  }
   function takeFood(f) {
     if (!foods.includes(f)) return;
     if (!L.bagAdd(S, f.kind, 1)) { toast(_(`${D.foods[f.kind].name}は、もうカバンに入らない`, `No more ${D.foods[f.kind].name} fits in the bag`), 2.6); SND.no(); return; }
@@ -7309,8 +7463,23 @@ const Music = (() => {
   // 道具を、引っぱってきた場所に置く（キーボードで選んだときだけ、画面の真ん中あたりに置く）
   // 道具欄の名前。'mk:apple' は、リンゴのエサ場を作る
   const mkOf = k => k.startsWith('mk:') ? k.slice(3) : '', itemOf = k => mkOf(k) ? L.plotKind(mkOf(k)) : k;
-  const itemName = i => i.crop ? _(`${D.foods[i.crop].name}の${D.items[i.kind].name}`, `${D.foods[i.crop].name} ${D.items[i.kind].name}`) : D.items[i.kind].name;
-  const wetNo = kind => { toast(D.items[kind].name + _('は、水の中には置けない', " can't go in the water")); SND.no(); };
+  const itemName = i => i.crop ? lookOf(i.kind, i.crop) ? _(`${kindName(i.kind, i.crop)}（${D.foods[i.crop].name}）`, `${kindName(i.kind, i.crop)} (${D.foods[i.crop].name})`) : _(`${D.foods[i.crop].name}の${D.items[i.kind].name}`, `${D.foods[i.crop].name} ${D.items[i.kind].name}`) : kindName(i.kind);
+  const wetNo = kind => { toast(kindName(kind) + _('は、水の中には置けない', " can't go in the water")); SND.no(); };
+  // その道具が、今いる場所で使えるか。エサは、ここに来る動物（出会う前もふくむ）のだれかが食べる物だけ
+  const eatHere = k => (S.area === 'plaza' ? S.plaza.map(q => L.sp(q)) : L.idsIn(S.area)).some(id => D.animals[id].eats.includes(k));
+  const wetOk = k => !!D.items[k].wet, noEat = () => _('ここには食べる動物がいない', 'No animal here eats this');
+  // 引っぱっている間に出す札。[置けるか, 言葉]
+  function canPut(kind, item, wx, wy, actor) {
+    if (D.foods[kind]) {
+      if (!eatHere(kind)) return [false, noEat()];
+      if (actor) return D.animals[actor.id].eats.includes(kind) ? [true, _('あげる', 'Feed')] : [false, _('食べないみたい', "Won't eat this")];
+      return !item && foods.length >= R.maxFood ? [false, _('エサは5個まで', 'Up to 5 foods')] : [true, _('置ける', 'OK here')];
+    }
+    if (!wetOk(kind) && inWater(wx, sy(wy))) return [false, _('水の中には置けない', 'Not in the water')];
+    if (!item && here().length >= (S.area === 'plaza' ? D.plaza.maxItems : R.maxItems)) return [false, _('もういっぱい', 'No more room')];
+    if (!item && L.isPlot && ['field', 'trap', 'pot'].includes(kind) && L.plots(S) >= L.bagOf(S).plots) return [false, _(`エサ場は${L.bagOf(S).plots}個まで`, `Up to ${L.bagOf(S).plots} food makers`)];
+    return [true, _('置ける', 'OK here')];
+  }
   const give = (a, f) => { free(a); f.by = a.key; f.y = a.y; f.x = clamp(a.x + (a.dir === 2 ? 13 : -13), 6, W - 6); a.lift = 0; eat(a, f); };
   function drop(kind, dragged) {
     if (dragged && (below() || ptr.y < 0 || ptr.x < 0 || ptr.x > $('stage').clientWidth)) return;
@@ -7325,7 +7494,7 @@ const Music = (() => {
       SND.put(); puff(p.x, sy(p.y)); save(); if (tab) fillTray(tab); if (!S.stat.make) toast(_(`${R.plotSec}秒ほどでできあがる。できたら、エサの絵をたたいて収穫しよう`, `Ready in about ${R.plotSec} seconds. Tap the food picture to harvest when it is done`), 4); return;
     }
     if (D.foods[kind]) {
-      if (!S.bag[kind]) return;
+      if (!S.bag[kind]) return; if (!eatHere(kind)) { toast(D.foods[kind].name + _('は、ここでは使えない。', ' cannot be used here. ') + noEat()); SND.no(); return; }
       const a = dragged && hitActor(ptr.x, ptr.y);
       if (a && !D.animals[a.id].eats.includes(kind)) { say(a, 'angry', 2); SND.no(); toast(D.animals[a.id].name + _('は', " doesn't seem to eat ") + D.foods[kind].name + _('を食べないみたい', '...')); return; }
       if (foods.length >= R.maxFood) { toast(_('エサは5個まで。食べ終わるのを待つか、「回収」でカバンに戻そう', 'Up to 5 foods at a time. Wait until they are eaten, or use "Put away"')); return; }
@@ -7386,8 +7555,11 @@ const Music = (() => {
     const head = food ? [rowOf([chip(_(`カバン ${bagL.length}/${cap.kinds}種類`, `Bag ${bagL.length}/${cap.kinds}`), !make, () => { trayMode = 'bag'; fillTray(t); }), chip(_(`エサを作る ${L.plots(S)}/${cap.plots}`, `Make food ${L.plots(S)}/${cap.plots}`), make, () => { trayMode = 'make'; fillTray(t); }), ...(L.bagReady(S) ? [chip(_('大きくする！', 'Bigger bag!'), false, () => { closeTray(); openBag(); })] : [])])] : [];
     if (food && !make && !bagL.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = _('カバンは空っぽ。「エサを作る」でエサ場を置いて、できたら収穫しよう。実のなる植物からもとれる。', 'Your bag is empty. Choose "Make food", place a food maker, and harvest when it is ready. Fruit plants give food too.'); head.push(p); }
     box.replaceChildren(...head, ...(chips.length ? [rowOf(chips)] : []), ...(make ? A.foods.map(k => 'mk:' + k) : food ? bagL : t === 'toy' ? D.toys : t === 'home' ? A.homes : A.items).map(k => {
-      const el = document.createElement('button'); el.className = 'tool'; el.dataset.kind = k; const s = copyOf(Sprites.item(mkOf(k) || k)); s.style.height = Math.min(38, s.height * 3) + 'px';
-      el.append(s, (D.foods[mkOf(k) || k] || D.items[k]).name); if (food && !make) { const n = document.createElement('i'); n.textContent = S.bag[k]; el.append(n); }
+      const el = document.createElement('button'); el.className = 'tool'; el.dataset.kind = k; const s = copyOf(Sprites.item(mkOf(k) || k, seItem(), lookOf(k))); s.style.height = Math.min(38, s.height * 3) + 'px';
+      el.append(s, D.foods[mkOf(k) || k] ? D.foods[mkOf(k) || k].name : kindName(k));
+      // 使える場所の印。カバンのエサは、ここで食べる動物がいるか。ほかは、水の中にも置けるか（海の中では、どれも置けるので出さない）
+      const bagF = food && !make, no = bagF && !eatHere(k), w0 = bagF ? no ? 'x' : 'o' : under(S.area) ? '' : wetOk(itemOf(k)) ? 'w' : 'l', words = { x: _('✕ ここでは食べない', '✕ not here'), o: _('○ 使える', '○ usable'), w: _('りく・水', 'land, water'), l: _('りくだけ', 'land only') };
+      if (no) el.classList.add('no'); if (w0) { const u = document.createElement('small'); u.className = 'use ' + w0; u.textContent = words[w0]; el.append(u); } if (food && !make) { const n = document.createElement('i'); n.textContent = S.bag[k]; el.append(n); }
       el.onpointerdown = e => { e.preventDefault(); if (drag) return; try { el.releasePointerCapture(e.pointerId); } catch {} track(e); ptr.show = true; drag = { id: e.pointerId, ghost: k, mode: 'ghost', sx: ptr.x, sy: ptr.y }; };
       el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drop(k, false); } };
       return el;
@@ -7409,7 +7581,7 @@ const Music = (() => {
     $('invList').replaceChildren(...L.areas.flatMap(ar => {
       const keys = L.idsIn(ar).flatMap(L.family).filter(k => L.canInvite(S, k)); if (!keys.length) return [];
       const head = document.createElement('h3'), grid = document.createElement('div'); head.textContent = D.areas[ar].name; grid.className = 'guests';
-      grid.append(...keys.map(k => { const b = document.createElement('button'), on = S.plaza.includes(k), n = D.animals[L.sp(k)]; b.append(copyOf(Sprites.get(skin(k), on ? 'joy' : 'walk', on ? 1 : 0, 0)), (S.names[k] || n.short || n.name) + ' ' + (formOf(k) === 2 && L.kind(k) === 'b' ? _('子', 'Baby') + MARK()[sexOf(k)] : MARK()[L.kind(k)])); b.dataset.guest = k; b.setAttribute('aria-pressed', on); b.disabled = !on && full; b.onclick = () => { audio(); if (L.invite(S, k)) { guestsChanged = true; SND.pick(); fillInvite(); } }; return b; }));
+      grid.append(...keys.map(k => { const b = document.createElement('button'), on = S.plaza.includes(k), n = D.animals[L.sp(k)]; b.append(copyOf(Sprites.pic(skin(k), on ? 'joy' : 'walk', on ? 1 : 0, 0)), (S.names[k] || n.short || n.name) + ' ' + (formOf(k) === 2 && L.kind(k) === 'b' ? _('子', 'Baby') + MARK()[sexOf(k)] : MARK()[L.kind(k)])); b.dataset.guest = k; b.setAttribute('aria-pressed', on); b.disabled = !on && full; b.onclick = () => { audio(); if (L.invite(S, k)) { guestsChanged = true; SND.pick(); fillInvite(); } }; return b; }));
       return [head, grid];
     }));
     if (!$('invList').children.length) $('invList').textContent = _('まだ招ける動物がいません。なつき度が40になって、なついた動物を招けます。', 'No animals to invite yet. You can invite tame animals (friendship 40 or more).');
@@ -7471,7 +7643,7 @@ const Music = (() => {
     $('list').replaceChildren(...ids.map(id => {
       const b = document.createElement('button'), s = L.stage(S.animals[id]), lk = !areaKnown(D.animals[id].area);
       if (s) { const m = copyOf(Sprites.badge(L.bookStage(S, id))); m.className = 'bd'; b.append(m); }
-      b.append(copyOf(s ? Sprites.get(id, 'walk', 0, 0) : lk ? Sprites.icon('lock') : Sprites.silhouette(id)), lk ? '？？？' : s ? D.animals[id].short || D.animals[id].name : '？'); b.dataset.id = id; if (s && (D.animals[id].short || D.animals[id].name).split('\n').some(q => q.length > (EN ? 9 : 5))) b.className = 'long';
+      b.append(copyOf(s ? Sprites.thumb(id) : lk ? Sprites.icon('lock') : Sprites.silhouette(id)), lk ? '？？？' : s ? D.animals[id].short || D.animals[id].name : '？'); b.dataset.id = id; if (s && (D.animals[id].short || D.animals[id].name).split('\n').some(q => q.length > (EN ? 9 : 5))) b.className = 'long';
       b.setAttribute('aria-current', id === cur); if (!s) b.setAttribute('aria-label', _('未発見の動物', 'Animal not met yet'));
       b.onclick = () => { audio(); SND.pick(); pickBook(id); if ($('book').classList.contains('wide')) setFold(false); const n = $('list').querySelector('[aria-current=true]'); if (n) n.focus({ preventScroll: true }); }; return b;
     }));
@@ -7509,9 +7681,9 @@ const Music = (() => {
     $('page').querySelectorAll('[data-act]').forEach(b => b.onclick = () => { showAct = b.dataset.act; $('page').querySelectorAll('[data-act]').forEach(q => q.classList.toggle('main', q === b)); });
   }
   function bookPic(t) {
-    if ($('book').hidden) return; if (IMG && faceV !== imgV) fillFaces(); const c = $('pic') && $('pic').querySelector('canvas'); if (!c) return; if (IMG && L.rec(S, cur).found && imgs['place/' + D.animals[cur].area] !== null) { const b = backOf(D.animals[cur].area, ''); if (b && c.dataset.b !== b) { c.dataset.b = b; c.style.background = b; } }
-    const s = L.stage(S.animals[cur]), f = calm ? 0 : (t / 170 | 0) % 4;
-    put(c, s ? Sprites.get(skin(cur + (bookV === 'm' ? '' : ':' + bookV)), showAct, showAct === 'walk' || showAct === 'run' || showAct === 'cry' ? 1 : 0, f) : areaKnown(D.animals[cur].area) ? Sprites.silhouette(cur) : Sprites.icon('lock'));
+    if ($('book').hidden) return; if (faceV !== imgV) fillFaces(); const c = $('pic') && $('pic').querySelector('canvas'); if (!c) return; if (IMG && L.rec(S, cur).found && imgs['place/' + D.animals[cur].area] !== null) { const b = backOf(D.animals[cur].area, ''); if (b && c.dataset.b !== b) { c.dataset.b = b; c.style.background = b; } }
+    const s = L.stage(S.animals[cur]), f = calm ? 0 : t / 170 % 4;
+    put(c, s ? Sprites.pic(skin(cur + (bookV === 'm' ? '' : ':' + bookV)), showAct, showAct === 'walk' || showAct === 'run' || showAct === 'cry' ? 1 : 0, f) : areaKnown(D.animals[cur].area) ? Sprites.silhouette(cur) : Sprites.icon('lock'));
   }
   $('bArea').onchange = () => { bookArea = $('bArea').value; filterBook(); };
   $('bFind').oninput = filterBook; $('bFind').onkeydown = e => { if (e.key === 'Enter') $('bFind').blur(); };
@@ -7537,12 +7709,13 @@ const Music = (() => {
   $('bGo').onclick = () => { audio(); enterArea(introAr); showTip('pet'); };
   $('bBack').onclick = () => { $('intro').hidden = true; bgm(); };
   function drawIntro(t) {
-    const [vx, vy] = VIEW[introAr], f = calm ? 0 : t / 150 | 0, se = EVER.includes(introAr) ? 1 : season();
+    if (icv.width !== 960) { icv.width = 960; icv.height = 800; ix.setTransform(4, 0, 0, 4, 0, 0); ix.imageSmoothingEnabled = false; }
+    const [vx, vy] = VIEW[introAr], se = EVER.includes(introAr) ? 1 : season();
     ix.drawImage(world(introAr), -vx, -vy); const wt = (x, y) => inWater(x + vx, y + vy, 4, introAr);
     const who = introAr === 'plaza' ? [['lion', 86, 150], ['penguin', 150, 158], ['rabbit', 176, 182], ['capybara', 66, 190]] : [[L.idsIn(introAr).find(i => D.animals[i].start) || L.idsIn(introAr)[0], introAr === 'waterside' ? 86 : introAr === 'jungle' ? 150 : 122, introAr === 'jungle' ? 190 : 176]];
     [...DECOR[introAr].filter(d => !wt(d[1], d[2])).map(d => ({ y: d[2], d })), ...who.map((a, i) => ({ y: a[2], a, i }))].sort((p, q) => p.y - q.y).forEach(o => {
-      if (o.d) { const s = Sprites.item(o.d[0], se); if (!FLAT.includes(o.d[0])) shadow(o.d[1], o.d[2], s.width * .3 | 0, ix); ix.drawImage(s, o.d[1] - (s.width >> 1), o.d[2] - s.height + 1); }
-      else { const [id, x0, y] = o.a, k = calm ? 0 : Math.sin(t / 2600 + o.i * 2), x = Math.round(x0 + k * 22); shadow(x, y, WIDE[id], ix); ix.drawImage(Sprites.get(id, 'walk', Math.cos(t / 2600 + o.i * 2) > 0 ? 2 : 1, (f + o.i) % 4), x - 16, y - 30 - (under(introAr) ? 18 + (calm ? 0 : Math.round(Math.sin(t / 700) * 2)) : 0)); }
+      if (o.d) { const s = Sprites.item(o.d[0], se); if (!FLAT.includes(o.d[0])) shadow(o.d[1], o.d[2], s.width * .3 | 0, ix); DI(ix, s, o.d[1] - (s.width >> 1), o.d[2] - s.height + 1); }
+      else { const [id, x0, y] = o.a, k = calm ? 0 : Math.sin(t / 2600 + o.i * 2), x = Math.round(x0 + k * 22); shadow(x, y, WIDE[id] * Sprites.size(id) | 0, ix); Sprites.at(ix, id, 'walk', Math.cos(t / 2600 + o.i * 2) > 0 ? 2 : 1, ((calm ? 0 : t / 150) + o.i) % 4, x, y - (under(introAr) ? 18 + (calm ? 0 : Math.round(Math.sin(t / 700) * 2)) : 0)); }
     });
   }
 
@@ -7610,7 +7783,7 @@ const Music = (() => {
     const sx = Math.round((T * 4) % (MW + 40)) - 20, syy = wm.ship + Math.round(Math.sin(T * 1.6)); wx.fillStyle = '#7a5230'; wx.fillRect(sx - 5, syy, 11, 2); wx.fillRect(sx - 4, syy + 2, 9, 1); wx.fillStyle = '#fff8e4'; wx.fillRect(sx, syy - 7, 5, 6); wx.fillStyle = '#553619'; wx.fillRect(sx - 1, syy - 8, 1, 8); wx.fillStyle = '#bfe6f2'; wx.fillRect(sx - 10, syy + 3, 5, 1);
     // まだ行けない所は雲におおわれている
     L.areas.filter(a => !L.unlocked(S, a)).forEach(a => { const [px, py, rx, ry] = PLACE[a]; for (let i = 0; i < 22; i++) { const q = px + (rnd(i, px) - .5) * rx * 2.1 + Math.sin(T * .5 + i) * 2, v = py + (rnd(i, py + 9) - .5) * ry * 2; cloud(q, v + 2, 8 + rnd(i, 3) * 5, '#c3d3de'); } for (let i = 0; i < 22; i++) { const q = px + (rnd(i, px) - .5) * rx * 2.1 + Math.sin(T * .5 + i) * 2, v = py + (rnd(i, py + 9) - .5) * ry * 2; cloud(q, v, 7 + rnd(i, 3) * 5, '#f4f8fb'); } const k = Sprites.icon('lock'); wx.drawImage(k, px - 6, py - 12); });
-    const [hx, hy] = PLACE[S.area], u = calm ? 0 : Math.abs(Math.sin(T * 3)) * 4 | 0, who = Object.values(actors)[0]; blob(wx, hx, hy - 2, 5, '#2c3a1a55', .4); wx.drawImage(Sprites.get(who ? skin(who.key) : 'squirrel', 'walk', 0, calm ? 0 : (t / 200 | 0) % 4), hx - 16, hy - 32 - u);
+    const [hx, hy] = PLACE[S.area], u = calm ? 0 : Math.abs(Math.sin(T * 3)) * 4 | 0, who = Object.values(actors)[0]; blob(wx, hx, hy - 2, 5, '#2c3a1a55', .4); Sprites.draw(wx, who ? skin(who.key) : 'squirrel', 'walk', 0, calm ? 0 : t / 200 % 4, hx - 16, hy - 32 - u);
   }
   function pickSpot(ar) {
     spot = ar; const plaza = ar === 'plaza', A = plaza ? D.plaza : D.areas[ar], on = L.unlocked(S, ar), nd = A.need;
@@ -7672,12 +7845,12 @@ const Music = (() => {
   $('bTitle').onclick = () => { save(); $('menu').hidden = true; showTitle(); };
   // メニューの背景：その季節の森を、出会った動物たちが歩く
   const mcv = $('mcv'), m2 = mcv.getContext('2d'); let MZ = 3, walkers = [];
-  function menuSize() { const dpr = window.devicePixelRatio || 1; MZ = Math.max(2, Math.round(Math.min(innerWidth / 150, innerHeight / 230) * dpr) / dpr); mcv.width = Math.ceil(innerWidth / MZ); mcv.height = Math.ceil(innerHeight / MZ); mcv.style.width = mcv.width * MZ + 'px'; mcv.style.height = mcv.height * MZ + 'px'; const k = L.ids.filter(i => S.animals[i].found).flatMap(i => L.family(i).filter(q => L.rec(S, q).found)); walkers = k.sort((a, b) => rnd(a.length, a.charCodeAt(0)) - rnd(b.length, b.charCodeAt(0))).slice(0, 9).map((key, i) => ({ key, x: (i * .37 + .3) % 1 * mcv.width, d: i % 2 ? 1 : -1, y: i % 3, v: 9 + rnd(i, 6) * 8 })); }
+  function menuSize() { const dpr = window.devicePixelRatio || 1; MZ = Math.max(2, Math.round(Math.min(innerWidth / 150, innerHeight / 230) * dpr) / dpr); fitCv(mcv, m2, Math.ceil(innerWidth / MZ), Math.ceil(innerHeight / MZ), MZ); const k = L.ids.filter(i => S.animals[i].found).flatMap(i => L.family(i).filter(q => L.rec(S, q).found)); walkers = k.sort((a, b) => rnd(a.length, a.charCodeAt(0)) - rnd(b.length, b.charCodeAt(0))).slice(0, 9).map((key, i) => ({ key, x: (i * .37 + .3) % 1 * mcv.lw, d: i % 2 ? 1 : -1, y: i % 3, v: 9 + rnd(i, 6) * 8 })); }
   function drawMenu(t, dt) {
-    const mw = mcv.width, mh = mcv.height, gy = mh - 74, bgw = world('forest'); if (!wideMap(m2, mw, mh, 'forest')) { m2.fillStyle = '#a7dbe8'; m2.fillRect(0, 0, mw, mh); m2.fillStyle = '#c4e8e6'; m2.fillRect(0, gy - 150, mw, 160);
+    const mw = mcv.lw, mh = mcv.lh, gy = mh - 74, bgw = world('forest'); if (!wideMap(m2, mw, mh, 'forest')) { m2.fillStyle = '#a7dbe8'; m2.fillRect(0, 0, mw, mh); m2.fillStyle = '#c4e8e6'; m2.fillRect(0, gy - 150, mw, 160);
     for (let i = 0; i < 9; i++) { const q = ((rnd(i, 31) * (mw + 60) + (calm ? 0 : t / 1000 * (2 + i % 3))) % (mw + 60)) - 40 | 0, v = rnd(i, 32) * Math.max(20, gy - 70) | 0; m2.fillStyle = '#ffffffb0'; m2.fillRect(q, v + 3, 30, 4); m2.fillRect(q + 6, v, 15, 4); }
     for (let x = 0; x < mw; x += W) m2.drawImage(bgw, 0, 34, W, H - 34, x, gy - 58, W, H - 34); }
-    walkers.forEach(a => { if (!calm) a.x += a.d * a.v * dt; if (a.x < -20) a.x = mw + 18; if (a.x > mw + 20) a.x = -18; }); [...walkers].sort((a, b) => a.y - b.y).forEach((a, i) => { const y = gy + 26 + a.y * 17, x = Math.round(a.x); shadow(x, y, Math.round(WIDE[L.sp(a.key)] * [.62, .82, 1][formOf(a.key)]), m2); m2.drawImage(Sprites.get(skin(a.key), 'walk', a.d < 0 ? 1 : 2, calm ? 0 : (t / 150 + i | 0) % 4), x - 16, y - 30); bubAt(m2, L.sp(a.key), x, y, [.62, .82, 1][formOf(a.key)]); });
+    walkers.forEach(a => { if (!calm) a.x += a.d * a.v * dt; if (a.x < -20) a.x = mw + 18; if (a.x > mw + 20) a.x = -18; }); [...walkers].sort((a, b) => a.y - b.y).forEach((a, i) => { const y = gy + 26 + a.y * 17, x = Math.round(a.x); shadow(x, y, Math.round(WIDE[L.sp(a.key)] * [.62, .82, 1][formOf(a.key)] * Sprites.size(a.key)), m2); Sprites.at(m2, skin(a.key), 'walk', a.d < 0 ? 1 : 2, calm ? 0 : (t / 150 + i) % 4, x, y); bubAt(m2, L.sp(a.key), x, y, Math.max(.5, [.62, .82, 1][formOf(a.key)] * Sprites.size(a.key))); });
   }
   // 実績
   function openAch() {
@@ -7709,7 +7882,7 @@ const Music = (() => {
     $('scList').replaceChildren(...D.scenes.map(c => {
       const on = S.scenes[c.id], kn = L.sceneKnown(S, c), el = document.createElement('div'), pic = document.createElement('div'), tx1 = document.createElement('div'); el.className = 'sc' + (on ? '' : ' off'); pic.className = 'scp';
       const pair = c.same ? [c.same, c.same + ':f'] : c.type === 'nap' ? ['lion:f', 'lion:b'] : [c.a[0], c.b[0]];
-      pic.append(...pair.map((k, i) => copyOf(on ? Sprites.get(k, c.type === 'nap' ? 'sleep' : i ? 'joy' : 'walk', 1, 0) : areaKnown(D.animals[L.sp(k)].area) ? Sprites.silhouette(L.sp(k)) : Sprites.icon('lock'))));
+      pic.append(...pair.map((k, i) => copyOf(on ? Sprites.pic(k, c.type === 'nap' ? 'sleep' : i ? 'joy' : 'walk', 1, 0) : areaKnown(D.animals[L.sp(k)].area) ? Sprites.silhouette(L.sp(k)) : Sprites.icon('lock'))));
       const b = document.createElement('b'), p = document.createElement('p'); b.textContent = on ? c.name : '？？？'; p.textContent = on ? c.text : kn ? _('ヒント：', 'Hint: ') + c.hint : _('まだ行けないエリアがひらくと、わかります', 'You will find out when a new area opens'); tx1.append(b, p); el.append(pic, tx1); return el;
     })); open('scenes'); $('scenes').querySelector('.in').scrollTop = 0;
   }
@@ -7743,7 +7916,7 @@ const Music = (() => {
       const chip = (img, x, c) => { const q = el('em', 'fl f-' + c); const w = el('i'); w.append(copyOf(img)); q.append(w, x || ''); return q; };
       box.className = 'pal' + (on ? '' : ' off'); const feel = chip(m === 'hungry' ? Sprites.item(A.fav) : Sprites.icon(m), on ? { calm: _('おちつき', 'Calm'), hungry: _('はらぺこ', 'Hungry'), heart: _('大好物！', 'Yum!'), angry: _('いやいや', 'Annoyed'), note: _('大満足', 'Full') }[m] || FEEL()[m] : '', m); if (!on) { feel.setAttribute('role', 'img'); feel.setAttribute('aria-label', FEEL()[m]); }
       const st = el('small'); if (where) st.append(chip(Sprites.icon(where), where === 'bed' ? _('お休み中', 'Resting') : _('交代まち', 'Waiting'), where)); st.append(feel);
-      t.append(el('b', '', `${S.names[k] ? S.names[k] + _(`（${A.name}）`, ` (${A.name})`) : A.name} ${MARK()[L.kind(k)]}`), st); b.append(copyOf(Sprites.get(skin(k), on && a.act !== 'sleep' ? 'walk' : 'sleep', 1, 0)), t); b.setAttribute('aria-label', `${nameOf(k)} ${FEEL()[m]} ${on ? _('のいる場所へ', ': go to it') : _('を呼ぶ', ': call it out')}`);
+      t.append(el('b', '', `${S.names[k] ? S.names[k] + _(`（${A.name}）`, ` (${A.name})`) : A.name} ${MARK()[L.kind(k)]}`), st); b.append(copyOf(Sprites.pic(skin(k), on && a.act !== 'sleep' ? 'walk' : 'sleep', 1, 0)), t); b.setAttribute('aria-label', `${nameOf(k)} ${FEEL()[m]} ${on ? _('のいる場所へ', ': go to it') : _('を呼ぶ', ': call it out')}`);
       b.onclick = () => { audio(); L.restSet(S, k, false); const q = comeOut(k, R.staySec); q.since = S.play; closeAll(); SND.pick(); sel = k; det = false; q.selT = 5; look = { a: q, t: 4 }; if (!on) { rest(q, 'joy', 1.6); say(q, 'note', 2); cry(k); toast(nameOf(k) + _('が遊びに来た！', ' came out to play!'), 3); } save(); info(); };
       box.append(b); if (plaza) return box;
       const bar = el('div', 'palA'), z = el('button', 'rst', on ? _('休ませる', 'Rest') : _('呼ぶ', 'Call')), p = el('button', 'pin', _('★ いつも', '★ Stay'));
@@ -7855,7 +8028,7 @@ const Music = (() => {
     const l = S.wish.list, left = l.filter(w => !w.got).length;
     $('wishMsg').textContent = left ? _(`動物たちからのおねがいです。かなえると、おくりものがもらえます。残ったおねがいは、次の日もなくなりません。`, 'Wishes from the animals. Grant one to receive a present. Wishes you have not finished stay for the next day.') : _('今日のおねがいは、全部かないました！　新しいおねがいは、また明日届きます。', "All of today's wishes are granted! New ones arrive tomorrow.");
     $('wishList').replaceChildren(...l.map((w, i) => {
-      const done = L.wishDone(w), pic = el2('div', 'wpic', copyOf(Sprites.get(w.who, w.got || done ? 'joy' : 'walk', 1, w.got || done ? 1 : 0))), tip = wishTip(w), bar = el2('i'), side = el2('div', 'wgift', copyOf(w.got || S.gifts[w.who] ? giftImg(w.who) : Sprites.icon('gift')));
+      const done = L.wishDone(w), pic = el2('div', 'wpic', copyOf(Sprites.pic(w.who, w.got || done ? 'joy' : 'walk', 1, w.got || done ? 1 : 0))), tip = wishTip(w), bar = el2('i'), side = el2('div', 'wgift', copyOf(w.got || S.gifts[w.who] ? giftImg(w.who) : Sprites.icon('gift')));
       bar.style.width = w.n / w.goal * 100 + '%'; const act = w.got ? el2('p', 'wok', _('かなえた！', 'Granted!')) : done ? btn2(_('受けとる', 'Receive'), 'main', () => getWish(i)) : btn2(_(`ほかのおねがいに（${S.wish.swap}）`, `Swap wish (${S.wish.swap})`), 'small', () => { if (L.wishSwap(S, i)) { SND.pick(); save(); fillWish(); } }, !S.wish.swap);
       const mid = el2('div', 'wmid', el2('small', '', _(`${spName(w.who)}から`, `From the ${spName(w.who)}`)), el2('b', '', wishText(w)), ...(tip && !done ? [el2('small', '', tip)] : []), el2('div', 'wbar', el2('div', 'meter', bar), `${w.n}/${w.goal}`), act);
       return el2('div', 'wcard' + (w.got ? ' got' : done ? ' done' : ''), pic, mid, side);
@@ -7913,7 +8086,7 @@ const Music = (() => {
   function takePhoto() {
     if (album.length >= D.photoMax) { SND.no(); toast(_(`アルバムがいっぱい（${D.photoMax}枚まで）。メニューの「アルバム」で、いらない写真を消そう`, `The album is full (${D.photoMax} photos). Delete some from "Album" in the menu`), 4); return; }
     const [x, y, a, b] = frameAt(), X = Math.round(cam.x) + x, Y = Math.round(cam.y) + y, inF = (px, py) => px > X + 3 && px < X + a - 3 && py > Y + 8 && py < Y + b + 3;
-    snap = true; draw(); snap = false; const c = document.createElement('canvas'); let url = ''; c.width = a; c.height = b; c.getContext('2d').drawImage(cv, x, y, a, b, 0, 0, a, b);
+    snap = true; if (LOCAL) { Sprites.plain(true); fitCv(cv, cx, w, h, Z); } draw(); snap = false; const c = document.createElement('canvas'); let url = ''; c.width = a; c.height = b; { const g = c.getContext('2d'), q = cv.q; g.imageSmoothingEnabled = q > 1; g.imageSmoothingQuality = 'high'; g.drawImage(cv, x * q, y * q, a * q, b * q, 0, 0, a, b); } Sprites.plain(false);
     try { url = c.toDataURL('image/png'); } catch { SND.no(); toast(_('ファイルを直接開いているときは、差し替えた背景の写真を撮れません。サイトに置いて開くと撮れます', "Photos of a replaced map can't be taken when the file is opened directly. They work once the game is on a website"), 5); return; }
     const who = Object.values(actors).filter(q => inF(q.x, sy(q.y) - q.lift - flo(q))).map(q => ({ key: q.key, act: q.act, wet: under(S.area) || !q.lift && inWater(q.x, sy(q.y)) })), items = here().filter(i => inF(i.x, sy(i.y)) && L.growth(S, i) >= .5).map(i => i.kind);
     let bow = false; if (!noSky(S.area) && sky().w === 'rainbow' && sky().k > .4) for (let i = 0; i <= 60 && !bow; i++) { const q = Math.PI * (1 + i / 60), px = 300 + Math.cos(q) * 226, py = 262 + Math.sin(q) * 226; bow = py < 90 && px > X + 6 && px < X + a - 6 && py > Y + 2 && py < Y + b - 2; }
@@ -7962,7 +8135,7 @@ const Music = (() => {
   // 名前
   const NAMES = () => EN ? ['Coco', 'Mocha', 'Sunny', 'Poppy', 'Leo', 'Maple', 'Pepper', 'Luna', 'Biscuit', 'Hazel', 'Teddy', 'Ginger', 'Olive', 'Pip', 'Honey', 'Bella'] : ['モカ', 'ココ', 'くるみ', 'ハナ', 'レオ', 'もも', 'そら', 'きなこ', 'ルル', 'あずき', 'まる', 'チョコ', 'こむぎ', 'ミルク', 'ゆず', 'ぽんた', 'はる', 'つくし', 'むぎ', 'リリー'];
   let nameKey = '';
-  function openName(key) { nameKey = key; const id = L.sp(key), v = L.kind(key); put($('nmPic'), Sprites.get(skin(key), 'joy', 1, 0)); $('nmWho').textContent = `${spName(id)} ${v === 'b' ? _('の子', '(baby)') : MARK()[v]}`; $('nmIn').value = S.names[key] || ''; $('nmClear').hidden = !S.names[key]; $('namem').hidden = false; $('nmIn').focus({ preventScroll: true }); }
+  function openName(key) { nameKey = key; const id = L.sp(key), v = L.kind(key); put($('nmPic'), Sprites.pic(skin(key), 'joy', 1, 0)); $('nmWho').textContent = `${spName(id)} ${v === 'b' ? _('の子', '(baby)') : MARK()[v]}`; $('nmIn').value = S.names[key] || ''; $('nmClear').hidden = !S.names[key]; $('namem').hidden = false; $('nmIn').focus({ preventScroll: true }); }
   function closeName() { $('namem').hidden = true; infoKey = ''; if (!$('book').hidden) book(); if ($('menu').hidden && $('book').hidden) info(); }
   function putName(t) { const had = S.names[nameKey]; L.setName(S, nameKey, t); const n = S.names[nameKey]; save(); if (n) { SND.up(); if (n !== had && actors[nameKey]) { say(actors[nameKey], 'heart', 2.4); for (let i = 0; i < 4; i++) heart(actors[nameKey], i * .12); } toast(_(`「${n}」、よろしくね！`, `Nice to meet you, ${n}!`), 3); } else SND.put(); closeName(); }
   $('nmOk').onclick = () => { audio(); putName($('nmIn').value); }; $('nmClear').onclick = () => { audio(); putName(''); }; $('nmNo').onclick = () => { audio(); closeName(); };
@@ -7973,7 +8146,7 @@ const Music = (() => {
   // ひろばの模様替え
   const decoNeed = o => { const n = o[3][1]; return { wish: _(`おねがい ${n}回`, `${n} wishes`), gifts: _(`おくりもの ${n}種類`, `${n} presents`), shots: _(`写真のお題 ${n}つ`, `${n} photo themes`) }[o[3][0]]; };
   function openDeco() { fillDeco(); open('decom'); $('decom').querySelector('.in').scrollTop = 0; }
-  function drawDeco() { const c = $('dcv'), g = c.getContext('2d'), vx = 232, vy = 72; g.imageSmoothingEnabled = false; g.drawImage(world('plaza'), -vx, -vy); if (S.deco.center !== 'none') { const s = Sprites.item('d' + S.deco.center); shadow(CX - vx, Math.round(sy(CY)) - vy, s.width * .32 | 0, g); g.drawImage(s, CX - vx - (s.width >> 1), Math.round(sy(CY)) - vy - s.height + 1); } }
+  function drawDeco() { const c = $('dcv'), g = c.getContext('2d'), vx = 232, vy = 72; g.imageSmoothingEnabled = false; g.drawImage(world('plaza'), -vx, -vy); if (S.deco.center !== 'none') { const s = Sprites.item('d' + S.deco.center); shadow(CX - vx, Math.round(sy(CY)) - vy, s.width * .32 | 0, g); DI(g, s, CX - vx - (s.width >> 1), Math.round(sy(CY)) - vy - s.height + 1); } }
   function fillDeco() {
     drawDeco(); $('decoList').replaceChildren(...Object.entries(D.deco).flatMap(([g, l]) => [el2('h3', '', DECO[g]()), el2('div', 'dg', ...l.map(o => { const on = L.decoOpen(S, o), b = el2('button', '', ...(on ? [] : [copyOf(Sprites.icon('lock'))]), el2('span', '', EN ? o[2] : o[1], ...(on ? [] : [el2('small', '', decoNeed(o))]))); b.dataset.deco = g + ':' + o[0]; b.disabled = !on; b.setAttribute('aria-pressed', S.deco[g] === o[0]); b.onclick = () => { audio(); if (L.setDeco(S, g, o[0])) { SND.put(); save(); const y = $('decom').querySelector('.in').scrollTop; fillDeco(); $('decom').querySelector('.in').scrollTop = y; } }; return b; }))]));
   }
@@ -7982,18 +8155,18 @@ const Music = (() => {
 
   // ===== 遊び方：動く絵を見ながらめくる =====
   const hcv = $('hcv'), hx2 = hcv.getContext('2d'); let hp = 0, hT = 0;
-  const hBack = (ar, vx, vy) => hx2.drawImage(world(ar, 1), -vx, -vy), hAn = (k, act, dir, x, y, f, lift = 0) => { shadow(x, y, Math.round(WIDE[L.sp(k)] * (k.endsWith(':b') ? .62 : k.endsWith(':c') ? .82 : 1)), hx2); hx2.drawImage(Sprites.get(k, act, dir, f), x - 16, y - 30 - lift | 0); };
-  const hIt = (k, x, y) => { const s = Sprites.item(k); hx2.drawImage(s, x - (s.width >> 1) | 0, y - s.height | 0); }, hHand = (x, y, k = 'open') => hx2.drawImage(Sprites.hand(k), x - 6 | 0, y - 3 | 0), hHeart = (x, y) => { hx2.fillStyle = '#e0403f'; HEART.forEach((r, a) => [...r].forEach((c, b) => { if (c === 'r') hx2.fillRect((x | 0) + b, (y | 0) + a, 1, 1); })); };
+  const hBack = (ar, vx, vy) => hx2.drawImage(world(ar, 1), -vx, -vy), hAn = (k, act, dir, x, y, f, lift = 0) => { shadow(x, y, Math.round(WIDE[L.sp(k)] * (k.endsWith(':b') ? .62 : k.endsWith(':c') ? .82 : 1) * Sprites.size(k)), hx2); Sprites.at(hx2, k, act, dir, Math.floor(f) === f && !calm ? f + hT * 7 % 1 : f, x, y - lift | 0); };
+  const hIt = (k, x, y) => { const s = Sprites.item(k); DI(hx2, s, x - (s.width >> 1) | 0, y - s.height | 0); }, hHand = (x, y, k = 'open') => DI(hx2, Sprites.hand(k), x - 6 | 0, y - 3 | 0), hHeart = (x, y) => { hx2.fillStyle = '#e0403f'; HEART.forEach((r, a) => [...r].forEach((c, b) => { if (c === 'r') hx2.fillRect((x | 0) + b, (y | 0) + a, 1, 1); })); };
   const hBox = (x, y, a, b, c, d = '#2f2416') => { hx2.fillStyle = d; hx2.fillRect(x, y, a, b); hx2.fillStyle = c; hx2.fillRect(x + 2, y + 2, a - 4, b - 4); };
   const ease = (a, b, k) => a + (b - a) * clamp(k, 0, 1), hIcon = (k, x, y) => { hBox(x - 9, y - 9, 18, 18, '#fffaf0'); hx2.drawImage(Sprites.icon(k), x - 6, y - 6); };
   const PAGES = () => [
     [_('なでる', 'Petting'), _('動物の上で、指を左右にこすります。ハートが出ると、なつき度が上がります。1匹につき、1日に上がる量には上限があります。', 'Rub an animal left and right with your finger. When hearts appear, friendship goes up. There is a daily limit for each animal.'), (T, f) => { hBack('forest', 60, 70); const k = Math.sin(T * 7) * 9; hAn('squirrel', 'joy', 1, 90, 84, f); hHand(90 + k, 58); for (let i = 0; i < 3; i++) { const q = (T * .7 + i / 3) % 1; if (q < .85) hHeart([66, 106, 88][i], 58 - q * 24); } }],
     [_('つまんで運ぶ', 'Pick up and carry'), _('動物、おもちゃ、エサ、植物、すみかを長押しすると、持ち上げられます。そのまま動かして、離すと下ろせます。画面の端まで運ぶと、マップが動きます。動物は、何度もつまむといやがります。', "Press and hold an animal, toy, food, plant or home to pick it up. Move it, then let go to put it down. Carry it to the edge to scroll the map. Animals don't like being picked up too often."), (T, f) => { hBack('forest', 60, 70); const p = T % 4, up = p < .8 ? 0 : p < 1.3 ? (p - .8) * 40 : p < 2.8 ? 20 : Math.max(0, 20 - (p - 2.8) * 50), x = p < 1.3 ? 50 : ease(50, 130, (p - 1.3) / 1.4), h1 = up > 0; hAn('rabbit', h1 ? 'held' : 'walk', 0, x, 86, h1 ? f : 0, up); hHand(x, 56 - up, p > .3 && h1 ? 'grab' : 'open'); }],
-    [_('エサを作る', 'Making food'), _('下の「カバン」から「エサを作る」を選び、エサ場を置きます。できあがると、上にエサの絵が出ます。その絵をたたくと収穫できます。リンゴの木など、実のなる植物からもとれます。', 'Open "Bag" below, choose "Make food", and place a food maker. When it is ready, a food picture appears above it. Tap the picture to harvest. Fruit plants such as apple trees give food too.'), (T, f) => { hBack('forest', 60, 70); const p = T % 5; hIt('field', 90, 88); if (p < 2.4) [-10, 0, 10].forEach(d => { const s = Sprites.item('sprout'); hx2.drawImage(s, 90 + d - 5, 84 - s.height * (.5 + p * .2) | 0, 10, 9); }); else if (p < 3.6) [-10, 0, 10].forEach(d => { const s = Sprites.item('apple'); hx2.drawImage(s, 90 + d - (s.width >> 1), 72); }); else { const k = (p - 3.6) / 1.2, s = Sprites.item('apple'); if (k < 1) hx2.drawImage(s, ease(85, 40, k) | 0, ease(70, 100, k) | 0); } hx2.drawImage(Sprites.icon('bag'), 26, 92, 26, 26); if (p > 2.4 && p < 3.9) hHand(ease(130, 96, (p - 2.4) / .8), ease(100, 74, (p - 2.4) / .8), p > 3.3 ? 'grab' : 'open'); }],
-    [_('引っぱって置く', 'Drag to place'), _('下の「カバン」「植物・物」「おもちゃ」を開き、置きたい場所まで指で引っぱって、離します。輪が出ている所に置かれます。', 'Open "Bag", "Plants" or "Toys" below, drag something to where you want it, and let go. It will be placed inside the ring.'), (T, f) => { hBack('forest', 60, 70); const p = T % 4, k = ease(0, 1, (p - .6) / 1.5), x = 60 + k * 62, y = 104 - k * 30; hBox(20, 88, 140, 30, '#fff4d6'); ['walnut', 'apple', 'berry'].forEach((i, n) => hIt(i, 60 + (n - 1) * 34 + 34, 110)); if (p > .5 && p < 2.4) { hx2.strokeStyle = '#fff8d8'; hx2.lineWidth = 2; hx2.beginPath(); hx2.ellipse(x, y + 8, 13, 5, 0, 0, 7); hx2.stroke(); } const done = p > 2.4; hIt('walnut', done ? 122 : x, done ? 82 : y + 6); hHand(done ? 134 : x, done ? 62 : y - 4, p > .4 && !done ? 'grab' : 'open'); hAn('squirrel', done ? 'joy' : 'walk', 1, 148, 82, done ? f : 0); }],
-    [_('片づける', 'Putting away'), _('下の「回収」を押してから、物をたたくと片づけられます。食べなかったエサは、カバンに戻ります。「回収」を押していないときは、物が片づくことはありません。長押しすると、置く場所を動かせます。', 'Press "Put away" below, then tap an object. Uneaten food goes back in your bag. Nothing is put away unless you press it first. Press and hold an object to move it.'), (T) => { hBack('forest', 60, 70); const p = T % 3.6; hIt('stump', 50, 88); if (p < 1.8) hIt('ball', 104, 86); hIt('flower', 146, 90); [[50, 62], [104, 68], [146, 72]].forEach(([x, y], i) => { if (i === 1 && p > 1.8) return; const b = Math.sin(T * 5 + i) * 2 | 0; hx2.fillStyle = '#2f2416'; hx2.fillRect(x - 5, y - 9 + b, 11, 11); hx2.fillStyle = '#f6c945'; hx2.fillRect(x - 4, y - 8 + b, 9, 9); hx2.fillStyle = '#2f2416'; hx2.fillRect(x, y - 7 + b, 1, 5); hx2.fillRect(x - 2, y - 3 + b, 5, 1); }); hHand(ease(140, 106, p / 1.4), ease(110, 80, p / 1.4), p > 1.4 && p < 2 ? 'grab' : 'open'); hBox(60, 100, 60, 18, '#2f5f33'); hx2.fillStyle = '#fff8e4'; hx2.font = '10px DotGothic16'; hx2.textAlign = 'center'; hx2.fillText(_('回収', 'Put away'), 90, 113); }],
+    [_('エサを作る', 'Making food'), _('下の「カバン」から「エサを作る」を選び、エサ場を置きます。できあがると、上にエサの絵が出ます。その絵をたたくと収穫できます。リンゴの木など、実のなる植物からもとれます。', 'Open "Bag" below, choose "Make food", and place a food maker. When it is ready, a food picture appears above it. Tap the picture to harvest. Fruit plants such as apple trees give food too.'), (T, f) => { hBack('forest', 60, 70); const p = T % 5; hIt('field', 90, 88); if (p < 2.4) [-10, 0, 10].forEach(d => { const s = Sprites.item('sprout'); DI(hx2, s, 90 + d - 5, 84 - s.height * (.5 + p * .2) | 0, 10, 9); }); else if (p < 3.6) [-10, 0, 10].forEach(d => { const s = Sprites.item('apple'); DI(hx2, s, 90 + d - (s.width >> 1), 72); }); else { const k = (p - 3.6) / 1.2, s = Sprites.item('apple'); if (k < 1) DI(hx2, s, ease(85, 40, k) | 0, ease(70, 100, k) | 0); } hx2.drawImage(Sprites.icon('bag'), 26, 92, 26, 26); if (p > 2.4 && p < 3.9) hHand(ease(130, 96, (p - 2.4) / .8), ease(100, 74, (p - 2.4) / .8), p > 3.3 ? 'grab' : 'open'); }],
+    [_('引っぱって置く', 'Drag to place'), _('下の「カバン」「植物・物」「おもちゃ」を開き、置きたい場所まで指で引っぱって、離します。輪が緑なら置けます。赤なら、そこには置けません。', 'Open "Bag", "Plants" or "Toys" below, drag something to where you want it, and let go. A green ring means it can go there, and a red ring means it can not.'), (T, f) => { hBack('forest', 60, 70); const p = T % 4, k = ease(0, 1, (p - .6) / 1.5), x = 60 + k * 62, y = 104 - k * 30; hBox(20, 88, 140, 30, '#fff4d6'); ['walnut', 'apple', 'berry'].forEach((i, n) => hIt(i, 60 + (n - 1) * 34 + 34, 110)); if (p > .5 && p < 2.4) { hx2.strokeStyle = '#57c94a'; hx2.lineWidth = 2; hx2.beginPath(); hx2.ellipse(x, y + 8, 13, 5, 0, 0, 7); hx2.stroke(); } const done = p > 2.4; hIt('walnut', done ? 122 : x, done ? 82 : y + 6); hHand(done ? 134 : x, done ? 62 : y - 4, p > .4 && !done ? 'grab' : 'open'); hAn('squirrel', done ? 'joy' : 'walk', 1, 148, 82, done ? f : 0); }],
+    [_('片づける', 'Putting away'), _('下の「回収」を押してから、物をたたくと片づけられます。食べなかったエサと、できあがっていたエサは、カバンに入ります。「回収」を押していないときは、物が片づくことはありません。長押しすると、置く場所を動かせます。', 'Press "Put away" below, then tap an object. Uneaten food and food that is ready go into your bag. Nothing is put away unless you press it first. Press and hold an object to move it.'), (T) => { hBack('forest', 60, 70); const p = T % 3.6; hIt('stump', 50, 88); if (p < 1.8) hIt('ball', 104, 86); hIt('flower', 146, 90); [[50, 62], [104, 68], [146, 72]].forEach(([x, y], i) => { if (i === 1 && p > 1.8) return; const b = Math.sin(T * 5 + i) * 2 | 0; hx2.fillStyle = '#2f2416'; hx2.fillRect(x - 5, y - 9 + b, 11, 11); hx2.fillStyle = '#f6c945'; hx2.fillRect(x - 4, y - 8 + b, 9, 9); hx2.fillStyle = '#2f2416'; hx2.fillRect(x, y - 7 + b, 1, 5); hx2.fillRect(x - 2, y - 3 + b, 5, 1); }); hHand(ease(140, 106, p / 1.4), ease(110, 80, p / 1.4), p > 1.4 && p < 2 ? 'grab' : 'open'); hBox(60, 100, 60, 18, '#2f5f33'); hx2.fillStyle = '#fff8e4'; hx2.font = '10px DotGothic16'; hx2.textAlign = 'center'; hx2.fillText(_('回収', 'Put away'), 90, 113); }],
     [_('動物のようすを見る', 'Checking on an animal'), _('動物を軽くたたくと、上の画面に、気持ちとなつき度が出ます。地面をたたくと、地図にもどります。', 'Tap an animal lightly to see its mood and friendship on the upper screen. Tap the ground to go back to the map.'), (T, f) => { const on = T % 4 > 1.3; hx2.fillStyle = '#2f5f33'; hx2.fillRect(0, 0, 180, 120); hBox(34, 4, 112, 50, on ? '#fff4d6' : '#86b356'); if (on) { hx2.fillStyle = '#a9cb7b'; hx2.fillRect(40, 10, 38, 38); hx2.drawImage(Sprites.get('fox', 'walk', 1, f), 43, 13); hx2.drawImage(Sprites.icon('happy'), 86, 12); hx2.fillStyle = '#2f2416'; hx2.fillRect(104, 17, 32, 3); hBox(86, 32, 52, 9, '#fff'); hx2.fillStyle = '#c5362f'; hx2.fillRect(88, 34, 30, 5); } else { hx2.drawImage(world('forest', 1), 0, 0, W, H, 36, 6, 108, 46); hx2.strokeStyle = '#c5362f'; hx2.strokeRect(60.5, 22.5, 26, 16); } hBox(34, 58, 112, 58, '#86b356'); hAn('fox', 'walk', 1, 86, 104, on ? f : 0); hHand(on ? 122 : 100 - Math.min(1, T % 4) * 8, on ? 96 : 92, !on && T % 4 > 1 ? 'grab' : 'open'); }],
-    [_('気持ちを読む', 'Reading moods'), _('動物の吹き出しで、気持ちがわかります。エサの絵が出たら、おなかがすいています。その絵の物が、いちばんの好物です。', "Speech bubbles show how animals feel. A food picture means it is hungry, and that food is its favourite."), (T) => { hBack('savanna', 60, 70); [['happy', _('ごきげん', 'Happy')], ['lonely', _('さびしい', 'Lonely')], ['food', _('はらぺこ', 'Hungry')], ['note', _('大満足', 'Very satisfied')], ['angry', _('いやがる', 'Annoyed')], ['sleep', _('おやすみ', 'Asleep')]].forEach(([k, n], i) => { const x = 32 + (i % 3) * 58, y = 26 + (i / 3 | 0) * 54 + (Math.sin(T * 3 + i) > .4 ? -1 : 0); hBox(x - 11, y - 11, 22, 22, '#fffaf0'); if (k === 'food') { const s = Sprites.item('carrot'); hx2.drawImage(s, x - (s.width >> 1), y - (s.height >> 1)); } else hx2.drawImage(Sprites.icon(k), x - 6, y - 6); hx2.font = '10px DotGothic16'; hx2.textAlign = 'center'; hx2.fillStyle = '#2f2416'; hx2.fillText(n, x, y + 23); }); }],
+    [_('気持ちを読む', 'Reading moods'), _('動物の吹き出しで、気持ちがわかります。エサの絵が出たら、おなかがすいています。その絵の物が、いちばんの好物です。', "Speech bubbles show how animals feel. A food picture means it is hungry, and that food is its favourite."), (T) => { hBack('savanna', 60, 70); [['happy', _('ごきげん', 'Happy')], ['lonely', _('さびしい', 'Lonely')], ['food', _('はらぺこ', 'Hungry')], ['note', _('大満足', 'Very satisfied')], ['angry', _('いやがる', 'Annoyed')], ['sleep', _('おやすみ', 'Asleep')]].forEach(([k, n], i) => { const x = 32 + (i % 3) * 58, y = 26 + (i / 3 | 0) * 54 + (Math.sin(T * 3 + i) > .4 ? -1 : 0); hBox(x - 11, y - 11, 22, 22, '#fffaf0'); if (k === 'food') { const s = Sprites.item('carrot'); DI(hx2, s, x - (s.width >> 1), y - (s.height >> 1)); } else hx2.drawImage(Sprites.icon(k), x - 6, y - 6); hx2.font = '10px DotGothic16'; hx2.textAlign = 'center'; hx2.fillStyle = '#2f2416'; hx2.fillText(n, x, y + 23); }); }],
     [_('新しい動物を呼ぶ', 'Calling new animals'), _('図鑑の「？」にヒントがあります。植物を育てる、物を置く、ほかの動物と仲良くなるなど、条件がそろうと、新しい動物がやって来ます。足りないことは、図鑑で確かめられます。', 'Look at "?" in the guide for hints. Grow plants, place objects, or make friends with other animals, and new animals will visit. The guide shows what is still missing.'), (T, f) => { hBack('forest', 60, 70); const p = T % 5; hIt(p < 1.4 ? 'sprout' : 'clover', 60, 92); hIt(p < 1.4 ? 'sprout' : 'clover', 86, 100); const x = p < 1.8 ? 210 : ease(200, 118, (p - 1.8) / 1.7); if (p > 1.8) hAn('deer', p > 3.5 ? 'cry' : 'walk', 1, x, 92, f); if (p > 3.5) hIcon('note', 118, 44); }],
     [_('すみかを作る', 'Making homes'), _('下の「すみか」から、動物が眠る場所を置けます。動物は、合うすみかがあると来るようになり、眠くなるとそこへ帰ります。必要なすみかは、図鑑でわかります。', 'Place sleeping spots from "Homes" below. Animals visit when they have the right home, and return there when sleepy. The guide tells you which home they need.'), (T, f) => { hBack('forest', 60, 70); const p = T % 6, k = ease(0, 1, (p - .4) / 1.1); hIt('burrow', ease(150, 62, k), ease(112, 82, k)); if (p < 1.8) hHand(ease(150, 62, k), ease(100, 66, k), 'grab'); if (p > 2) { const x = ease(200, 64, (p - 2) / 2), z = p > 4.1; hAn('fox', z ? 'sleep' : 'walk', 1, x, 96, z ? (T * 1.4 | 0) % 4 : f); if (z) hIcon('sleep', 64, 60); } }],
     [_('ゲージをためて次の場所へ', 'Fill the gauge, find new places'), _('動物がなつくほど、真ん中の「なつきゲージ」がたまります。いっぱいになると、新しい場所が開きます。一度に2つ、3つ開くこともあります。', 'As animals grow fond of you, the Friendship Gauge in the middle fills up. When it is full, new places open. Sometimes two or three open at once.'), (T, f) => { const p = T % 5, k = ease(.2, 1, p / 2.6), full = k >= 1; hBack(p > 3.7 ? 'savanna' : 'forest', 60, 70); hAn(p > 3.7 ? 'rabbit' : 'squirrel', p > 3.7 ? 'walk' : 'joy', p > 3.7 ? 0 : 1, 90, 104, p > 3.7 ? 0 : f); hBox(16, 40, 148, 20, '#24452c'); hx2.fillStyle = full ? '#f6c945' : '#e0716a'; hx2.fillRect(18, 42, 144 * k, 16); hx2.fillStyle = full ? '#2f2416' : '#fff8e4'; hx2.font = '10px DotGothic16'; hx2.textAlign = 'center'; hx2.fillText(full ? _('草原へ行ける ▶', 'Go to Savanna ▶') : _('なつきゲージ', 'Friendship Gauge'), 90, 54); if (full) hHand(ease(150, 118, (p - 2.6) / .8), ease(90, 54, (p - 2.6) / .8), p > 3.4 ? 'grab' : 'open'); }],
@@ -8003,10 +8176,10 @@ const Music = (() => {
     [_('ひろばと季節', 'Plaza and seasons'), _('地図の「ひろば」には、なついた動物をエリアに関係なく招けます。季節は3日ごとに変わり、雨の日は植物が速く育ちます。', 'Invite tame animals from any area to the Plaza on the map. Seasons change every 3 days, and plants grow faster on rainy days.'), (T, f) => { const se = (T / 1.6 | 0) % 4; hx2.drawImage(world('plaza', se), -300, -50); ['lion', 'penguin', 'flamingo', 'rabbit'].forEach((k, i) => hAn(k, i % 2 ? 'joy' : 'walk', 1, 34 + i * 38, 62 + i % 2 * 8, (f + i) % 4)); hIcon(D.seasons[se].id, 162, 16); }]
   ];
   const PAGES2 = () => [
-    [_('今日のおねがい', "Today's wishes"), _('上の「おねがい」に、動物からのおねがいが毎日3つ届きます。かなえると、おくりものがもらえます。終わらなかったおねがいは、次の日も残ります。', 'Three wishes a day arrive in "Wishes" above. Grant one to get a present. Unfinished wishes stay for the next day.'), (T, f) => { hBack('forest', 60, 70); const p = T % 4.5, ok = p > 2.3; hAn('squirrel', ok ? 'joy' : 'walk', 1, 66, 92, ok ? f : 0); hBox(84, 22, 78, 44, '#fffaf0'); hx2.drawImage(Sprites.icon(ok ? 'gift' : 'wish'), 92, 30); hBox(108, 34, 46, 9, '#fff'); hx2.fillStyle = '#c5362f'; hx2.fillRect(110, 36, 42 * clamp(p / 2.2, 0, 1), 5); if (ok) { hx2.drawImage(giftImg('squirrel'), 112, 76 - Math.abs(Math.sin(T * 4)) * 8 | 0); hHeart(62, 48); } }],
-    [_('おくりものを集める', 'Collecting presents'), _('仲良しの動物が、ときどきおくりものを持って来ます。印が出たら、たたいて受けとりましょう。220種類あり、気に入った物は棚にかざれます。', 'Best friends sometimes bring you a present. When you see the mark, tap the animal. There are 220 kinds, and you can put favourites on the shelf.'), (T, f) => { hBack('waterside', 420, 60); hAn('capybara', 'walk', 1, ease(150, 96, T % 5 / 1.6), 92, T % 5 < 1.6 ? f : 0); if (T % 5 < 3.2) hIcon('gift', ease(150, 96, T % 5 / 1.6), 44); if (T % 5 > 2.4) hHand(100, T % 5 < 3.2 ? 62 : 70, 'grab'); if (T % 5 > 3.2) hx2.drawImage(giftImg('capybara'), 34, 40 - Math.abs(Math.sin(T * 4)) * 5 | 0); }],
+    [_('今日のおねがい', "Today's wishes"), _('上の「おねがい」に、動物からのおねがいが毎日3つ届きます。かなえると、おくりものがもらえます。終わらなかったおねがいは、次の日も残ります。', 'Three wishes a day arrive in "Wishes" above. Grant one to get a present. Unfinished wishes stay for the next day.'), (T, f) => { hBack('forest', 60, 70); const p = T % 4.5, ok = p > 2.3; hAn('squirrel', ok ? 'joy' : 'walk', 1, 66, 92, ok ? f : 0); hBox(84, 22, 78, 44, '#fffaf0'); hx2.drawImage(Sprites.icon(ok ? 'gift' : 'wish'), 92, 30); hBox(108, 34, 46, 9, '#fff'); hx2.fillStyle = '#c5362f'; hx2.fillRect(110, 36, 42 * clamp(p / 2.2, 0, 1), 5); if (ok) { DI(hx2, giftImg('squirrel'), 112, 76 - Math.abs(Math.sin(T * 4)) * 8 | 0); hHeart(62, 48); } }],
+    [_('おくりものを集める', 'Collecting presents'), _('仲良しの動物が、ときどきおくりものを持って来ます。印が出たら、たたいて受けとりましょう。220種類あり、気に入った物は棚にかざれます。', 'Best friends sometimes bring you a present. When you see the mark, tap the animal. There are 220 kinds, and you can put favourites on the shelf.'), (T, f) => { hBack('waterside', 420, 60); hAn('capybara', 'walk', 1, ease(150, 96, T % 5 / 1.6), 92, T % 5 < 1.6 ? f : 0); if (T % 5 < 3.2) hIcon('gift', ease(150, 96, T % 5 / 1.6), 44); if (T % 5 > 2.4) hHand(100, T % 5 < 3.2 ? 62 : 70, 'grab'); if (T % 5 > 3.2) DI(hx2, giftImg('capybara'), 34, 40 - Math.abs(Math.sin(T * 4)) * 5 | 0); }],
     [_('写真を撮る', 'Taking photos'), _('下の画面のカメラを押すと、写真を撮れます。指でマップを動かして、わくに入れましょう。メニューの「アルバム」で見られて、24のお題もあります。', 'Press the camera on the lower screen to take photos. Move the map to frame your shot. See them in "Album" in the menu, along with 24 themes.'), (T, f) => { hBack('savanna', 60, 70); const p = T % 4; hAn('giraffe', 'walk', 1, 80, 92, f); hAn('rabbit', 'joy', 1, 112, 96, f); const x = ease(8, 44, p / 1.5); hx2.fillStyle = '#fff8e4'; [[x, 28, 14, 2], [x, 28, 2, 14], [x + 78, 28, 14, 2], [x + 90, 28, 2, 14], [x, 104, 14, 2], [x, 92, 2, 14], [x + 78, 104, 14, 2], [x + 90, 92, 2, 14]].forEach(q => hx2.fillRect(...q)); if (p > 2 && p < 2.25) { hx2.fillStyle = '#ffffffcc'; hx2.fillRect(0, 0, 180, 120); } hIcon('camera', 164, 106); }],
-    [_('名前と模様替え', 'Names and decorating'), _('なついた動物と赤ちゃんには、名前をつけられます。動物をたたいて、名札の印を押しましょう。ひろばでは「模様替え」で、地面やさく、かざりを変えられます。', 'You can name tame animals and babies: tap one, then press the tag. At the Plaza, use "Decorate" to change the ground, fence and decorations.'), (T, f) => { hx2.drawImage(world0('plaza', 1), -290, -60); const k = ['dfountain', 'darch', 'dbigtree'][(T / 1.8 | 0) % 3], s = Sprites.item(k); hx2.drawImage(s, 122 - (s.width >> 1), 88 - s.height); hAn('fox', 'joy', 1, 42, 92, f); hBox(16, 30, 54, 20, '#f6c945'); hx2.fillStyle = '#2f2416'; hx2.font = '12px DotGothic16'; hx2.textAlign = 'center'; hx2.fillText(_('モカ', 'Mocha'), 43, 44); }]
+    [_('名前と模様替え', 'Names and decorating'), _('なついた動物と赤ちゃんには、名前をつけられます。動物をたたいて、名札の印を押しましょう。ひろばでは「模様替え」で、地面やさく、かざりを変えられます。', 'You can name tame animals and babies: tap one, then press the tag. At the Plaza, use "Decorate" to change the ground, fence and decorations.'), (T, f) => { hx2.drawImage(world0('plaza', 1), -290, -60); const k = ['dfountain', 'darch', 'dbigtree'][(T / 1.8 | 0) % 3], s = Sprites.item(k); DI(hx2, s, 122 - (s.width >> 1), 88 - s.height); hAn('fox', 'joy', 1, 42, 92, f); hBox(16, 30, 54, 20, '#f6c945'); hx2.fillStyle = '#2f2416'; hx2.font = '12px DotGothic16'; hx2.textAlign = 'center'; hx2.fillText(_('モカ', 'Mocha'), 43, 44); }]
   ];
   let pg = null, pgL = null; const pages = () => pg && pgL === EN ? pg : (pgL = EN, pg = Object.fromEntries([...PAGES(), ...PAGES2()].map((p, i) => [HELP_ID[i], p])));
   // PAGES、PAGES2 と同じ順番の名前。分け方は DATA.help
@@ -8051,7 +8224,7 @@ const Music = (() => {
   // ===== タイトル画面 =====
   const tcv = $('tcv'), tx = tcv.getContext('2d');
   let TZ = 3, march = [];
-  function titleSize() { const dpr = window.devicePixelRatio || 1; TZ = Math.max(2, Math.round(Math.min(innerWidth / 150, innerHeight / 230) * dpr) / dpr); tcv.width = Math.ceil(innerWidth / TZ); tcv.height = Math.ceil(innerHeight / TZ); tcv.style.width = tcv.width * TZ + 'px'; tcv.style.height = tcv.height * TZ + 'px'; }
+  function titleSize() { const dpr = window.devicePixelRatio || 1; TZ = Math.max(2, Math.round(Math.min(innerWidth / 150, innerHeight / 230) * dpr) / dpr); fitCv(tcv, tx, Math.ceil(innerWidth / TZ), Math.ceil(innerHeight / TZ), TZ); }
   function showTitle(quiet) {
     $('title').hidden = false; titleSize();
     const known = L.ids.filter(id => S.animals[id].found); march = [...new Set(['lion', 'rabbit', ...known.sort((a, b) => rnd(a.length, a.charCodeAt(1)) - rnd(b.length, b.charCodeAt(1))).slice(0, 18), 'elephant', 'capybara'])].map((id, i) => ({ id, x: -30 - i * 38 }));
@@ -8059,7 +8232,7 @@ const Music = (() => {
     if (!quiet) $('bStart').focus({ preventScroll: true });
   }
   function drawTitle(t, dt) {
-    const tw = tcv.width, th = tcv.height, wide = tw > th, bgw = IMG && t < 4000 && seasonPic('map', S.area, season()) === undefined ? null : world(S.area), gy = Math.round(th * (wide ? .62 : .5)), f = calm ? 0 : (t / 150 | 0) % 4;
+    const tw = tcv.lw, th = tcv.lh, wide = tw > th, bgw = IMG && t < 4000 && seasonPic('map', S.area, season()) === undefined || t < 3000 && !Sprites.hd('squirrel') ? null : world(S.area), gy = Math.round(th * (wide ? .62 : .5)), f = calm ? 0 : (t / 150 | 0) % 4;
     tx.fillStyle = '#a7dbe8'; tx.fillRect(0, 0, tw, th); if (!bgw) return;
     if (!wideMap(tx, tw, th, S.area)) {
       for (let x = 0; x < tw; x += W) tx.drawImage(bgw, x, gy - 92);
@@ -8067,20 +8240,22 @@ const Music = (() => {
     }
     // 切り株の上のリスを、手でなでている
     const px = wide ? Math.round(tw * .16) : tw >> 1, py = gy + (wide ? 34 : 40), stump = Sprites.item('stump'), q = t / 420, rub = calm ? 0 : Math.sin(q) * 5;
-    shadow(px, py, 13, tx); tx.drawImage(stump, px - (stump.width >> 1), py - stump.height + 1);
-    tx.drawImage(Sprites.get('squirrel', 'joy', 1, calm ? 0 : (t / 260 | 0) % 4), px - 16, py - 42);
-    tx.drawImage(Sprites.hand('open'), Math.round(px + rub) - 6, py - 38 - Math.round(Math.abs(Math.cos(q)) * 2));
+    shadow(px, py, 13, tx); DI(tx, stump, px - (stump.width >> 1), py - stump.height + 1);
+    Sprites.draw(tx, 'squirrel', 'joy', 1, calm ? 0 : t / 260 % 4, px - 16, py - 42);
+    DI(tx, Sprites.hand('open'), Math.round(px + rub) - 6, py - 38 - (Sprites.hd('squirrel') ? 6 : 0) - Math.round(Math.abs(Math.cos(q)) * 2));
     for (let i = 0; i < 3; i++) { const k = calm ? .3 + i * .2 : (t / 1500 + i / 3) % 1, hx = Math.round(px + [-15, 13, -4][i]), hy = Math.round(py - 36 - k * 17); if (k < .85) HEART.forEach((r, a) => [...r].forEach((c, b) => { if (c === 'r') { tx.fillStyle = '#e0403f'; tx.fillRect(hx + b, hy + a, 1, 1); } })); }
     const len = march.length * 38 + tw + 40, my = Math.round(th * (wide ? .8 : .72));
-    march.forEach((m, i) => { if (!calm) m.x += dt * 17; else m.x = 10 + i * 34; if (m.x > tw + 30) m.x -= len; const x = Math.round(m.x); shadow(x, my, WIDE[m.id], tx); tx.drawImage(Sprites.get(m.id, 'walk', 2, (f + i) % 4), x - 16, my - 30); bubAt(tx, m.id, x, my); });
+    march.forEach((m, i) => { if (!calm) m.x += dt * 17; else m.x = 10 + i * 34; if (m.x > tw + 30) m.x -= len; const x = Math.round(m.x); if (x < -40 || x > tw + 40) return; shadow(x, my, WIDE[m.id] * Sprites.size(m.id) | 0, tx); Sprites.at(tx, m.id, 'walk', 2, (calm ? i : t / 150 + i) % 4, x, my); bubAt(tx, m.id, x, my, Math.max(.5, Sprites.size(m.id))); });
   }
   $('bStart').onclick = () => { audio(); SND.up(); if (ldDone || !IMG && !EXT) openMenu(true); else loadAll(); };
   // ===== はじめの読み込み：画像・音声・文字・地図を全部そろえてから、メインメニューへ進む（GitHub 用だけ） =====
   const lcv = $('lcv'), lx2 = lcv.getContext('2d'); let ldDone = false, ldAll = 1, ldNow = 0, ldAt = 0, ldShown = 0;
+  const seItem = () => EVER.includes(S.area) ? 1 : season(), itemPics = () => [Sprites.hand('open'), Sprites.hand('grab'), Sprites.item('stump', season()), Sprites.item('sprout'), ...here().map(i => Sprites.item(i.kind, seItem(), lookOf(i.kind, i.crop))), ...D.toys.map(k => Sprites.item(k, 1, lookOf(k))), ...(S.area === 'plaza' ? [] : D.areas[S.area].foods).concat(L.bagKinds(S)).map(k => Sprites.item(k)), ...(S.area === 'plaza' && S.deco.center !== 'none' ? [Sprites.item('d' + S.deco.center)] : [])];
+  const petPics = () => [...areaPics(S.area), 'squirrel', 'squirrel:f'];
   function loadJobs() {
-    const seas = D.seasons.map(q => q.id), l = [], face = (d, i, f) => l.push(() => picOf(`${d}/${i}/${f}`)); if (!IMG) return extAll().map(u => () => extGet(u));
+    const seas = D.seasons.map(q => q.id), l = [], face = (d, i, f) => l.push(() => picOf(`${d}/${i}/${f}`)); season(); l.push(() => Sprites.iconsReady()); petPics().forEach(k => l.push(() => Sprites.need([k]))); itemPics().forEach(k => l.push(() => Sprites.needItems([k]))); if (!IMG) return [...l, ...extAll().map(u => () => extGet(u))];
     const both = (dir, a) => seas.forEach(q => l.push(() => picOf(`${dir}/${a}_${q}`).then(i => i || picOf(`${dir}/${a}`)))); [...L.areas, 'plaza'].forEach(a => { both('map', a); if (a !== 'plaza') both('place', a); });
-    l.push(...extAll().map(u => () => extGet(u))); L.ids.forEach(i => ['face_adult', 'face_child'].forEach(d => FEELS.forEach(f => face(d, i, f)))); return l;
+    l.push(...extAll().map(u => () => extGet(u))); L.ids.filter(i => S.animals[i].found).forEach(i => ['face_adult', ...(S.animals[i].baby.found ? ['face_child'] : [])].forEach(d => FEELS.forEach(f => face(d, i, f)))); return l;   // 気持ちの絵は、出会った動物の分だけ先に読む。ほかは見るときに読む
   }
   const wait = ms => new Promise(y => setTimeout(y, ms));
   function loadAll() {
@@ -8089,14 +8264,14 @@ const Music = (() => {
     const font = Promise.race([document.fonts ? document.fonts.load('16px DotGothic16', 'あ').then(() => document.fonts.ready).catch(() => {}) : 0, wait(4000)]);
     Promise.all([font, ...Array.from({ length: 24 }, run)]).then(async () => { while (!wbase) { warmMap(12); await wait(0); } ldNow = ldAll; remember(); loadBar(); await wait(250); endLoad(); });
   }
-  function remember() { try { const l = [...gone]; if (l.length > 250) { if (!noPic || l.length !== noSet.size) localStorage.setItem(NOPIC, JSON.stringify({ v: D.version, t: noPic ? noPic.t : Date.now(), l })); } else localStorage.removeItem(NOPIC); } catch {} }
+  function remember() { try { const l = [...gone]; if (l.length > 180) { if (!noPic || l.length !== noSet.size) localStorage.setItem(NOPIC, JSON.stringify({ v: D.version, t: noPic ? noPic.t : Date.now(), l })); } else localStorage.removeItem(NOPIC); } catch {} }
   function loadBar() { const p = Math.min(100, ldNow / ldAll * 100 | 0); if (p !== ldShown || !p) { ldShown = p; $('ldBar').style.width = p + '%'; $('ldNum').textContent = p + '%'; $('ldTrack').setAttribute('aria-valuenow', p); } if ($('ldSkip').hidden && performance.now() - ldAt > 10000) $('ldSkip').hidden = $('ldLate').hidden = false; }
   // 先に始めたときは、残りを遊んでいる間に読む
   function endLoad() { if (ldDone) return; ldDone = true; $('load').hidden = true; $('title').inert = false; openMenu(true); }
   $('ldSkip').onclick = () => { audio(); SND.pick(); endLoad(); };
   function drawLoad(t) {
-    loadBar(); const n = Math.round(lcv.clientWidth / 3) || 96; if (lcv.width !== n) lcv.width = n; lcv.height = 40; const x = 16 + (n - 32) * Math.min(1, ldNow / ldAll) | 0;
-    shadow(x, 36, 11, lx2); lx2.drawImage(Sprites.get('squirrel', 'run', 2, calm ? 0 : (t / 110 | 0) % 4), x - 16, 6);
+    loadBar(); const n = Math.round(lcv.clientWidth / 3) || 96; lcv.width = n * 4; lcv.height = 160; lx2.setTransform(4, 0, 0, 4, 0, 0); lx2.imageSmoothingEnabled = false; const x = 16 + (n - 32) * Math.min(1, ldNow / ldAll) | 0;
+    shadow(x, 36, 11, lx2); Sprites.draw(lx2, 'squirrel', 'run', 2, calm ? 0 : t / 110 % 4, x - 16, 6);
   }
 
   // ===== 図鑑完成のお祝い：みんなが集まる =====
@@ -8117,8 +8292,8 @@ const Music = (() => {
     if (!wideMap(pc, tw, th, 'forest')) { for (let x = 0; x < tw; x += W) pc.drawImage(world('forest'), x, gy - 92);
     if (gy - 92 + H < th) { pc.fillStyle = '#86b356'; pc.fillRect(0, gy - 92 + 300, tw, th); }
     if (gy > 92) { pc.fillStyle = '#a7dbe8'; pc.fillRect(0, 0, tw, gy - 92); } }
-    seats.forEach(s => { const f = calm ? 0 : (t / 150 + s.p | 0) % 4; const b = partyKind ? 7 : 0; if (b) { shadow(s.x - 7, s.y - 5, WIDE[s.id], pc); pc.drawImage(Sprites.get(s.id + ':f', 'joy', 1, (f + 1) % 4), s.x - 23, s.y - 36); } shadow(s.x + b, s.y, Math.round(WIDE[s.id] * (b ? .62 : 1)), pc); pc.drawImage(Sprites.get(s.id + partyKind, 'joy', 1, f), s.x - 16 + b, s.y - 30 - (calm ? 0 : [0, 3, 5, 2][f])); if (!b) bubAt(pc, s.id, s.x, s.y - (calm ? 0 : [0, 3, 5, 2][f]), .88); });
-    const C = ['#d13b3b', '#f6c945', '#4d74c4', '#f28a7a', '#ffffff', '#4f8a3a'];
+    Sprites.plain(true); seats.forEach(s => { const f = calm ? 0 : (t / 150 + s.p | 0) % 4; const b = partyKind ? 7 : 0; if (b) { shadow(s.x - 7, s.y - 5, WIDE[s.id], pc); Sprites.draw(pc, s.id + ':f', 'joy', 1, (f + 1) % 4, s.x - 23, s.y - 36); } shadow(s.x + b, s.y, Math.round(WIDE[s.id] * (b ? .62 : 1)), pc); Sprites.draw(pc, s.id + partyKind, 'joy', 1, f, s.x - 16 + b, s.y - 30 - (calm ? 0 : [0, 3, 5, 2][f])); if (!b) bubAt(pc, s.id, s.x, s.y - (calm ? 0 : [0, 3, 5, 2][f]), .88); });
+    Sprites.plain(false); const C = ['#d13b3b', '#f6c945', '#4d74c4', '#f28a7a', '#ffffff', '#4f8a3a'];
     for (let i = 0; i < 90; i++) { const v = 16 + rnd(i, 3) * 22, y = calm ? rnd(i, 4) * th : (rnd(i, 4) * th + t / 1000 * v) % th, x = rnd(i, 5) * tw + (calm ? 0 : Math.sin(t / 500 + i) * 5); pc.fillStyle = C[i % 6]; pc.fillRect(x | 0, y | 0, calm || Math.sin(t / 160 + i) > 0 ? 3 : 1, 2); }
   }
   $('bParty').onclick = () => { $('party').hidden = true; hud(); };
@@ -8169,7 +8344,7 @@ const Music = (() => {
       if (!quiet && !scene && !nest && !drag && !askId && !growId && (sceneT -= dt) <= 0) { sceneT = 5; startScene(); }
       if (partyIn > 0 && !nest && !askId && !drag && (partyIn -= dt) <= 0) party();
       if (saveT > 5) { saveT = 0; save(); }
-      draw(); if (miniT > .1) { miniT = 0; if (det) { const a = actors[sel]; if (a) put($('dPic'), Sprites.get(skin(sel), a.act === 'held' ? 'held' : a.act, a.dir === 2 ? 2 : a.dir === 3 ? 0 : a.dir, a.f)); } else drawMini(); }
+      draw(); if (miniT > .1) { miniT = 0; if (det) { const a = actors[sel]; if (a) put($('dPic'), Sprites.pic(skin(sel), a.act === 'held' ? 'held' : a.act, a.dir === 2 ? 2 : a.dir === 3 ? 0 : a.dir, a.fq >= 0 ? a.fq : a.f)); } else drawMini(); }
     }
     if (t > 2500 && !wbase && !drag) warmMap(3);
     bookPic(t); if (!$('map').hidden) drawMap(t); if (!$('help').hidden && hMode !== 'index') drawHelp(dt);
@@ -8182,7 +8357,7 @@ const Music = (() => {
     new ResizeObserver(size).observe($('stage')); addEventListener('resize', size);
     addEventListener('visibilitychange', () => { if (document.hidden) { save(); extStop(); if (ac) ac.suspend().catch(() => {}); } else if (ac) audio(); });
     addEventListener('pointerdown', audio, true); addEventListener('keydown', audio, true); setInterval(bgm, 120); addEventListener('pagehide', save);
-    if (location.protocol === 'file:' || location.hostname === 'localhost') window.__GAME__ = { get S() { return S; }, get foods() { return foods; }, setLang, get EN() { return EN; }, foundScene, bigHeart, pickCrop, get actors() { return actors; }, get crowd() { return { cap: capNow(), resting: resting(), fps, lite, lastOut }; }, set autoCap(v) { autoCap = v; }, watchFps, crowdSwap() { swapT = 1e9; crowdT = 9; }, openPals, world, VIEW, imgs, takePhoto, setPhoto, get album() { return album; }, giftStep, openName, openWish, openDeco, openGifts, openAlbum, wishTick, book: pickBook, askPair, cam, get Z() { return Z; }, sy, center, setup, L, pick: pickOne, inWater, goSleep, startScene, get scene() { return scene; }, bg, ext: { m: extM, e: extE, x: extX }, get ac() { return ac; }, sky, say, set queue(q) { queue = q; }, hush() { quiet = true; }, party };
+    if (location.protocol === 'file:' || location.hostname === 'localhost') window.__GAME__ = { get S() { return S; }, get foods() { return foods; }, setLang, get EN() { return EN; }, foundScene, bigHeart, pickCrop, get actors() { return actors; }, get crowd() { return { cap: capNow(), resting: resting(), fps, lite, lastOut }; }, set autoCap(v) { autoCap = v; }, watchFps, crowdSwap() { swapT = 1e9; crowdT = 9; }, openPals, world, VIEW, imgs, takePhoto, setPhoto, enterArea, get album() { return album; }, giftStep, openName, openWish, openDeco, openGifts, openAlbum, wishTick, book: pickBook, askPair, cam, get Z() { return Z; }, sy, center, setup, L, pick: pickOne, inWater, goSleep, startScene, get scene() { return scene; }, bg, ext: { m: extM, e: extE, x: extX }, get ac() { return ac; }, sky, say, set queue(q) { queue = q; }, hush() { quiet = true; }, party, Sprites };
     requestAnimationFrame(loop);
   }
   const hot = window.claude && window.claude.hot;

@@ -85,6 +85,8 @@
 - `image/face_child/動物の名前/` … 赤ちゃん・子どもの顔。同じ4枚
 - `image/place/` … 動物の後ろの背景
 - `image/map/` … マップ全体の背景
+- `image/sprite/動物の名前/` … 動物の動く絵（128×128ドット・8コマ）。はじめから入っています。並び方は `image/sprite/README.md` にあります
+- `image/item/` `image/food/` `image/gift/` `image/hand/` … 物、エサ、おくりもの、手の絵。はじめから入っています。並び方は `image/item/README.md` にあります
 - 画像がない所は、これまでどおり内蔵の絵になります。くわしい説明は `image/README.md` にあります
 
 ## ホーム画面に追加（インストール）
@@ -102,7 +104,7 @@
 - `index.html` … ゲーム本体（このファイル1つだけでも遊べます）
 - `bgm` フォルダ … BGMのファイルを入れる場所。`list.js` が曲のリスト、`README.md` が入れ方の説明
 - `env` フォルダ … 森や波などの環境音を入れる場所
-- `image` フォルダ … 差し替え用の画像を入れる場所（なくても遊べます）
+- `image` フォルダ … 動物の動く絵（`image/sprite`）と、差し替え用の画像を入れる場所。`image/sprite` がないと、動物は内蔵のドット絵になります
 - `manifest.json` `sw.js` … ホーム画面への追加と、オフラインで遊ぶためのファイル
 - `icon-*.png` `apple-touch-icon.png` … アイコン
 - `screenshot.png` … この説明で使っている画面の画像
